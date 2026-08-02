@@ -39,7 +39,7 @@ Accessible app-owned visual wrappers around platform/headless behavior:
 - Icon, IconButton, Button, ButtonGroup;
 - Input, Textarea, Select, Checkbox, Radio, Switch;
 - Field, Fieldset, Label, Description, ErrorSummary;
-- Tooltip, Popover, Menu, Dialog, Drawer, Sheet;
+- Tooltip, ContextHelpPopover, Popover, Menu, Dialog, Drawer, Sheet;
 - Tabs, Disclosure, Breadcrumbs, Pagination;
 - ScrollArea, Separator/ResizeHandle, Skeleton, Spinner;
 - Toast/Notice live-region infrastructure.
@@ -52,6 +52,10 @@ Accessible app-owned visual wrappers around platform/headless behavior:
   hashes, JSON, protected values, and actions;
 - JSON tree and raw payload viewer;
 - diff viewer;
+- grouped/aggregate result table and relation result table;
+- schema global-versus-node overlay table;
+- policy/resource/relation/permission table;
+- transaction/action and peer/interest/replicator matrices;
 - result tabs and split panes;
 - bounded stream list;
 - export scope summary.
@@ -69,11 +73,18 @@ Accessible app-owned visual wrappers around platform/headless behavior:
 - EncryptionKeyState;
 - DependencyState;
 - ProofSummary and ProofReceiptPreview;
-- EvidenceRail and ReconciliationNotice.
+- EvidenceRail and ReconciliationNotice;
+- TemporalScopeState and CRDTFrontierState;
+- DacBackendState, NacStatusState, and AccessVerdict;
+- MigrationReadiness, InverseVerificationState, and CacheSafetyState.
 
 ### `ui-code`
 
 - QueryEditor and SchemaEditor shells;
+- lossless DQL composer and typed filter-expression tree;
+- JSON Patch author/resolved preview;
+- strict policy editor and permission-expression AST builder;
+- Lens pipeline/arguments editor and fixture-runner shell;
 - Variables/Headers editor;
 - generated request preview;
 - syntax token theme for light/dark/high contrast;
@@ -88,8 +99,13 @@ Accessible app-owned visual wrappers around platform/headless behavior:
 - GraphFrame and graph toolbar;
 - synchronized GraphTable;
 - causal node/edge renderers;
+- separate causal-parent and composition-edge renderers;
+- CRDT field timeline and frontier/convergence renderers;
 - schema relation node/edge renderers;
+- schema global/overlay comparison renderers;
 - version lineage node/edge renderers;
+- Lens route, inverse/forward/identity-stage renderers;
+- DAC resource/relation/permission and NAC authority renderers;
 - peer/topology node/edge renderers;
 - provenance legend;
 - viewport/depth/scale summary;
@@ -112,7 +128,13 @@ Accessible app-owned visual wrappers around platform/headless behavior:
 - ActionLifecycle;
 - Empty/Unsupported/Unauthorized/PartialState;
 - LoadingOperation;
-- HelpMark and glossary popover;
+- ContextHelpMark and glossary popover;
+- DacBackendSwitcher and AccessContextBand;
+- PolicyEffectiveDiff and RelationshipChangeReview;
+- NacAuthorityReview;
+- HistoricalContextBanner and TemporalScopeBadge;
+- CommitDetail and SignatureVerificationReview;
+- MigrationChangeReview and ViewRefreshSafetyReview;
 - SourceHub/Orbis/LensVM IntegrationBadge;
 - BuildAndCapabilityAbout;
 - DiagnosticManifestReview.
@@ -178,10 +200,15 @@ contrast.
 
 ### Graph/data categories
 
-- current node/head;
+- current observed tip and API causal parent;
 - selected;
 - ancestor/descendant;
 - document-composite, field, collection, unknown layer;
+- causal-parent solid edge and composition dashed edge;
+- divergent frontier, materialized convergence, reconvergence;
+- global schema, node-local overlay, placeholder/orphan;
+- forward, inverse, identity, missing, and unverified Lens stage;
+- actor, wildcard, resource, relation, permission, owner, admin, and bypass;
 - transport, subscription, replicator, one-shot activity;
 - missing, unauthorized, inferred, invalid;
 - up to eight categorical series plus sequential/diverging scales.
@@ -326,6 +353,34 @@ Components may omit genuinely irrelevant states only when tests document why.
 5. synchronized table/list in DOM order;
 6. selected entity inspector;
 7. explicit unknown/missing/unauthorized frontier.
+
+### Context help
+
+1. visible `?` trigger adjacent to the term;
+2. accessible name `About <term>`;
+3. opens on focus/click/touch and may preview on hover;
+4. short definition, consequence, selected-build caveat, and local Learn more;
+5. never contains the only error, permission, destructive warning, or required
+   instruction;
+6. does not obscure the trigger/field and restores focus on close.
+
+### Access change
+
+1. transport, Local/SourceHub DAC, NAC, and Studio policy context;
+2. actor, resource, relation/permission, and policy source;
+3. direct/wildcard and public/lockout/bypass consequences;
+4. immediate nontransactional Local/SourceHub side-effect label;
+5. generated request plus observable verification limits;
+6. backend-specific final action and receipt.
+
+### Historical state
+
+1. CID target kind and owner;
+2. historical schema version and raw-versus-Lens projection;
+3. multi-parent reconstruction warning when applicable;
+4. relation temporal-scope labels;
+5. causal-parent versus composition legend;
+6. bound/performance and access/key/signature evidence.
 
 ## 10. Responsive compositions
 

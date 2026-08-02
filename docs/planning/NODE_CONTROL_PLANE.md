@@ -222,9 +222,16 @@ provides a real advantage.
 
 ### Access control
 
-- document ACP type;
-- node ACP enablement;
-- SourceHub address and verified authority details where relevant.
+- document ACP backend as a discriminated Local DAC, native SourceHub DAC, or
+  browser/WASM SourceHub bridge configuration;
+- Local DAC in-memory/persistent path consequence;
+- native SourceHub chain ID, gRPC, Comet RPC, signer reference, audience, and
+  authorized-account context where relevant;
+- requested NAC enablement, bootstrap owner identity, and the separately
+  observed persisted status (`not configured`, `enabled`, or `disabled
+  temporarily`);
+- node identity, NAC owner, request actor, policy creator, SourceHub signer,
+  and authorized account as different typed references.
 
 ### P2P
 
@@ -294,6 +301,17 @@ movement features are unavailable.
 
 The review enumerates the current DefraDB bundle, including purge availability
 and temporary identity behavior, instead of relying on the label `development`.
+It also states that current HTTP purge, Data Import/Export, and debug dump have
+authorization gaps. Studio disables those direct routes and uses only the
+trusted local companion with its own session/origin/target policy.
+
+### NAC bootstrap and persistence
+
+First NAC bootstrap requires a recoverable identity. The stored NAC status
+wins on restart; startup flags cannot silently override an already configured
+enabled or temporarily disabled node. `Disabled temporarily` is fail-open for
+ordinary node operations and receives its own Access Studio workflow rather
+than a profile toggle.
 
 ## 11. Process state machine
 
@@ -460,7 +478,8 @@ content, and unredacted log lines. Receipt persistence is user-controlled.
 - production-intent profile with no-encryption blocked until critical review;
 - keyring identity creation without secret persistence/logging;
 - configuration requested/effective comparison;
-- server dump and backup export to an explicitly selected target;
+- server dump and Data Export (engine `backup export`) to an explicitly
+  selected target;
 - purge development node with exact target review;
 - revoked companion session cannot issue or resume work.
 
@@ -475,7 +494,7 @@ Security review and platform-specific path/process tests are release blockers.
 5. Effective node-options comparison.
 6. Identity/keyring flows.
 7. SDL generation and selected file operations.
-8. Backup/import/export and server dump.
+8. Data Import/Export and server dump.
 9. Purge and force-kill critical paths.
 10. Packaging, update/provenance/rollback after the behavior is stable.
 

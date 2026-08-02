@@ -133,14 +133,15 @@ Subscriptions, Replicators, Sync jobs, Topology. Permanent legend:
 
 #### Access
 
-Actor/token facts, NAC state, policy attachment, relationship evidence,
-access checks, and key/signature state. Policy Studio and authoritative
-simulation remain capability-gated.
+Actor/token facts, Local or SourceHub DAC, NAC state, policy attachment,
+relationship evidence, access checks, and key/signature state. Policy
+catalogue/removal, owner/registration inspection, relationship listing, and
+authoritative simulation remain capability-gated engine gaps.
 
 #### Operations
 
-Actions, Transactions, Backups, and Safety Center. Contextual surfaces link to
-the same normalized action/transaction records.
+Actions, Transactions, Data Import/Export, and Safety Center. Contextual
+surfaces link to the same normalized action/transaction records.
 
 #### Settings
 
@@ -152,7 +153,7 @@ diagnostics, feature flags, keyboard shortcuts, and build/capability metadata.
 Node Lab is capability-gated and appears only when a trusted local companion
 or browser-WASM runtime is available. It covers node creation, setup, binary
 and data paths, configuration, start/stop/restart, logs, health, version,
-keyring/identity setup, backup/import/export, storage inspection, and safe
+keyring/identity setup, Data Import/Export, storage inspection, and safe
 development purge. It never exposes an arbitrary shell command field.
 
 ## 5. Cross-workspace continuity
@@ -203,8 +204,10 @@ prior-context data before new work begins.
 3. Preview shared definition, node-local consequences, policy binding, and
    actor context.
 4. Create collection, then derive the document form from the accepted schema.
-5. Review and create the first document.
-6. Link to Data, Query, History, and generated request.
+5. If policy-bound, require an actor because anonymous creation currently
+   leaves the document unregistered and public.
+6. Review and create the first document.
+7. Link to Data, Query, History, Access, and generated request.
 
 ### WF-04 - Browse/edit/soft delete
 
@@ -230,10 +233,14 @@ prior-context data before new work begins.
 
 1. Open a document, field, head, or CID.
 2. Load a bounded graph and synchronized table.
-3. Label edges reported, inferred, or unknown.
-4. Inspect delta, signature, encryption, and dependencies separately.
-5. Run Why this value when supported.
-6. Export a proof receipt that includes limitations rather than implying a
+3. Render API `heads` as causal parents and `links` as separate composition
+   edges; discover current tips independently.
+4. Inspect target kind, owner, causal height, schema version, delta, signature,
+   encryption, dependencies, and bounds separately.
+5. Warn on multi-parent replay, Lens bypass, current-state relations, and
+   missing schema/key/access evidence.
+6. Run Why this value only where supported.
+7. Export a proof receipt that includes limitations rather than implying a
    complete proof.
 
 ### WF-07 - Configure movement and diagnose missing data
@@ -248,12 +255,18 @@ prior-context data before new work begins.
 
 ### WF-08 - Change authority safely
 
-1. Choose explicit ACP/SourceHub mode and verify chain/capability identity.
-2. Author policy or relationship with structured inputs.
-3. Validate exact actor, resource, relation, and permission.
-4. Preview add/delete consequences and generated command.
-5. Execute through the command gateway and preserve a receipt.
-6. Report access as granted, denied, unknown, unsupported, unauthorized, or
+1. Choose explicit Local DAC, SourceHub DAC, or NAC workflow and verify
+   backend/chain/node/actor/signer context.
+2. Author the strict array-based policy or a supported direct/wildcard actor
+   relationship with structured inputs.
+3. Validate exact actor, resource, relation, permission expression, automatic
+   owner behavior, and required read/update/delete labels.
+4. Preview public/wildcard/lockout/P2P cache consequences, the generated
+   command, and immediate nontransactional side effect.
+5. Execute through the command gateway and preserve a backend-specific
+   receipt.
+6. Report access as granted, denied, public-unregistered, bypassed, unknown,
+   unsupported, unauthorized, or
    failed.
 
 ### WF-09 - Critical local destruction
@@ -301,6 +314,46 @@ and required typed target label.
    timings, and caveats side by side.
 10. Save/export a reproducible run manifest after redaction review.
 
+### WF-12 - Inspect and compare historical state
+
+1. Discover bounded current tips for one DocID or branchable collection.
+2. Select a CID and inspect whether it is a field, document composite, shared
+   field, or collection commit.
+3. Choose an owner for shared field CIDs and resolve collection VersionID.
+4. Inspect parent count and warn if multi-parent replay may be incomplete.
+5. Query raw historical state with an `As of CID` banner and Lens-bypass badge.
+6. Label nested relations as current state rather than historical snapshot.
+7. Compare current/CID or CID/CID within strict replay budgets.
+8. Preserve schema, node, actor, bounds, key/access gaps, and proof limits.
+
+### WF-13 - Plan and activate a schema migration
+
+1. Choose stable CollectionID plus exact source and destination VersionIDs.
+2. Show global content identity and this node's overlay separately.
+3. Author a structured change and inspect authored/resolved RFC 6902 patch.
+4. Preview the version tree, LCA route, local activation, indexes, views,
+   policies, embeddings, peers, saved queries, and transactions.
+5. Build the ordered Lens pipeline with exact module hashes/arguments.
+6. Test every required forward and inverse stage for the selected runtime;
+   missing inverse/identity pass-through blocks ordinary branch activation.
+7. Run a disposable DefraDB transaction preflight where supported and discard.
+8. Revalidate name resolution and context, execute once, and inspect new global
+   IDs, local overlays, actions, cache effects, and peer drift.
+
+### WF-14 - Configure DAC or NAC
+
+1. Open Access Studio with transport, DAC backend and NAC state visible.
+2. For policy creation, parse strict YAML/JSON, show automatic owner, validate
+   expression AST and exact DefraDB permission labels, then persist once.
+3. For a relationship, resolve policy/resource/DocID and select supported
+   direct actor or explicit wildcard.
+4. For NAC, show exact status and admin/owner recovery path; disabling is
+   fail-open and receives a route-sized review.
+5. Keep Local/SourceHub transaction/finality and DefraDB transaction contexts
+   separate.
+6. Verify what the public API can observe and label registration, owner,
+   decision explanation, catalogue, and audit gaps explicitly.
+
 ## 7. Delivery strategy
 
 ### R00 - Direction decision package
@@ -311,6 +364,8 @@ Deliverables:
 
 - exact reference and asset audit;
 - preservation manifest;
+- canonical handbook, capability map, 67-command parity matrix, and specialist
+  DQL, Explain, history, schema/Lens, ACP, and node-control contracts;
 - three real-pixel visual candidates in light/dark;
 - application, UI-library, quality, and asset-pipeline plan;
 - maintainer choices for brand, visual direction, and migration.
@@ -392,7 +447,7 @@ Deliverables:
 Exit: every workspace is reachable, context is visible, keyboard order is
 correct, and 360px observation/safety flows pass with fixtures.
 
-### R05 - Explorer parity migration
+### R05 - Historical data-workflow parity
 
 Goal: preserve the useful historical product without inheriting its unsafe
 architecture.
@@ -407,12 +462,12 @@ Slices, each independently gated:
 6. commit feed, table/graph, lookup, and diffs;
 7. views and materialization actions.
 
-Exit: every Explorer preservation row is PASS, deliberately modernized, or
+Exit: every historical preservation row is PASS, deliberately modernized, or
 explicitly capability-blocked. No P0 historical behavior survives.
 
-### R06 - Query Explorer and API reference
+### R06 - Query and API reference
 
-Goal: integrate the best Playground workbench ideas safely.
+Goal: integrate the best audited historical workbench ideas safely.
 
 Deliverables:
 
@@ -424,7 +479,7 @@ Deliverables:
   command gateway;
 - optional redacted SDK inspector, never a default global raw client.
 
-Entry: file-level Playground licensing/provenance decision.
+Entry: file-level historical-reference licensing/provenance decision.
 
 Exit: no silent fallback, key deletion, wildcard credential CORS, raw secret
 exposure, or unreviewed relationship change.
@@ -453,7 +508,9 @@ Deliverables:
 - collection modeling/creation and document forms;
 - complete DQL execution, Explain, export, and subscription lifecycle;
 - indexes, encrypted indexes, views, and Lenses;
-- transactions, actions, backup semantics, and critical safety center;
+- Local/SourceHub DAC, NAC, strict policy and relationship workflows;
+- transactions, actions, Data Import/Export semantics, and critical safety
+  center;
 - current peer, interest, replicator, and one-shot sync tools;
 - beta accessibility, scale, browser, security, and usability hardening.
 
@@ -464,7 +521,8 @@ Goal: DefraStudio v1 rather than only a database beta.
 Deliverables:
 
 - bounded causal graph plus table and commit inspector;
-- commit comparison and dependency evidence;
+- current/CID and CID/CID comparison, CRDT field timelines, raw historical
+  state, schema-version mapping, and dependency evidence;
 - signature verification, Why this value, and proof receipts;
 - durable sync jobs and operational events;
 - missing-data diagnosis and collection-by-peer evidence matrix;
@@ -531,7 +589,7 @@ A stage advances only when:
 | R-001 | P0 | Cross-actor protected data leaks through cache, storage, or streams | Context-complete identity, synchronous invalidation, isolation tests |
 | R-002 | P0 | UI presents inferred causal relationships as verified facts | Edge provenance union, visual distinction, authoritative table, contract tests |
 | R-003 | P0 | Visual schema editor silently drops directives | AST-backed parser, exact payload, unsupported blocker, round-trip tests |
-| R-004 | P0 | Playground key/fallback behavior enters production | Quarantine source, explicit mode choice, command gateway, provenance review |
+| R-004 | P0 | Historical key/fallback behavior enters production | Quarantine source, explicit mode choice, command gateway, provenance review |
 | R-005 | P0 | Release archive is downloaded/embedded without integrity evidence | Digest, signature/attestation, SBOM, source mapping, atomic extraction, rollback |
 | R-006 | P1 | Broad scope produces an impressive shell with shallow workflows | Vertical slices, parity manifest, fixture/live gates, no route marked done without end-to-end evidence |
 | R-007 | P1 | Design system becomes decorative and hides unknown state | Evidence-state components first, status grammar tests, no color-only meaning |
@@ -570,7 +628,7 @@ The default recommendation is:
 
 1. DefraDB-endorsed DefraStudio brand architecture.
 2. Causal Atlas visual direction at variance 7, motion 5, density 7.
-3. Incremental Explorer migration with history preserved.
+3. Incremental historical-source migration with history preserved.
 4. React + strict TypeScript + Vite static output, organized as a workspace of
    framework-independent domain/application packages and UI packages.
 5. A pnpm workspace is the Leveloper default, but npm is the historical

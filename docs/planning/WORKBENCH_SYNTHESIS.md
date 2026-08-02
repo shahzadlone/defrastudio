@@ -96,7 +96,7 @@ attached to the global context band.
   gaps.
 - Nodes: profiles, live contexts, capabilities, local lifecycle, effective
   options, versions, logs.
-- Explorer: collections, versions, fields, relationships, documents, indexes,
+- Data: collections, versions, fields, relationships, documents, indexes,
   Lenses, views, access, movement, history.
 - Query: saved documents, variables, operations, history, results, Explain,
   subscriptions, API reference.
@@ -106,7 +106,7 @@ attached to the global context band.
   node ACP state.
 - Observe: activity, transactions, actions, subscriptions, replication facts,
   client observations, logs, diagnostics.
-- Transfer: backup, import, export, dump, manifests, job history.
+- Transfer: Data Import, Data Export, dump, manifests, job history.
 - Tasks: repeatable read/query/transfer/verification jobs after core safety is
   stable.
 - Settings: profiles, privacy, storage, appearance, shortcuts, build and legal.
@@ -369,8 +369,8 @@ redaction -> format -> manifest preview -> generate -> verify hash/download
 
 Saved transfer configurations never contain credentials. Large jobs expose
 whether cancellation is client-only, server-supported, or impossible. Engine
-backup, product-level data export, client dump, and local server dump remain
-separate commands.
+`backup` commands, product-level data export, client dump, and local server
+dump remain separate commands.
 
 ## 11. Keyboard and command system
 

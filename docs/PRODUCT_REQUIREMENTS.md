@@ -19,7 +19,7 @@ look complete.
 
 DefraStudio is the DefraDB-native visual workbench and operations instrument.
 It should let a person create, connect to, understand, query, change, secure,
-replicate, inspect, diagnose, back up, and operate DefraDB nodes without
+replicate, inspect, diagnose, transfer data, and operate DefraDB nodes without
 needing the command line for ordinary work.
 
 DefraStudio is not a generic database client with DefraDB terminology pasted
@@ -32,7 +32,8 @@ onto relational concepts. Its first-class objects are:
 - query, mutation, subscription, Explain plan, and execution observation;
 - peer, interest, replicator, one-shot synchronization job, and network fact;
 - policy, relationship, node access-control state, and access decision;
-- Lens, view, action, transaction, backup, import, export, and purge operation.
+- Lens, view, action, transaction, Data Import, Data Export, and purge
+  operation.
 
 The core interaction loop is:
 
@@ -205,8 +206,8 @@ boundaries, and bounded proof exports.
 ### P-11 - Data steward and auditor
 
 Needs mutation receipts, actor and policy evidence, schema lineage, export
-manifests, redaction review, backup limitations, and clear statements about
-what was not observed or preserved.
+manifests, redaction review, Data Export limitations, and clear statements
+about what was not observed or preserved.
 
 ### P-12 - Lens and view developer
 
@@ -271,8 +272,7 @@ perform:
 - stream structured process logs;
 - inspect version and supported commands;
 - interact with approved system/file keyring backends;
-- read or write explicitly selected backup, import, export, SDL, and config
-  files;
+- read or write explicitly selected Data Import/Export, SDL, and config files;
 - execute root-level local commands through a narrow versioned contract.
 
 The companion is not a general shell. It must bind to loopback by default,
@@ -400,6 +400,29 @@ authentication, supports read-only grants, and never appears automatically.
   replication, action, and storage state remain visually distinct.
 - R-COLLECTION-007: Truncate and delete show precise scope, propagation and
   partial-failure semantics, recovery limits, and typed target confirmation.
+- R-COLLECTION-008: Content-derived collection version identity and node-local
+  overlays are separate models. Active/materialized/branchable state, indexes,
+  policy bindings, embeddings, relation-local metadata, migrations, actions,
+  and other overlays appear only where the selected contract says they
+  participate in identity.
+- R-COLLECTION-009: Equal collection VersionIDs across nodes do not imply equal
+  operational configuration. Cross-node compare reports global schema equality
+  and every observable node-local difference independently.
+- R-COLLECTION-010: Historical documents and commits resolve field names/types
+  against their recorded collection version where possible. Missing or
+  unavailable version definitions remain explicit and never fall back silently
+  to the active schema.
+- R-COLLECTION-011: Version lineage is modeled as a rooted tree/forest with at
+  most one predecessor per destination, multiple possible children per source,
+  and no merge-version or alternate-route UI. Sibling migration explicitly
+  shows inverse stages to the lowest common ancestor and forward stages to the
+  target.
+- R-COLLECTION-012: Version activation is node-local, revalidates saved queries
+  and transactions, and previews migration/index rebuild effects. P2P receipt
+  of a version does not imply activation.
+- R-COLLECTION-013: Collection-version deletion requires an explicit active-
+  head, selected-heads, or all-versions scope and enumerates exact VersionIDs.
+  The UI never inherits an engine default whose public documentation disagrees.
 
 ## 10. Document and data requirements
 
@@ -424,6 +447,10 @@ authentication, supports read-only grants, and never appears automatically.
   variables, transaction, and observation contexts before showing a diff.
 - R-DOC-009: Export previews fields, loaded/full scope, deleted/history
   inclusion, redaction, format, and reproducibility metadata.
+- R-DOC-010: Soft delete is never labeled recoverable or reversible. Current
+  history can remain inspectable, but an undelete action is absent until an
+  explicit engine primitive exists; creating a new current mutation from a
+  historical value is a separate staged operation.
 
 ## 11. Query workbench requirements
 
@@ -458,6 +485,22 @@ authentication, supports read-only grants, and never appears automatically.
 - R-QUERY-012: An API-reference workspace uses the selected node's current
   GraphQL/OpenAPI contracts and shares the same auth, redaction, and command
   policy as the main workbench.
+- R-QUERY-013: Source editor and visual composer share one lossless AST.
+  Aliases, fragments, directives, variables, comments, operation names, and
+  valid constructs without graphical controls are preserved when switching
+  representations.
+- R-QUERY-014: Filter operators, mutation inputs, subscription roots,
+  aggregate shapes, directives, and generated metadata fields derive from the
+  selected node schema. The UI does not preserve stale spellings or pretend
+  parity across native, HTTP, broker, and WASM runtimes.
+- R-QUERY-015: Diagnostics state phase, source path/range, plain-language
+  cause, original node detail, evidence revision, deterministic checks, and
+  safe fixes. Applying a fix previews the exact AST change and never broadens
+  a mutation or changes authority/context silently.
+- R-QUERY-016: The current event-driven subscription contract is presented as
+  matching changes, not an initial live snapshot. Unsupported multi-root,
+  aggregate, encrypted-query, or Explain subscription shapes are capability-
+  gated with an explicit alternative.
 
 ## 12. Explain and performance requirements
 
@@ -504,6 +547,10 @@ authentication, supports read-only grants, and never appears automatically.
   can be labeled aged, not server-expired, unless the server reports expiry.
 - R-TX-004: Closing a workspace with an open transaction requires explicit
   commit, discard, detach, or cancel-close handling.
+- R-TX-005: Direct cross-origin transaction support is unavailable until the
+  node accepts the transaction header through CORS or the request is routed
+  through an approved same-origin broker. The UI never drops the transaction
+  header and executes outside the requested transaction.
 - R-ACTION-001: Node actions have normalized queued/running/succeeded/failed/
   unknown lifecycle, timestamps, target, result, error, and source evidence.
 - R-CMD-001: One command gateway owns every mutation, authority change,
@@ -545,6 +592,45 @@ authentication, supports read-only grants, and never appears automatically.
 - R-HISTORY-010: Proof receipts are bounded evidence packages with inputs,
   hashes, source revisions, observations, gaps, and replay limitations. They
   never claim complete proof when dependencies are missing.
+- R-HISTORY-011: Users can compare current state with one historical CID or
+  compare two CIDs, with document, field, relation, deleted-state, head, schema
+  version, and unavailable differences kept distinct.
+- R-HISTORY-012: A CRDT-aware field timeline distinguishes LWW register,
+  positive-counter, and positive-negative-counter semantics; raw delta,
+  locally derived value, merge evidence, and unknown concurrent state are
+  separately labeled.
+- R-HISTORY-013: Historical state is immutable in the workbench. An explicit
+  create-current-change workflow may use it as reference, but the historical
+  result is never edited or committed in place.
+- R-HISTORY-014: The current public commit shape has no wall-clock timestamp.
+  Observation time and causal height cannot be presented as commit time.
+- R-HISTORY-015: Commit detail links `collectionVersionId` to the exact schema
+  version when available and preserves an unavailable-version state instead of
+  interpreting the delta through the active schema.
+- R-HISTORY-016: API `heads` are rendered as causal parents, not current tips;
+  current observed tips are discovered separately. API `links` are composition
+  edges. Parent and composition edges have distinct labels, shapes/patterns,
+  navigation, and exact-table columns.
+- R-HISTORY-017: Time-travel target handling distinguishes document composite,
+  field, shared field-owner, and branchable collection CIDs. The UI inspects
+  the target kind and owner before calling the result a document snapshot.
+- R-HISTORY-018: Historical root selections can contain current related
+  documents. Root and every joined relation retain separate temporal badges;
+  the nested result is never called an atomic cross-document snapshot.
+- R-HISTORY-019: For the audited DefraDB revision, a historical target with
+  multiple causal parents receives an incomplete-reconstruction warning. The
+  warning remains until adapter conformance tests prove every parent branch is
+  replayed for the selected build.
+- R-HISTORY-020: CID time travel is labeled raw historical state because the
+  current replay path bypasses Lens migration. Current Lens-projected results
+  and raw DAG-era values are compared as separate representations.
+- R-HISTORY-021: Broad `_version` projection is prohibited by default because
+  it currently returns unbounded composite ancestry rather than a single head.
+  History uses explicit bounded `_commits` requests.
+- R-HISTORY-022: Signature validity proves integrity for one CID/key/algorithm,
+  not signer trust, time, authorization, authorship, or plaintext meaning.
+  Genesis-field, later unsigned field, composite, collection, and verified-
+  parent/unsigned-child evidence remain distinct.
 
 ## 15. P2P, replication, and multi-node requirements
 
@@ -570,6 +656,10 @@ authentication, supports read-only grants, and never appears automatically.
   Logical equality, causal equality, and replica convergence are separate.
 - R-P2P-009: Cross-node mutation fan-out is prohibited in the initial command
   gateway. Later batch operations require per-node review and receipts.
+- R-P2P-010: Configured replicator read bypass, positive-access cache duration,
+  relationship-add replay, relationship-delete non-replay, and Local DAC's
+  node-local relationship state are visible Access/Network evidence wherever
+  they affect revocation or synchronization expectations.
 
 ## 16. ACP, identity, and key requirements
 
@@ -586,6 +676,44 @@ authentication, supports read-only grants, and never appears automatically.
   workflow and never appears as an ordinary toggle.
 - R-ACP-006: Access decisions distinguish granted, denied, unknown,
   unsupported, unauthorized-to-check, invalid request, and transport failure.
+- R-ACP-007: Product language always qualifies DAC as document access control
+  and NAC as node access control. Transport authentication, local read-only
+  policy, Local DAC, SourceHub DAC, and NAC remain separate context types.
+- R-ACP-008: Local and SourceHub DAC have explicit configuration, readiness,
+  authority, signer/network dependency, and failure states. Detection or
+  initialization failure never falls back silently to the other backend.
+- R-ACP-009: Policy source and structured policy editing share a lossless
+  model. Locally provable symbols, resources, permissions, relations, schema
+  bindings, actor/resource identifiers, and required fields receive strong
+  typing before dispatch while server authorization remains authoritative.
+- R-ACP-010: Add/remove document relationships and add/remove node
+  administrator relationships have dedicated typed workflows showing actor,
+  resource, relation, authority backend, current context, exact request,
+  lockout/visibility consequence, and post-change verification.
+- R-ACP-011: Access errors retain backend and phase, distinguish protected
+  absence from proven absence where possible, and provide deterministic
+  checks. Guidance never guesses which relationship or policy change will
+  grant access.
+- R-ACP-012: `Test access as actor`, effective-permission summaries, ownership
+  views, and complete relationship graphs ship only when a truthful read or
+  simulation contract exists. Unknown/protected edges are never inferred.
+- R-ACP-013: Creating a document in a policy-bound collection without an actor
+  is blocked because current DefraDB skips object registration and leaves it
+  public. Any intentionally public expert override requires visible
+  acknowledgement, generated request, and receipt.
+- R-ACP-014: Add Policy is distinguished from currently unavailable policy
+  list/get/edit/delete and binding mutation. DefraStudio never fakes policy
+  removal by editing Local ACP storage or calling SourceHub outside the public
+  DefraDB contract.
+- R-ACP-015: ACP policy, relationship, and NAC writes are immediate Local or
+  SourceHub side effects and never appear as rollback-coupled to a DefraDB
+  transaction. Combined workflows expose partial success and recovery.
+- R-ACP-016: The policy editor strongly types the strict array-based source,
+  reserved automatic actor/owner structures, exact read/update/delete labels,
+  direct/wildcard actor limitations, and expression AST including tuple-to-
+  userset, union, difference, intersection, and parentheses.
+- R-ACP-017: Document state and branchable collection-history authorization are
+  inspected and explained separately.
 - R-IDENT-001: Node identity, actor identity, DID/public identifier, private
   key, keyring entry name, and token audience use distinct labels and types.
 - R-IDENT-002: Private key material is never rendered by default. Reveal/copy/
@@ -606,33 +734,68 @@ authentication, supports read-only grants, and never appears automatically.
   workflow with key/capability prerequisites and no plaintext leakage.
 - R-INDEX-003: Index lifecycle and schema definition are separate. Pending or
   failed node-local index work cannot appear as accepted shared schema state.
+- R-INDEX-004: Index forms enforce current deterministic restrictions,
+  including accumulated-counter incompatibility, and distinguish schema
+  declaration from node-local build/action state. Permissioned collections are
+  supported at the audited revision; stale client warnings do not become UI
+  validation rules.
 - R-LENS-001: Users can add, list, and set Lenses with exact source and
   destination versions, configuration, validation, and generated request.
 - R-LENS-002: Lens errors identify the transform stage and preserve input/
   output evidence within privacy bounds.
+- R-LENS-003: Lens input/module sources are treated as hostile. Browser and
+  hosted workflows use bounded upload/data contracts; node-side file or remote
+  URL sources are hidden or gated unless a trusted runtime, path/URL policy,
+  size limit, timeout, status validation, and audit contract exists.
+- R-LENS-004: The product claims transform isolation, reset, determinism,
+  timeout, fuel, memory, or concurrency safety only after adversarial tests
+  prove it for the selected runtime. Pool reuse and reset races are part of the
+  release test matrix.
+- R-LENS-005: Reverse migration is called supported only when every required
+  inverse module/runtime/hash passes forward and reverse fixtures. Missing
+  inverse exports that can degrade to identity/pass-through block ordinary
+  older/sibling activation.
+- R-LENS-006: Query evidence discloses that migration can run lazily and write
+  transformed cache values during a read. Raw causal history, migrated current
+  representation, and cache observation are separate.
 - R-VIEW-001: Users can add and refresh views, inspect authoritative
   definitions, test result shape, and distinguish virtual/materialized or
   refresh semantics only as the server reports them.
 - R-VIEW-002: Schema diagrams can overlay Lens, view, index, policy, and
   replication relationships, but each overlay has its own legend and can be
   removed to return to the authoritative relation graph.
+- R-VIEW-003: View refresh shows the refreshing actor and DAC backend, warns
+  that the current engine can publish that actor's filtered result as shared
+  cache, and discloses clear-then-rebuild non-atomicity. It never claims an
+  identity-neutral or continuously complete refresh.
+- R-EMBED-001: Embedding configuration shows provider, model, endpoint, exact
+  source fields, node-side credentials, newline joining, inline mutation
+  latency/failure, explicit-vector bypass, and outbound data disclosure.
+- R-EMBED-002: The current `template` field is labeled stored but not executed
+  for the audited build. No preview or generated request claims templating
+  behavior until capability tests prove runtime application.
 
-## 18. Backup, dump, transfer, and purge requirements
+## 18. Data Import/Export, dump, transfer, and purge requirements
 
-- R-BACKUP-001: Backup export states current engine limitations before run,
-  including whether history, ownership, and DocIDs are preserved.
-- R-BACKUP-002: Development-mode requirements and collection filters are
-  validated before export.
+- R-BACKUP-001: Data Export (engine command `backup export`) states current
+  engine limitations before run, including whether history, ownership, and
+  DocIDs are preserved.
+- R-BACKUP-002: Development-mode requirements are validated before both Data
+  Import and Data Export; collection filters are validated before export.
 - R-BACKUP-003: Browser download never claims filesystem overwrite behavior.
   Companion export resolves an existing target and requires overwrite review.
-- R-BACKUP-004: Backup import validates file type/size/shape, previews target,
-  reports per-stage errors, and produces a receipt. It never implies a
-  reversible restore unless verified.
+- R-BACKUP-004: Data Import (engine command `backup import`) validates file
+  type/size/shape, previews target, reports per-stage errors, and produces a
+  receipt. It never implies a reversible restore unless verified.
+- R-BACKUP-005: User-facing language calls the current engine operation Data
+  Export/Data Import because it does not preserve commit history or ACP,
+  requires existing target collections, can remap relations, and can change
+  DocIDs. `Backup` appears only when quoting a version-specific engine command.
 - R-DUMP-001: Client dump and local server dump are separate operations with
   different trust boundaries, output scope, and runtime availability.
 - R-TRANSFER-001: Product-level import/export begins with formats the selected
   adapter can prove. JSON is first-class; NDJSON/CSV require schema-aware
-  mapping and are not aliases for engine backup.
+  mapping and are not aliases for the engine Data Import/Export operation.
 - R-TRANSFER-002: Import provides sample/preview, mapping, validation, rejected
   records, dry run where support exists, progress, cancellation semantics,
   and resumability only when implemented.
@@ -698,6 +861,10 @@ authentication, supports read-only grants, and never appears automatically.
   linked, pictured, or referenced in product UI, help, onboarding, marketing,
   public README, screenshots, examples, or ordinary user documentation.
   Mandatory legal notices are isolated under Legal Notices.
+- R-UI-012: Compact contextual `?` controls are hoverable, focusable,
+  clickable, touch-accessible, and linked to local help. They provide a short
+  definition and consequence but never contain the only copy of an error,
+  warning, permission requirement, or destructive consequence.
 
 ## 21. Accessibility and adaptation requirements
 
@@ -740,6 +907,10 @@ authentication, supports read-only grants, and never appears automatically.
   staging, and recoverable writes where possible.
 - R-SEC-007: Dependency, asset, and copied-source provenance is machine-
   checkable and release-blocking.
+- R-SEC-008: Lens modules/configuration, embedding endpoints, SourceHub
+  endpoints, peer addresses, imports, policy documents, and generated schemas
+  are hostile inputs with explicit size/depth/time/network/execution budgets.
+  No runtime isolation claim is made without conformance and adversarial proof.
 - R-PRIV-001: Analytics are off by default. Embedded and hosted direct-connect
   send no product data to a Source-operated proxy.
 - R-PRIV-002: Persistence is opt-in for query text, snippets, result metadata,
@@ -800,6 +971,41 @@ authentication, supports read-only grants, and never appears automatically.
 - R-ARCH-007: The browser and companion share generated command schemas and
   conformance tests but not secret-bearing state.
 
+### Upstream compatibility
+
+- R-UPSTREAM-001: Releases certify exact DefraStudio, DefraDB, Lens, ACP Core,
+  SourceHub, runtime-envelope and contract combinations; a version range is
+  never inferred from compilation or semver alone.
+- R-UPSTREAM-002: Every tracked bump produces deterministic diffs for the CLI,
+  native API, GraphQL, HTTP/OpenAPI, JS/WASM, C ABI, configuration, ACP,
+  SourceHub and Lens surfaces that changed or could affect user behavior.
+- R-UPSTREAM-003: Additive, corrected, changed, removed, security-sensitive,
+  persistence-sensitive and unknown deltas have distinct review outcomes.
+- R-UPSTREAM-004: Unknown combinations fail closed for affected mutations and
+  can enter only explicit diagnostic/read-only or capability-quarantined mode.
+- R-UPSTREAM-005: The semantic sentinel suite preserves audited behavior for
+  causal history, schema overlays, Lens reversal/cache, views, DAC/NAC,
+  SourceHub, Explain, subscriptions, transfer and adapter-specific document
+  conveniences.
+- R-UPSTREAM-006: New upstream features receive capability, user-job, strong-
+  type, safety, help, preservation and acceptance-test entries before their UI
+  is marked supported.
+- R-UPSTREAM-007: Removed features preserve workspace data and render an exact
+  unavailable reason and migration path; they never disappear silently.
+- R-UPSTREAM-008: Storage/configuration bumps use disposable old-version
+  fixtures and prove upgrade, interruption recovery, rollback or safe
+  quarantine before certification.
+- R-UPSTREAM-009: Supported mixed-version combinations test old/candidate
+  Studio and nodes plus distributed schema, Lens, ACP and P2P behavior. An
+  upstream-prohibited combination is labeled unsupported, not simulated.
+- R-UPSTREAM-010: Security updates may shorten review latency but cannot skip
+  authorization, secret, path/URL, resource-bound, provenance or rollback
+  evidence. Affected features may ship quarantined when safer.
+- R-UPSTREAM-011: Every release publishes the selected revisions, contract
+  fingerprints, certification status, caveats, quarantines and evidence date.
+- R-UPSTREAM-012: The bump policy in `UPSTREAM_COMPATIBILITY.md` is mandatory
+  for agents, automation and maintainers changing a tracked upstream.
+
 ## 26. Performance and resilience requirements
 
 - R-PERF-001: Initial shell renders without loading editors, graph engines,
@@ -839,7 +1045,7 @@ authentication, supports read-only grants, and never appears automatically.
 - Simple/Execute/Debug Explain with exact supported metrics.
 - Transactions and action lifecycle.
 - Views and Lenses.
-- JSON backup/import/export plus product-level safe transfer workflows.
+- JSON Data Import/Export plus product-level safe transfer workflows.
 - History, commit detail, signature verification, and bounded causal graph.
 - Peer, interest, replicator, and one-shot sync workspaces.
 - ACP policies, relationships, node ACP state, and access evidence.
@@ -849,7 +1055,7 @@ authentication, supports read-only grants, and never appears automatically.
 - Authenticated loopback companion.
 - Identity/keyring and SDL generation.
 - Typed node setup, start/stop/restart, configuration comparison, version,
-  logs, server dump, file-backed backup/import/export, and safe purge.
+  logs, server dump, file-backed Data Import/Export, and safe purge.
 - Local multi-node profiles and read-only comparison.
 
 ### Advanced release

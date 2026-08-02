@@ -3,7 +3,7 @@
 ## Status
 
 This is a recommendation, not a locked ADR. It is designed to preserve the
-useful Explorer stack while making DefraStudio's domain, safety, and delivery
+useful historical stack while making DefraStudio's domain, safety, and delivery
 requirements enforceable.
 
 ## Runtime modes
@@ -53,11 +53,12 @@ application
 
 domain
   evidence, identifiers, node/actor/transaction context, collections,
-  documents, schemas, commits, policies, peers, sync jobs, actions
+  documents, schemas/overlays, migrations, commits, policies, peers, sync
+  jobs, actions
 
 adapters
   HTTP/OpenAPI, DQL/GraphQL, SSE, operational events, commit decoding,
-  browser-WASM, SourceHub, compatibility
+  browser-WASM, SourceHub, local companion, Lens inspection, compatibility
 
 infrastructure
   authenticated fetch, cancellation, clock, storage, workers, hashing,
@@ -92,6 +93,10 @@ packages/
     documents/
     query/
     history/
+    schema/
+    migrations/
+    indexes/
+    views/
     network/
     access/
     operations/
@@ -106,6 +111,8 @@ packages/
   adapter-sse/
   adapter-wasm/
   adapter-sourcehub/
+  adapter-companion/
+  adapter-lens/
   adapter-compatibility/
   infrastructure-browser/
     fetch/
@@ -147,16 +154,35 @@ OpenAPI/DQL/SourceHub/WASM response types remain inside their adapters.
 ```ts
 type EvidenceState =
   | "known"
+  | "absent"
   | "unknown"
   | "unsupported"
   | "not-authorized"
+  | "not-applicable"
+  | "partial"
+  | "stale"
   | "error";
+
+type EvidenceSource = {
+  kind: "server" | "client-observation" | "derived" | "user-input";
+  observedAt?: string;
+  contractRevision?: string;
+};
+
+type EvidenceGap = {
+  kind: "unknown" | "unsupported" | "not-authorized" | "stale" | "error";
+  reason: string;
+};
 
 type Evidence<T> =
   | { state: "known"; value: T; source: EvidenceSource }
+  | { state: "absent"; source: EvidenceSource }
   | { state: "unknown"; reason: string; source?: EvidenceSource }
   | { state: "unsupported"; capability: string; requiredVersion?: string }
   | { state: "not-authorized"; reason: string }
+  | { state: "not-applicable"; reason: string }
+  | { state: "partial"; value?: T; gaps: EvidenceGap[]; source: EvidenceSource }
+  | { state: "stale"; value?: T; observedAt: string; reason: string }
   | { state: "error"; code: string; safeMessage: string; retryable: boolean };
 ```
 
@@ -181,7 +207,10 @@ Request/cache/stream identity includes:
 - normalized endpoint identity;
 - API and capability contract revisions;
 - actor fingerprint;
+- DAC backend/network and NAC status revision where relevant;
 - transaction context;
+- collection VersionID and global-schema/node-overlay fingerprints;
+- current/historical CID and temporal-scope context;
 - runtime mode;
 - request parameters hash where results depend on parameters.
 
@@ -207,6 +236,33 @@ Every mutation passes through:
 
 Mutations are not retried automatically without a declared idempotency
 contract.
+
+Commands also declare a side-effect boundary:
+
+- DefraDB transactional;
+- DefraDB immediate/nontransactional;
+- Local ACP immediate;
+- SourceHub external transaction;
+- P2P distributed request;
+- companion process/filesystem/keyring;
+- external embedding/provider request.
+
+A multi-boundary workflow is a reviewable sequence/saga with per-command
+receipts and partial recovery. It is never presented as one atomic transaction.
+
+### DefraDB semantic contracts
+
+- `GlobalCollectionSchema` and `NodeCollectionOverlay` are separate types.
+- Version history is a predecessor tree/forest, not a general DAG.
+- Causal `ParentEdge` (`heads` on the wire) and `CompositionEdge` (`links`) are
+  separate domain unions.
+- Current observed tip, historical target, raw DAG-era state, Lens-projected
+  state, and current related state are separate temporal types.
+- Local DAC, SourceHub DAC, NAC, transport auth and Studio policy are separate
+  contexts.
+- Policy expression uses an AST; actor, wildcard, object and userset subjects
+  are distinct even when current mutation adapters support only a subset.
+- Standard and encrypted indexes share no generic `secure index` abstraction.
 
 ## Adapter contract
 
@@ -277,8 +333,8 @@ protected evidence.
 
 ## Editors and graphs
 
-- CodeMirror remains the leading editor candidate because Explorer already
-  proves it and has schema-aware extensions.
+- CodeMirror remains the leading editor candidate after local schema-aware,
+  accessibility, CSP, bundle, and licensing review.
 - Use a real GraphQL/SDL parser, not regex conversion.
 - Graph domain data and visual layout coordinates are separate.
 - Large layouts run in a worker with cancellation.
@@ -325,7 +381,7 @@ expanded size and identity, then replaces the embedded tree atomically.
 
 ## Decisions still open
 
-- Incremental Explorer history/source migration versus clean-room parity.
+- Incremental historical-source migration versus clean-room behavior parity.
 - npm versus pnpm workspace.
 - Router implementation.
 - Accessible headless primitive library versus app-owned primitives.

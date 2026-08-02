@@ -10,24 +10,29 @@
   DefraDB.
 - Phase: R0 - capability discovery, workbench planning, and implementation
   contract.
-- Current stage: R00 - product and command-surface discovery (in progress).
+- Current stage: R00 - product contract complete; real-pixel direction package
+  and maintainer decisions remain.
 - Last updated: 2026-08-02.
 - Write boundary: this directory only.
 - Production code status: not started.
-- Current artifact status: planning documents and a decision prototype.
-- Next action: complete DefraDB capability/CLI parity and database-workbench
-  pattern research, then present the full requirement and decision package.
+- Current artifact status: canonical handbook, normative requirements, complete
+  67-command parity matrix, full capability map, and specialist DQL, Explain,
+  history/time-travel, schema/Lens, ACP, node-control, architecture, quality,
+  preservation, upstream-compatibility, and design-direction contracts.
+- Next action: validate the reconciled documentation baseline, commit it, then
+  build three real-pixel light/dark Makeover candidates for maintainer
+  selection.
 
 ## Stage plan
 
-- [>] R00 - Audit product references, DefraDB capabilities, every CLI command,
-  and workbench interaction patterns; then obtain direction decisions.
+- [>] R00 - Source/reference/capability/CLI/workbench audit and product contract
+  are complete; real-pixel candidates and direction decisions remain.
 - [ ] R01 - Lock `DESIGN.md`, asset provenance, tokens, and UI-library contract.
 - [ ] R02 - Establish the React/TypeScript/Vite workspace and quality harness.
 - [ ] R03 - Build the framework-independent evidence and context kernel.
 - [ ] R04 - Build the fixture-first shell, routing, context bar, and inspector.
-- [ ] R05 - Restore Explorer feature parity behind normalized adapters.
-- [ ] R06 - Integrate Query Explorer and safe OpenAPI reference workflows.
+- [ ] R05 - Restore historical data-workflow parity behind normalized adapters.
+- [ ] R06 - Integrate the DQL workbench and safe OpenAPI reference workflows.
 - [ ] R07 - Prove embedded and hosted-direct delivery.
 - [ ] R08 - Build Phase 1 development workflows.
 - [ ] R09 - Build Phase 2 history, verification, and network evidence.
@@ -35,28 +40,32 @@
 
 ## R00 acceptance criteria
 
-- Exact local reference revisions and licensing boundaries are recorded.
-- Every root and `client` CLI command is inventoried with API equivalence,
+- [x] Exact local reference revisions and licensing boundaries are recorded.
+- [x] Every root and `client` CLI command is inventoried with API equivalence,
   required privileges/resources, GUI workflow, runtime modes, and safety class.
-- Every DefraDB-specific capability has user jobs, visual models, command
+- [x] Every currently audited DefraDB-specific capability has user jobs, visual
+  models, command
   coverage, contract availability, gaps, and test requirements.
-- Product goals and requirements establish CLI-optional normal operation and
+- [x] Product goals and requirements establish CLI-optional normal operation and
   clearly identify tasks needing a local companion process.
-- Mature database-workbench lessons are translated into DefraDB-native
+- [x] Mature database-workbench lessons are translated into DefraDB-native
   requirements without naming or linking those products in DefraStudio.
-- Every Explorer and Playground capability is classified as preserve,
+- [x] Every audited historical capability is classified as preserve,
   modernize, quarantine, or exclude.
-- Three meaningfully different visual directions exist in real pixels after
+- [ ] Three meaningfully different visual directions exist in real pixels after
   capability and workflow requirements are stable.
-- Each visual direction has light and dark behavior and names its typography,
+- [ ] Each visual direction has light and dark behavior and names its typography,
   density, motion, geometry, signature motif, and semantic color policy.
-- The UI-library scope covers primitives, data display, editors, graphs,
+- [x] The UI-library scope covers primitives, data display, editors, graphs,
   evidence states, safety flows, responsive behavior, and accessibility.
-- Product IA, package architecture, delivery stages, quality gates, risks, and
+- [x] Product IA, package architecture, delivery stages, quality gates, risks, and
   acceptance criteria are source-backed.
-- No production `DESIGN.md`, dependency choice, logo lockup, or application
+- [x] DefraDB/Lens/ACP/SourceHub bumps have an exact-revision discovery,
+  contract-diff, semantic-regression, migration, quarantine and rollback
+  policy.
+- [x] No production `DESIGN.md`, dependency choice, logo lockup, or application
   styling is silently locked.
-- No reference repository is modified.
+- [x] No reference repository is modified.
 
 ## Decisions needed from the maintainer
 
@@ -99,8 +108,8 @@ utilities**.
   source keeps a simple MIT story and does not inherit known architecture or
   safety debt.
 - A local MIT graph/editor reference provides candidate utilities and test
-  patterns. Any direct copy requires the Microsoft MIT notice and a file-level
-  provenance entry.
+  patterns. Any direct copy requires the original upstream MIT notice and a
+  file-level provenance entry.
 - The strongest current direct-copy candidate is dependency-free contrast
   math; routing, graph lifecycle, validation, command palette, draft history,
   onboarding, and round-trip tests should be adapted rather than transplanted.
@@ -129,8 +138,8 @@ and never become a hidden general shell.
 - Maintainer selection for D-R00-1 through D-R00-3.
 - Internal authorization to redistribute proprietary Source marks and
   illustrations.
-- License/provenance decision for any Playground code or fixture copied into
-  DefraStudio.
+- License/provenance decision for any historical-reference code or fixture
+  copied into DefraStudio.
 - Dependency selection remains provisional until the architecture decision.
 
 ## Confirmed constraints
@@ -151,5 +160,5 @@ and never become a hidden general shell.
 - No dependency installation.
 - No DefraDB source modification.
 - No SourceHub transaction or key management.
-- No production UI, design-lab implementation, or command execution until the
-  expanded research/requirements gate is complete.
+- No production UI or command execution before direction selection. The
+  no-dependency real-pixel direction lab is the next approved planning artifact.

@@ -192,7 +192,7 @@ DefraDB cyan symbol is the only persistent product color in shell chrome.
 
 - Fastest scanning and strongest technical-tool credibility.
 - Minimal motion and decoration reduce long-session fatigue.
-- Easiest path from Explorer's dark developer-tool character.
+- Easiest path from the strongest audited dark developer-tool character.
 
 ### Risks
 
@@ -304,8 +304,8 @@ Select **Causal Atlas** with:
 - compact density as a user preference, not a separate theme.
 
 It gives DefraStudio a distinct systems-atlas character while staying close to
-the canonical Source/DefraDB assets and preserving the density required by
-Explorer's strongest workflows.
+the canonical Source/DefraDB assets and preserving the density required by the
+strongest audited workflows.
 
 ## What the selection locks
 

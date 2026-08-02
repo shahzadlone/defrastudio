@@ -1,0 +1,369 @@
+# DefraStudio agent guide
+
+## Scope
+
+These instructions apply to every file under this repository. They are the
+working-context entry point for coding agents and human contributors.
+
+The current repository root is:
+
+```text
+/home/shahzad/~~/source/defrastudio/resources/defrastudio
+```
+
+For the current effort, this repository is the only write target. Do not edit
+the parent workspace, sibling research clones, the DefraDB checkout, or Source
+brand repositories.
+
+## Mission
+
+Build DefraStudio as the DefraDB-native visual workbench and operations
+instrument. Ordinary DefraDB work should not require a terminal when a safe
+GUI, browser-WASM adapter, or explicitly approved local companion can expose
+the capability.
+
+The product must preserve DefraDB distinctions instead of imitating a generic
+relational client:
+
+- node identity is not actor identity;
+- causal height is not wall-clock time;
+- connected, interested, subscribed, replicating, synchronized, authorized,
+  decryptable, locally present, and converged are distinct;
+- unknown, unsupported, unauthorized, absent, failed, and not applicable are
+  distinct;
+- server facts, client observations, local derivations, and inferences are
+  distinct.
+
+## Read first
+
+Read these files in order before changing product behavior:
+
+1. [STATE.md](docs/STATE.md) - current stage, decisions, blockers, next action.
+2. [STUDIO.md](STUDIO.md) - canonical product handbook and feature status.
+3. [PRODUCT_REQUIREMENTS.md](docs/PRODUCT_REQUIREMENTS.md) - normative product
+   requirements and acceptance scenarios.
+4. [MASTER_PLAN.md](docs/planning/MASTER_PLAN.md) - delivery stages and
+   cross-workspace workflows.
+5. [ARCHITECTURE.md](docs/planning/ARCHITECTURE.md) - package, adapter, state,
+   routing, and delivery boundaries.
+6. [QUALITY_PLAN.md](docs/planning/QUALITY_PLAN.md) - testing, security,
+   performance, accessibility, CI, release, and audit gates.
+7. [UPSTREAM_COMPATIBILITY.md](docs/planning/UPSTREAM_COMPATIBILITY.md) -
+   ecosystem bump discovery, certification, regression and rollback policy.
+
+Read the relevant specialist contract before touching its area:
+
+- Complete engine inventory: [DEFRADB_CAPABILITY_MAP.md](docs/planning/DEFRADB_CAPABILITY_MAP.md)
+- Exact command coverage: [CLI_PARITY_MATRIX.md](docs/planning/CLI_PARITY_MATRIX.md)
+- DQL language: [DQL_LANGUAGE_WORKBENCH.md](docs/planning/DQL_LANGUAGE_WORKBENCH.md)
+- Query/Explain: [QUERY_ANALYSIS_WORKBENCH.md](docs/planning/QUERY_ANALYSIS_WORKBENCH.md)
+- Causal history/time travel: [HISTORY_AND_TIME_TRAVEL.md](docs/planning/HISTORY_AND_TIME_TRAVEL.md)
+- Schema/Lens/views/indexes: [SCHEMA_AND_MIGRATIONS.md](docs/planning/SCHEMA_AND_MIGRATIONS.md)
+- DAC/NAC/policies/identity: [ACCESS_CONTROL_STUDIO.md](docs/planning/ACCESS_CONTROL_STUDIO.md)
+- Local node/process/keyring work: [NODE_CONTROL_PLANE.md](docs/planning/NODE_CONTROL_PLANE.md)
+- DefraDB/Lens/ACP/SourceHub bumps: [UPSTREAM_COMPATIBILITY.md](docs/planning/UPSTREAM_COMPATIBILITY.md)
+- Historical behavior parity: [FEATURE_PRESERVATION.md](docs/planning/FEATURE_PRESERVATION.md)
+- Workbench interaction model: [WORKBENCH_SYNTHESIS.md](docs/planning/WORKBENCH_SYNTHESIS.md)
+- Design candidates: [DIRECTION_CANDIDATES.md](docs/design/DIRECTION_CANDIDATES.md)
+- UI library: [UI_LIBRARY_BLUEPRINT.md](docs/design/UI_LIBRARY_BLUEPRINT.md)
+- Assumptions and approved descopes: [ASSUMPTIONS.md](docs/ASSUMPTIONS.md) and
+  [DESCOPED.md](docs/DESCOPED.md)
+- Internal source/license evidence: [REFERENCE_AUDIT.md](docs/planning/REFERENCE_AUDIT.md)
+
+## Current state
+
+- Stage: R00, implementation contract complete; visual direction decision
+  remains.
+- Production application code: not started.
+- Repository license: MIT for DefraStudio-authored code/documentation.
+- Local Git repository: initialized on `main`.
+- Remote push: not required or authorized by the current task.
+- Design: three provisional directions exist; no final `DESIGN.md` yet.
+- Architecture: proposed, not dependency-locked.
+- Current priority: reconcile and validate the complete DefraDB capability,
+  CLI, DQL, history, schema/Lens, and ACP contracts; then produce three real-
+  pixel light/dark direction prototypes and obtain maintainer decisions.
+
+Do not claim a planned feature is implemented. Use the status vocabulary in
+`STUDIO.md`.
+
+## Documentation ownership
+
+Keep each fact in its owning document:
+
+| Document | Owns |
+|---|---|
+| `README.md` | Public entry point, truthful current setup, contribution path, license |
+| `STUDIO.md` | Canonical product behavior, feature catalogue, modes, caveats, glossary |
+| `docs/STATE.md` | Stage checklist, decisions, blockers, immediate next action |
+| `docs/PRODUCT_REQUIREMENTS.md` | Normative IDs, outcomes, users, acceptance scenarios, non-goals |
+| `docs/planning/MASTER_PLAN.md` | Delivery sequence, workflows, risks, budgets, stage acceptance |
+| `docs/planning/ARCHITECTURE.md` | Domain/application/adapter/infrastructure boundaries and ADR candidates |
+| `docs/planning/QUALITY_PLAN.md` | Tests, security, privacy, performance, CI, release, audit |
+| `docs/planning/UPSTREAM_COMPATIBILITY.md` | Tracked ecosystem bump, certification, migration and rollback policy |
+| `docs/design/*` | Makeover candidates and final design-system preparation |
+| `THIRD_PARTY_NOTICES.md` | Notices for material actually incorporated into distributed artifacts |
+
+Update the owner first, then update summaries/links elsewhere. Avoid copying
+large normative sections into multiple files where they can drift.
+
+## Product-facing reference rule
+
+Historical and competing products are research inputs only. Do not put their
+names, links, screenshots, navigation labels, or comparison copy into:
+
+- product UI;
+- public README sections;
+- onboarding, help, examples, fixtures, or sample workspaces;
+- screenshots, generated assets, marketing, release copy, or ordinary user
+  documentation.
+
+Internal evidence may name sources only in the isolated research/provenance
+documents needed for auditing. Mandatory license notices belong in Legal
+Notices and `THIRD_PARTY_NOTICES.md`, not ordinary help.
+
+## Licensing and source reuse
+
+- New DefraStudio-authored files use the repository MIT license.
+- Never copy DefraDB BSL source or proprietary brand assets merely because they
+  are locally readable.
+- A source file from another project must pass a file-level provenance review
+  before copying or substantial adaptation.
+- Preserve the original copyright, license, and notice obligations.
+- Record immutable source revision, source path, local target, copied/adapted
+  symbols, modifications, and verification.
+- The audited MIT contrast utility is a candidate, not yet part of this
+  repository. If copied, preserve the original upstream copyright and full
+  MIT notice.
+- Brand marks and non-font Source assets require internal redistribution and
+  trademark authorization. Fonts require their OFL notices.
+
+Purely learning a pattern does not authorize copying its implementation.
+
+## Design workflow
+
+The user explicitly requested the Makeover and Impeccable workflow. Before
+production UI work:
+
+1. Read the installed Makeover skill and all references it requires.
+2. Read the frontend-design skill for any implementation pass.
+3. Preserve the design context: precise, sovereign, lucid; systems atlas or
+   engineering instrument; DefraDB cyan as signal, not atmosphere.
+4. Present three meaningfully different real-pixel candidates in both light
+   and dark.
+5. Obtain maintainer selection for brand relationship, direction, typography,
+   density, and motion.
+6. Only then create production `DESIGN.md`, tokens, logo lockup, or application
+   styling.
+
+Current provisional recommendation is Causal Atlas at variance 7, motion 5,
+density 7. It is not an approved production decision.
+
+Do not use neon Web3 styling, glassmorphism, generic metric-card grids,
+decorative gradients, excessive rounding, invented charts, ambient motion, or
+large marketing illustrations inside dense workspaces.
+
+## Engineering workflow
+
+Use the Leveloper discipline for every implementation slice:
+
+1. Frame one observable user outcome.
+2. Read the owning requirements and current state.
+3. Enumerate happy, empty, partial, failure, auth, stale, cancellation,
+   concurrency, large-data, accessibility, and responsive cases.
+4. Resolve or record a blocking decision before dependency/architecture
+   lock-in.
+5. Build the domain/application contract before transport or visual coupling.
+6. Implement a small vertical slice.
+7. Add unit and integration tests in the same change.
+8. Add property/golden/browser tests where the contract demands them.
+9. Run all relevant automated and manual checks with real evidence.
+10. Perform an independent/adversarial review and reconcile P0/P1 findings.
+11. Update state/spec/assumptions/decisions and commit conventionally.
+
+No implementation slice may silently remove behavior from the preservation
+manifest. A later phase is sequencing, not a descope.
+
+## Architecture guardrails
+
+- Domain code cannot depend on React, HTTP clients, storage, process APIs,
+  WASM runtimes, or graph libraries.
+- Application commands/queries consume ports and return normalized evidence or
+  errors.
+- Adapters own HTTP/GraphQL, embedded, WASM, and companion differences.
+- UI never interprets raw status codes or GraphQL envelopes directly.
+- Every mutation goes through one command gateway.
+- Every command declares runtime, capability, safety, reversibility,
+  idempotency, retry, concurrency, sensitive fields, confirmation, and receipt.
+- Query/cache identity includes endpoint, actor/token fingerprint, contract,
+  schema, and transaction context where relevant.
+- Secrets and raw clients do not enter general UI stores.
+- Persisted state is versioned, validated, migrated, quota-aware, and
+  quarantined on corruption.
+- Routes use opaque local keys and never contain endpoints, tokens, private
+  IDs, queries, variables, or protected values.
+- Graphs have synchronized exact table/list alternatives.
+- Unknown capability fails closed and is not treated as unsupported.
+
+## Query and Explain guardrails
+
+- Normal Run, Simple Explain, Debug Explain, and Run and Explain are separate
+  actions.
+- `simple` is the primary non-executing plan view.
+- `debug` is advanced structure, not a profiler.
+- `execute` is labeled `Run and Explain` because it executes the operation.
+- Mutation Run and Explain stays disabled until a dedicated always-discard
+  explicit transaction is proven for all side effects and remote discard is
+  verified.
+- Parse inner `executionSuccess` and `executionErrors` even when outer GraphQL
+  errors are empty.
+- Show browser-measured time as client round-trip, never server execution time.
+- Ordinary remote request cancellation is `Stop waiting`; do not claim the
+  node stopped or a mutation rolled back.
+- Do not invent cost, total count, affected documents, bytes, cache hits, peer
+  hops, lag, or profiler metrics.
+
+## History and time-travel guardrails
+
+- API `heads` are causal parents, not current tips. API `links` are separate
+  composition edges.
+- Causal height is per-CRDT priority, not time or a global sequence.
+- Never issue unbounded `_commits` or broad `_version` automatically.
+- Inspect CID target kind and owner before calling a result document state.
+- Multi-parent historical targets need the current incomplete-reconstruction
+  warning until build-specific conformance proves otherwise.
+- CID reads bypass Lens migration, and historical roots can join current
+  related documents. Badge both facts.
+- Signature verification proves one CID/key/algorithm, not author trust,
+  authorization, time, or plaintext meaning.
+
+## Schema and Lens guardrails
+
+- Separate global content-addressed schema identity from node-local overlays.
+  Equal VersionIDs are not complete configuration equality.
+- Version history is a rooted tree/forest. Do not invent merge versions or
+  alternate routes.
+- Show author and resolved JSON Patch; re-resolve names before dispatch.
+- Missing Lens inverse can degrade to identity/pass-through. Do not claim
+  reversibility without module/runtime/hash fixture proof.
+- Treat Lens paths/modules as hostile. Do not expose arbitrary node paths or
+  URLs, or claim fuel/memory/deadline isolation without adversarial proof.
+- Lens reads can write transformed cache. Raw history and current projection
+  remain separate.
+- View refresh is actor-sensitive, shared, clear-then-rebuild, and non-atomic.
+- Embedding `template` is stored but not executed at the audited revision.
+
+## Access-control guardrails
+
+- Keep transport auth, Local DAC, SourceHub DAC, NAC, and Studio read-only
+  policy distinct.
+- A policy-bound document created without an actor remains unregistered and
+  public. Block the normal create path.
+- Current policy source is strict array-based YAML/JSON. Actor/owner are
+  reserved/automatic; exact read/update/delete labels are required for a
+  bound DefraDB resource.
+- Current public API adds policies and direct/wildcard actor relationships but
+  cannot list/get/edit/delete policies or fully manage object/userset tuples.
+- ACP mutations are immediate Local/SourceHub side effects and do not roll back
+  with a DefraDB transaction.
+- Disabled NAC is fail-open for ordinary node operations. Treat it as a route-
+  sized authority change.
+- Never infer which grant fixes an access denial or fill unreadable policy/
+  relationship graph edges.
+
+## Local companion guardrails
+
+- Loopback/local socket by default, origin-bound pairing, short-lived sessions,
+  anti-replay, typed capabilities, and least privilege.
+- No arbitrary executable, shell, command string, environment map, working
+  directory, glob, or unresolved path from the browser.
+- Browser direct adapters remain the default for commands supported by a
+  running node API.
+- Filesystem targets come from explicit user selection, are canonicalized and
+  revalidated, and use bounded recoverable writes.
+- Graceful stop and force kill are separate commands/reviews.
+- Purge, no-encryption initialization, key reveal/import, overwrite, and force
+  kill are critical operations.
+- Remote process control requires a separately installed/authorized future
+  agent; a remote node profile does not imply it.
+
+## Accessibility and responsive guardrails
+
+- Target WCAG 2.2 AA.
+- Every function works by keyboard with visible focus and correct restoration.
+- Do not rely on color alone.
+- Touch layouts use 44 by 44 CSS pixel targets.
+- Critical connect/query/result/mutation/local-stop flows work at 360 CSS
+  pixels and 200 percent zoom.
+- Support light, dark, system, high contrast, forced colors, reduced motion,
+  comfortable, compact, and touch modes.
+- Graphs expose name, summary, counts, boundaries, legend, keyboard traversal,
+  selection announcement, and synchronized exact view.
+- Streams aggregate announcements and never steal focus.
+
+## Upstream bump discipline
+
+Every DefraDB, Lens, ACP Core, SourceHub or other behavior-bearing ecosystem
+bump must follow
+[UPSTREAM_COMPATIBILITY.md](docs/planning/UPSTREAM_COMPATIBILITY.md).
+
+- Record immutable old and candidate revisions before edits.
+- Change pins and raw generated contract snapshots in a focused first commit.
+- Diff CLI, native, GraphQL, HTTP/OpenAPI, JS/WASM, C ABI, config, ACP,
+  SourceHub, Lens and persistence surfaces as applicable.
+- Update capability and preservation contracts before presentation code.
+- Treat semver, compilation and generated documentation as evidence inputs,
+  never compatibility proof.
+- Run adapter conformance and the affected semantic sentinels across old,
+  candidate and supported mixed-version combinations.
+- Prove disposable-fixture upgrade, interrupted migration and rollback or safe
+  quarantine for storage/config changes.
+- Re-run authorization, secrets, path/URL, bounds, provenance, accessibility,
+  browser and release gates in proportion to the change.
+- New capabilities remain typed and unavailable until proved; removals retain
+  workspace state and an exact migration/unavailable explanation.
+- Unknown or conflicting behavior fails closed. Do not silently switch node,
+  actor, runtime, DAC backend or operation.
+- Update `STUDIO.md`, requirements, help/caveats, compatibility evidence and
+  `docs/STATE.md` in the same certification change.
+- Bump automation may open discovery changes but cannot auto-merge a tracked
+  ecosystem update.
+
+## Files and tools
+
+- Use `rg` or `rg --files` first for search.
+- Use `apply_patch` for file edits.
+- Keep new documentation and source ASCII unless a fixture specifically tests
+  Unicode.
+- Do not write to research repositories while auditing them.
+- Preserve unrelated work and pre-existing untracked files.
+- Avoid destructive Git/filesystem commands.
+- Do not push unless the maintainer explicitly requests it again.
+
+When the application workspace is created, record exact package-manager,
+format, lint, typecheck, test, browser, accessibility, and build commands here
+and in `README.md`. Do not invent commands before the manifests exist.
+
+## Git discipline
+
+- Work on `main` unless the maintainer requests branches.
+- Make small conventional commits: `docs:`, `feat:`, `fix:`, `refactor:`,
+  `test:`, `chore:`.
+- Review `git diff --check`, status, and the exact staged diff before commit.
+- Never push automatically.
+- Do not rewrite or discard user history or unrelated changes.
+- Update `docs/STATE.md` in the same commit when stage status changes.
+
+## Definition of done for a slice
+
+- Owning requirement IDs and acceptance cases are named.
+- Implementation stays within the selected architecture boundary.
+- Truth, safety, auth, stale context, cancellation, large-data, responsive,
+  keyboard, screen-reader, themes, and reduced-motion cases are handled where
+  applicable.
+- Tests cover the behavior at proportional layers and actually run.
+- No P0/P1 review finding remains.
+- No secret, protected value, unlicensed asset, or unregistered third-party
+  source entered the diff.
+- Documentation and state match what is really implemented.
+- Git diff is clean after a focused local commit.

@@ -1,4 +1,4 @@
-# DefraStudio resource workspace
+# DefraStudio
 
 DefraStudio is a local-first development and operations interface for DefraDB.
 It is designed to make logical data, causal history, schema interpretation,
@@ -15,37 +15,99 @@ stage. All external and historical research inputs remain read-only, internal
 to the development process, and excluded from product-facing navigation,
 onboarding, help, examples, marketing, and screenshots.
 
-## Current outcome
+## Current status
 
-The current slice is a research and decision workspace, not production UI.
-It is building toward:
+DefraStudio is currently in its specification and architecture stage. There is
+no runnable application in this repository yet, and no setup command is
+documented until the build manifests exist. The current specification baseline
+includes:
 
+- the canonical product handbook and normative requirements;
 - a source-backed master delivery plan;
-- a preservation manifest for both historical products;
+- a complete DefraDB capability map and 67-command parity matrix;
+- specialist DQL, Explain, history/time-travel, schema/Lens, DAC/NAC, and node-
+  control contracts;
+- a preservation manifest for audited historical behavior;
 - a proposed application and package architecture;
 - a full UI-library blueprint for light, dark, high-contrast, and reduced
   motion behavior;
 - three concrete visual directions; and
-- a no-dependency real-pixel direction lab after the expanded capability and
-  command-surface research is complete.
+- a no-dependency real-pixel direction lab as the next R00 artifact.
 
 The visual candidates are intentionally provisional. Makeover requires the
 maintainer to select the brand relationship, visual direction, typography,
 motion, and density before a production `DESIGN.md` or production styling is
-created.
+created. See the canonical [product handbook](STUDIO.md) for planned features,
+current engine support, product caveats, and implementation status.
+
+## Getting started today
+
+To review or contribute to the current planning baseline:
+
+```bash
+git clone git@github.com:shahzadlone/defrastudio.git
+cd defrastudio
+git status
+```
+
+Then:
+
+1. Read the [product handbook](STUDIO.md).
+2. Read the [current state](docs/STATE.md) and its open decisions.
+3. Read the [product requirements](docs/PRODUCT_REQUIREMENTS.md).
+4. Choose the relevant specialist plan from the review order below.
+5. Agents and contributors should follow [AGENTS.md](AGENTS.md).
+
+Application install, development, test, build, and release commands will be
+added in R02 when the actual workspace and lockfile are committed. This README
+will never direct users to placeholder commands that have not been verified.
+
+## What DefraStudio is designed to do
+
+- Connect to local, embedded, browser-WASM, or remote DefraDB nodes through
+  explicit capability-aware contexts.
+- Start and operate local nodes through an optional authenticated companion,
+  without exposing a general shell.
+- Model collections, fields, relationships, schema versions, indexes,
+  encrypted indexes, Lenses, and views.
+- Browse and stage safe changes to documents with exact request review and
+  receipts.
+- Author GraphQL/DQL, inspect table/document/JSON results, subscribe to changes,
+  and analyze supported Explain plans and counters.
+- Understand causal history, signatures, peer state, interests, replication,
+  ACP policies, relationships, identities, and access evidence.
+- Run transactions, actions, Data Import/Export, dumps, and destructive
+  operations through one safety gateway.
+- Work in light, dark, high contrast, reduced motion, keyboard, touch, and
+  narrow-screen environments.
+
+These are product commitments, not claims that the current R00 repository has
+implemented them. `STUDIO.md` records the status and caveats for each family.
 
 ## Review order
 
 1. Read [state](docs/STATE.md).
 2. Read the [product requirements](docs/PRODUCT_REQUIREMENTS.md).
 3. Review the [master plan](docs/planning/MASTER_PLAN.md).
-4. Review the [workbench synthesis](docs/planning/WORKBENCH_SYNTHESIS.md).
-5. Review the [query analysis contract](docs/planning/QUERY_ANALYSIS_WORKBENCH.md)
-   and [node control plane](docs/planning/NODE_CONTROL_PLANE.md).
-6. Compare the [visual directions](docs/design/DIRECTION_CANDIDATES.md).
-7. After the research gate, open the direction lab and switch every direction
+4. Review the complete
+   [DefraDB capability map](docs/planning/DEFRADB_CAPABILITY_MAP.md) and
+   [CLI parity matrix](docs/planning/CLI_PARITY_MATRIX.md).
+5. Review the
+   [upstream compatibility policy](docs/planning/UPSTREAM_COMPATIBILITY.md)
+   before changing DefraDB, Lens, ACP Core, SourceHub, or another tracked
+   ecosystem revision.
+6. Review the specialist contracts for
+   [DQL](docs/planning/DQL_LANGUAGE_WORKBENCH.md),
+   [query analysis](docs/planning/QUERY_ANALYSIS_WORKBENCH.md),
+   [history and time travel](docs/planning/HISTORY_AND_TIME_TRAVEL.md),
+   [schema and migrations](docs/planning/SCHEMA_AND_MIGRATIONS.md),
+   [access control](docs/planning/ACCESS_CONTROL_STUDIO.md), and
+   [node control](docs/planning/NODE_CONTROL_PLANE.md).
+7. Review the [workbench synthesis](docs/planning/WORKBENCH_SYNTHESIS.md).
+8. Compare the [visual directions](docs/design/DIRECTION_CANDIDATES.md).
+9. After the research gate, open the direction lab and switch every direction
    between light and dark.
-8. Answer the direction and architecture questions recorded in
+10. Answer the direction and architecture questions recorded in
    [state](docs/STATE.md).
 
 ## Non-negotiable product rules
@@ -73,8 +135,9 @@ created.
 ## Status
 
 Stage R00 is in progress. DefraDB capability discovery, complete CLI parity,
-node lifecycle/control-plane design, workbench-pattern synthesis, and visual
-direction selection come before production UI implementation.
+node lifecycle/control-plane design, and workbench synthesis are complete.
+Real-pixel direction comparison and maintainer selection remain before
+production UI implementation.
 
 ## License
 

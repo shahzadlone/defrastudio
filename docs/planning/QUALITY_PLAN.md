@@ -54,7 +54,11 @@ Every feature explicitly considers:
 - params hashing and deterministic normalization;
 - redaction and diagnostic manifests;
 - query builder and GraphQL/SDL AST transforms;
+- strict policy/permission-expression and JSON Patch round trips;
 - commit graph normalization and provenance;
+- causal-parent versus composition-edge classification;
+- collection global-schema versus node-overlay classification;
+- migration route/LCA and inverse readiness;
 - capability gates;
 - mutation serialization and explicit null/clear behavior;
 - storage migrations and preference clamping.
@@ -78,6 +82,14 @@ Every feature explicitly considers:
 - command gateway enforcement and receipts;
 - endpoint validation and auth attachment;
 - SSE parsing, retry, pause/resume, and bounded buffers;
+- DQL generated-schema conformance across operators, aggregates, relations,
+  mutations, subscriptions, Explain, time travel, and partial errors;
+- history target-kind, owner, schema, bounds, temporal-scope, encryption, and
+  signature normalization;
+- Local/SourceHub DAC and NAC backend/status/error normalization;
+- ACP immediate side-effect versus DefraDB transaction receipt behavior;
+- schema patch preflight, activation, Lens runtime, view cache, index action,
+  and embedding behavior;
 - route resolution and locally missing node keys;
 - WASM staged boot and explicit ACP mode behavior;
 - storage migration, corruption, and quota failure.
@@ -88,6 +100,9 @@ Every feature explicitly considers:
 - redaction invariants over a sensitive corpus;
 - route serialization never emits forbidden values;
 - graph deduplication/order independence;
+- JSON Patch author/resolved stability and active-name race detection;
+- policy AST serialization with explicit precedence;
+- causal graph parent/composition edge separation;
 - deterministic query-builder output;
 - normalized endpoint/cache identity stability.
 
@@ -113,6 +128,63 @@ Every feature explicitly considers:
 - keyboard and screen-reader critical paths;
 - refresh/back/deep-link and cross-workspace continuity;
 - destructive confirmation and context-switch safety.
+
+### DefraDB contract conformance suites
+
+The adapter fixture matrix covers current source traps as versioned contracts,
+not just happy responses.
+
+#### DQL and subscription
+
+- current `_geq`/`_leq` and type-specific operator matrices;
+- aliases, fragments, relation nesting, group/aggregate/similarity shapes;
+- broad/empty mutation target semantics and upsert zero/one/many match;
+- partial data/errors and inner Explain execution errors;
+- event-only subscription with no initial snapshot;
+- first-root, aggregate, encrypted-query, and Explain subscription limits;
+- transaction CORS/header behavior and Stop-waiting semantics.
+
+#### History and time travel
+
+- API heads as parents and links as composition;
+- current-tip discovery and bounded expansion;
+- field/document/collection/shared-field CID targets;
+- fork, diamond, reconvergence and converged-value/divergent-frontier state;
+- multi-parent incomplete-replay warning;
+- raw historical Lens bypass and current related-document scope;
+- broad `_version` trap;
+- deleted/encrypted/missing-key targets;
+- genesis/later-field/composite signatures and verification limits.
+
+#### Schema, Lens, view, index, and embedding
+
+- global identity versus every node-local overlay;
+- linear/fork/LCA routes, activation, and explicit delete scopes;
+- every RFC 6902 operation and immutable compatibility rule;
+- placeholder/orphan upgrade and node-to-node migration drift;
+- missing inverse identity-pass-through and reverse fixtures;
+- Lens URL/file/module size, time, memory, reset, parallel-use, and list-payload
+  budgets;
+- lazy migration cache writes;
+- actor-varying shared view cache and interrupted partial refresh;
+- index synchronous/asynchronous/build/fail/drop/recovery and counter rule;
+- embedding egress, explicit-vector bypass, provider failure, and unused
+  template.
+
+#### Access
+
+- no-policy public, unregistered-policy public, registered policy evaluation,
+  node/NAC bypass, and wildcard;
+- anonymous policy-bound creation blocked;
+- strict array policy, reserved owner/actor, owner-only blank expression,
+  required permission labels, and expression grammar;
+- direct/wildcard relationship change and unsupported object/userset;
+- Local versus SourceHub identity/signer/finality;
+- ACP persistence after DefraDB transaction discard;
+- document versus branchable-history access;
+- NAC exact statuses, bootstrap, admin, fail-open disable, and re-enable;
+- replicator bypass, short P2P revocation cache, add replay/delete no replay;
+- policy catalogue/edit/delete and decision explanation unavailable states.
 
 ## 4. Manual regression evidence
 
@@ -191,6 +263,12 @@ screen-reader evidence.
 | Node payload causes XSS or parser abuse | Validate/decode at adapter, React text rendering, sink-aware encoding, bounded parsers |
 | Destructive command targets stale context | Captured context revision, exact target review, revalidate immediately before execute |
 | Relationship/key change occurs silently | Command gateway, consequence preview, typed target confirmation, receipt |
+| Policy-bound anonymous document remains public | Block normal create; visible warning and expert acknowledgement/receipt only if retained |
+| ACP mutation appears rolled back with data transaction | Side-effect-boundary type, separate command/receipt, partial-success recovery |
+| Missing Lens inverse silently passes data through | Export inspection, bidirectional fixtures, block branch reversal without proof |
+| Lens module/path exhausts or reaches unsafe resources | Bounded upload, URL/path policy, runtime budgets, companion isolation, adversarial tests |
+| Actor-filtered view becomes shared cache | Source-policy review, actor/audience warning, default block, partial-cache recovery |
+| Replicator bypass or revocation cache surprises operator | Trust-bypass evidence and revocation-delay warning in Access/Network |
 | Graph inference appears verified | Provenance union and presentation contract |
 | SourceHub failure changes authority mode | Explicit user selection and verified chain identity; fail closed |
 | Malicious archive escapes extraction | Path/link/type/count/size validation, digest, signature/attestation, isolated staging |
@@ -247,11 +325,17 @@ Before copying an asset:
 
 CI enforces the budgets in `MASTER_PLAN.md`. Additional interaction rules:
 
-- route-lazy editor, schema, graph, diff, raw viewer, Swagger, WASM, and ACP;
+- route-lazy editor, schema, graph, diff, raw viewer, OpenAPI, WASM, and ACP;
 - security context and command guards are never lazy;
 - lists/tables use server pagination and virtualization where scale requires;
 - JSON expands incrementally and caps rendered depth;
 - graph layout runs in a cancellable worker;
+- history defaults to bounded root discovery and anchor expansion; broad
+  `_version` and unbounded `_commits` are blocked;
+- simultaneous historical replays are capped and measured because current
+  replay copies store state and walks ancestry;
+- Lens listing/modules are lazy and response-size bounded because current list
+  returns full payloads;
 - stream buffers cap item count and approximate bytes;
 - large raw payloads require explicit retrieval/view;
 - stale filter/search requests are cancelled;
@@ -275,6 +359,9 @@ Required checks:
 - asset provenance and duplicate/size check;
 - deterministic build and archive-manifest comparison;
 - generated contract/fixture freshness;
+- upstream contract diffs, semantic sentinels and certified-combination
+  evidence required by
+  [UPSTREAM_COMPATIBILITY.md](UPSTREAM_COMPATIBILITY.md);
 - SBOM generation for releases.
 
 The same commands run locally and in CI. No release workflow may be build-only.
@@ -287,6 +374,8 @@ A release is complete only with:
 - immutable static artifact;
 - checksum, SBOM, provenance/attestation, and signature where available;
 - compatibility matrix and release notes;
+- exact tracked upstream revisions, contract fingerprints, certification
+  status and capability quarantines;
 - test, accessibility, performance, and security evidence;
 - storage/feature-flag state;
 - embedded and hosted smoke evidence;
