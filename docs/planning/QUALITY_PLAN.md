@@ -1,0 +1,310 @@
+# Quality, security, and release plan
+
+## 1. Quality model
+
+Every committable implementation slice uses the same loop:
+
+1. Frame the user outcome and spec ownership.
+2. Write observable acceptance criteria.
+3. Enumerate edge cases before implementation.
+4. Resolve blocking decisions and record architecture choices.
+5. Build in small verifiable increments.
+6. Add unit and integration tests in the same change.
+7. Add property/golden tests where stability is a contract.
+8. Run the complete automated suite.
+9. Run the complete manual regression inventory with fresh evidence.
+10. Run independent adversarial review and reconcile findings.
+11. Revisit edge cases and improvement opportunities.
+12. Update state/spec/assumptions/decisions/changelog.
+13. Commit conventionally without pushing.
+
+Testing and audit work are never descoped.
+
+## 2. Edge-case catalog
+
+Every feature explicitly considers:
+
+- empty, null, zero, missing optional, and empty collection states;
+- min/max, large identifiers, large pages, large graphs, long query text, and
+  bounded stream overflow;
+- malformed JSON, GraphQL/SDL, URLs, headers, identifiers, encodings, and
+  unknown enum/contract fields;
+- double submit, concurrent tab work, token/context change mid-request,
+  transaction expiry, and stale responses;
+- slow/failing network, timeout, partial GraphQL data/errors, dependency
+  outage, CORS/PNA, TLS, offline, reconnect, and cancellation;
+- anonymous, unauthorized, wrong actor, expired token, wrong audience, and
+  protected not-found behavior;
+- Unicode, RTL user data, long labels, mixed-direction IDs, zoom, locale
+  numbers/dates, and timezone/DST display;
+- refresh, back/forward, deep link, stale cache, corrupted persistence, quota
+  exhaustion, and version downgrade;
+- keyboard-only, touch-only, screen reader, reduced motion, forced colors,
+  and 200% zoom;
+- concurrent heads, missing blocks, placeholder versions, absent keys,
+  unsigned/invalid signatures, inactive replicators, and partial truncate.
+
+## 3. Automated test layers
+
+### Unit
+
+- evidence and status derivation;
+- branded identifier parsing;
+- operation/risk classification;
+- params hashing and deterministic normalization;
+- redaction and diagnostic manifests;
+- query builder and GraphQL/SDL AST transforms;
+- commit graph normalization and provenance;
+- capability gates;
+- mutation serialization and explicit null/clear behavior;
+- storage migrations and preference clamping.
+
+### Component
+
+- theme and density parity;
+- keyboard/focus behavior;
+- accessible names, roles, descriptions, and live regions;
+- loading, empty, unknown, unsupported, unauthorized, error, and partial
+  evidence states;
+- table/graph coordinated selection;
+- review sheets and critical confirmation requirements;
+- compact and long-content rendering.
+
+### Integration
+
+- adapter -> domain -> application normalization;
+- node/actor/transaction cache isolation;
+- context change cancellation and stale-response suppression;
+- command gateway enforcement and receipts;
+- endpoint validation and auth attachment;
+- SSE parsing, retry, pause/resume, and bounded buffers;
+- route resolution and locally missing node keys;
+- WASM staged boot and explicit ACP mode behavior;
+- storage migration, corruption, and quota failure.
+
+### Property
+
+- schema/query AST round trips for supported constructs;
+- redaction invariants over a sensitive corpus;
+- route serialization never emits forbidden values;
+- graph deduplication/order independence;
+- deterministic query-builder output;
+- normalized endpoint/cache identity stability.
+
+### Golden
+
+- authoritative API/GraphQL fixtures;
+- generated requests and review summaries;
+- proof receipts;
+- diagnostic export manifests;
+- normalized error envelopes;
+- capability compatibility matrices;
+- selected design-token snapshots.
+
+### Browser end to end
+
+- embedded same-origin;
+- hosted direct-connect with and without token;
+- CORS rejection and TLS failure;
+- anonymous and authenticated contexts;
+- read-only deployment lock;
+- compact, medium, wide, and canvas behavior;
+- light, dark, system, high-contrast, reduced-motion, and forced-colors;
+- keyboard and screen-reader critical paths;
+- refresh/back/deep-link and cross-workspace continuity;
+- destructive confirmation and context-switch safety.
+
+## 4. Manual regression evidence
+
+The living checklist is append-only and includes:
+
+- global critical smoke flows;
+- visual/theme/density checks;
+- keyboard, focus, screen-reader, zoom, and touch checks;
+- compact through canvas viewports;
+- current and previous stable Chromium, Firefox, and Safari release matrix;
+- console, network, asset, CSP, and offline checks;
+- per-feature happy, empty, partial, failure, auth, and recovery paths.
+
+Every item receives a real UTC builder timestamp and concrete evidence. An
+independent reviewer re-runs affected and visual items and records a separate
+timestamp/evidence. A copied or unchanged timestamp does not count.
+
+Screenshots are checked for blank-capture failure before citation. DOM-level
+rect/color/semantic assertions are primary evidence; screenshots support
+visual review.
+
+## 5. Accessibility gate
+
+Target WCAG 2.2 AA for every touched surface.
+
+Required:
+
+- skip link, landmarks, semantic headings, and predictable navigation;
+- visible focus and logical focus restoration;
+- no color-only status;
+- 44 by 44 CSS pixel touch targets where touch applies;
+- keyboard alternatives to drag and resize;
+- error summary linked to fields;
+- full accessible identifiers while visual text may abbreviate;
+- direction isolation for identifiers and user values;
+- graph summary, counts, selection, keyboard traversal, and synchronized
+  table/list;
+- live streams use aggregate polite announcements and assertive terminal
+  failures without stealing focus;
+- 200% zoom and 360 CSS pixel critical operation;
+- reduced-motion and forced-colors support.
+
+Automated accessibility testing gates CI and is supplemented by keyboard and
+screen-reader evidence.
+
+## 6. Threat model
+
+### Assets worth protecting
+
+- bearer tokens and session credentials;
+- protected document, schema, policy, relationship, and history data;
+- actor and node identity context;
+- generated queries, variables, drafts, receipts, and diagnostics;
+- browser keys in capability-gated WASM mode;
+- destructive and authority-changing command scope;
+- release artifacts and embedded supply chain.
+
+### Trust boundaries
+
+- user-entered endpoint -> remote node;
+- node-controlled response -> browser/UI;
+- actor/token vault -> authenticated fetch;
+- browser storage -> active context;
+- worker/WASM message -> application domain;
+- SourceHub/ACP endpoint -> authority adapter;
+- static artifact acquisition -> DefraDB embed;
+- diagnostic/export manifest -> user filesystem.
+
+### Abuse cases and controls
+
+| Abuse/failure | Control |
+|---|---|
+| Token sent to attacker-controlled endpoint | Normalize/validate endpoint, explicit trust review, TLS requirement, no automatic token reuse |
+| Protected data shown after actor change | Context-complete cache keys, synchronous clear, stale response/stream suppression |
+| Secret enters URL/log/export | Central forbidden-field model, redaction corpus tests, manifest preview |
+| Node payload causes XSS or parser abuse | Validate/decode at adapter, React text rendering, sink-aware encoding, bounded parsers |
+| Destructive command targets stale context | Captured context revision, exact target review, revalidate immediately before execute |
+| Relationship/key change occurs silently | Command gateway, consequence preview, typed target confirmation, receipt |
+| Graph inference appears verified | Provenance union and presentation contract |
+| SourceHub failure changes authority mode | Explicit user selection and verified chain identity; fail closed |
+| Malicious archive escapes extraction | Path/link/type/count/size validation, digest, signature/attestation, isolated staging |
+| Dependency or asset license violation | SCA, license scan, SBOM, asset provenance registry and internal authorization |
+
+Any stage touching auth, input, file I/O, external calls, permissions, or
+destruction updates this threat model and receives a separate security review.
+
+## 7. Privacy and diagnostics
+
+Remote analytics is off. Hosted mode sends requests only to the selected node
+and never through a Source-operated proxy.
+
+Do not persist or export by default:
+
+- tokens or auth headers;
+- raw endpoints;
+- private/public identities beyond explicitly approved safe fingerprints;
+- queries, variables, policy content, relationship content, document values;
+- raw API responses or protected identifiers;
+- browser key material.
+
+Local diagnostics use controlled event names, bucketed durations, hashed local
+node keys where allowed, actor kind, result category, correlation identity,
+and build/contract revisions. The user previews the complete redacted manifest
+before download.
+
+## 8. Dependency and asset gate
+
+Before adding or upgrading a dependency:
+
+1. justify why platform or existing code is insufficient;
+2. check maintenance and release health;
+3. check license compatibility;
+4. check known vulnerabilities;
+5. verify ESM/static build and supported browsers;
+6. verify CSP without unsafe dynamic execution;
+7. measure initial and lazy-route bundle effect;
+8. test keyboard/screen-reader behavior for UI dependencies;
+9. prove deterministic fixture testing;
+10. commit manifest and lockfile together.
+
+Before copying an asset:
+
+1. record source path and source Git SHA;
+2. record SHA-256 and license/authorization category;
+3. document exact use and allowed transformations;
+4. normalize filename without changing official logo paths/colors;
+5. optimize safely and add accessible usage guidance;
+6. retain required font/license files;
+7. prove the runtime bundle contains no duplicate or oversized source export.
+
+## 9. Performance gate
+
+CI enforces the budgets in `MASTER_PLAN.md`. Additional interaction rules:
+
+- route-lazy editor, schema, graph, diff, raw viewer, Swagger, WASM, and ACP;
+- security context and command guards are never lazy;
+- lists/tables use server pagination and virtualization where scale requires;
+- JSON expands incrementally and caps rendered depth;
+- graph layout runs in a cancellable worker;
+- stream buffers cap item count and approximate bytes;
+- large raw payloads require explicit retrieval/view;
+- stale filter/search requests are cancelled;
+- worker messages contain normalized values, never credentials.
+
+Performance regressions fail the stage unless an accepted ADR changes the
+budget with evidence.
+
+## 10. CI gate
+
+Required checks:
+
+- format and whitespace;
+- lint and strict typecheck;
+- unit/component/integration/property/golden tests;
+- browser critical-smoke suite;
+- automated accessibility;
+- bundle and Lighthouse budgets;
+- dependency vulnerability and license scan;
+- secret scan;
+- asset provenance and duplicate/size check;
+- deterministic build and archive-manifest comparison;
+- generated contract/fixture freshness;
+- SBOM generation for releases.
+
+The same commands run locally and in CI. No release workflow may be build-only.
+
+## 11. Release and rollback
+
+A release is complete only with:
+
+- semantic version and commit identity;
+- immutable static artifact;
+- checksum, SBOM, provenance/attestation, and signature where available;
+- compatibility matrix and release notes;
+- test, accessibility, performance, and security evidence;
+- storage/feature-flag state;
+- embedded and hosted smoke evidence;
+- rollback pin tested against the immediately previous artifact.
+
+Browser storage written by one minor version must be readable by the previous
+minor version or quarantined safely during rollback.
+
+## 12. Audit and review
+
+Each stage receives two independent review lenses where available:
+
+- adversarial Codex review of the scoped diff;
+- a fresh reviewer who did not author the change.
+
+Findings are classified P0/P1/P2 and reconciled. All P0 and P1 findings are
+fixed before advance. Review disagreement is investigated and recorded, never
+silently resolved by preference.
+
+If true cross-model or browser review is unavailable, the assurance is marked
+degraded rather than overstated.

@@ -1,0 +1,921 @@
+# DefraStudio product requirements
+
+## Document control
+
+- Status: working product contract for R00.
+- Product: DefraStudio.
+- Evidence date: 2026-08-02.
+- DefraDB evidence revision: `30498038191bd9c4a46e44cfd6a5f25f6ba92c51`.
+- Scope: requirements and acceptance boundaries, not implementation approval.
+- License: DefraStudio-authored material is MIT.
+
+This contract deliberately separates required user outcomes from current
+DefraDB contract availability. A requirement can be accepted as a product
+goal while its first implementation is capability-gated or requires a local
+companion. No unavailable server fact may be simulated to make the interface
+look complete.
+
+## 1. Product definition
+
+DefraStudio is the DefraDB-native visual workbench and operations instrument.
+It should let a person create, connect to, understand, query, change, secure,
+replicate, inspect, diagnose, back up, and operate DefraDB nodes without
+needing the command line for ordinary work.
+
+DefraStudio is not a generic database client with DefraDB terminology pasted
+onto relational concepts. Its first-class objects are:
+
+- node and live node context;
+- actor identity, token audience, key source, and authorization evidence;
+- collection, schema root, schema version, field, relation, and index;
+- document, DocID, CID, commit, delta, causal dependency, and current head;
+- query, mutation, subscription, Explain plan, and execution observation;
+- peer, interest, replicator, one-shot synchronization job, and network fact;
+- policy, relationship, node access-control state, and access decision;
+- Lens, view, action, transaction, backup, import, export, and purge operation.
+
+The core interaction loop is:
+
+```text
+establish context -> discover an object -> open a persistent workbench ->
+inspect or stage an operation -> review exact scope -> execute -> inspect
+result and evidence -> preserve or export a reproducible record
+```
+
+## 2. Product outcomes
+
+### O-01 - Make the CLI optional
+
+Every current DefraDB leaf command must have one of four recorded outcomes:
+
+1. direct GUI workflow against a running node;
+2. browser-WASM workflow;
+3. local-companion workflow for filesystem, keyring, binary, or process work;
+4. explicitly unavailable workflow with the missing server/adapter contract
+   and a tracked implementation seam.
+
+The user must never be told to open a terminal for a capability that the
+selected runtime can safely provide. DefraStudio may show a generated command,
+GraphQL operation, or HTTP request for learning and reproducibility, but that
+artifact is optional and never the only path.
+
+### O-02 - Make DefraDB state legible
+
+At every consequential screen the user can answer:
+
+- Which node and endpoint am I observing or changing?
+- Which actor or anonymous context is active?
+- Which schema/version and transaction context apply?
+- Is this a current fact, a past observation, a local derivation, an
+  inference, an unavailable fact, or a protected fact?
+- Which operation produced this result, when, and with what limitations?
+
+### O-03 - Make dangerous work safe without making routine work slow
+
+Routine read operations are fast, keyboard-accessible, cancellable where
+supported, and do not require ceremonial confirmation. Mutations are staged
+and reviewable. Destructive, authority-changing, irreversible, or secret-
+handling operations use stronger route-sized review and revalidate context
+immediately before execution.
+
+### O-04 - Make distributed behavior diagnosable
+
+The product must keep these states separate:
+
+```text
+reachable != connected != interested != subscribed != replicating
+          != locally present != authorized != decryptable != converged
+```
+
+No single green badge, health score, or topology animation may collapse these
+states.
+
+### O-05 - Make performance investigation truthful
+
+Query results, Explain plans, client observations, and server telemetry are
+different evidence sources. DefraStudio reports only supported measurements,
+labels their source and scope, and omits unsupported values instead of filling
+them with estimates.
+
+## 3. Success measures
+
+### Coverage
+
+- 100 percent of DefraDB leaf commands are present in the parity matrix.
+- 100 percent of shipped mutations pass through the command gateway.
+- 100 percent of shipped commands declare runtime support and safety class.
+- Every shipped capability has at least one success, empty, partial, failed,
+  unauthorized, unsupported, and stale-context test where those states apply.
+- The release's golden workflows can be completed without a terminal.
+
+### Truth and safety
+
+- Zero tokens, private keys, secrets, or protected payloads persist by default.
+- Zero mutations automatically replay after reconnect, refresh, or context
+  switch.
+- Zero silent runtime, ACP, authority, endpoint, or identity fallback.
+- Zero inferred causal edge is presented as server-reported fact.
+- Zero invented server duration, row count, byte count, cost, convergence, or
+  profiling value.
+- Every destructive operation produces a local receipt with target, actor,
+  node, command revision, result, and known recovery limits.
+
+### Usability
+
+- A first-time developer can create or start a local development node, create
+  a collection, add a document, run a query, inspect results, and stop the node
+  through guided graphical workflows.
+- An experienced user can reach every ordinary action from the command palette
+  and complete core editor flows by keyboard.
+- A user can always distinguish local presentation filtering from a server
+  query and loaded results from the complete result set.
+- Closing or restoring a workspace never changes a node by itself.
+
+### Quality
+
+- WCAG 2.2 AA for every shipped surface.
+- Critical work remains operable at 360 CSS pixels and 200 percent zoom.
+- Light, dark, system, high-contrast, forced-colors, reduced-motion, compact,
+  comfortable, and touch behavior pass the release matrix.
+- Static embedded and hosted-direct builds pass the same domain and command
+  contract suites.
+
+## 4. People and jobs
+
+### P-01 - First-time local developer
+
+Needs a guided path from no node to a useful query. Wants safe defaults,
+plain-language explanations, starter schemas, sample documents, and visible
+links between graphical actions and DefraDB concepts.
+
+### P-02 - Application developer
+
+Needs multiple node profiles, schema-aware query editing, variables,
+subscriptions, document inspection, mutation review, saved workspaces, and
+copyable SDK/request artifacts.
+
+### P-03 - Schema and data modeler
+
+Needs collection authoring, schema validation, relationships, versions,
+indexes, encrypted indexes, views, Lenses, diagrams, compatibility impact,
+and reviewable migration patches.
+
+### P-04 - Query author and performance investigator
+
+Needs operation selection, completion, history, normal execution, Simple,
+Execute, and Debug Explain modes where supported, plan navigation, accurate
+metrics, result comparison, and links from plan nodes to schema/index details.
+
+### P-05 - Data explorer and analyst
+
+Needs projection, filters, sorting, pagination, nested values, table/document/
+JSON/raw result modes, search, comparison, export scope, and readable partial
+errors without learning the CLI.
+
+### P-06 - Node operator
+
+Needs node setup, configuration, start/stop/restart, health, version, logs,
+storage choice, backups, imports, purging, development-mode constraints, and
+evidence of what the running process actually accepted.
+
+### P-07 - Network and replication operator
+
+Needs node identity, addresses, active peers, connect/disconnect, collection
+and document interests, replicators, one-shot sync, activity, failure/backoff,
+and multi-node comparison without fake convergence claims.
+
+### P-08 - Security and ACP administrator
+
+Needs identity/key source clarity, local and SourceHub ACP mode clarity,
+policies, document relationships, node relationships, node ACP enable/disable
+state, access checks, token audience, and consequence review.
+
+### P-09 - Identity and key custodian
+
+Needs identity creation, keyring creation/import/list/get behavior, backend and
+namespace selection, redaction, clipboard discipline, and explicit warnings
+when keys are ephemeral or encryption/signing is disabled.
+
+### P-10 - Distributed-systems debugger
+
+Needs current heads, commit details, deltas, causal ancestry, missing blocks,
+field provenance, time-travel queries, signature verification, partial graph
+boundaries, and bounded proof exports.
+
+### P-11 - Data steward and auditor
+
+Needs mutation receipts, actor and policy evidence, schema lineage, export
+manifests, redaction review, backup limitations, and clear statements about
+what was not observed or preserved.
+
+### P-12 - Lens and view developer
+
+Needs authoring, validation, source/destination schema context, transform
+configuration, view testing, materialized refresh, error localization, and
+version-aware result comparison.
+
+### P-13 - Integration and SDK developer
+
+Needs live OpenAPI/GraphQL contracts, request builders, typed examples,
+capability inspection, response envelopes, and reproducible requests that do
+not expose secrets.
+
+### P-14 - QA and release engineer
+
+Needs deterministic fixtures, runtime-mode matrices, import/export round
+trips, query snapshots, fault injection, build identity, and redacted support
+bundles.
+
+### P-15 - Support and incident responder
+
+Needs a structured incident timeline, current and prior observations,
+connection diagnostics, activity, logs, peer/replication evidence, safe bundle
+export, and explicit freshness.
+
+### P-16 - Fleet operator
+
+Eventually needs many-node inventory, profile groups, version drift, policy
+differences, and read-only comparison. Cross-node mutation fan-out is not an
+initial capability and may never be a default.
+
+## 5. Operating modes and trust boundaries
+
+### M-01 - Embedded same-origin
+
+Static ESM assets are served by the selected DefraDB node. Same-origin HTTP
+and GraphQL are primary. No third-party runtime request, analytics endpoint,
+or Source-operated proxy is required.
+
+### M-02 - Hosted direct-connect
+
+A static hosted artifact connects directly from the browser to a user-selected
+node. Endpoint trust, TLS, origin policy, browser private-network restrictions,
+auth audience, and capability probing are explicit before a secret is sent.
+
+### M-03 - Browser-WASM
+
+DefraDB runs in-process for the supported subset. Boot stages, memory and
+persistence model, capability differences, export/reset semantics, and ACP
+mode are visible. Failure never silently changes to a remote or different ACP
+mode.
+
+### M-04 - Local companion
+
+An optional user-installed companion performs tasks a browser cannot safely
+perform:
+
+- locate and inspect DefraDB binaries;
+- create and validate user-selected data directories;
+- manage typed node configuration;
+- start, stop, restart, and observe local node processes;
+- stream structured process logs;
+- inspect version and supported commands;
+- interact with approved system/file keyring backends;
+- read or write explicitly selected backup, import, export, SDL, and config
+  files;
+- execute root-level local commands through a narrow versioned contract.
+
+The companion is not a general shell. It must bind to loopback by default,
+authenticate every application session, use origin allowlisting, provide
+least-privilege capability grants, expose typed commands only, resolve and
+display exact paths, reject traversal and links where inappropriate, cap
+input/output, and maintain an operation log that excludes secrets.
+
+### M-05 - Future remote operations agent
+
+Remote process management is not implied by a remote DefraDB connection. Any
+future agent is separately installed and authorized, uses mutual
+authentication, supports read-only grants, and never appears automatically.
+
+## 6. Global context and workspace requirements
+
+### R-CONTEXT
+
+- R-CONTEXT-001: Every workspace persistently displays the node profile,
+  endpoint label, node identity status, environment, actor, API/contract
+  revision, transaction, live/polling state, and read-only policy that affect
+  the active operation.
+- R-CONTEXT-002: Context has a monotonic local revision. Requests capture it,
+  and stale results cannot replace current-context data.
+- R-CONTEXT-003: Changing node, actor, token, transaction, or runtime previews
+  affected drafts, requests, streams, caches, and staged commands.
+- R-CONTEXT-004: Protected prior-context data is synchronously removed before
+  the new context becomes active.
+- R-CONTEXT-005: Routes use opaque local profile keys. Endpoints, tokens,
+  private IDs, queries, variables, and protected content never enter URLs.
+- R-CONTEXT-006: Unsupported capability is distinct from unknown capability;
+  anonymous is distinct from failed identity; hidden is distinct from empty.
+- R-CONTEXT-007: Multiple live contexts may be open, but mutation controls can
+  never detach from their context band.
+
+### R-WORKSPACE
+
+- R-WORKSPACE-001: Persistent, named workspaces retain safe layout, selected
+  objects, query drafts, and result references under a versioned local schema.
+- R-WORKSPACE-002: Left navigation, central editor, contextual inspector, and
+  results/activity region have stable roles; arbitrary docking is not needed.
+- R-WORKSPACE-003: Tabs declare dirty, running, stale, failed, and context-
+  mismatch state without relying on color.
+- R-WORKSPACE-004: A global command palette searches commands, nodes,
+  collections, fields, queries, tasks, and recent safe object references.
+- R-WORKSPACE-005: Every command-palette action declares scope, shortcut,
+  capability, read/write class, and current availability reason.
+- R-WORKSPACE-006: Back/forward restores selection, filters, scroll, and draft
+  state unless a security context change requires invalidation.
+
+## 7. Connection and capability requirements
+
+- R-CONN-001: A saved node profile is different from a live node context.
+- R-CONN-002: Profiles contain a display name, normalized endpoint, runtime
+  mode, environment classification, TLS/auth hints, read-only policy, and
+  non-secret preferences. Secrets are references to memory or an approved
+  vault, never profile fields.
+- R-CONN-003: Test Connection reports URL validation, DNS/network, TLS, HTTP,
+  CORS/private-network policy, API contract, auth, node identity, and required
+  capability failures separately.
+- R-CONN-004: Capability negotiation uses a versioned normalized matrix. A
+  missing probe result is `unknown`, never `unsupported`.
+- R-CONN-005: A production profile has persistent visual treatment and
+  stronger default mutation review. Environment labels never relax server
+  authorization.
+- R-CONN-006: Reconnect may replay safe idempotent reads only after context
+  verification. It never replays mutations or destructive commands.
+- R-CONN-007: A user can compare two contexts read-only. Cross-node mutation
+  execution is excluded from the initial design.
+
+## 8. Node Lab and local lifecycle requirements
+
+- R-NODE-001: A setup wizard can create a local development or production-
+  intent profile without exposing a raw command line.
+- R-NODE-002: Every current `start` option has a typed control, supported-
+  version mapping, safe default, help text, validation, generated config/
+  command preview, and accepted-runtime evidence.
+- R-NODE-003: Configuration groups include endpoint/origin, datastore,
+  root/value-log paths, transaction retries, identity/keyring, encryption,
+  signing, document ACP, node ACP, SourceHub, P2P, pubsub/relay/peers,
+  replication retry, TLS, secrets, telemetry, and logging.
+- R-NODE-004: `development` is an explicit environment-affecting bundle, not
+  an innocuous toggle. The UI lists every enabled behavior.
+- R-NODE-005: Disabling encryption at first initialization is marked
+  irreversible. Disabling signing, searchable encryption, P2P, keyring, or
+  telemetry has separate consequences and cannot be collapsed into one
+  advanced switch.
+- R-NODE-006: Path and port conflicts are checked before start. Existing data
+  is never overwritten or adopted without an explicit review.
+- R-NODE-007: Start shows requested options, effective options, process ID,
+  binary version/hash where available, bound addresses, boot stages, health,
+  and logs. Requested and accepted configuration remain distinct.
+- R-NODE-008: Stop requests graceful shutdown, displays timeout/escalation,
+  and requires separate review before a forced kill.
+- R-NODE-009: Restart is modeled as stop then verified start, not one opaque
+  success badge.
+- R-NODE-010: The setup wizard, identity generation, keyring tasks, SDL
+  generation, local server dump, version, and node start each have dedicated
+  workflows.
+- R-NODE-011: Node options returned by a running node can be compared with a
+  saved local profile without claiming the two formats are identical.
+- R-NODE-012: Browser-only modes explain why local process/file/keyring tasks
+  require the optional companion and provide a safe installation handoff.
+
+## 9. Resource navigator and collection requirements
+
+- R-CATALOG-001: Navigator hierarchy is capability-driven and preserves
+  unloaded, empty, unauthorized, failed, and unsupported branches.
+- R-CATALOG-002: Users can filter locally, search server metadata where
+  supported, reveal the object referenced at the editor cursor, refresh with
+  timestamp, and restore safe selection.
+- R-COLLECTION-001: Users can add, describe, patch, select the active version,
+  truncate, and delete collections through dedicated workflows.
+- R-COLLECTION-002: Collection pages expose Overview, Schema, Fields,
+  Relations, Documents, Versions, Indexes, Encrypted indexes, Lenses, Views,
+  Access, Replication, History, and Activity only when their concepts apply.
+- R-COLLECTION-003: SDL uses an authoritative parser/AST. Unsupported syntax
+  blocks mutation; no directive or semantic construct is silently dropped.
+- R-COLLECTION-004: Visual schema edits generate a reviewable SDL patch and
+  migration proposal. A graph edit never mutates the node directly.
+- R-COLLECTION-005: Version comparison reports exact additions/removals/type
+  changes, compatibility evidence, related Lens/view/policy dependencies, and
+  unknown impact separately.
+- R-COLLECTION-006: Shared schema definition and node-local index,
+  replication, action, and storage state remain visually distinct.
+- R-COLLECTION-007: Truncate and delete show precise scope, propagation and
+  partial-failure semantics, recovery limits, and typed target confirmation.
+
+## 10. Document and data requirements
+
+- R-DOC-001: Users can get, add, update, and soft-delete documents through
+  forms, JSON, or generated GraphQL while retaining the exact submitted
+  representation.
+- R-DOC-002: Results support table, document cards/detail, JSON tree, and raw
+  response. Nested values are bounded and inspectable without uncontrolled
+  column expansion.
+- R-DOC-003: Grid cells are not directly committed. Edits create a staged
+  patch with original value, intended value, validation, target, actor,
+  collection/version, and revision/causal precondition where supported.
+- R-DOC-004: Null, clear, absent, default, and unchanged are distinct in forms
+  and generated mutations.
+- R-DOC-005: Filter, order, projection, page/limit, deleted visibility,
+  transaction, and time-travel context remain visible with results.
+- R-DOC-006: A local presentation filter is labeled `local`; a server query is
+  labeled `node`. One cannot silently replace the other.
+- R-DOC-007: Loaded document count, server-reported total, affected count,
+  and unknown total are separate. A page length is never called total count.
+- R-DOC-008: Result comparison states the two node, actor, schema, query,
+  variables, transaction, and observation contexts before showing a diff.
+- R-DOC-009: Export previews fields, loaded/full scope, deleted/history
+  inclusion, redaction, format, and reproducibility metadata.
+
+## 11. Query workbench requirements
+
+- R-QUERY-001: Persistent query tabs store the GraphQL/DQL document,
+  variables, operation name, schema fingerprint, safe headers, selected node,
+  actor fingerprint, transaction, result references, and dirty state.
+- R-QUERY-002: Completion, diagnostics, formatting, documentation, and visual
+  query building derive from the selected node's authoritative schema.
+- R-QUERY-003: Users can run the current operation, an explicit selection, or
+  an entire valid document. Ambiguous multi-operation documents require an
+  operation choice.
+- R-QUERY-004: Run controls persistently show node, actor, transaction, and
+  read/write classification. Mutation is never disguised as an ordinary read.
+- R-QUERY-005: Every request is cancellable at the client boundary. Server
+  cancellation is claimed only when the contract proves it. For the current
+  remote contract the ordinary-query control is labeled `Stop waiting`; it
+  does not claim the node stopped work or rolled back a mutation.
+- R-QUERY-006: Result metadata includes operation, timestamp, client-observed
+  duration, returned item count when determinable, GraphQL data/errors,
+  response status, node/API context, and truncation/pagination state.
+- R-QUERY-007: GraphQL partial data plus errors renders as partial, preserving
+  both the usable data and error path/details.
+- R-QUERY-008: Query history retention, content persistence, and redaction are
+  opt-in policies. Secrets and configured sensitive variables are excluded.
+- R-QUERY-009: Subscriptions show connect/open/retry/paused/closed/failed
+  separately, use bounded buffers, preserve event time versus observation
+  time, and cancel on context change.
+- R-QUERY-010: Safe read-only queries may be rerun or polled after explicit
+  enablement. Mutations never auto-rerun.
+- R-QUERY-011: Saved queries are exportable project assets with a format
+  version and no embedded credential.
+- R-QUERY-012: An API-reference workspace uses the selected node's current
+  GraphQL/OpenAPI contracts and shares the same auth, redaction, and command
+  policy as the main workbench.
+
+## 12. Explain and performance requirements
+
+- R-EXPLAIN-001: The mode picker offers only Explain types the selected
+  DefraDB contract supports. Current source evidence includes `simple`,
+  `execute`, and `debug`; future modes remain absent until negotiated.
+- R-EXPLAIN-002: Normal Run and Explain are coordinated but distinct runs.
+  Explain Execute gathers plan metrics and does not substitute for a normal
+  result set.
+- R-EXPLAIN-003: Simple Explain is labeled non-executing only when the server
+  contract guarantees it for the selected operation.
+- R-EXPLAIN-004: Execute Explain is labeled executing. For a mutation it must
+  pass the mutation review gateway and explicitly warn that data may change.
+  It ships disabled until an explicit always-discard transaction path proves
+  that every relevant side effect rolls back and verifies the remote discard.
+- R-EXPLAIN-005: Debug Explain is labeled verbose structural output and never
+  presented as runtime profiling.
+- R-EXPLAIN-006: Top-level and node-level Explain metrics retain their source
+  names/meaning. Client timing is visually separated from server plan metrics.
+- R-EXPLAIN-007: The plan has synchronized graph and tree/table views, stable
+  node identity, keyboard navigation, search, collapse, raw output, and links
+  to relevant fields/indexes/collections.
+- R-EXPLAIN-008: Relative route emphasis requires a comparable server metric.
+  Missing cost, duration, scan, network, or cache values are omitted.
+- R-EXPLAIN-009: Comparing runs verifies operation, variables, schema, node,
+  actor, transaction, Explain mode, and build context before comparing metrics.
+- R-EXPLAIN-010: Recommendations are deterministic and evidence-linked. They
+  state prerequisites and uncertainty; no opaque AI recommendation is treated
+  as an engine fact.
+- R-EXPLAIN-011: Explain Execute inspects `executionSuccess` and
+  `executionErrors` inside Explain data even when the outer GraphQL error list
+  is empty. It never equates transport or GraphQL success with successful plan
+  execution.
+
+## 13. Transactions, actions, and command gateway
+
+- R-TX-001: Users can create, bind, commit, and discard actual DefraDB
+  transactions. The UI does not imitate database transaction modes that the
+  engine does not expose.
+- R-TX-002: The transaction tray shows ID, node, actor, created observation,
+  local age estimate, request count, dirty/unknown state, and available
+  commit/discard actions.
+- R-TX-003: Transaction expiry is never invented. A locally old transaction
+  can be labeled aged, not server-expired, unless the server reports expiry.
+- R-TX-004: Closing a workspace with an open transaction requires explicit
+  commit, discard, detach, or cancel-close handling.
+- R-ACTION-001: Node actions have normalized queued/running/succeeded/failed/
+  unknown lifecycle, timestamps, target, result, error, and source evidence.
+- R-CMD-001: One command gateway owns every mutation, authority change,
+  filesystem write, process operation, key operation, import, export, and
+  destructive read with sensitive output.
+- R-CMD-002: Each command declares capability, runtime, read/write class,
+  reversibility, idempotency, retry policy, concurrency key, sensitive fields,
+  confirmation class, and receipt schema.
+- R-CMD-003: Execution captures an immutable context revision and revalidates
+  immediately before dispatch.
+- R-CMD-004: Confirmation classes are routine mutation, consequential,
+  destructive, irreversible, secret, and authority-changing. Phrase entry is
+  reserved for truly critical operations rather than all mutations.
+- R-CMD-005: The exact generated GraphQL/HTTP/companion request is available
+  for review with secrets redacted and can be copied after a warning.
+- R-CMD-006: Commands with unknown outcome after timeout are `outcome unknown`,
+  not failed or safe to retry. The UI offers verification before retry.
+
+## 14. Causal history and verification requirements
+
+- R-HISTORY-001: Users can browse recent commits and search by CID, DocID,
+  collection, schema version, and supported filters.
+- R-HISTORY-002: Current document, historical document, commit, block,
+  composite/field delta, and causal dependency are distinct entities.
+- R-HISTORY-003: Causal height is never displayed or sorted as wall-clock time.
+- R-HISTORY-004: Every graph edge is server-reported, locally derived,
+  inferred, or unknown. Inferred edges require a different pattern and label.
+- R-HISTORY-005: Graph views always have a synchronized table/list with the
+  same selection, filters, counts, and evidence boundary.
+- R-HISTORY-006: Large graphs are bounded by explicit depth/node/time budgets.
+  The frontier shows omitted, unavailable, unauthorized, and failed branches.
+- R-HISTORY-007: Commit inspection separates delta, encryption/key state,
+  signature state, actor evidence, dependencies, collection/schema context,
+  and local presence.
+- R-HISTORY-008: Signature verification distinguishes valid, invalid,
+  unsigned, unsupported, missing key, unauthorized, malformed, and failed.
+- R-HISTORY-009: Time-travel queries preserve the selected CID/version context
+  and clearly label historical results.
+- R-HISTORY-010: Proof receipts are bounded evidence packages with inputs,
+  hashes, source revisions, observations, gaps, and replay limitations. They
+  never claim complete proof when dependencies are missing.
+
+## 15. P2P, replication, and multi-node requirements
+
+- R-P2P-001: Node identity, listen addresses, active peer connections, known
+  peer addresses, and actor identity are never conflated.
+- R-P2P-002: Users can inspect P2P info and active peers, connect to or
+  disconnect addresses, and see requested versus observed result.
+- R-P2P-003: Collection and document movement have separate workflows for
+  add/remove/list interest, branchable/version synchronization, bounded
+  document synchronization, and outbound replicator configuration.
+- R-P2P-004: Every movement operation states direction, peer, collection/
+  version/document scope, persistence, one-shot versus continuing intent, and
+  actor/capability context.
+- R-P2P-005: Replicator add/delete/list exposes lifecycle and retry evidence
+  without claiming the remote node accepted or converged unless observed.
+- R-P2P-006: Network inventory uses list or matrix as the primary exact view.
+  Topology is a coordinated secondary representation with typed edge kinds.
+- R-P2P-007: Missing-data diagnostics check observation visibility,
+  authorization, local presence, movement intent, active connection,
+  collection/schema compatibility, key/decryption state, processing/action
+  status, and unsupported evidence in a fixed explainable order.
+- R-P2P-008: Multi-node compare displays each observation's node and freshness.
+  Logical equality, causal equality, and replica convergence are separate.
+- R-P2P-009: Cross-node mutation fan-out is prohibited in the initial command
+  gateway. Later batch operations require per-node review and receipts.
+
+## 16. ACP, identity, and key requirements
+
+- R-ACP-001: Local document ACP, SourceHub document ACP, node ACP, transport
+  auth, and application read-only policy are separate controls.
+- R-ACP-002: ACP mode is explicitly selected and verified. Detection failure
+  cannot silently fall back to another authority system.
+- R-ACP-003: Users can add a document policy and add/delete document or node
+  relationships with structured actor, resource, relation, policy, and
+  permission inputs.
+- R-ACP-004: Relationship deletion and policy binding show exact consequences,
+  target identifiers, authority mode, and generated request before execution.
+- R-ACP-005: Node ACP disable/re-enable/status has a dedicated Safety Center
+  workflow and never appears as an ordinary toggle.
+- R-ACP-006: Access decisions distinguish granted, denied, unknown,
+  unsupported, unauthorized-to-check, invalid request, and transport failure.
+- R-IDENT-001: Node identity, actor identity, DID/public identifier, private
+  key, keyring entry name, and token audience use distinct labels and types.
+- R-IDENT-002: Private key material is never rendered by default. Reveal/copy/
+  export is time-bounded, announced, audited locally, and excluded from logs.
+- R-IDENT-003: Identity and keyring creation/import flows warn about backup,
+  backend, namespace, filesystem location, and ephemeral behavior.
+- R-IDENT-004: The browser stores only a vault reference or session-bound
+  secret handle where possible. Raw secrets are memory-only by default.
+- R-IDENT-005: Key deletion is not added merely because a backend exposes it;
+  it requires a separately specified recovery and authority workflow.
+
+## 17. Index, Lens, and view requirements
+
+- R-INDEX-001: Users can create, list, and delete indexes with collection,
+  fields, uniqueness/direction/configuration, action progress, and query-plan
+  relevance where supported.
+- R-INDEX-002: Encrypted index creation/list/delete is a separate security
+  workflow with key/capability prerequisites and no plaintext leakage.
+- R-INDEX-003: Index lifecycle and schema definition are separate. Pending or
+  failed node-local index work cannot appear as accepted shared schema state.
+- R-LENS-001: Users can add, list, and set Lenses with exact source and
+  destination versions, configuration, validation, and generated request.
+- R-LENS-002: Lens errors identify the transform stage and preserve input/
+  output evidence within privacy bounds.
+- R-VIEW-001: Users can add and refresh views, inspect authoritative
+  definitions, test result shape, and distinguish virtual/materialized or
+  refresh semantics only as the server reports them.
+- R-VIEW-002: Schema diagrams can overlay Lens, view, index, policy, and
+  replication relationships, but each overlay has its own legend and can be
+  removed to return to the authoritative relation graph.
+
+## 18. Backup, dump, transfer, and purge requirements
+
+- R-BACKUP-001: Backup export states current engine limitations before run,
+  including whether history, ownership, and DocIDs are preserved.
+- R-BACKUP-002: Development-mode requirements and collection filters are
+  validated before export.
+- R-BACKUP-003: Browser download never claims filesystem overwrite behavior.
+  Companion export resolves an existing target and requires overwrite review.
+- R-BACKUP-004: Backup import validates file type/size/shape, previews target,
+  reports per-stage errors, and produces a receipt. It never implies a
+  reversible restore unless verified.
+- R-DUMP-001: Client dump and local server dump are separate operations with
+  different trust boundaries, output scope, and runtime availability.
+- R-TRANSFER-001: Product-level import/export begins with formats the selected
+  adapter can prove. JSON is first-class; NDJSON/CSV require schema-aware
+  mapping and are not aliases for engine backup.
+- R-TRANSFER-002: Import provides sample/preview, mapping, validation, rejected
+  records, dry run where support exists, progress, cancellation semantics,
+  and resumability only when implemented.
+- R-TRANSFER-003: Export provides loaded-versus-full scope, field selection,
+  redaction, format limits, observation context, and result hash.
+- R-PURGE-001: Purge is a route-sized irreversible workflow available only
+  when the node proves development mode and capability.
+- R-PURGE-002: Purge requires exact node/profile/root context, typed target
+  confirmation, open-transaction/job review, and post-operation restart/
+  health evidence.
+
+## 19. Observability and diagnostics requirements
+
+- R-OBS-001: Observe is organized around questions, not arbitrary charts:
+  `Why is this request slow?`, `Is this node reachable?`, `What movement is
+  configured?`, `Which operation failed?`, and `What changed?`.
+- R-OBS-002: Every observation carries source, node, actor relevance,
+  timestamp, freshness policy, API/build revision, and collection/operation
+  scope where applicable.
+- R-OBS-003: Client timings, process metrics, server metrics, log-derived
+  facts, and inferences use different evidence labels.
+- R-OBS-004: Polling is opt-in, visible, pausable, bounded, and read-only.
+  Hidden panes do not continue expensive polling by default.
+- R-OBS-005: Logs are structured where possible, searchable, bounded, and
+  secret-redacted. Raw log export requires manifest review.
+- R-OBS-006: Activity unifies requests, subscriptions, transactions, actions,
+  imports/exports, local process tasks, and replication jobs without pretending
+  they share one server lifecycle.
+- R-OBS-007: Cancellation controls appear only when a safe client or server
+  cancellation primitive exists; otherwise the UI offers detach/hide and
+  explains continued execution.
+- R-DIAG-001: Connection diagnostics can be copied or exported only through a
+  redacted manifest preview.
+- R-DIAG-002: No diagnostic bundle contains tokens, auth headers, private keys,
+  raw endpoints, protected values, policies, queries, variables, or identities
+  unless the user individually opts in after a second review.
+
+## 20. Visual and interaction requirements
+
+- R-UI-001: The product feels like a precise systems atlas or engineering
+  instrument, not a cryptocurrency dashboard, generic admin template, or
+  relational database skin.
+- R-UI-002: DefraDB cyan is used for brand, focus, selection, and evidence
+  signals; it is not a neon background atmosphere.
+- R-UI-003: Light and dark themes are semantic peers. Product integration
+  colors never substitute for success, warning, danger, or unknown.
+- R-UI-004: Data inventory uses tables/lists first. Graphs are reserved for
+  relationships, causal structure, topology, or plans and always have an
+  equivalent exact view.
+- R-UI-005: Unknown, unsupported, unauthorized, failed, absent, and not
+  applicable have different components, copy, icons/shapes, and semantics.
+- R-UI-006: Long identifiers, user text, Unicode, RTL values, large numbers,
+  and deep JSON do not break layout or hide the accessible full value.
+- R-UI-007: Right-click menus are accelerators only. Every action is also in a
+  visible menu, inspector, toolbar, or command palette.
+- R-UI-008: Shortcuts are OS-aware, discoverable, remappable later, and never
+  the sole path. One Run convention is consistent across query surfaces.
+- R-UI-009: Motion explains context, progress, or graph selection; no ambient
+  motion, parallax, decorative pulse, or spring overshoot enters dense tools.
+- R-UI-010: Major destructive reviews occupy a full route or large sheet and
+  cannot be mistaken for a routine confirmation toast.
+- R-UI-011: Historical research products and competitors are not named,
+  linked, pictured, or referenced in product UI, help, onboarding, marketing,
+  public README, screenshots, examples, or ordinary user documentation.
+  Mandatory legal notices are isolated under Legal Notices.
+
+## 21. Accessibility and adaptation requirements
+
+- R-A11Y-001: Semantic landmarks, headings, labels, descriptions, tables,
+  dialogs, live regions, and error summaries are primary implementation
+  requirements, not post-build annotations.
+- R-A11Y-002: All functions work by keyboard with visible focus and correct
+  focus restoration. Drag, resize, graph pan, and graph selection have
+  keyboard alternatives.
+- R-A11Y-003: Status and graph meaning use text plus shape/pattern/line style,
+  never hue alone.
+- R-A11Y-004: Graphs provide a summary, counts, boundaries, legend, keyboard
+  traversal, selected-item announcement, and synchronized table/list.
+- R-A11Y-005: Stream updates use bounded aggregate announcements and do not
+  move focus or the current reading position.
+- R-A11Y-006: Touch targets are at least 44 by 44 CSS pixels in touch layouts.
+- R-A11Y-007: At 360 CSS pixels, users can connect, inspect context, run a
+  query, view a result, review a mutation, and stop a local node without
+  horizontal page scrolling.
+- R-A11Y-008: Forced colors and high contrast preserve focus, selection,
+  status, graph edges, syntax diagnostics, and destructive boundaries.
+- R-A11Y-009: Reduced motion replaces spatial transitions with immediate state
+  changes while retaining announcements and visual emphasis.
+
+## 22. Security and privacy requirements
+
+- R-SEC-001: Endpoint-controlled text is untrusted and validated at adapter
+  boundaries, bounded, and rendered through safe sinks.
+- R-SEC-002: Auth attachment occurs only after endpoint normalization, trust
+  review, TLS/origin policy, and audience validation.
+- R-SEC-003: Caches and streams are keyed by endpoint identity, actor/token
+  fingerprint, API/contract revision, transaction, and authorization-relevant
+  context.
+- R-SEC-004: Read-only policy is enforced in the command gateway, not by
+  string inspection of query text alone.
+- R-SEC-005: Content Security Policy avoids unsafe inline/dynamic execution;
+  workers and WASM have explicit sources and message schemas.
+- R-SEC-006: Local companion file operations use explicit user-selected roots,
+  normalized paths, no broad globs, link/type checks, size limits, temporary
+  staging, and recoverable writes where possible.
+- R-SEC-007: Dependency, asset, and copied-source provenance is machine-
+  checkable and release-blocking.
+- R-PRIV-001: Analytics are off by default. Embedded and hosted direct-connect
+  send no product data to a Source-operated proxy.
+- R-PRIV-002: Persistence is opt-in for query text, snippets, result metadata,
+  and recent protected object references, with clear quota and delete controls.
+- R-PRIV-003: Screenshot/privacy mode can obscure configured sensitive values
+  without changing the underlying authorization context.
+
+## 23. Persistence, portability, and reproducibility
+
+- R-STORE-001: Every persisted schema is versioned, validated, migrated,
+  quota-aware, and quarantined on corruption.
+- R-STORE-002: Layout preferences, non-secret profile labels, theme, density,
+  motion, and approved drafts are independent stores rather than one opaque
+  application snapshot.
+- R-STORE-003: Workspace export lists exactly what it contains and excludes
+  credentials. Import validates version and previews conflicts.
+- R-REPRO-001: A reproducibility record can include redacted request, variable
+  hash, operation, node/API/build identity, schema fingerprint, transaction
+  context, observation time, result hash/count, Explain mode, and known gaps.
+- R-REPRO-002: Generated CLI commands are version-specific educational output.
+  They are not used as the browser execution layer and never contain secrets
+  by default.
+- R-REPRO-003: Generated requests and receipts are deterministic after
+  normalization so tests and comparisons remain meaningful.
+
+## 24. Licensing and provenance requirements
+
+- R-LIC-001: DefraStudio-authored code and documentation are MIT licensed.
+- R-LIC-002: MIT does not erase third-party obligations. Any copied or
+  substantially adapted code retains the original copyright and license notice
+  in a project-level third-party notice and, where appropriate, file headers.
+- R-LIC-003: Apache-2.0 or other permissive code can enter only through a
+  recorded file-level gate; its original license and NOTICE obligations remain.
+- R-LIC-004: BSL, proprietary brand assets, trademarks, logos, fonts, fixtures,
+  and generated assets each have separate authorization/provenance records.
+- R-LIC-005: Learning a pattern does not authorize copying source. Every direct
+  reuse records source repository, immutable revision, file path, copied
+  symbols/lines or adaptation description, license, copyright, local target,
+  modifications, and verification.
+- R-LIC-006: The shipped Legal Notices surface is isolated from ordinary help
+  and lists only notices actually required by distributed artifacts.
+
+## 25. Architecture requirements
+
+- R-ARCH-001: Domain types do not depend on React, transport clients, browser
+  storage, process APIs, or graph libraries.
+- R-ARCH-002: Adapters normalize HTTP/GraphQL, embedded, WASM, and companion
+  differences into capability-aware contracts.
+- R-ARCH-003: UI components consume normalized evidence and error unions, not
+  raw response envelopes or status codes.
+- R-ARCH-004: Security context, redaction, command guards, and context revision
+  are eager foundational code, never lazy route implementation.
+- R-ARCH-005: Query editor, OpenAPI, graph, diff, raw viewer, WASM, and advanced
+  ACP modules are route- or feature-lazy.
+- R-ARCH-006: Capability modules can register routes, inspectors, commands, and
+  result renderers internally. Arbitrary third-party runtime plugins are not a
+  first-release requirement.
+- R-ARCH-007: The browser and companion share generated command schemas and
+  conformance tests but not secret-bearing state.
+
+## 26. Performance and resilience requirements
+
+- R-PERF-001: Initial shell renders without loading editors, graph engines,
+  API explorers, WASM, or large brand media.
+- R-PERF-002: Server pagination and virtualization apply at scale; the product
+  never downloads an unbounded collection merely to render a table.
+- R-PERF-003: JSON expands by depth/on demand; raw large payload retrieval is
+  explicit and bounded.
+- R-PERF-004: Graph layout is cancellable and moves off the main thread at the
+  measured threshold. Node/edge budgets are visible.
+- R-PERF-005: Subscriptions and logs have item and approximate-byte caps with
+  pause/drop/export policies.
+- R-RES-001: Slow, offline, timeout, cancelled, partial, unknown-outcome,
+  dependency-failed, and stale-context states have recovery actions.
+- R-RES-002: Background jobs expose progress source, last observation,
+  retry/backoff, cancellation support, and final verification.
+- R-RES-003: Crash or refresh recovery restores safe drafts and layout only;
+  it does not restore raw clients, credentials, in-flight mutations, or assume
+  a transaction remains active.
+
+## 27. Initial release slices
+
+### Foundation release
+
+- MIT project scaffolding and provenance system.
+- Node profiles, connection diagnostics, capabilities, context band, secure
+  session credential handling, and read-only policy.
+- Resource navigator, collection/schema inspection, query editor, variables,
+  normal results, query history controls, and command palette.
+- Document browse/add/update/delete through staged mutations.
+- Light/dark/system/high-contrast foundations and keyboard/responsive shell.
+- Command gateway, receipts, error/evidence unions, fixtures, and test harness.
+
+### Native workbench release
+
+- Full schema/version/index workflows.
+- Simple/Execute/Debug Explain with exact supported metrics.
+- Transactions and action lifecycle.
+- Views and Lenses.
+- JSON backup/import/export plus product-level safe transfer workflows.
+- History, commit detail, signature verification, and bounded causal graph.
+- Peer, interest, replicator, and one-shot sync workspaces.
+- ACP policies, relationships, node ACP state, and access evidence.
+
+### Local operations release
+
+- Authenticated loopback companion.
+- Identity/keyring and SDL generation.
+- Typed node setup, start/stop/restart, configuration comparison, version,
+  logs, server dump, file-backed backup/import/export, and safe purge.
+- Local multi-node profiles and read-only comparison.
+
+### Advanced release
+
+- Schema migration planning and impact analysis.
+- Curated node/replication diagnostics and performance baselines.
+- Saved tasks and explicitly approved scheduling.
+- Signed narrow extension SDK only after the internal capability registry is
+  stable.
+- Separately authorized remote operations agent and fleet inventory, if there
+  is a validated need.
+
+## 28. Release acceptance scenarios
+
+1. From no configuration, start a development node, create a collection and
+   document, run and Explain a query, inspect metrics/result, export data, and
+   stop the node without a terminal.
+2. Connect to a protected remote node, verify endpoint/audience/actor context,
+   run a read, stage a mutation, review the exact request, execute once, and
+   inspect a receipt.
+3. Open two node contexts, compare a schema and read result, then prove a
+   mutation cannot accidentally fan out or target the hidden context.
+4. Diagnose a missing document across peers without using a generic `synced`
+   status and without exposing unauthorized details.
+5. Add or remove an ACP relationship with explicit authority mode, exact
+   target, consequence review, result verification, and no secret persistence.
+6. Trace a document to commits and fields, distinguish reported/inferred/
+   missing edges, verify a signature, and export a bounded proof receipt.
+7. Execute a mutation through Execute Explain only after the product warns
+   that execution may change data and applies the mutation safety policy.
+8. Complete connect, query, inspect, edit-review, and local-node stop workflows
+   at 360 CSS pixels by keyboard and with a screen reader.
+9. Change actor while a read and subscription are in flight and prove prior-
+   context data cannot appear under the new actor.
+10. Attempt purge, no-encryption initialization, overwrite export, and forced
+    process kill; each must show the distinct irreversible/recovery boundary.
+
+## 29. Explicit non-goals
+
+- Supporting unrelated databases or presenting SQL as DefraDB's native model.
+- A browser terminal, arbitrary shell, arbitrary process launcher, or user-
+  supplied runtime plugin loader.
+- Silent cross-node mutation, automated production repair, or a single
+  `healthy/synchronized` score.
+- Replacing SourceHub, a key-management product, infrastructure provisioning,
+  or general observability platforms.
+- Claiming server profiling metrics that current DefraDB does not expose.
+- Reconstructing authoritative schemas, views, causal edges, or policy facts
+  from lossy UI state.
+- Shipping historical product names, links, screenshots, navigation labels,
+  or comparison copy in the product.
+- Making AI-generated operations authoritative or executable without the same
+  deterministic validation and command review as human-authored operations.
+
+## 30. R00 decisions still required
+
+- Brand architecture: DefraDB-endorsed, standalone, or Source-master-brand.
+- Visual direction and exact variance/motion/density selection.
+- Final UI/body/code typefaces and redistribution approval.
+- Clean-room versus controlled migration of permissively licensed reference
+  code; strict MIT-only source is the simplest public license story.
+- Companion distribution form and supported operating systems for the first
+  local-operations release.
+- Whether query drafts are persisted by default after an explicit first-run
+  privacy choice or remain memory-only until individually saved.
+
+These decisions block production design or dependency lock-in. They do not
+block the capability map, parity matrix, fixtures, command schemas, or design
+direction prototypes.

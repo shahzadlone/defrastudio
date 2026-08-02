@@ -1,0 +1,581 @@
+# DefraStudio master plan
+
+## 1. Product thesis
+
+DefraStudio is the visual development and operations instrument for DefraDB.
+Its differentiator is not record CRUD. It is the ability to work with a
+database while understanding why a value is current, how it is interpreted,
+where it should move, who may act on it, and what evidence is unavailable.
+
+The product combines two layers:
+
+- familiar work: connect, model, browse, edit, query, index, and operate;
+- system evidence: causal history, schema lineage, replica intent, authority,
+  encryption/key state, signatures, and recovery.
+
+The familiar layer creates approachability. The evidence layer creates trust.
+
+## 2. Users and core jobs
+
+### Application developer
+
+- Create and inspect collections and versions.
+- Browse, create, edit, and soft-delete documents.
+- Compose, run, explain, subscribe to, and export DQL.
+- Understand indexes, views, and Lenses.
+- Move directly from a result to its schema or causal evidence.
+
+### Node operator
+
+- Connect to a node and determine whether it is safe to operate.
+- Inspect peers, interests, replicators, one-shot sync, actions, and
+  transactions.
+- Diagnose missing data without calling every network state `sync`.
+- Run consequential or destructive commands with exact scope and recovery
+  information.
+
+### Security and data steward
+
+- Understand the accepted actor, DAC/NAC evidence, policy attachment,
+  relationship state, key availability, and signature evidence.
+- Keep authorization, decryptability, and transport success separate.
+- Review every protected-data and diagnostic export before it leaves the
+  browser.
+
+### Distributed-systems debugger
+
+- Navigate current heads, commit layers, competing deltas, missing
+  dependencies, and causal ancestry.
+- Distinguish server-reported, locally derived, inferred, and unknown facts.
+- Export bounded proof receipts with reproducibility and limitation metadata.
+
+## 3. Product principles
+
+1. Evidence before status.
+2. Context is always visible.
+3. Domain distinctions are product features.
+4. Generated operations stay inspectable.
+5. Embedded mode is private and self-contained by default.
+6. Safety is enforced at the command boundary.
+7. Accessibility and responsive adaptation are release criteria.
+8. Design cannot remove behavior.
+9. Deferred features retain production-ready seams.
+10. Testing, review, security, and truthful unsupported states are not cut.
+11. The CLI is optional for normal DefraDB use whenever a safe GUI can expose
+    equivalent behavior.
+12. Local node/process/filesystem operations use an explicit narrow control
+    plane, never a hidden general-purpose shell in the browser.
+13. Historical and competing products remain internal research. DefraStudio
+    does not name, link to, or imitate them in its ordinary product surface.
+
+## 4. Information architecture
+
+### Global shell
+
+```text
+Global context bar
+  node | API/capabilities | actor/token | transaction | live | mode | safety
+
+Primary navigation        Workspace                         Inspector
+  Overview                  route header                      selected entity
+  Data                      primary task                      evidence
+  Query                     table/editor/graph                links/actions
+  History & Verify
+  Network
+  Access
+  Operations
+  Settings
+
+Optional transaction/action tray
+```
+
+The inspector is resizable and route-addressable. It preserves context while
+the user compares results and can expand to a full route. It is not a modal.
+
+### Workspaces
+
+#### Overview
+
+Answers: `Can I safely work with this node?`
+
+- readiness checks with evidence and observation time;
+- known actionable needs-attention items;
+- visibility gaps separate from alerts;
+- collection summary and recent local observations;
+- direct routes to resolution.
+
+No numeric health score is invented.
+
+#### Data
+
+Collection inventory plus tabs for Documents, Model, Versions, Indexes,
+Views, Access, and Sync. The header distinguishes shared definitions from
+node-local execution/configuration.
+
+#### Query
+
+Persistent local tabs with DQL, variables, operation name, endpoint/schema
+fingerprint, transaction binding, result, explain result, bounded stream,
+unsaved state, and reproducibility metadata.
+
+#### History and Verify
+
+Contextual or global CID/DocID/collection/version search, evidence summary,
+bounded causal DAG, synchronized table, commit inspector, field provenance,
+Why this value, signature verification, and proof receipt.
+
+#### Network
+
+List/matrix first, topology second. Local tabs: Peers, Collection x peer,
+Subscriptions, Replicators, Sync jobs, Topology. Permanent legend:
+
+`Connected != subscribed != replicated != authorized != converged.`
+
+#### Access
+
+Actor/token facts, NAC state, policy attachment, relationship evidence,
+access checks, and key/signature state. Policy Studio and authoritative
+simulation remain capability-gated.
+
+#### Operations
+
+Actions, Transactions, Backups, and Safety Center. Contextual surfaces link to
+the same normalized action/transaction records.
+
+#### Settings
+
+Endpoint management, theme/density/motion, local storage and privacy,
+diagnostics, feature flags, keyboard shortcuts, and build/capability metadata.
+
+#### Node Lab
+
+Node Lab is capability-gated and appears only when a trusted local companion
+or browser-WASM runtime is available. It covers node creation, setup, binary
+and data paths, configuration, start/stop/restart, logs, health, version,
+keyring/identity setup, backup/import/export, storage inspection, and safe
+development purge. It never exposes an arbitrary shell command field.
+
+## 5. Cross-workspace continuity
+
+The following transitions are product-level contracts:
+
+| Origin | Destination | Context preserved |
+|---|---|---|
+| Document row/result | Document inspector | node, actor, collection/version, DocID, originating query |
+| Field | Why this value | field, DocID, heads, collection version |
+| Explain plan node | Indexes | source query, plan node, candidate fields |
+| Index | Action | collection, index identity, lifecycle execution |
+| Peer relationship | Missing-data diagnostic | peer, movement type, collection/document scope |
+| Diagnostic authority check | Access | actor, operation, resource |
+| Commit | Time-travel query | CID, DocID, collection, selected fields |
+| Collection version | Migration | source and destination versions |
+| Mutation review | Query | exact generated DQL or HTTP request |
+
+Back navigation restores the previous selection, filters, scroll, and draft
+unless node or actor context changed. A context change invalidates protected
+prior-context data before new work begins.
+
+## 6. Critical workflows
+
+### WF-01 - Connect and orient
+
+1. Enter or select an endpoint.
+2. Validate scheme, host, origin policy, and risk before transmitting a token.
+3. Probe health, API/OpenAPI, capabilities, node identity, and safe context.
+4. Show established facts, visibility gaps, unsupported capabilities, and
+   failures separately.
+5. Accept node and actor context explicitly.
+6. Open Overview with readiness evidence and next actions.
+
+### WF-02 - Change node or actor safely
+
+1. Open context switcher.
+2. Preview which requests, streams, drafts, caches, inspectors, and
+   transactions are affected.
+3. Cancel or resolve in-flight work.
+4. Change context and synchronously remove protected prior-context data.
+5. Never replay the last mutation automatically.
+
+### WF-03 - Create a collection and first document
+
+1. Author or import schema through a real parser.
+2. Validate capabilities and show exact operation payload.
+3. Preview shared definition, node-local consequences, policy binding, and
+   actor context.
+4. Create collection, then derive the document form from the accepted schema.
+5. Review and create the first document.
+6. Link to Data, Query, History, and generated request.
+
+### WF-04 - Browse/edit/soft delete
+
+1. Set projection, filter, order, page, deleted visibility, and live state.
+2. Inspect nested values through bounded previews.
+3. Review field changes with explicit null/clear semantics.
+4. Save as a new commit or soft-delete with propagation explanation.
+5. On conflict or partial failure, preserve both prior and returned evidence.
+
+### WF-05 - Compose/run/explain/export DQL
+
+1. Select tab context and schema fingerprint.
+2. Compose manually or with the visual builder.
+3. Inspect generated DQL and variables.
+4. Execute through a cancellable request with correlation identity.
+5. View result, GraphQL partial errors, client observation timing, and Explain
+   as coordinated but distinct results.
+6. Subscribe with bounded pause/resume behavior when supported.
+7. Export only after reviewing scope, redaction, params hash, contract, and
+   build identity.
+
+### WF-06 - Trace and verify
+
+1. Open a document, field, head, or CID.
+2. Load a bounded graph and synchronized table.
+3. Label edges reported, inferred, or unknown.
+4. Inspect delta, signature, encryption, and dependencies separately.
+5. Run Why this value when supported.
+6. Export a proof receipt that includes limitations rather than implying a
+   complete proof.
+
+### WF-07 - Configure movement and diagnose missing data
+
+1. Select peer and scope.
+2. Choose transport connection, passive interest, outbound replicator, or
+   bounded one-shot sync explicitly.
+3. Preview actor, direction, scope, persistence, and command.
+4. Track a normalized action/job result.
+5. For missing data, check visibility, authority, local presence, movement
+   intent, schema, keys, and processing in order.
+
+### WF-08 - Change authority safely
+
+1. Choose explicit ACP/SourceHub mode and verify chain/capability identity.
+2. Author policy or relationship with structured inputs.
+3. Validate exact actor, resource, relation, and permission.
+4. Preview add/delete consequences and generated command.
+5. Execute through the command gateway and preserve a receipt.
+6. Report access as granted, denied, unknown, unsupported, unauthorized, or
+   failed.
+
+### WF-09 - Critical local destruction
+
+Truncate and purge use a route-sized review, not a generic dialog. It names
+the exact endpoint, actor, target, local/propagated effect, transaction
+behavior, partial-failure risk, recovery prerequisites, generated request,
+and required typed target label.
+
+### WF-10 - Create and operate a local node
+
+1. Detect an installed/approved DefraDB runtime through the local companion or
+   choose a supported managed download flow.
+2. Select version, data/config paths, ports, storage engine, development mode,
+   P2P, ACP, and keyring/identity options through validated fields.
+3. Preview the complete generated configuration and command equivalent.
+4. Check port/path conflicts, permissions, existing data, version
+   compatibility, and rollback before changes.
+5. Create or adopt the node without exposing a general shell.
+6. Start the process and stream structured, redacted lifecycle logs.
+7. Establish health, API, capabilities, node identity, and active endpoints.
+8. Save the node as a local connection and open Overview.
+9. Support stop/restart/update only through explicit process ownership and
+   safe state checks.
+
+### WF-11 - Run and analyze a query
+
+1. Select or compose DQL/GraphQL with schema-aware completion and a visual
+   builder.
+2. Choose execution mode: normal, explain-simple, explain-execute, or any
+   source-supported explain type exposed by capability negotiation.
+3. Preview operation, variables, actor, transaction, node, limits, and whether
+   explain may execute work or mutate state.
+4. Execute with cancellation, correlation identity, and bounded results.
+5. Present documents in coordinated table, document, JSON/tree, and raw modes.
+6. Report only measurable facts: returned row/document count, loaded/displayed
+   count, page/snapshot scope, client-observed duration, server-reported
+   metrics, bytes when established, partial errors, cache state, and result
+   limits.
+7. Visualize the explain tree/graph, stages, indexes, joins, filters, and
+   relative costs only when provided by the node. Never invent cost.
+8. Allow a plan node to open its collection/index/schema context while
+   preserving the query and result.
+9. Compare two runs with parameters, actor/context, contracts, plans, results,
+   timings, and caveats side by side.
+10. Save/export a reproducible run manifest after redaction review.
+
+## 7. Delivery strategy
+
+### R00 - Direction decision package
+
+Goal: remove research ambiguity before implementation.
+
+Deliverables:
+
+- exact reference and asset audit;
+- preservation manifest;
+- three real-pixel visual candidates in light/dark;
+- application, UI-library, quality, and asset-pipeline plan;
+- maintainer choices for brand, visual direction, and migration.
+
+Exit: decision record is explicit; no production visual system is locked
+before the choice.
+
+### R01 - Design and asset foundation
+
+Goal: turn the selected direction into an enforceable design contract.
+
+Deliverables:
+
+- production `DESIGN.md`;
+- semantic OKLCH token package for light/dark plus high contrast;
+- typography, spacing, geometry, elevation, motion, density, syntax, graph,
+  data-viz, focus, status, and content rules;
+- approved DefraStudio lockup and asset provenance registry;
+- selected WOFF2 fonts and OFL/license files;
+- component-workbench skeleton and screenshot baseline.
+
+Entry: D-R00-1 and D-R00-2 selected.
+
+Exit: token contrast and theme parity tests pass; asset authorization is
+recorded; final styling is still isolated from product behavior.
+
+### R02 - Toolchain and quality harness
+
+Goal: establish a production-shaped, static TypeScript workspace.
+
+Deliverables:
+
+- strict TypeScript with `noUncheckedIndexedAccess` and explicit module rules;
+- static React/Vite build or accepted alternative;
+- package boundaries and dependency rules;
+- unit, component, integration, property/golden, and browser harnesses;
+- lint, format, typecheck, build, bundle, accessibility, secret, SCA, license,
+  and asset-provenance checks;
+- deterministic fixture server/adapter;
+- CI and local commands with identical behavior.
+
+Entry: D-R00-3 and package-manager decision selected.
+
+Exit: empty shell builds deterministically and every cheap gate is automated.
+
+### R03 - Evidence and context kernel
+
+Goal: establish the truth/safety model before feature UI.
+
+Deliverables:
+
+- exhaustive `Evidence<T>` union and provenance types;
+- branded identifiers and parsers;
+- node, actor, transaction, read-only, mode, and capability context;
+- request identity and context-revision tokens;
+- actor-aware query keys, stale-response suppression, and stream ownership;
+- centralized redaction, structured diagnostic events, params hash, and build
+  identity;
+- shared command gateway with risk classification.
+
+Exit: pure and integration tests prove no unknown-to-success promotion, no
+cross-context protected cache reuse, and no command bypass.
+
+### R04 - Fixture-first application shell
+
+Goal: make the complete product architecture navigable before live breadth.
+
+Deliverables:
+
+- route model and deep-link resolver;
+- global context bar;
+- adaptive primary navigation;
+- typed inspector shell;
+- transaction/action tray;
+- global error boundary, empty/unsupported/not-authorized/partial states;
+- light/dark/system/high-contrast/reduced-motion controls;
+- compact, medium, wide, and canvas compositions.
+
+Exit: every workspace is reachable, context is visible, keyboard order is
+correct, and 360px observation/safety flows pass with fixtures.
+
+### R05 - Explorer parity migration
+
+Goal: preserve the useful historical product without inheriting its unsafe
+architecture.
+
+Slices, each independently gated:
+
+1. endpoint management and Overview;
+2. query tabs, editor, builder, execution, and stream;
+3. collection/document browse and mutations;
+4. schema table/SDL/graph and parser-backed changes;
+5. peers, subscriptions, and replicators;
+6. commit feed, table/graph, lookup, and diffs;
+7. views and materialization actions.
+
+Exit: every Explorer preservation row is PASS, deliberately modernized, or
+explicitly capability-blocked. No P0 historical behavior survives.
+
+### R06 - Query Explorer and API reference
+
+Goal: integrate the best Playground workbench ideas safely.
+
+Deliverables:
+
+- GraphQL/DQL workbench mode;
+- lazy OpenAPI reference;
+- typed remote and WASM adapters with staged boot;
+- explicit SourceHub/Local ACP mode selection;
+- policy, schema binding, relationship, and access workflows through the
+  command gateway;
+- optional redacted SDK inspector, never a default global raw client.
+
+Entry: file-level Playground licensing/provenance decision.
+
+Exit: no silent fallback, key deletion, wildcard credential CORS, raw secret
+exposure, or unreviewed relationship change.
+
+### R07 - Embedded and hosted-direct delivery proof
+
+Goal: prove the two accepted runtime modes.
+
+Deliverables:
+
+- same-origin embedded static assets;
+- hosted direct-connect diagnostics and safe CORS/TLS behavior;
+- route precedence and bounded SPA fallback;
+- runtime About manifest;
+- deterministic archive, checksum, SBOM, signature/attestation, provenance,
+  compatibility matrix, and rollback pin;
+- no required production third-party request.
+
+### R08 - Phase 1 development studio
+
+Goal: a credible daily DefraDB developer/operator beta.
+
+Deliverables:
+
+- node onboarding and capability readiness;
+- collection modeling/creation and document forms;
+- complete DQL execution, Explain, export, and subscription lifecycle;
+- indexes, encrypted indexes, views, and Lenses;
+- transactions, actions, backup semantics, and critical safety center;
+- current peer, interest, replicator, and one-shot sync tools;
+- beta accessibility, scale, browser, security, and usability hardening.
+
+### R09 - Phase 2 evidence and verification
+
+Goal: DefraStudio v1 rather than only a database beta.
+
+Deliverables:
+
+- bounded causal graph plus table and commit inspector;
+- commit comparison and dependency evidence;
+- signature verification, Why this value, and proof receipts;
+- durable sync jobs and operational events;
+- missing-data diagnosis and collection-by-peer evidence matrix;
+- v1 resilience, privacy, scale, and release gate.
+
+### R10 - Later capability-gated work
+
+- schema and Lens evolution/dry run;
+- Access Lab and authoritative simulation;
+- richer action lifecycle;
+- authorized fleet comparison and remote proof bundles;
+- optional desktop shell and portable/shared workspaces.
+
+## 8. Workstreams and dependencies
+
+| Workstream | Owns | Depends on |
+|---|---|---|
+| Product/IA | terminology, workflows, reachability, capability states | reference audit and DefraDB contracts |
+| Domain/application | evidence, context, commands, diagnostics, receipts | R03 decisions |
+| Adapters/contracts | HTTP/OpenAPI, DQL, SSE, events, WASM, SourceHub | capability/API evidence |
+| Design system | tokens, primitives, patterns, themes, assets | R00 direction choice |
+| Feature migration | parity slices and new workflows | domain/adapters plus UI system |
+| Delivery | embed, hosted-direct, artifact identity, rollback | static build and DefraDB integration |
+| Quality/security | tests, threat models, accessibility, performance, SCA | every stage, not a final phase |
+
+Only one committable stage is current in a single working tree. Independent
+research and review may run in parallel, but implementation slices do not
+share mutable state without separate branches/worktrees.
+
+## 9. Definition of ready
+
+A stage starts only when:
+
+- observable acceptance criteria and edge cases are written;
+- required user choices are resolved;
+- source revisions, fixtures, credentials, and contracts are available;
+- risky surfaces and applicable security/privacy/migration gates are named;
+- the rollback or quarantine strategy is known;
+- non-trivial product, visual, dependency, and architecture choices have
+  maintainer confirmation.
+
+## 10. Definition of done
+
+A stage advances only when:
+
+- unit and integration tests pass;
+- property/golden tests cover stable parsers, normalization, redaction, and
+  generated operations where applicable;
+- edge cases are revisited after implementation;
+- the complete manual regression checklist has fresh builder evidence;
+- an independent reviewer re-runs affected checks and records fresh evidence;
+- browser-visible changes pass live responsive, theme, keyboard,
+  accessibility, console, network, and non-blank screenshot checks;
+- relevant security, privacy, dependency, API, performance, observability,
+  rollback, and asset-provenance gates pass or are explicitly not applicable;
+- all P0/P1 audit findings are resolved;
+- state, spec, assumptions, decisions, changelog, and lessons reflect reality;
+- a clean Conventional Commit exists and is not pushed automatically.
+
+## 11. Risk register
+
+| ID | Severity | Risk | Control |
+|---|---|---|---|
+| R-001 | P0 | Cross-actor protected data leaks through cache, storage, or streams | Context-complete identity, synchronous invalidation, isolation tests |
+| R-002 | P0 | UI presents inferred causal relationships as verified facts | Edge provenance union, visual distinction, authoritative table, contract tests |
+| R-003 | P0 | Visual schema editor silently drops directives | AST-backed parser, exact payload, unsupported blocker, round-trip tests |
+| R-004 | P0 | Playground key/fallback behavior enters production | Quarantine source, explicit mode choice, command gateway, provenance review |
+| R-005 | P0 | Release archive is downloaded/embedded without integrity evidence | Digest, signature/attestation, SBOM, source mapping, atomic extraction, rollback |
+| R-006 | P1 | Broad scope produces an impressive shell with shallow workflows | Vertical slices, parity manifest, fixture/live gates, no route marked done without end-to-end evidence |
+| R-007 | P1 | Design system becomes decorative and hides unknown state | Evidence-state components first, status grammar tests, no color-only meaning |
+| R-008 | P1 | Dense desktop model fails compact and touch operation | Behavior-first breakpoints, full-screen inspectors, list-first graphs, 44px targets |
+| R-009 | P1 | Source product colors become generic status colors | Explicit color ownership and semantic palette separation |
+| R-010 | P1 | Brand assets ship without redistribution provenance | Asset register, internal authorization, hashes, licenses, controlled subset |
+| R-011 | P1 | Graph/editor dependencies exceed performance/CSP budgets | Route lazy loading, worker layout, library gates, bundle CI, static CSP test |
+| R-012 | P1 | Raw API/plugin types leak into UI and freeze contracts | Domain normalization and import-boundary enforcement |
+| R-013 | P1 | Tokens or protected payloads enter URLs, logs, diagnostics, or exports | Central redaction, safe event vocabulary, secret corpus tests, manifest preview |
+| R-014 | P2 | Historical features poll or stream while hidden | Route lifecycle ownership and subscription cleanup tests |
+| R-015 | P2 | Persisted pane sizes/state corrupt across devices or versions | Semantic layout preferences, clamping, versioned migrations, quarantine |
+
+## 12. Quantitative release budgets
+
+These are existing project gates, not product claims:
+
+| Measure | Budget |
+|---|---:|
+| Initial shell JavaScript, compressed | 250 KiB |
+| Initial shell CSS, compressed | 80 KiB |
+| Initial route transfer excluding user data | 600 KiB |
+| p75 LCP on the reference profile | 2.5 seconds |
+| p75 INP | 200 milliseconds |
+| CLS | 0.10 or less |
+| Default subscription buffer | 1,000 events maximum |
+| Subscription feature memory over idle | less than 100 MiB |
+| Initial bounded history graph | 250 nodes or configured depth, whichever is lower |
+| Initial layout of a 1,000-node graph | 2 seconds |
+| Selection of an already rendered graph node | 100 milliseconds |
+
+Any budget change requires an ADR and before/after evidence.
+
+## 13. Immediate decisions and next build slice
+
+The default recommendation is:
+
+1. DefraDB-endorsed DefraStudio brand architecture.
+2. Causal Atlas visual direction at variance 7, motion 5, density 7.
+3. Incremental Explorer migration with history preserved.
+4. React + strict TypeScript + Vite static output, organized as a workspace of
+   framework-independent domain/application packages and UI packages.
+5. A pnpm workspace is the Leveloper default, but npm is the historical
+   baseline; the maintainer should choose before the lockfile exists.
+
+After confirmation, R01 begins with the production `DESIGN.md`, approved asset
+subset, semantic token package, evidence-state primitives, and the component
+workbench. R02 then establishes the tested application scaffold.
