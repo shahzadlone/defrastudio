@@ -368,10 +368,11 @@ Deliverables:
   DQL, Explain, history, schema/Lens, ACP, and node-control contracts;
 - three real-pixel visual candidates in light/dark;
 - application, UI-library, quality, and asset-pipeline plan;
-- maintainer choices for brand, visual direction, and migration.
+- initial maintainer feedback for brand, visual direction, type, density,
+  motion, migration, and runtime.
 
-Exit: decision record is explicit; no production visual system is locked
-before the choice.
+Exit: the R00 draft record is explicit and identifies the required R01
+refinement; no production visual system is locked by draft feedback.
 
 ### R01 - Design and asset foundation
 
@@ -379,6 +380,9 @@ Goal: turn the selected direction into an enforceable design contract.
 
 Deliverables:
 
+- non-final spectral refinement workshop with same-fixture theme pairs,
+  original mark studies, real font specimens, guided builders, and detailed
+  runtime/privacy/delivery decisions;
 - production `DESIGN.md`;
 - semantic OKLCH token package for light/dark plus high contrast;
 - typography, spacing, geometry, elevation, motion, density, syntax, graph,
@@ -387,7 +391,8 @@ Deliverables:
 - selected WOFF2 fonts and OFL/license files;
 - component-workbench skeleton and screenshot baseline.
 
-Entry: D-R00-1 and D-R00-2 selected.
+Entry: R00 draft feedback received. Production `DESIGN.md` and lockup work begin
+only after the maintainer explicitly resolves the R01 refinement choices.
 
 Exit: token contrast and theme parity tests pass; asset authorization is
 recorded; final styling is still isolated from product behavior.
@@ -624,19 +629,25 @@ Any budget change requires an ADR and before/after evidence.
 
 ## 13. Immediate decisions and next build slice
 
-The default recommendation is:
+The current R01 hypotheses are:
 
-1. DefraDB-endorsed DefraStudio brand architecture.
-2. Causal Atlas visual direction at variance 7, motion 5, density 7.
+1. `DefraStudio` / `DefraStudio for DefraDB` with a new Causal Aperture symbol,
+   not the DefraDB symbol and not `DefraDB-endorsed` product copy.
+2. One Causal Atlas evidence structure with Sovereign Instrument pane
+   discipline, Spectral Instrument palette, variance 7, motion 5, density 7.
 3. Clean-room MIT implementation using the preservation manifest as a behavior
    contract, with direct reuse limited to separately reviewed MIT utilities
-   that retain upstream notices and file-level provenance. Controlled source
-   migration remains an explicit alternative, not the default.
+   that retain upstream notices and file-level provenance.
 4. React + strict TypeScript + Vite static output, organized as a workspace of
    framework-independent domain/application packages and UI packages.
-5. A pnpm workspace is the Leveloper default, but npm is the historical
-   baseline; the maintainer should choose before the lockfile exists.
+5. Consumer documentation may cover npm/pnpm/Yarn/Bun, but the maintainer still
+   selects one canonical lockfile and CI package manager before R02.
+6. Browser-WASM is disposable/untrusted or proof-gated, browser P2P is
+   dial-only experimental with full-duplex established sessions, fresh WASM
+   NAC is unavailable pending a bootstrap bridge, NAC wildcard admin is
+   prohibited, and the companion is an allowlisted control plane.
 
-After confirmation, R01 begins with the production `DESIGN.md`, approved asset
-subset, semantic token package, evidence-state primitives, and the component
-workbench. R02 then establishes the tested application scaffold.
+These remain hypotheses. The next slice is maintainer review of
+`design-lab/refinement.html`. After explicit R01 selection, production
+`DESIGN.md`, approved assets, semantic tokens, evidence primitives, and the
+component workbench can begin; R02 then establishes the tested scaffold.

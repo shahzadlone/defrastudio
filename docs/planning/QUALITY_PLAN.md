@@ -54,6 +54,8 @@ Every feature explicitly considers:
 - params hashing and deterministic normalization;
 - redaction and diagnostic manifests;
 - query builder and GraphQL/SDL AST transforms;
+- linked policy/schema/relation/index/Lens/replicator/node-builder source/model
+  round trips and draft-reference resolution;
 - strict policy/permission-expression and JSON Patch round trips;
 - commit graph normalization and provenance;
 - causal-parent versus composition-edge classification;
@@ -91,7 +93,10 @@ Every feature explicitly considers:
 - schema patch preflight, activation, Lens runtime, view cache, index action,
   and embedding behavior;
 - route resolution and locally missing node keys;
-- WASM staged boot and explicit ACP mode behavior;
+- WASM staged boot, disposable/untrusted co-persistence boundary, explicit ACP
+  mode, fresh-NAC-owner unavailability, dial-only P2P with full-duplex
+  established sessions, no-op detection,
+  detach-versus-cancel, and SourceHub bridge actor/signer handshake;
 - storage migration, corruption, and quota failure.
 
 ### Property
@@ -104,6 +109,8 @@ Every feature explicitly considers:
 - policy AST serialization with explicit precedence;
 - causal graph parent/composition edge separation;
 - deterministic query-builder output;
+- deterministic policy/schema builder output and policy-draft-to-resolved-ID
+  dispatch ordering;
 - normalized endpoint/cache identity stability.
 
 ### Golden
@@ -183,7 +190,15 @@ not just happy responses.
 - ACP persistence after DefraDB transaction discard;
 - document versus branchable-history access;
 - NAC exact statuses, bootstrap, admin, fail-open disable, and re-enable;
+- node identity/bootstrap owner/admin separation and categorical NAC
+  `admin -> *` rejection;
+- native/companion new-node and stopped-unconfigured-node owner selection,
+  persisted-state-wins restart, and post-start owner/status uncertainty;
+- browser-WASM fresh bootstrap unavailable, database/ACP co-persistence,
+  collection-version sync no-op, and purge/reset postcondition sentinels;
 - replicator bypass, short P2P revocation cache, add replay/delete no replay;
+- replicator actor-visible empty-scope snapshot, config-before-connect,
+  retry-state-not-health, and zero/nonzero remaining-scope disconnect behavior;
 - policy catalogue/edit/delete and decision explanation unavailable states.
 
 ## 4. Manual regression evidence

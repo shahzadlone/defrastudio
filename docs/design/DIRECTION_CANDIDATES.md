@@ -1,18 +1,26 @@
 # Visual direction candidates
 
-## Selection gate
+## R00 evidence status
 
-These are concrete Makeover candidates, not a final design system. The
-maintainer must select one direction and confirm its density, motion, type,
-and brand relationship before production `DESIGN.md`, production tokens,
-logo work, or application styling begins.
+These are the historical R00 Makeover candidates, not a final design system.
+The maintainer's draft feedback preferred Causal Atlas in dark mode and
+Sovereign Instrument in light mode, density 7, motion 5, Funnel/Inter lineage,
+and clean-room MIT. It rejected the warm-mineral, cool-gray, and parchment
+palettes and requested a more futuristic spectral direction.
+
+R01 therefore keeps one stable composition - Causal Atlas evidence/provenance
+with Sovereign Instrument pane discipline - and moves palette, surface depth,
+type, motion, and a newly authored DefraStudio symbol into the
+[spectral refinement workshop](../../design-lab/refinement.html). The R00
+candidate descriptions below remain unchanged where possible as decision
+evidence; they must not be read as the current recommendation.
 
 Open the no-dependency
 [real-pixel direction lab](../../design-lab/README.md) to compare A/B/C in
 light and dark, then use the
-[visual decision folio](../../design-lab/review.html) to record and export the
-seven selections. These are decision artifacts and do not lock production
-tokens, fonts, assets, components, or application architecture.
+[visual decision folio](../../design-lab/review.html) to inspect the original
+seven selections. These are historical decision artifacts and do not lock
+production tokens, fonts, assets, components, or application architecture.
 
 All candidates share these invariants:
 
@@ -20,8 +28,9 @@ All candidates share these invariants:
 - DefraDB cyan `#10CBFF` is a signal, not a neon atmosphere;
 - light and dark are semantic peers, not an inverted afterthought;
 - no pure black/white as large UI surfaces;
-- no glassmorphism, decorative gradients, generic metric-card grids, invented
-  charts, or excessive rounding;
+- no indiscriminate glassmorphism, gradient-filled controls, generic metric-
+  card grids, invented charts, or excessive rounding; the explicit R01
+  spectral brief permits low-alpha ambient color behind opaque work panes;
 - flat layers, exact rules, evidence-bearing statuses, and visible structure;
 - product integration colors never substitute for semantic statuses;
 - tables remain primary for inventory; graphs are for topology or ancestry;

@@ -130,8 +130,14 @@ Accessible app-owned visual wrappers around platform/headless behavior:
 - LoadingOperation;
 - ContextHelpMark and glossary popover;
 - DacBackendSwitcher and AccessContextBand;
+- GuidedBuilderShell, BuilderOption, LiveSourcePreview, DraftReferencePicker,
+  EffectiveModelDiff, LocalValidationEvidence, and BuilderDispatchReview;
+- PolicyResourceBuilder, PermissionExpressionBuilder, CollectionSchemaBuilder,
+  RelationBuilder, IndexBuilder, LensBuilder, ReplicatorBuilder, QueryBuilder,
+  and NodeLaunchBuilder;
 - PolicyEffectiveDiff and RelationshipChangeReview;
 - NacAuthorityReview;
+- NodeIdentityOwnerActorReview;
 - HistoricalContextBanner and TemporalScopeBadge;
 - CommitDetail and SignatureVerificationReview;
 - MigrationChangeReview and ViewRefreshSafetyReview;
@@ -153,11 +159,23 @@ Production components consume semantic tokens only.
 
 ### Brand and action
 
-- `brand-raw` - official DefraDB cyan for marks and large accents;
+- `studio-brand` - selected original DefraStudio symbol/wordmark signal;
+- `defradb` - official DefraDB integration/lineage cyan when DefraDB itself is
+  the subject;
 - `accent` - accessible interactive derivative;
 - `accent-hover`, `accent-pressed`, `accent-soft`, `on-accent`;
 - `action-primary`, `action-secondary`, `action-danger`;
 - `source-corporate`, `sourcehub`, `orbis`, `lensvm` - integration-scoped.
+
+### Ambient and data series
+
+- `ambient-1..n` - low-alpha, non-semantic background fields only;
+- `series-1..n` - directly labeled chart colors with marker/line redundancy;
+- `series-selection` and `series-comparison` - chart context, not application
+  selection or semantic status.
+
+Ambient, series, status, action, and integration namespaces never alias each
+other merely because raw colors look similar.
 
 ### Evidence/status
 
@@ -410,7 +428,9 @@ the list representation.
 - About/build manifest treatment;
 - print-safe monochrome variant when needed.
 
-No product lockup is generated until brand relationship approval.
+The R01 mark studies are provisional clean-room assets, not production
+lockups. No product lockup is finalized until explicit R01 symbol approval and
+small-size/monochrome/theme/trademark review.
 
 ### Integration identity
 
@@ -465,7 +485,9 @@ Reject:
 - global SourceHub mint as success or primary action;
 - runtime Google Fonts or remote icon requests;
 - component-specific dark overrides and `!important` theme patches;
-- arbitrary rounded panels, glass, glow, and decorative gradients;
+- arbitrary rounded panels, low-contrast glass, glow-only hierarchy, gradient-
+  filled controls, or decorative gradients inside data surfaces; restrained
+  R01 ambient color behind opaque panes remains allowed;
 - dense UI set in display serif or monospace body text.
 
 ## 14. Acceptance

@@ -32,26 +32,33 @@ includes:
 - a full UI-library blueprint for light, dark, high-contrast, and reduced
   motion behavior;
 - an exact-revision ecosystem bump/certification policy; and
-- three concrete light/dark directions in a no-dependency real-pixel
-  [Makeover direction lab](design-lab/README.md), plus a guided
-  [visual decision folio](design-lab/review.html) that exports maintainer
-  feedback.
+- three historical R00 light/dark directions in a no-dependency real-pixel
+  [direction lab](design-lab/README.md), plus the original guided
+  [visual decision folio](design-lab/review.html); and
+- an R01 [spectral refinement workshop](design-lab/refinement.html) with ten
+  light/dark palette systems, six original mark studies, real local font
+  specimens, guided DAC-policy and collection builders, node-owner/runtime
+  decisions, local persistence, and Markdown/JSON feedback export.
 
-The visual candidates are intentionally provisional. Makeover requires the
-maintainer to select the brand relationship, visual direction, typography,
-motion, and density before a production `DESIGN.md` or production styling is
-created. See the canonical [product handbook](STUDIO.md) for planned features,
-current engine support, product caveats, and implementation status.
+The visual candidates are intentionally provisional. R00 feedback established
+an A-dark/B-light structural signal, density 7, motion 5, clean-room MIT, and
+the need for a distinct DefraStudio symbol. R01 now refines spectral color,
+mark, type, depth, behavior, privacy, and runtime boundaries before a
+production `DESIGN.md` or production styling is created. See the canonical
+[product handbook](STUDIO.md) for planned features, current engine support,
+product caveats, and implementation status.
 
 ## Getting started today
 
-To review or contribute to the current planning baseline:
+To review or contribute from an existing checkout:
 
 ```bash
-git clone git@github.com:shahzadlone/defrastudio.git
 cd defrastudio
 git status
 ```
+
+The public clone command will be added after the repository is published; this
+workspace intentionally has no configured remote yet.
 
 Then:
 
@@ -70,9 +77,13 @@ will never direct users to placeholder commands that have not been verified.
 - Connect to local, embedded, browser-WASM, or remote DefraDB nodes through
   explicit capability-aware contexts.
 - Start and operate local nodes through an optional authenticated companion,
-  without exposing a general shell.
+  without exposing a general shell, while keeping node identity, NAC bootstrap
+  owner, and request actor visibly distinct.
 - Model collections, fields, relationships, schema versions, indexes,
   encrypted indexes, Lenses, and views.
+- Use linked guided builders for DAC policies, schemas/collections, relations,
+  indexes, Lenses, views, replicators, queries, migrations, and node launch;
+  each builder keeps exact generated source visible and offers contextual help.
 - Browse and stage safe changes to documents with exact request review and
   receipts.
 - Author GraphQL/DQL, inspect table/document/JSON results, subscribe to changes,
@@ -107,12 +118,14 @@ implemented them. `STUDIO.md` records the status and caveats for each family.
    [access control](docs/planning/ACCESS_CONTROL_STUDIO.md), and
    [node control](docs/planning/NODE_CONTROL_PLANE.md).
 7. Review the [workbench synthesis](docs/planning/WORKBENCH_SYNTHESIS.md).
-8. Compare the [visual directions](docs/design/DIRECTION_CANDIDATES.md).
-9. Open the [visual decision folio](design-lab/review.html), compare every
-   light/dark direction at wide and phone widths, and record the seven choices.
-10. Copy or download its generated decision brief and return it for the R01
-   design lock. The standalone [direction lab](design-lab/index.html) remains
-   available for full-size inspection.
+8. Read the R00 record in
+   [visual directions](docs/design/DIRECTION_CANDIDATES.md).
+9. Open the [R01 spectral refinement workshop](design-lab/refinement.html),
+   compare palette pairs and mark studies, exercise the guided builders, and
+   answer the runtime/authority follow-ups.
+10. Copy or download its draft brief and return it for another refinement
+    round. The R00 [decision folio](design-lab/review.html) and standalone
+    [direction lab](design-lab/index.html) remain available as evidence.
 
 ## Non-negotiable product rules
 
@@ -138,10 +151,11 @@ implemented them. `STUDIO.md` records the status and caveats for each family.
 
 ## Status
 
-Stage R00 is in progress. DefraDB capability discovery, complete CLI parity,
-node lifecycle/control-plane design, workbench synthesis, upstream bump policy,
-and the real-pixel direction package are complete. Maintainer selection remains
-before production UI implementation.
+Stage R01 refinement is in progress. DefraDB capability discovery, complete CLI
+parity, node lifecycle/control-plane design, workbench synthesis, upstream bump
+policy, R00 direction package, and the non-final spectral/identity refinement
+workshop are complete. Maintainer selection and another review remain before
+production UI implementation.
 
 ## License
 

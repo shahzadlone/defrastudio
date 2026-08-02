@@ -179,16 +179,28 @@ auditing, but DefraStudio does not assume one or turn it into a general proxy.
 ### 5.3 Browser-WASM
 
 Runs the supported embedded DefraDB client in the browser. It uses browser-
-compatible storage and networking, has no native HTTP server, and requires
-bridges for virtual files and some external integrations. Its capability
-profile is not assumed equal to native DefraDB.
+compatible storage and dial-only WebTransport networking, has no native HTTP
+server or reachable P2P listener, and requires bridges for virtual files and
+some external integrations. Its capability profile is not assumed equal to
+native DefraDB. At the audited revision, database and Local DAC/NAC stores are
+not proven to persist/recover together, fresh NAC bootstrap cannot receive the
+chosen owner actor through the JS start path, collection-version sync returns
+success without doing work, and calls expose no AbortSignal. These capabilities
+remain disposable/untrusted for durability, unavailable, or experimental until
+behavioral conformance proves them. Database state may persist while ACP state
+does not; closing the browser is not presented as a wipe. An established
+WebTransport session is full-duplex even though the browser cannot listen for
+inbound dials.
 
 ### 5.4 Local companion
 
 An optional loopback-only companion owns native process, filesystem, ports,
 keyring, local configuration, logs, selected files, offline store inspection,
 and safe node lifecycle. The renderer receives a narrow versioned command
-contract, not shell access or arbitrary path access.
+contract, not shell access or arbitrary path access. New-node creation and an
+eligible stopped-node restart explicitly collect node identity handling,
+requested NAC state, and a recoverable bootstrap-owner actor as separate
+values, then verify the persisted status and owner evidence after start.
 
 ### 5.5 Future remote operations agent
 
@@ -262,6 +274,44 @@ The product's conceptual workspaces are:
 - **Activity** - requests, streams, actions, jobs and receipts;
 - **Settings** - appearance, density, privacy, storage and local integrations.
 
+### 7.1 Guided builders and utilities
+
+DefraStudio converts common syntax-heavy work into guided, typed builders while
+keeping authoritative source visible and editable:
+
+1. DAC policy workbench - strict YAML/JSON, resources, relations, permissions,
+   expression AST, effective owner additions, backend, fixtures, diff, and add
+   receipt;
+2. collection/schema composer - fields, directives, relations, policies,
+   indexes, views, embeddings, branchability, generated schema SDL, and impact;
+3. relation mapper - cardinality, inverse fields, sample documents, schema
+   consequences, and migration planning;
+4. Lens workshop - configuration, resolved patch, module/hash/runtime evidence,
+   fixture transforms, inverse verification, and route preview;
+5. query laboratory - operations, typed variables, snippets, normal run,
+   Simple/Debug/Run-and-Explain, result recipes, and reproducibility record;
+6. history navigator - CID/DAG/list inspection, time-travel caveats, signature
+   verification, and current/historical comparison;
+7. replication planner - peer/multiaddress, actor-visible collection snapshot,
+   scope diff, retry state, and post-dispatch receipt;
+8. node launchpad - binary/root/store, ports, keys, node identity, NAC bootstrap
+   owner, full typed start options, start/stop/restart, readiness, and logs;
+9. identity cabinet - actors, tokens, node-owner separation, opaque signer/
+   keyring handles, expiry, backup, and safe export;
+10. capability doctor - behavioral probes, adapter limits, unavailable reasons,
+    and shareable diagnostics;
+11. migration planner - schema tree, affected collections, Lens route,
+    compatibility fixtures, activation, and rollback evidence;
+12. receipt ledger - exact inputs, actor/runtime, normalized outcomes,
+    warnings, postconditions, uncertainty, and retry/recovery guidance.
+
+Every option has focusable/clickable/hoverable `?` help describing its effect
+and common errors. Toggling an option updates generated source immediately.
+Saved policy drafts can be linked into schema drafts, but policy persistence/
+ID resolution and collection creation remain separate reviewed commands with
+partial-success recovery; a local draft name is never treated as an on-node
+policy ID.
+
 These are functional domains, not fourteen permanent top-level buttons. The
 approved design direction will group them into a quiet shell while direct
 links, object inspectors and the command palette keep every capability close.
@@ -272,6 +322,7 @@ links, object inspectors and the command palette keep every capability close.
 |---|---|---|---|
 | Profiles and node connection | Engine-backed/capability-gated | Browser/broker/WASM/companion | Specified |
 | Local node setup and lifecycle | Companion-required | Companion | Specified |
+| Guided policy/schema/query/node builders | Product-authored over engine contracts | Local plus selected runtime | Specified |
 | Collections and documents | Engine-backed | All data-plane modes | Specified |
 | DQL query/mutation | Engine-backed | All data-plane modes | Specified |
 | Subscriptions | Runtime-limited | HTTP SSE/embedded stream | Specified |
@@ -286,7 +337,7 @@ links, object inspectors and the command palette keep every capability close.
 | Views | Engine-backed with access caveat | All data-plane modes | Specified |
 | DAC local/SourceHub | Runtime/capability-limited | All supported modes | Specified |
 | NAC | Engine-backed | Authorized data-plane modes | Specified |
-| P2P and replication | Runtime-limited | Native/WASM-compatible/remote | Specified |
+| P2P and replication | Runtime-limited | Native/remote; dial-only experimental WASM with full-duplex established sessions | Specified |
 | Identity generation | Engine-backed local | Browser-safe ceremony/companion | Specified |
 | Native keyring | Companion-required | Companion | Specified |
 | Data Import/Export | Engine-backed but unsafe path contract | Companion/future broker stream | Specified |
@@ -870,6 +921,12 @@ resources, permissions, relations and references that can be proven locally.
 It preserves comments/source where possible and never silently drops an
 unrepresented policy construct.
 
+The guided form and source editor are synchronized. Resource, relation,
+permission, expression, `manages`, actor type, backend, and optional descriptive
+choices update the source live. Each option exposes contextual `?` help and the
+effective-policy view shows automatic owner behavior without inserting
+reserved owner source into the authored draft.
+
 Adding a policy and binding it to a collection are separate operations. The
 review shows exact source, ID, resource, actor context, backend, generated
 request, expected scope and rollback/immutability limits.
@@ -925,6 +982,21 @@ must not be presented as a fine-grained role system.
 NAC changes show current actor, node, admin inventory when readable, lockout
 risk, generated request and post-change verification. Disable/re-enable is not
 a small settings toggle.
+
+Node cryptographic identity, the original configured NAC bootstrap owner, and
+mutable administrator grantees remain separate. The configured owner is not
+replaceable through ordinary relationship/startup APIs; a destructive store
+purge/reset can return NAC to an unconfigured state, after which a later
+bootstrap can select a new owner. The node identity is never an ordinary actor-
+picker entry. The current public API cannot authoritatively enumerate the
+bootstrap owner or all administrators, so unavailable evidence remains
+`unknown/not enumerable` rather than an inferred inventory.
+
+DefraStudio categorically rejects a wildcard `admin -> *` relationship at
+validation and command-gateway boundaries. At the audited revision, wildcard
+matching can include an empty/anonymous actor while the built-in administrator
+role grants every permission declared by the built-in NAC policy, including DAC
+bypass. This is not offered as an ordinary expert shortcut.
 
 Exact statuses are `not configured`, `enabled`, and `disabled temporarily`.
 Disabled temporarily is fail-open for ordinary node operations while the saved
@@ -1020,6 +1092,22 @@ The engine does not expose reliable transfer progress/bytes, latency, peer
 compatibility, last-successful sync, replication lag, merge count or
 convergence proof. Version sync can wait indefinitely without a timeout, and
 current branchable-sync help disagrees with runtime default behavior.
+
+Browser-WASM is WebTransport dial-only at the audited revision and has no
+reachable listener; an established session is nevertheless full-duplex. Its
+exposed collection-version sync call is a success-
+returning no-op and remains unavailable. A replicator with no explicit
+collection list snapshots the collections visible to the current actor at
+dispatch; it does not include future collections automatically. Adding a
+replicator commits configuration before asynchronous connection/head push, so
+the receipt says `configuration committed` while initial delivery remains
+unknown. Any deletion that leaves zero configured collection scope can
+disconnect the peer; a deletion that leaves scope does not. `active/inactive`
+and `LastStatusChange` describe retry bookkeeping, not peer health,
+convergence, or last successful replication. For an active replicator that has
+never failed, the timestamp is its creation time; while inactive it records the
+failure/inactive-since transition; after recovery it can reset to the zero
+value. The UI labels the observed case instead of assigning one generic meaning.
 
 Configured replicator peers currently bypass ordinary document-read checks.
 Positive P2P access decisions can remain cached for roughly three seconds after
@@ -1203,38 +1291,46 @@ essential warning or error is never hover-only.
 ### Desired character
 
 DefraStudio should feel precise, sovereign and lucid: a systems atlas and
-engineering instrument. It should not look like a generic admin dashboard,
-neon network product or imitation terminal.
+engineering instrument with a controlled futuristic spectral layer. It should
+not look like a generic admin dashboard, indiscriminate neon network product,
+or imitation terminal.
 
 ### Color
 
-- DefraDB cyan is the primary brand/focus/selection/evidence signal.
-- Light mode uses warm paper-like neutrals and clear ink.
-- Dark mode uses deep neutral/green-black surfaces with restrained contrast.
-- Restrained coral can mark danger/error boundaries.
-- Integration colors identify their integrations only and never replace
-  semantic success/warning/danger/unknown colors.
+- R01 explores deep indigo/navy substrates and cool luminous light surfaces;
+  the prior warm-paper palette is not current direction.
+- Brand/action, ambient atmosphere, chart series, semantic status, and
+  integration identity are separate token namespaces.
+- Controlled violet, cyan, magenta, coral, and amber fields can appear behind
+  opaque work panes or encode directly labeled data series.
+- Raw DefraDB cyan remains an integration/lineage signal unless the selected
+  DefraStudio mark and palette explicitly assign it a distinct approved role.
+- Semantic success/warning/danger/unknown always includes text and shape; chart
+  or integration color never substitutes for status.
 
 ### Density and composition
 
 Inventory is list/table first. Editors and results receive most space. Graphs
 are reserved for actual structure. Panels avoid card-inside-card nesting,
-excess rounding, glass, gradients and ambient animation.
+excess rounding, low-contrast glass, gradient-filled controls, and ambient
+animation. Selected framing overlays may use restrained translucency while
+tables, editors, evidence, confirmations, and safety reviews remain opaque.
 
 ### Themes
 
 Light, dark and system are semantic peers. High contrast and forced colors are
 release requirements. Theme changes never alter evidence meaning.
 
-The provisional direction package is in
-[DIRECTION_CANDIDATES.md](docs/design/DIRECTION_CANDIDATES.md), with the six
-renderable combinations in the
-[Makeover direction lab](design-lab/README.md). The guided
-[visual decision folio](design-lab/review.html) records the seven maintainer
-choices, explicit viewport/theme review checks, rationale, and final R01
-approval without sending data over a network. Production tokens and
-`DESIGN.md` wait for maintainer selection after reviewing all three real-pixel
-directions in light and dark.
+The historical R00 package remains in
+[DIRECTION_CANDIDATES.md](docs/design/DIRECTION_CANDIDATES.md) and the
+[Makeover direction lab](design-lab/README.md). The current non-final contract
+is [R01_SPECTRAL_REFINEMENT.md](docs/design/R01_SPECTRAL_REFINEMENT.md), with
+ten theme pairs, six original mark studies, real local type specimens, guided
+builder fixtures, and runtime decisions in the
+[spectral refinement workshop](design-lab/refinement.html). It stores choices
+locally and exports Markdown/JSON without sending data. Production tokens,
+logo, and `DESIGN.md` wait for explicit selection plus rendered accessibility,
+responsive, provenance, and product-truth review.
 
 ## 28. Accessibility, responsive behavior and motion
 
@@ -1430,6 +1526,31 @@ The following caveats are release-blocking whenever their feature is exposed:
     found and non-atomicity limits, while embedded variants have different
     transaction and authorization semantics. None becomes a generic graphical
     upsert or network-global, authorization-aware existence claim.
+34. Fresh Browser-WASM NAC bootstrap cannot receive the requested owner actor
+    through the audited JS start path; recovered state is a separate unproved
+    capability.
+35. Browser-WASM database persistence can diverge from in-memory Local DAC/NAC
+    persistence. Durable embedded work waits for co-persistence and recovery
+    proof.
+36. Browser-WASM `SyncCollectionVersions` currently returns success without
+    performing the operation and is unavailable in DefraStudio.
+37. Browser P2P is WebTransport dial-only, requires compatible addresses/
+    certificate hashes, and does not expose a reachable listener. Established
+    sessions remain full-duplex.
+38. JS operations have no AbortSignal; timeout/detach does not prove embedded
+    work or a mutation stopped.
+39. NAC wildcard administrator can authorize anonymous callers for every
+    permission declared by the built-in NAC policy, including DAC bypass, so
+    DefraStudio prohibits it.
+40. Node identity, NAC bootstrap owner, and mutable administrators are distinct;
+    current public APIs cannot enumerate complete owner/admin evidence.
+41. SourceHub actor DID, authorized account, and transaction signer may differ;
+    browser bridge and companion receipts must prove their alignment.
+42. Empty replicator scope snapshots currently actor-visible collection IDs at
+    dispatch, while retry status is not peer health or convergence.
+43. Purge/reset implementations include no-op and log-only failure paths;
+    browser/WASM purge is unavailable and future companion purge verifies exact
+    postconditions.
 
 This register grows when source audit reveals a new semantic or safety limit.
 It only shrinks after a selected DefraDB contract and DefraStudio tests prove

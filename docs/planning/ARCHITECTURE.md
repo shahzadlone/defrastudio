@@ -30,10 +30,18 @@ requirements enforceable.
 ### Browser/WASM - capability-gated
 
 - WASM is a typed runtime adapter, not a special application fork.
-- Boot is staged with progress, cancellation, failure, retry, and runtime
-  metadata.
+- Boot is staged with progress, failure, retry, detach/timeout truth, and
+  runtime metadata. The audited JS bridge has no AbortSignal, so UI stop-
+  waiting cannot be labeled operation cancellation.
 - Local ACP and SourceHub are explicit user-selected modes.
 - A failed SourceHub probe never silently changes the authority system.
+- Default embedded use is disposable with untrusted durability until database,
+  Local DAC, and NAC state prove co-persistence/recovery through a real virtual
+  filesystem. Database state may persist while ACP state does not; closing is
+  not a wipe.
+- Fresh NAC bootstrap, collection-version sync, browser listener, purge/reset,
+  and SourceHub actor/signer alignment are independent behavioral capability
+  gates; exported method presence never enables them.
 - Heavy WASM/ACP code is excluded from remote/embedded initial bundles.
 
 ### Optional desktop - later

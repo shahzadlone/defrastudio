@@ -15,15 +15,17 @@ Coverage at this revision:
 - 67 specified graphical outcomes;
 - 0 currently implemented in the R00 repository.
 
-A row marked browser-capable describes the current DefraDB contract, not an
-implemented DefraStudio screen. `STUDIO.md` owns the public feature status.
+A row marked browser-capable describes a source/API-audited candidate in the
+current DefraDB contract, not an implemented or behaviorally certified
+DefraStudio screen. `STUDIO.md` owns the public feature status.
 
 ## 2. Runtime legend
 
 | Code | Runtime | Meaning |
 |---|---|---|
 | HTTP | Browser direct | Existing DefraDB HTTP/GraphQL endpoint can perform the operation against a running node |
-| WASM | Browser embedded | Current JS/WASM surface can perform the operation, sometimes with limitations named in the row |
+| WASM | Browser embedded candidate | Source/API audit found an embedded path. Release availability remains gated on a browser conformance probe observing the expected postcondition; export presence alone is insufficient |
+| WASM-PROVEN | Browser embedded certified | A recorded browser conformance probe observed the operation and expected postcondition for the tracked build/environment |
 | COMP | Local companion | Native filesystem, process, port, keyring, or binary access is required |
 | LOCAL | Browser or companion | Pure local generation/inspection can be implemented without a running node |
 | BROKER | Hosted service | A trusted tenant broker may perform the operation under separate policy; never implied by direct-connect mode |
@@ -32,6 +34,8 @@ implemented DefraStudio screen. `STUDIO.md` owns the public feature status.
 Runtime policy:
 
 - HTTP is preferred for normal commands against a running node.
+- No row in this revision is yet labeled `WASM-PROVEN`; bare `WASM` is a
+  candidate label, never behavioral certification.
 - COMP replaces node-side path arguments with scoped native file handles or
   streaming adapters.
 - Hosted mode disables unsafe node-side path, dump, and purge endpoints.
@@ -182,11 +186,11 @@ always-discard transaction safety gate in `QUERY_ANALYSIS_WORKBENCH.md` passes.
 | CLI-036 | `client acp document policy add` | Strict policy editor/linter, permission/relation graph, add policy | HTTP, WASM | A/C | Current source is strict array-based YAML/JSON with automatic owner/reserved actor and exact read/update/delete labels. Add is immediate/nontransactional; list/get/edit/delete are engine gaps. |
 | CLI-037 | `client acp document relationship add` | Grant relationship to actor for exact document | HTTP, WASM | A | Requires collection, relation, actor, DocID; actor may be wildcard `*`. Direct actors only. Wildcard can authorize anonymous users. ACP side effect is not rolled back by DefraDB transaction. |
 | CLI-038 | `client acp document relationship delete` | Revoke relationship with consequence review | HTTP, WASM | A/C | Same exact identifiers as add. Warn about other grant paths, SourceHub finality and roughly three-second positive P2P access cache. Deletion emits no resync replay. |
-| CLI-039 | `client acp node disable` | Disable node ACP through Security Center safety flow | HTTP; WASM export review | A/C | Exact result is `disabled temporarily`, which is fail-open for ordinary operations. Saved policy still controls re-enable. Not an ordinary switch. |
-| CLI-040 | `client acp node re-enable` | Re-enable node ACP and verify status | HTTP; WASM export review | A/C | Dedicated recovery/admin command with result verification. |
-| CLI-041 | `client acp node status` | Inspect node ACP state and evidence | HTTP; WASM export review | R/A | Exact states are not configured, enabled, disabled temporarily. Status is distinct from DAC backend and Studio read-only policy. |
-| CLI-042 | `client acp node relationship add` | Grant node admin relation | HTTP, WASM | A/C | Current node permission vocabulary maps to built-in admin relation. Show exact actor/relation and resulting scope. |
-| CLI-043 | `client acp node relationship delete` | Revoke node admin relation | HTTP, WASM | A/C | Prevent self-lockout where determinable; otherwise make uncertainty and recovery explicit. |
+| CLI-039 | `client acp node disable` | Disable node ACP through Security Center safety flow | HTTP; WASM only after NAC bootstrap/co-persistence proof | A/C | Exact result is `disabled temporarily`, which is fail-open for ordinary operations. Saved policy still controls re-enable. Not an ordinary switch. |
+| CLI-040 | `client acp node re-enable` | Re-enable node ACP and verify status | HTTP; WASM only after NAC bootstrap/co-persistence proof | A/C | Dedicated recovery/admin command with result verification. |
+| CLI-041 | `client acp node status` | Inspect node ACP state and evidence | HTTP; WASM current-session status | R/A | Exact states are not configured, enabled, disabled temporarily. Status is distinct from DAC backend and Studio read-only policy. Recovered-state claims require co-persistence proof. |
+| CLI-042 | `client acp node relationship add` | Grant node admin relation | HTTP; WASM only after NAC bootstrap/persistence proof | A/C | Current node permission vocabulary maps to built-in admin relation. Show exact actor/relation and resulting scope. DefraStudio rejects wildcard `admin -> *` because it can authorize anonymous callers for every permission declared by the built-in NAC policy, including DAC bypass. |
+| CLI-043 | `client acp node relationship delete` | Revoke node admin relation | HTTP; WASM only after NAC bootstrap/co-persistence proof | A/C | Prevent self-lockout where determinable; otherwise make uncertainty and recovery explicit. |
 | CLI-044 | `client node-identity` | Public node trust/identity card | HTTP, WASM | R | Node identity is not actor identity. Store/display only approved public fingerprint/identifier. |
 | CLI-045 | `client node-options` | Sanitized effective options and profile comparison | HTTP; WASM GAP | R | Native endpoint redacts keys/identity/signer. JS does not currently export node options. Requested and effective config are distinct. |
 
@@ -199,22 +203,22 @@ more granular server behavior.
 
 | ID | Command | Graphical job | Runtime/API | Safety | Current caveats and acceptance |
 |---|---|---|---|---|---|
-| CLI-046 | `client p2p info` | Node P2P identity/listen information | HTTP; WASM WebTransport constraints | R | Does not imply connectivity, peer health, or replication. |
+| CLI-046 | `client p2p info` | Node P2P identity/listen information | HTTP; WASM dial-only/listener-less candidate | R | Does not imply connectivity, peer health, or replication. Browser-WASM has no reachable listener; do not present its configured/local address as dialable. Established sessions are full-duplex. |
 | CLI-047 | `client p2p active-peers` | Live active-peer list and coordinated topology | HTTP; WASM constraints | R | Active connection only; no current latency, version, throughput, lag, or convergence metrics. |
 | CLI-048 | `client p2p connect` | Validate multiaddrs and request connections | HTTP; WASM WebTransport-compatible only | C | Show each address result; transport connection is not interest or replication. |
 | CLI-049 | `client p2p disconnect` | Disconnect selected addresses | HTTP; WASM constraints | C | Does not remove persistent interests or replicators unless separately commanded. |
 | CLI-050 | `client p2p collection add` | Add persistent collection pubsub interests | HTTP, WASM | C | Interest/subscription is not outbound replicator or one-shot sync. |
 | CLI-051 | `client p2p collection delete` | Remove collection interests with movement-impact review | HTTP, WASM | C | State what continuing replicators/connections remain. |
 | CLI-052 | `client p2p collection list` | Collection-interest inventory | HTTP, WASM | R | Distinguish collection name/version/scope and observation freshness. |
-| CLI-053 | `client p2p collection sync-versions` | One-shot schema-version sync job | HTTP, WASM | C | Optional timeout; may wait indefinitely without it. Use visible finite default/policy and real cancellation semantics. |
+| CLI-053 | `client p2p collection sync-versions` | One-shot schema-version sync job | HTTP; audited WASM unavailable/no-op | C | Optional timeout; may wait indefinitely without it. The current WASM implementation returns success without work, so export presence is not capability proof. Use a visible finite policy and real cancellation semantics where implemented. |
 | CLI-054 | `client p2p collection sync-branchable` | One-shot branchable history sync | HTTP, WASM | C | Help/default timeout currently drifts from behavior; set explicit timeout. Does not create subscription. |
 | CLI-055 | `client p2p document add` | Add persistent document interests | HTTP, WASM | C | Persistent interest is distinct from immediate document presence. |
 | CLI-056 | `client p2p document delete` | Remove document interests | HTTP, WASM | C | Explain what locally present data and other movement intent remain. |
 | CLI-057 | `client p2p document list` | Document-interest inventory | HTTP, WASM | R | Do not call the list replicated or synchronized documents. |
 | CLI-058 | `client p2p document sync` | Bounded one-shot document sync job | HTTP, WASM | C | Requires collection and DocIDs; optional timeout. Final local presence/convergence requires separate verification. |
-| CLI-059 | `client p2p replicator add` | Add outbound replicator for all/selected collections | HTTP, WASM with transport limits | C/A | Empty collection scope means all. Configured replicators are trusted as a P2P document-read bypass; show direction, peer, persistence, retry, access consequence and exact scope. |
-| CLI-060 | `client p2p replicator delete` | Remove all/selected replicator scope | HTTP, WASM | C | Removing replicator does not disconnect peer or remove interests. |
-| CLI-061 | `client p2p replicator list` | Replicator configuration inventory | HTTP, WASM | R | Shows configuration, not lag, throughput, remote acceptance, or convergence. |
+| CLI-059 | `client p2p replicator add` | Add outbound replicator for current/selected collection snapshot | HTTP; WASM dial-only experimental | C/A | Empty collection scope expands at dispatch to IDs of collections visible to the current actor; future collections are not included. Configuration commits before asynchronous connect/head push. Configured replicators are a P2P document-read bypass; show actor, exact snapshot, direction, peer, retry and unknown initial delivery. |
+| CLI-060 | `client p2p replicator delete` | Remove all/selected replicator scope | HTTP; WASM dial-only experimental | C | A removal that leaves zero configured collection scope can asynchronously disconnect the peer; a removal that leaves scope does not. Neither removes separate interests. Show remaining scope, interests and connection state independently. |
+| CLI-061 | `client p2p replicator list` | Replicator configuration and retry-state inventory | HTTP; WASM dial-only experimental | R | `active/inactive` and `LastStatusChange` are retry bookkeeping, not peer health, last successful delivery, lag, remote acceptance or convergence. For a never-failed active replicator the timestamp is creation time; while inactive it is the failure/inactive-since transition; after recovery it can be zero. |
 
 ## 12. Operations and sensitive commands: 6
 
@@ -257,12 +261,21 @@ imply ownership of remote node processes.
 The current JS API covers most database, ACP, P2P, transaction, Lens, view, and
 action operations, with notable gaps:
 
-- Level storage and WebTransport-compatible networking rather than native
-  Badger/libp2p assumptions;
+- database Level state and in-memory/default Local DAC/NAC state are not proven
+  to persist and recover together;
+- fresh NAC bootstrap cannot receive the selected actor through the audited JS
+  node-start context;
+- dial-only WebTransport with no reachable browser listener, full-duplex
+  established sessions, and required certificate-hash compatible dialing;
 - no HTTP server;
-- no node-options or purge export;
+- no node-options export; purge/reset and collection-version sync include
+  unavailable/no-op paths and must not report success;
 - file path operations need a virtual filesystem/download bridge;
-- transaction-map cleanup after commit/discard needs investigation;
+- calls expose no AbortSignal and transaction handles are not removed after
+  commit/discard;
+- full/public identity parsing lacks a consistent key-type discriminator;
+- SourceHub global JS bridge calls need a versioned actor/account/signer
+  handshake;
 - no P2P Lens sharing in the JS runtime.
 
 ### Local companion

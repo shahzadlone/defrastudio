@@ -166,11 +166,17 @@ authority was erased.
 
 The JS bridge depends on external global functions for policy, registration,
 relationship and access operations. Its response contract is looser than the
-native client and mutation identity is externalized to JavaScript.
+native client and mutation identity is externalized to JavaScript. The current
+Go wrapper does not pass the selected requester/creator actor to several bridge
+mutations, so an external wallet/session account can drift from Studio context.
 
 DefraStudio capability-gates every bridge function and validates return shapes
-before use. A missing/malformed policy ID is an adapter error, not a product
-crash. Native and JS reset/finality semantics remain separate.
+before use. Before a write, a versioned bridge handshake reports bridge
+revision/capabilities, selected actor DID, bearer authorized account, external
+signer/session account, network, and intended creator. Mismatch blocks dispatch
+unless an exact supported delegation contract explains it. A missing/malformed
+policy ID is an adapter error, not a product crash. Native and JS reset/finality
+semantics remain separate. Raw signer keys never enter general UI state.
 
 ### 6.4 No silent fallback
 
@@ -394,6 +400,15 @@ Exact public statuses are:
   already configured enabled/disabled instance.
 - The node identity is always authorized.
 - Owner authority cannot be removed through ordinary relationship APIs.
+- Node identity, the original configured bootstrap owner, and mutable
+  administrator grantees are separate. The configured owner is not replaceable
+  through ordinary relationship/startup APIs; purge/reset may return the store
+  to unconfigured for a later new bootstrap. Node identity is never shown in
+  the ordinary actor picker.
+- The public surface does not enumerate complete owner/admin membership;
+  unavailable evidence remains unknown/not enumerable.
+- The audited Browser-WASM open path cannot pass a selected actor into fresh
+  NAC bootstrap, so that workflow is unavailable pending a tested bridge.
 
 ### 11.2 Disabled temporarily is fail-open
 
@@ -407,6 +422,12 @@ The built-in policy has one explicit relation, `admin`. It manages itself and
 backs the broad current node-permission vocabulary. The product does not invent
 fine-grained roles because many current permission expressions resolve through
 the same admin relation.
+
+The command gateway categorically rejects NAC `admin -> *`. The wildcard can
+match an empty/anonymous actor and the built-in administrator relation grants
+every permission declared by the built-in NAC policy, including DAC bypass.
+Document-relation wildcard is a separate high-risk workflow; it does not
+justify wildcard node administrator.
 
 ### 11.4 NAC workflows
 
@@ -596,7 +617,8 @@ Safe deterministic suggestions include:
 - add exact read/update/delete permission labels;
 - parenthesize a permission expression;
 - choose a direct actor DID supported by the mutation API;
-- explicitly select wildcard with high-risk review;
+- explicitly select a supported document-relation wildcard with high-risk
+  review; reject NAC administrator wildcard;
 - activate an identity before creating a protected document;
 - correct token audience host/port;
 - configure missing SourceHub dependency;
@@ -618,6 +640,12 @@ effective owner additions and lints
 validation / local simulation evidence
 generated request and persistence review
 ```
+
+Every structured option updates YAML/JSON live and has contextual `?` help.
+Saved Studio drafts may be referenced by a collection/schema draft, but the
+reference remains local until Add Policy returns and verifies an actual policy
+ID/resource/backend. Collection creation is then a second command review; the
+two writes are never presented as one atomic transaction.
 
 ### Strong checks
 

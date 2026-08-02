@@ -67,6 +67,8 @@ Read the relevant specialist contract before touching its area:
 - Historical behavior parity: [FEATURE_PRESERVATION.md](docs/planning/FEATURE_PRESERVATION.md)
 - Workbench interaction model: [WORKBENCH_SYNTHESIS.md](docs/planning/WORKBENCH_SYNTHESIS.md)
 - Design candidates: [DIRECTION_CANDIDATES.md](docs/design/DIRECTION_CANDIDATES.md)
+- Current non-final design brief:
+  [R01_SPECTRAL_REFINEMENT.md](docs/design/R01_SPECTRAL_REFINEMENT.md)
 - UI library: [UI_LIBRARY_BLUEPRINT.md](docs/design/UI_LIBRARY_BLUEPRINT.md)
 - Assumptions and approved descopes: [ASSUMPTIONS.md](docs/ASSUMPTIONS.md) and
   [DESCOPED.md](docs/DESCOPED.md)
@@ -74,17 +76,19 @@ Read the relevant specialist contract before touching its area:
 
 ## Current state
 
-- Stage: R00, implementation contract complete; visual direction decision
-  remains.
+- Stage: R01 refinement; the implementation contract is complete and the
+  maintainer has returned non-final R00 direction feedback.
 - Production application code: not started.
 - Repository license: MIT for DefraStudio-authored code/documentation.
 - Local Git repository: initialized on `main`.
 - Remote push: not required or authorized by the current task.
-- Design: three provisional light/dark directions and a local visual decision
-  folio exist in `design-lab`; no final `DESIGN.md` yet.
+- Design: historical R00 directions, the exported selection record, and a new
+  ten-palette/six-mark spectral refinement workshop exist in `design-lab`; no
+  final `DESIGN.md` or production logo exists.
 - Architecture: proposed, not dependency-locked.
-- Current priority: obtain maintainer decisions for brand relationship,
-  direction, typography, density, motion, and migration strategy.
+- Current priority: obtain maintainer feedback on spectral palette, original
+  symbol, depth, type behavior, density scope, signature motion, draft privacy,
+  companion delivery, and source-audited runtime/authority boundaries.
 
 Do not claim a planned feature is implemented. Use the status vocabulary in
 `STUDIO.md`.
@@ -127,8 +131,9 @@ Notices and `THIRD_PARTY_NOTICES.md`, not ordinary help.
 ## Licensing and source reuse
 
 - New DefraStudio-authored files use the repository MIT license.
-- Never copy DefraDB BSL source or proprietary brand assets merely because they
-  are locally readable.
+- Maintainer ownership permits deliberate in-scope Source/DefraDB reuse, but
+  local readability alone is not a reuse decision. Record provenance and keep
+  copied/adapted first-party material distinguishable from new MIT work.
 - A source file from another project must pass a file-level provenance review
   before copying or substantial adaptation.
 - Preserve the original copyright, license, and notice obligations.
@@ -137,8 +142,13 @@ Notices and `THIRD_PARTY_NOTICES.md`, not ordinary help.
 - The audited MIT contrast utility is a candidate, not yet part of this
   repository. If copied, preserve the original upstream copyright and full
   MIT notice.
-- Brand marks and non-font Source assets require internal redistribution and
-  trademark authorization. Fonts require their OFL notices.
+- The maintainer confirms Source/DefraDB ownership. Ecosystem marks and
+  non-font assets and implementation material may be used when the product
+  scope calls for them; their proprietary status is not itself a project
+  blocker. Still record origin/hash/role and whether material was copied or
+  adapted so original DefraStudio work, integration identity, and
+  ecosystem-owned assets remain distinguishable. Do not silently relicense a
+  source file, and retain third-party notices such as the fonts' OFL terms.
 
 Purely learning a pattern does not authorize copying its implementation.
 
@@ -149,21 +159,28 @@ production UI work:
 
 1. Read the installed Makeover skill and all references it requires.
 2. Read the frontend-design skill for any implementation pass.
-3. Preserve the design context: precise, sovereign, lucid; systems atlas or
-   engineering instrument; DefraDB cyan as signal, not atmosphere.
-4. Present three meaningfully different real-pixel candidates in both light
-   and dark.
-5. Obtain maintainer selection for brand relationship, direction, typography,
-   density, and motion.
-6. Only then create production `DESIGN.md`, tokens, logo lockup, or application
+3. Preserve the design context: precise, sovereign, lucid, futuristic, and
+   calm under pressure; Causal Atlas evidence with Sovereign Instrument pane
+   discipline; density 7 and motion 5.
+4. Preserve one information architecture across light and dark. Compare
+   palette, depth, typography, and density on the same real fixture.
+5. Keep brand/action, ambient, data-series, semantic-status, and integration
+   colors in separate namespaces.
+6. Use a newly authored DefraStudio symbol. Do not copy or disguise the
+   DefraDB cube/`D` or Source ribbons/`S`.
+7. Obtain maintainer selection from the R01 refinement workshop.
+8. Only then create production `DESIGN.md`, tokens, logo lockup, or application
    styling.
 
-Current provisional recommendation is Causal Atlas at variance 7, motion 5,
-density 7. It is not an approved production decision.
+Current provisional hypotheses are Spectral Instrument, Causal Aperture,
+layered opaque work panes, Funnel Display + Inter lineage, variance 7, motion
+5, and density 7. None is an approved production decision.
 
-Do not use neon Web3 styling, glassmorphism, generic metric-card grids,
-decorative gradients, excessive rounding, invented charts, ambient motion, or
-large marketing illustrations inside dense workspaces.
+The maintainer explicitly approved futuristic spectral exploration. Controlled
+violet/cyan/magenta/coral/amber ambient light is permitted behind opaque panes.
+Do not use indiscriminate neon, gradient-filled controls, low-contrast glass,
+generic metric-card grids, excessive rounding, invented charts, looping
+ambient motion, or sci-fi decoration that obscures operational truth.
 
 ## Engineering workflow
 
@@ -270,8 +287,34 @@ manifest. A later phase is sequencing, not a descope.
   with a DefraDB transaction.
 - Disabled NAC is fail-open for ordinary node operations. Treat it as a route-
   sized authority change.
+- Node identity, NAC bootstrap owner, and mutable administrator grants are
+  separate. The node identity never appears in the ordinary actor picker.
+- Reject NAC `admin -> *` at validation and command-gateway boundaries: at the
+  audited revision it can grant anonymous callers every permission declared by
+  the built-in NAC policy, including DAC bypass.
 - Never infer which grant fixes an access denial or fill unreadable policy/
   relationship graph edges.
+
+## Browser-WASM guardrails
+
+- Fresh NAC bootstrap is unavailable in the audited JS start path because the
+  chosen actor does not enter node-start context. Do not claim the requested
+  bootstrap owner was applied.
+- Browser durability is unproved until database, Local DAC, and NAC state
+  survive the same virtual-filesystem restart/recovery/export/wipe matrix.
+- Browser P2P is dial-only WebTransport at the audited revision. Do not show a
+  reachable listen address or imply it accepts inbound dials. An established
+  session is full-duplex, so connection direction and stream direction remain
+  separate facts.
+- `SyncCollectionVersions` is an audited success-returning no-op in WASM and
+  must be capability-gated unavailable.
+- JS calls expose no AbortSignal. A UI timeout is detach/stop-waiting, not
+  proof that embedded work stopped.
+- Browser/SourceHub bridge writes need a versioned capability and actor/
+  authorized-account/signer handshake. Never rely on unversioned global
+  functions as proof of actor alignment.
+- Purge/reset is unavailable in browser-WASM; do not render success from a
+  no-op or log-only backend failure.
 
 ## Local companion guardrails
 
@@ -286,6 +329,9 @@ manifest. A later phase is sequencing, not a descope.
 - Graceful stop and force kill are separate commands/reviews.
 - Purge, no-encryption initialization, key reveal/import, overwrite, and force
   kill are critical operations.
+- New-node creation and eligible stopped-node restart explicitly review node
+  identity, requested NAC state, bootstrap owner actor, persisted NAC status,
+  and the runtime's ability to pass that actor into initialization.
 - Remote process control requires a separately installed/authorized future
   agent; a remote node profile does not imply it.
 

@@ -229,6 +229,20 @@ Editing creates a local draft and a deterministic command proposal:
 The product never treats a diagram gesture or editable result cell as an
 immediate server mutation.
 
+### Guided builder composition
+
+Policy, collection/schema, relation, index, Lens, view, replicator, query,
+migration, identity, and node-launch builders specialize the same edit model.
+The left/primary pane contains typed controls with focusable/clickable/
+hoverable `?` help; the source pane updates live; structured/effective views
+show what is authored versus automatic/node-local; validation distinguishes
+local proof from server verdict; dispatch remains a separate reviewed command.
+
+Draft references are typed edges, not string substitution. A schema draft can
+reference a saved policy draft, but the policy is resolved or added and its
+actual ID/resource/backend verified before a separate collection command is
+reviewed. Partial success leaves both drafts and the first receipt intact.
+
 ## 7. Query and result ergonomics
 
 ### Query editor

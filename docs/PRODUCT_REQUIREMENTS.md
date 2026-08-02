@@ -376,6 +376,24 @@ authentication, supports read-only grants, and never appears automatically.
   saved local profile without claiming the two formats are identical.
 - R-NODE-012: Browser-only modes explain why local process/file/keyring tasks
   require the optional companion and provide a safe installation handoff.
+- R-NODE-013: New-node creation and eligible stopped-node restart collect node
+  cryptographic identity, requested NAC state, NAC bootstrap-owner actor, and
+  ordinary request actor as separate typed values. The generated review names
+  which values are used at process start and which are session context.
+- R-NODE-014: A stopped node with persisted NAC state is inspected before
+  restart. Persisted `enabled` or `disabled temporarily` state wins; startup
+  choices cannot silently replace an existing owner or NAC policy.
+- R-NODE-015: Starting an unconfigured native/companion-owned node with NAC
+  requires a selected recoverable bootstrap owner and an exact runtime proof
+  that the actor reaches initialization. An adapter that cannot pass it reports
+  the workflow unavailable before accepting configuration.
+- R-NODE-016: Start receipts separate process start, API readiness, observed
+  node identity, requested/effective NAC status, bootstrap-owner evidence,
+  ports, store, and unknown/non-enumerable authority facts.
+- R-NODE-017: Browser-WASM defaults to a disposable lab with untrusted
+  durability until database, Local DAC, and NAC state pass a shared virtual-
+  filesystem restart, recovery, export, and safe-wipe matrix. Database state
+  may persist while ACP state does not; closing is never described as a wipe.
 
 ## 9. Resource navigator and collection requirements
 
@@ -423,6 +441,51 @@ authentication, supports read-only grants, and never appears automatically.
 - R-COLLECTION-013: Collection-version deletion requires an explicit active-
   head, selected-heads, or all-versions scope and enumerates exact VersionIDs.
   The UI never inherits an engine default whose public documentation disagrees.
+
+### Guided builder and utility requirements
+
+- R-BUILD-001: Guided controls, authoritative source, structured model,
+  effective/normalized preview, validation, generated request, and receipt use
+  one lossless typed representation; no toggle can silently drop source.
+- R-BUILD-002: Every configurable option has focusable, hoverable, clickable,
+  and touch-usable `?` help describing definition, generated effect, supported
+  runtime/version, common mistake, and consequence. Essential warnings remain
+  visible outside help.
+- R-BUILD-003: A DAC policy builder covers strict array-based YAML/JSON,
+  resources, relations, permission labels, actor types, `manages`, expression
+  AST, automatic owner preview, backend, local validation, fixtures, and exact
+  add review.
+- R-BUILD-004: A collection/schema composer covers fields, scalar/CRDT types,
+  nullability/defaults, relations/inverses, policy binding, indexes, encrypted
+  indexes, branchability, views, embeddings, version effects, generated schema
+  SDL, and migration requirements where supported. Optional DQL examples live
+  in the query workbench rather than masquerading as schema source.
+- R-BUILD-005: Saved policy drafts can be referenced by schema drafts, but
+  dispatch resolves/adds the policy, verifies policy ID/resource/backend, then
+  opens a separate collection review. Draft names never masquerade as policy
+  IDs and the two commands never imply atomic rollback.
+- R-BUILD-006: Relation, index, Lens, view, replicator, query/Explain, history,
+  node launch, identity, capability-diagnostic, migration, and receipt
+  utilities preserve the same source/evidence/dispatch contract.
+- R-BUILD-007: The schema builder validates only facts proved by the selected
+  node/runtime contract. Node-local overlays and global schema identity remain
+  separate, and unavailable directives/options are preserved in drafts with a
+  precise unavailable reason.
+- R-BUILD-008: Toggling a builder option updates generated source live without
+  mutating a node. Node changes occur only through the command gateway after an
+  exact diff/review and stale-context revalidation.
+- R-BUILD-009: Policy/access simulation is labeled local and ships only after
+  conformance with the selected ACP Core revision; it is never presented as a
+  node authorization verdict.
+- R-BUILD-010: A capability doctor probes behavior, not method presence, and
+  can identify success-returning no-ops, missing cancellation, runtime limits,
+  contract skew, and required companion handoff.
+- R-BUILD-011: A node launchpad exposes every current start option, identity/
+  key handling, NAC bootstrap owner, storage, ports, P2P, ACP, logs, start,
+  stop, restart, readiness, and postcondition receipt without a general shell.
+- R-BUILD-012: A receipt ledger retains exact normalized inputs, actor/node/
+  runtime, result/evidence source, warnings, partial or unknown outcomes,
+  postconditions, recovery, and reproducibility metadata within privacy limits.
 
 ## 10. Document and data requirements
 
@@ -660,6 +723,25 @@ authentication, supports read-only grants, and never appears automatically.
   relationship-add replay, relationship-delete non-replay, and Local DAC's
   node-local relationship state are visible Access/Network evidence wherever
   they affect revocation or synchronization expectations.
+- R-P2P-011: Browser-WASM is labeled WebTransport dial-only until a live interop
+  matrix proves more. It never displays a reachable browser listener or native
+  P2P parity from method presence; established sessions are separately labeled
+  full-duplex.
+- R-P2P-012: An empty replicator collection selection is reviewed as a snapshot
+  of collection IDs visible to the current actor at dispatch; future
+  collections are not implied.
+- R-P2P-013: Replicator add distinguishes configuration commit from later
+  asynchronous connection/head push. Retry `active/inactive` and
+  `LastStatusChange` are never labeled peer health, convergence, last success,
+  or replication lag. The timestamp is creation time for a never-failed active
+  replicator, the failure/inactive-since transition while inactive, and can be
+  zero after recovery; the UI labels the observed case.
+- R-P2P-014: Replicator removal that leaves zero configured collection scope can
+  disconnect the peer; removal that leaves scope does not. The impact review
+  shows remaining interests, connections, and scope separately.
+- R-P2P-015: Browser-WASM collection-version sync is unavailable on the audited
+  build because the exported implementation returns success without work. A
+  behavioral probe, not export presence, is the release gate.
 
 ## 16. ACP, identity, and key requirements
 
@@ -714,6 +796,23 @@ authentication, supports read-only grants, and never appears automatically.
   userset, union, difference, intersection, and parentheses.
 - R-ACP-017: Document state and branchable collection-history authorization are
   inspected and explained separately.
+- R-ACP-018: Node identity, the original configured NAC bootstrap owner, and
+  mutable administrator grantees are separate types and surfaces. The owner is
+  not replaceable through ordinary relationship/startup APIs; purge/reset may
+  return NAC to unconfigured state for a later new bootstrap. The node identity
+  is never offered as an ordinary request actor.
+- R-ACP-019: NAC `admin -> *` is rejected by typed validation and the command
+  gateway because the audited behavior can grant anonymous callers every
+  permission declared by the built-in NAC policy, including DAC bypass.
+- R-ACP-020: NAC owner/admin inventory is displayed only from an authoritative
+  readable contract. Missing public enumeration remains unknown/not enumerable
+  and no grant graph is inferred.
+- R-ACP-021: SourceHub writes display actor DID, authorized account, transaction
+  signer, backend/network, and bridge/session revision separately. A browser or
+  companion bridge must prove their intended alignment before dispatch.
+- R-ACP-022: Browser-WASM fresh NAC bootstrap is unavailable until a tested
+  adapter passes the selected owner actor into node-start context and proves
+  owner/status persistence across restart.
 - R-IDENT-001: Node identity, actor identity, DID/public identifier, private
   key, keyring entry name, and token audience use distinct labels and types.
 - R-IDENT-002: Private key material is never rendered by default. Reveal/copy/
@@ -911,6 +1010,12 @@ authentication, supports read-only grants, and never appears automatically.
   endpoints, peer addresses, imports, policy documents, and generated schemas
   are hostile inputs with explicit size/depth/time/network/execution budgets.
   No runtime isolation claim is made without conformance and adversarial proof.
+- R-SEC-009: Success-returning no-ops and log-only backend failures are treated
+  as unsafe outcomes. Destructive/reset/sync capabilities require observable
+  postconditions before the UI can report success.
+- R-SEC-010: The local companion remains a versioned allowlisted control plane.
+  Even broader automation never accepts an arbitrary executable, shell string,
+  environment map, working directory, glob, or unresolved renderer path.
 - R-PRIV-001: Analytics are off by default. Embedded and hosted direct-connect
   send no product data to a Source-operated proxy.
 - R-PRIV-002: Persistence is opt-in for query text, snippets, result metadata,
@@ -946,6 +1051,9 @@ authentication, supports read-only grants, and never appears automatically.
   recorded file-level gate; its original license and NOTICE obligations remain.
 - R-LIC-004: BSL, proprietary brand assets, trademarks, logos, fonts, fixtures,
   and generated assets each have separate authorization/provenance records.
+  Maintainer-confirmed ownership authorizes in-scope Source and DefraDB use;
+  those materials remain distinguishable from DefraStudio-authored work and
+  are not silently relicensed. Third-party terms remain unaffected.
 - R-LIC-005: Learning a pattern does not authorize copying source. Every direct
   reuse records source repository, immutable revision, file path, copied
   symbols/lines or adaptation description, license, copyright, local target,
@@ -1110,17 +1218,21 @@ authentication, supports read-only grants, and never appears automatically.
 - Making AI-generated operations authoritative or executable without the same
   deterministic validation and command review as human-authored operations.
 
-## 30. R00 decisions still required
+## 30. R01 decisions still required
 
-- Brand architecture: DefraDB-endorsed, standalone, or Source-master-brand.
-- Visual direction and exact variance/motion/density selection.
-- Final UI/body/code typefaces and redistribution approval.
-- Clean-room versus controlled migration of permissively licensed reference
-  code; strict MIT-only source is the simplest public license story.
-- Companion distribution form and supported operating systems for the first
-  local-operations release.
-- Whether query drafts are persisted by default after an explicit first-run
-  privacy choice or remain memory-only until individually saved.
+R00 draft feedback selected `DefraStudio` / `DefraStudio for DefraDB` product
+copy, a distinct newly authored symbol, Causal Atlas dark structure with
+Sovereign Instrument light discipline, density 7, motion 5, clean-room MIT,
+and browser/WASM/optional-companion tiers. Production lock still requires:
+
+- exact spectral light/dark palette and surface-depth treatment;
+- final symbol metaphor/construction and UI/body/code type roles;
+- density override scope and signature motion behavior;
+- canonical workspace package manager/lockfile and companion platform release
+  order while all major desktop platforms remain supported targets;
+- query/builder draft privacy default and sensitive identity/key persistence;
+- proof-gated Browser-WASM durability/P2P/NAC behavior, exact-identity NAC
+  recovery posture, SourceHub signing bridge, and companion allowlist scope.
 
 These decisions block production design or dependency lock-in. They do not
 block the capability map, parity matrix, fixtures, command schemas, or design

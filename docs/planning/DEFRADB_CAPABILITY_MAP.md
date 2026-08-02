@@ -50,7 +50,7 @@ or table.
 | Same-origin browser | Running-node HTTP/GraphQL/SSE operations supported by the node |
 | Hosted direct-connect | The same browser artifact against a user-selected node, subject to TLS, CORS/PNA, token-audience and capability checks |
 | Hosted broker | Tenant-authorized running-node operations through a narrow broker |
-| Browser-WASM | Embedded client surface, Level storage, browser-compatible networking and virtual files |
+| Browser-WASM | Embedded client surface; disposable/untrusted durability until database/ACP co-persistence is proved; dial-only WebTransport with full-duplex established sessions; virtual files and explicit capability gaps |
 | Local companion | Native node lifecycle, selected files, keyring, process, ports, logs, and offline inspection |
 
 The product does not hide envelope differences. Every command declares its
@@ -858,6 +858,16 @@ local data presence
 - Current APIs lack bytes/progress, latency, compatibility, last-success,
   replication lag, merge/conflict count and convergence proof.
 - Browser-WASM networking is restricted to compatible WebTransport paths.
+- Browser-WASM has no reachable listener; P2P info cannot imply a dialable
+  browser address. Established dialed WebTransport sessions are full-duplex.
+- Browser-WASM collection-version sync is an audited success-returning no-op
+  and remains unavailable until behavioral conformance proves an implementation.
+- Empty replicator collection scope snapshots the collection IDs visible to
+  the dispatch actor; it is not dynamic `all future collections`.
+- Replicator configuration commits before asynchronous connection/head push.
+  Retry active/inactive state is not health, delivery success, lag, or
+  convergence. Removal leaving zero collection scope can disconnect; removal
+  leaving scope does not.
 - Configured replicators are trusted as a P2P read bypass.
 - Positive access decisions can remain cached for roughly three seconds after
   revocation; relationship addition triggers a generic replay while deletion
@@ -873,6 +883,7 @@ local data presence
 - SourceHub address and token audience context;
 - signer, chain ID, gRPC and Comet endpoint requirements in native mode;
 - JS bridge requirement for browser/WASM SourceHub ACP;
+- versioned JS bridge actor/authorized-account/signer handshake requirement;
 - SourceHub-colored integration identity.
 
 ### Product experience
@@ -1006,10 +1017,21 @@ Product rules:
 
 ### Runtime drift to model
 
-- JS uses Level storage and WebTransport, with no HTTP server.
-- JS lacks node-options and purge exports in the audited surface.
+- JS defaults database Level storage separately from in-memory/empty-path Local
+  DAC and NAC stores; durable restart is unproved until they co-persist.
+- JS uses dial-only WebTransport with no listener and no HTTP server; an
+  established session is nevertheless full-duplex.
+- Fresh JS NAC bootstrap cannot receive the chosen actor through node-start
+  context; recovered embedded NAC is a separate unproved capability.
+- JS lacks node-options export; collection-version sync and SourceHub reset
+  contain success-returning no-op paths; purge/reset is unavailable.
 - JS Lens runtime cannot P2P-share Lenses.
-- JS transaction bookkeeping needs verification for long sessions.
+- JS calls expose no AbortSignal and transaction handles are not removed after
+  commit/discard; detach/timeout is not cancellation.
+- JS full/public identity parsing uses inconsistent assumed key types and needs
+  an explicit discriminator before parity claims.
+- JS SourceHub global bridge functions need a versioned capability/actor/
+  authorized-account/signer handshake.
 - C ABI is not full root/client parity and omits host/file/keyring operations.
 
 ### Product architecture consequence

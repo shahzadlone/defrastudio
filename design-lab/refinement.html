@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta
+      name="description"
+      content="A local R01 visual and architecture refinement workspace for DefraStudio."
+    >
+    <title>DefraStudio R01 spectral refinement</title>
+    <link rel="stylesheet" href="refinement.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#refinement-form">Skip to refinement choices</a>
+
+    <header class="topbar">
+      <a class="topbar-brand" href="#top" aria-label="DefraStudio R01 refinement home">
+        <svg class="aperture-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M25 10H13v44h12M39 10l13 8v28l-13 8M24 32h16"></path>
+          <circle cx="24" cy="32" r="3"></circle>
+          <circle cx="40" cy="32" r="3"></circle>
+        </svg>
+        <span><strong>DefraStudio</strong><small>R01 spectral workshop</small></span>
+      </a>
+      <nav class="topbar-actions" aria-label="Workshop resources">
+        <span class="local-status" id="storage-status"><i aria-hidden="true"></i><span>Local draft ready</span></span>
+        <a href="#workbench-stage" aria-label="Return to the live selection preview">Preview</a>
+        <a href="review.html" aria-label="Open the R00 decision record">R00</a>
+        <a href="../STUDIO.md" target="_blank" rel="noreferrer" aria-label="Open the DefraStudio product specification">Spec</a>
+      </nav>
+    </header>
+
+    <div class="page-shell" id="top">
+      <aside class="decision-rail" aria-label="Refinement progress">
+        <div class="rail-summary">
+          <span class="rail-index">R01</span>
+          <div>
+            <strong id="progress-label">0 of 17 choices</strong>
+            <small id="review-label">0 of 8 selected checks</small>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true"><i id="progress-fill"></i></div>
+        <nav class="rail-nav" aria-label="Refinement sections">
+          <a href="#palette"><span>01</span> Spectrum <i data-progress-for="palette">Open</i></a>
+          <a href="#depth"><span>02</span> Depth <i data-progress-for="depth">Open</i></a>
+          <a href="#symbol"><span>03</span> Symbol <i data-progress-for="symbol">Open</i></a>
+          <a href="#type-density"><span>04</span> Type + behavior <i data-progress-for="typography">Open</i></a>
+          <a href="#builders"><span>05</span> Guided builders <i>Review</i></a>
+          <a href="#runtime"><span>06</span> Runtime + authority <i data-progress-for="wasm_scope">Open</i></a>
+          <a href="#delivery"><span>07</span> Privacy + delivery <i data-progress-for="draft_privacy">Open</i></a>
+          <a href="#export"><span>08</span> Export <i>Draft</i></a>
+        </nav>
+        <div class="rail-callout">
+          <span>Not a final lock</span>
+          <p>This round refines color, identity, and capability boundaries. It does not approve production tokens or a logo.</p>
+        </div>
+        <button class="text-button" type="button" data-clear-draft>Clear this local draft</button>
+      </aside>
+
+      <main class="content">
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <span class="eyebrow">Non-final refinement / 02 August 2026</span>
+            <h1 id="page-title">Tune the instrument, not just the mood.</h1>
+            <p>
+              The shell now keeps one stable A-dark/B-light workbench while you compare ten coherent spectra, six original marks, real typography, depth, motion, and the runtime decisions that shape what the interface may truthfully promise.
+            </p>
+            <div class="intro-actions">
+              <a class="button primary" href="#palette">Explore the spectra</a>
+              <a class="button secondary" href="#runtime">Review authority boundaries</a>
+            </div>
+          </div>
+          <div class="intro-causal" aria-hidden="true">
+            <svg viewBox="0 0 520 300">
+              <g class="intro-causal-grid"><path d="M64 30V270M174 30V270M284 30V270M394 30V270M504 30V270"></path></g>
+              <g class="intro-causal-edges">
+                <path d="M64 214L174 170L284 190L394 116L504 86"></path>
+                <path d="M174 170L284 92L394 116"></path>
+                <path class="unknown" d="M284 190L394 226L504 86"></path>
+              </g>
+              <g class="intro-causal-nodes">
+                <circle cx="64" cy="214" r="8"></circle><circle cx="174" cy="170" r="8"></circle>
+                <circle cx="284" cy="92" r="8"></circle><circle cx="284" cy="190" r="8"></circle>
+                <circle cx="394" cy="116" r="8"></circle><circle cx="394" cy="226" r="8"></circle>
+                <circle class="selected" cx="504" cy="86" r="11"></circle>
+              </g>
+              <g class="intro-causal-labels"><text x="50" y="287">h08</text><text x="160" y="287">h09</text><text x="270" y="287">h10</text><text x="380" y="287">h11</text><text x="490" y="287">h12</text></g>
+            </svg>
+            <span><i></i>reported parent <i class="unknown"></i>unknown edge <b>selected CID</b></span>
+          </div>
+        </section>
+
+        <section class="confirmed-strip" aria-label="Confirmed R00 inputs">
+          <strong>Carried forward</strong>
+          <span>A-dark evidence model</span>
+          <span>B-light pane discipline</span>
+          <span>Density 7, configurable</span>
+          <span>Motion 5, purposeful</span>
+          <span>Clean-room MIT</span>
+          <span>Light/dark parity</span>
+        </section>
+
+        <div class="truth-note" role="note">
+          <span aria-hidden="true">i</span>
+          <p><strong>Everything that looks live is a fixture.</strong> No node is connected, no identity is loaded, and no product-looking control sends a request. Color, mark, type, and runtime choices remain provisional.</p>
+        </div>
+
+        <form id="refinement-form" novalidate>
+          <section class="workshop-section palette-section" id="palette" data-section="palette">
+            <header class="section-heading split-heading">
+              <div>
+                <span class="section-number">01 / D-R01-1</span>
+                <h2>Choose a spectral operating range.</h2>
+                <p>These are ten complete light/dark pairs, not recolored hero cards. Every pair keeps the same workbench hierarchy and separates action, atmosphere, chart series, integrations, and semantic status.</p>
+              </div>
+              <div class="preview-controls" aria-label="Large preview controls">
+                <span class="preview-selection-state" id="preview-selection-state">P01 preview default - not selected</span>
+                <div class="segmented" role="group" aria-label="Preview theme">
+                  <button type="button" data-theme-preview="light" aria-pressed="false">Light</button>
+                  <button class="is-active" type="button" data-theme-preview="dark" aria-pressed="true">Dark</button>
+                </div>
+                <div class="segmented" role="group" aria-label="Preview viewport">
+                  <button class="is-active" type="button" data-viewport-preview="wide" aria-pressed="true">Wide</button>
+                  <button type="button" data-viewport-preview="phone" aria-pressed="false">360</button>
+                </div>
+                <label class="density-control">Density <output id="density-output">7</output><input id="preview-density" type="range" min="5" max="9" step="1" value="7"></label>
+              </div>
+            </header>
+
+            <div class="workbench-stage" id="workbench-stage" tabindex="-1">
+              <div class="stage-ambient ambient-one" aria-hidden="true"></div>
+              <div class="stage-ambient ambient-two" aria-hidden="true"></div>
+              <article class="studio-preview" id="studio-preview" data-theme="dark" data-viewport="wide" data-density="7" data-depth="layered-instrument" data-typography="lineage-balanced" data-motion="causal-trace" aria-hidden="true" inert>
+                <header class="studio-bar">
+                  <div class="studio-brand">
+                    <span id="preview-symbol" aria-hidden="true"></span>
+                    <strong>DefraStudio</strong>
+                  </div>
+                  <nav aria-label="Fixture workspace breadcrumb"><span>Local lab</span><b>/</b><span>research-node</span><b>/</b><strong>Books</strong></nav>
+                  <div class="studio-context">
+                    <span class="context-pill protected"><i aria-hidden="true"></i>NAC on</span>
+                    <span class="context-pill actor">did:key...8f2</span>
+                    <button type="button" data-fixture-control>Run <kbd>Cmd+Enter</kbd></button>
+                  </div>
+                </header>
+                <div class="studio-layout">
+                  <aside class="object-pane" aria-label="Fixture object explorer">
+                    <div class="pane-title"><span>Explorer</span><button type="button" aria-label="Add fixture object" data-fixture-control>+</button></div>
+                    <label class="search-fixture"><span aria-hidden="true">/</span><input type="text" value="" placeholder="Find objects" readonly aria-readonly="true"></label>
+                    <nav aria-label="Fixture object types">
+                      <span class="fixture-nav-item" aria-current="page"><i class="nav-icon collection" aria-hidden="true"></i><span>Collections</span><b>4</b></span>
+                      <span class="fixture-nav-item"><i class="nav-icon schema" aria-hidden="true"></i><span>Schemas</span><b>7</b></span>
+                      <span class="fixture-nav-item"><i class="nav-icon history" aria-hidden="true"></i><span>History</span></span>
+                      <span class="fixture-nav-item"><i class="nav-icon policy" aria-hidden="true"></i><span>Policies</span><b>3</b></span>
+                      <span class="fixture-nav-item"><i class="nav-icon peer" aria-hidden="true"></i><span>Peers</span><b>2</b></span>
+                    </nav>
+                    <div class="tree-fixture" id="preview-books">
+                      <span>COLLECTIONS</span>
+                      <button type="button" data-fixture-control><i></i>Books<small>v4</small></button>
+                      <button type="button" data-fixture-control><i></i>Authors<small>v2</small></button>
+                      <button type="button" data-fixture-control><i></i>Reviews<small>v1</small></button>
+                    </div>
+                    <div class="node-card">
+                      <span><i aria-hidden="true"></i>research-node</span>
+                      <small>Connected / HTTP</small>
+                      <b>Node owner unknown</b>
+                    </div>
+                  </aside>
+
+                  <section class="query-pane" aria-label="Fixture query workbench">
+                    <div class="workspace-tabs">
+                      <button type="button" aria-current="page" data-fixture-control>Query 04 <span>x</span></button>
+                      <button type="button" data-fixture-control>History compare <span>x</span></button>
+                      <button type="button" aria-label="New fixture tab" data-fixture-control>+</button>
+                    </div>
+                    <div class="query-toolbar">
+                      <div><strong>Books</strong><span>Query</span><span>Documents</span><span>Explain</span></div>
+                      <div>
+                        <button type="button" data-tip="Runs the fixture DQL in the selected node and actor context. This prototype sends nothing." aria-label="About Run" class="help-mark">?</button>
+                        <button type="button" data-fixture-control>Simple explain</button>
+                        <button type="button" data-fixture-control>Run and explain</button>
+                      </div>
+                    </div>
+                    <div class="editor-fixture" aria-label="Fixture DQL editor">
+                      <ol aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ol>
+                      <pre><code><span class="syntax-key">query</span> <span class="syntax-name">Library</span> {
+  <span class="syntax-field">Book</span>(filter: {rating: {_gt: <span class="syntax-number">4</span>}}) {
+    <span class="syntax-field">title</span>
+    <span class="syntax-field">rating</span>
+    <span class="syntax-field">author</span> { <span class="syntax-field">name</span> }
+  }
+}</code></pre>
+                    </div>
+                    <div class="result-head">
+                      <div><strong>Documents</strong><span>Plan</span><span>Graph</span><span>Raw</span></div>
+                      <dl>
+                        <div><dt>Returned</dt><dd>24</dd></div>
+                        <div><dt>Client round-trip</dt><dd>42 ms</dd></div>
+                        <div><dt>Server time</dt><dd>unknown</dd></div>
+                      </dl>
+                    </div>
+                    <div class="result-grid">
+                      <article class="chart-panel" aria-labelledby="fixture-chart-title">
+                        <header><div><span>CAUSAL DAG</span><strong id="fixture-chart-title">Selected document ancestry</strong></div><span class="fixture-badge">FIXTURE</span></header>
+                        <svg class="history-chart" viewBox="0 0 520 190" role="img" aria-labelledby="fixture-chart-title fixture-chart-desc">
+                          <desc id="fixture-chart-desc">Illustrative discrete commit ancestry with reported parent edges, one unknown edge, causal-height columns, and a selected CID.</desc>
+                          <g class="dag-grid"><path d="M58 24V160M176 24V160M294 24V160M412 24V160"></path></g>
+                          <g class="dag-edges">
+                            <path d="M58 126L176 94L294 118L412 72"></path>
+                            <path d="M176 94L294 50L412 72"></path>
+                            <path class="unknown" d="M294 118L412 142L412 72"></path>
+                          </g>
+                          <g class="dag-nodes">
+                            <circle cx="58" cy="126" r="7"></circle><circle cx="176" cy="94" r="7"></circle>
+                            <circle cx="294" cy="50" r="7"></circle><circle cx="294" cy="118" r="7"></circle>
+                            <circle class="unknown-node" cx="412" cy="142" r="7"></circle><circle class="selected" cx="412" cy="72" r="10"></circle>
+                          </g>
+                          <g class="dag-labels"><text x="45" y="181">h09</text><text x="163" y="181">h10</text><text x="281" y="181">h11</text><text x="399" y="181">h12</text><text class="cid-label" x="428" y="76">bafy...d91</text></g>
+                        </svg>
+                        <div class="chart-legend"><span><i></i>Reported parent</span><span><i></i>Selected CID</span><span><i class="unknown-edge-key"></i>Unknown edge</span><small>Height is not wall-clock time</small></div>
+                      </article>
+                      <article class="document-panel" aria-label="Fixture returned documents">
+                        <header><span>RESULTS / 24</span><button type="button" data-fixture-control>Columns</button></header>
+                        <div class="document-row selected"><span class="doc-index">01</span><div><strong>The Left Hand of Darkness</strong><small>Ursula K. Le Guin</small></div><b>4.9</b></div>
+                        <div class="document-row"><span class="doc-index">02</span><div><strong>Kindred</strong><small>Octavia E. Butler</small></div><b>4.8</b></div>
+                        <div class="document-row"><span class="doc-index">03</span><div><strong>Exhalation</strong><small>Ted Chiang</small></div><b>4.7</b></div>
+                        <div class="document-row"><span class="doc-index">04</span><div><strong>Ancillary Justice</strong><small>Ann Leckie</small></div><b>4.6</b></div>
+                      </article>
+                    </div>
+                  </section>
+
+                  <aside class="evidence-pane" aria-label="Fixture evidence inspector">
+                    <div class="pane-title"><span>Evidence</span><button type="button" data-fixture-control>...</button></div>
+                    <div class="selected-record">
+                      <span>SELECTED DOCUMENT</span>
+                      <strong>The Left Hand of Darkness</strong>
+                      <code>bafyre...d91</code>
+                    </div>
+                    <div class="evidence-flow" aria-label="Fixture causal evidence flow">
+                      <div class="evidence-node current"><i></i><span><small>Current state</small><strong>height 12</strong></span></div>
+                      <div class="evidence-line"></div>
+                      <div class="evidence-node"><i></i><span><small>Parent commit</small><strong>bafy...a07</strong></span></div>
+                      <div class="evidence-line split"></div>
+                      <div class="evidence-node"><i></i><span><small>Parent commit</small><strong>bafy...4d2</strong></span></div>
+                    </div>
+                    <dl class="evidence-facts">
+                      <div><dt>Actor</dt><dd>did:key...8f2</dd></div>
+                      <div><dt>Authorization</dt><dd><span class="semantic-status success">Allowed</span></dd></div>
+                      <div><dt>DAC</dt><dd>Local policy</dd></div>
+                      <div><dt>Projection</dt><dd>Current schema</dd></div>
+                      <div><dt>Server metric</dt><dd><span class="semantic-status unknown">Unknown</span></dd></div>
+                    </dl>
+                    <div class="evidence-warning"><span>!</span><p><strong>Multi-parent target</strong> Historical reconstruction may be incomplete for this fixture shape.</p></div>
+                  </aside>
+                  <section class="mobile-operations-snapshot" aria-label="Fixture mobile operations mode">
+                    <div class="pane-title"><span>Operations</span><span>Fixture mode</span></div>
+                    <div class="mobile-operation-list">
+                      <span><strong>Node lifecycle</strong><small>Ready / owner reviewed</small></span>
+                      <span><strong>Replicators</strong><small>2 configured / delivery unknown</small></span>
+                      <span><strong>NAC recovery</strong><small>Exact identity only</small></span>
+                      <span><strong>Receipts</strong><small>3 local fixture records</small></span>
+                    </div>
+                  </section>
+                </div>
+                <footer class="studio-statusbar">
+                  <span><i class="status-live" aria-hidden="true"></i>Connected</span>
+                  <span>Local DAC</span>
+                  <span>NAC enabled</span>
+                  <span>Fixture / no request sent</span>
+                  <span class="status-receipt">Last receipt <code>rcpt_01HW...</code></span>
+                </footer>
+                <nav class="mobile-workspace-switcher" aria-label="Fixture mobile workspace modes"><span>Objects</span><span class="active">Query</span><span>Evidence</span><span>Operations</span></nav>
+              </article>
+            </div>
+
+            <section class="palette-stress" id="palette-stress" aria-labelledby="palette-stress-title">
+              <header><div><span>SELECTED-PAIR STRESS PANEL</span><strong id="palette-stress-title">P01 Spectral Instrument</strong></div><small>Same roles in the active light/dark preview</small></header>
+              <div class="stress-grid">
+                <div class="stress-actions"><span class="stress-label">Interaction</span><span class="stress-primary">Primary action</span><span class="stress-selected">Selected row</span><span class="stress-focus">Keyboard focus</span></div>
+                <div class="stress-semantics"><span class="stress-label">Semantic</span><span class="semantic-chip success">Success</span><span class="semantic-chip warning">Warning</span><span class="semantic-chip danger">Danger</span><span class="semantic-chip unknown">Unknown</span></div>
+                <div class="stress-integrations"><span class="stress-label">Authority / integration</span><span class="integration-chip local">Local DAC</span><span class="integration-chip sourcehub">SourceHub DAC</span><span class="integration-chip nac">NAC</span></div>
+                <pre class="stress-syntax" aria-label="Syntax color specimen"><span class="syntax-key">query</span> <span class="syntax-name">History</span> { <span class="syntax-field">Book</span> { <span class="syntax-number">_version</span> } }</pre>
+                <svg class="stress-series" viewBox="0 0 300 86" role="img" aria-label="Five overlapping data series color stress test">
+                  <path class="s1" d="M4 67L52 45L102 55L154 23L207 38L296 12"></path><path class="s2" d="M4 50L52 61L102 26L154 45L207 19L296 42"></path><path class="s3" d="M4 35L52 20L102 46L154 60L207 33L296 56"></path><path class="s4" d="M4 73L52 54L102 67L154 42L207 56L296 29"></path><path class="s5" d="M4 17L52 31L102 13L154 31L207 12L296 24"></path>
+                </svg>
+              </div>
+            </section>
+
+            <fieldset class="selected-review">
+              <legend>Review the selected palette in context</legend>
+              <p>Checks follow the currently selected palette. Changing the selection starts a fresh four-view record for that palette.</p>
+              <div class="check-grid">
+                <label><input type="checkbox" data-palette-review-theme="light" data-palette-review-mode="wide"><span>Light / wide</span></label>
+                <label><input type="checkbox" data-palette-review-theme="dark" data-palette-review-mode="wide"><span>Dark / wide</span></label>
+                <label><input type="checkbox" data-palette-review-theme="light" data-palette-review-mode="phone"><span>Light / 360</span></label>
+                <label><input type="checkbox" data-palette-review-theme="dark" data-palette-review-mode="phone"><span>Dark / 360</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="visually-hidden">Spectral palette selection</legend>
+              <div class="palette-grid" id="palette-grid"></div>
+            </fieldset>
+            <label class="notes-field"><span>Palette notes</span><textarea name="palette_notes" rows="3" placeholder="Combine a substrate from one option with the series or ambience of another, or name what still feels wrong."></textarea></label>
+          </section>
+
+          <section class="workshop-section" id="depth" data-section="depth">
+            <header class="section-heading">
+              <span class="section-number">02 / D-R01-2</span>
+              <h2>How dimensional should the daily workspace feel?</h2>
+              <p>The supplied references use depth heavily. The question is where that depth belongs when people are reading policies, queries, and evidence for hours.</p>
+            </header>
+            <fieldset>
+              <legend class="visually-hidden">Surface depth treatment</legend>
+              <div class="depth-grid">
+                <label class="choice-card depth-choice recommended-choice">
+                  <input type="radio" name="depth" value="layered-instrument" data-label="Layered instrument (recommended)">
+                  <span class="radio-mark" aria-hidden="true"></span><span class="recommendation">Recommended</span>
+                  <span class="depth-demo layered-demo" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <strong>Layered instrument</strong>
+                  <p>Opaque reading panes, quiet inner borders, restrained elevation, and ambient light behind the workspace only.</p>
+                </label>
+                <label class="choice-card depth-choice">
+                  <input type="radio" name="depth" value="flat-spectral" data-label="Flat spectral planes">
+                  <span class="radio-mark" aria-hidden="true"></span>
+                  <span class="depth-demo flat-demo" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <strong>Flat spectral planes</strong>
+                  <p>Almost no shadow; selected borders, tinted planes, and color hierarchy carry the structure.</p>
+                </label>
+                <label class="choice-card depth-choice">
+                  <input type="radio" name="depth" value="ambient-glass" data-label="Ambient glass at framing surfaces">
+                  <span class="radio-mark" aria-hidden="true"></span>
+                  <span class="depth-demo glass-demo" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <strong>Ambient glass framing</strong>
+                  <p>Translucency at launchers and overlays; tables, editors, inspectors, and confirmations stay opaque.</p>
+                </label>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="workshop-section" id="symbol" data-section="symbol">
+            <header class="section-heading">
+              <span class="section-number">03 / D-R01-3</span>
+              <h2>Give DefraStudio its own silhouette.</h2>
+              <p>Every concept is newly drawn from open geometry. They borrow disciplined weight and 30-degree terminals from the ecosystem lineage without copying a closed hex, cube, D, S, or existing path.</p>
+            </header>
+            <fieldset>
+              <legend class="visually-hidden">DefraStudio symbol concept</legend>
+              <div class="symbol-grid" id="symbol-grid"></div>
+            </fieldset>
+            <fieldset class="selected-review symbol-review">
+              <legend>Stress-test the selected mark</legend>
+              <div class="check-grid">
+                <label><input type="checkbox" data-symbol-review="16px"><span>Readable at 16px</span></label>
+                <label><input type="checkbox" data-symbol-review="24px"><span>Clear at 24px</span></label>
+                <label><input type="checkbox" data-symbol-review="monochrome"><span>Works in one color</span></label>
+                <label><input type="checkbox" data-symbol-review="themes"><span>Works in both themes</span></label>
+              </div>
+            </fieldset>
+            <label class="notes-field"><span>Symbol notes</span><textarea name="symbol_notes" rows="3" placeholder="Which metaphor is right? What should be simpler, sharper, or more related to DefraDB?"></textarea></label>
+          </section>
+
+          <section class="workshop-section" id="type-density" data-section="typography">
+            <header class="section-heading">
+              <span class="section-number">04 / D-R01-4-6</span>
+              <h2>Set the reading, density, and motion behavior.</h2>
+              <p>Only the locally verified Funnel Display and Inter files are rendered here. A production monospace stays explicitly unselected until its font file and license are acquired and tested.</p>
+            </header>
+            <div class="behavior-stack">
+              <fieldset>
+                <legend>Typography usage strategy</legend>
+                <div class="type-grid">
+                  <label class="choice-card type-choice recommended-choice">
+                    <input type="radio" name="typography" value="lineage-balanced" data-label="Funnel display + Inter UI + approved mono (recommended)">
+                    <span class="radio-mark" aria-hidden="true"></span><span class="recommendation">Recommended</span>
+                    <span class="type-specimen lineage-specimen"><b>Inspect every state.</b><i>Book / causal history / height 12</i><code>query Library { Book { title } }</code></span>
+                    <strong>Lineage, balanced</strong><p>Funnel at 32px+, Inter everywhere operational, a deliberately selected mono for code and identifiers.</p>
+                  </label>
+                  <label class="choice-card type-choice">
+                    <input type="radio" name="typography" value="display-restrained" data-label="Funnel brand-only + Inter workspace + approved mono">
+                    <span class="radio-mark" aria-hidden="true"></span>
+                    <span class="type-specimen restrained-specimen"><b>Inspect every state.</b><i>Book / causal history / height 12</i><code>query Library { Book { title } }</code></span>
+                    <strong>Display, restrained</strong><p>Funnel appears only in brand, onboarding, and major empty states; Inter owns the entire daily workbench.</p>
+                  </label>
+                  <label class="choice-card type-choice">
+                    <input type="radio" name="typography" value="funnel-instrument" data-label="Funnel instrument headings + Inter data + approved mono">
+                    <span class="radio-mark" aria-hidden="true"></span>
+                    <span class="type-specimen instrument-specimen"><b>INSPECT EVERY STATE</b><i>BOOK / CAUSAL HISTORY / HEIGHT 12</i><code>query Library { Book { title } }</code></span>
+                    <strong>Funnel instrument</strong><p>Funnel enters pane titles and navigation for a stronger identity; Inter remains the reading and data face.</p>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Density preference scope <button type="button" class="help-mark" data-tip="The default remains 7/10. This chooses where users may override it; capability and required evidence never disappear at any density." aria-label="About density scope">?</button></legend>
+                <div class="compact-choice-grid">
+                  <label class="compact-choice recommended-choice"><input type="radio" name="density_scope" value="workspace-pane" data-label="Global default + workspace and pane overrides (recommended)"><span class="radio-mark" aria-hidden="true"></span><strong>Workspace + pane</strong><small>Global 7; save calm/compact overrides by workspace and selected data pane.</small></label>
+                  <label class="compact-choice"><input type="radio" name="density_scope" value="workspace" data-label="Global default + workspace override"><span class="radio-mark" aria-hidden="true"></span><strong>Workspace</strong><small>One density per workspace; simpler and predictable across panes.</small></label>
+                  <label class="compact-choice"><input type="radio" name="density_scope" value="global" data-label="One global density setting"><span class="radio-mark" aria-hidden="true"></span><strong>Global only</strong><small>The same density follows the user everywhere.</small></label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Signature motion at intensity 5</legend>
+                <div class="motion-grid">
+                  <label class="motion-choice recommended-choice"><input type="radio" name="motion_signature" value="causal-trace" data-label="Causal trace continuity (recommended)"><span class="radio-mark" aria-hidden="true"></span><span class="motion-demo causal-motion" aria-hidden="true"><i></i><i></i><i></i></span><strong>Causal trace</strong><small>Selection travels from result to commit to evidence.</small></label>
+                  <label class="motion-choice"><input type="radio" name="motion_signature" value="context-fold" data-label="Context fold between panes"><span class="radio-mark" aria-hidden="true"></span><span class="motion-demo fold-motion" aria-hidden="true"><i></i><i></i></span><strong>Context fold</strong><small>Inspector continuity when object and time context change.</small></label>
+                  <label class="motion-choice"><input type="radio" name="motion_signature" value="spectral-reveal" data-label="Spectral reveal for completed evidence"><span class="radio-mark" aria-hidden="true"></span><span class="motion-demo spectral-motion" aria-hidden="true"><i></i></span><strong>Spectral reveal</strong><small>Color enters only when evidence resolves.</small></label>
+                  <label class="motion-choice"><input type="radio" name="motion_signature" value="minimal-state" data-label="Minimal discrete state transitions"><span class="radio-mark" aria-hidden="true"></span><span class="motion-demo minimal-motion" aria-hidden="true"><i></i></span><strong>Minimal state</strong><small>No spatial signature; direct outline and opacity changes.</small></label>
+                </div>
+              </fieldset>
+            </div>
+            <label class="notes-field"><span>Typography + behavior notes</span><textarea name="type_behavior_notes" rows="3" placeholder="Request a different font lineage, optical-size test, density behavior, or motion refinement."></textarea></label>
+          </section>
+
+          <section class="workshop-section builder-section" id="builders">
+            <header class="section-heading">
+              <span class="section-number">05 / Confirmed utility direction</span>
+              <h2>Turn difficult syntax into inspectable builders.</h2>
+              <p>Guided builders never hide the underlying language. Every toggle updates source live, every option has contextual help, and saved policy drafts can be referenced by collection/schema drafts before either is dispatched.</p>
+            </header>
+            <div class="builder-links" aria-label="Planned guided utility families">
+              <span class="active">DAC policy</span><span>Collection + schema</span><span>Relations</span><span>Indexes</span><span>Lens</span><span>Views</span><span>Replicators</span><span>Query + Explain</span><span>Time travel</span><span>Node launch</span>
+            </div>
+            <div class="builder-lab">
+              <article class="builder-panel">
+                <header><div><span>GUIDED BUILDER 01</span><h3>DAC policy draft</h3></div><span class="draft-pill">Unsaved fixture</span></header>
+                <div class="builder-fields">
+                  <div class="builder-field"><div class="builder-field-label"><label for="policy-name">Policy name</label><button type="button" class="help-mark" data-tip="A Studio draft label. DefraDB ultimately binds the resulting policy identifier, not this local name." aria-label="About policy name">?</button></div><input id="policy-name" type="text" value="library-content" aria-describedby="policy-name-error"><span class="field-error" id="policy-name-error"></span></div>
+                  <div class="builder-field"><div class="builder-field-label"><label for="policy-backend">Backend</label><button type="button" class="help-mark" data-tip="Local DAC and SourceHub DAC have different persistence, signing, and lifecycle behavior. The generated policy language is previewed before any backend write." aria-label="About DAC backend">?</button></div><select id="policy-backend"><option value="local">Local DAC</option><option value="sourcehub">SourceHub DAC</option></select></div>
+                  <fieldset><legend>Resource permissions <button type="button" class="help-mark" data-tip="A bound DefraDB resource needs exact read, update, and delete labels. Actor and owner are reserved relationship names." aria-label="About policy permissions">?</button></legend>
+                    <label class="toggle-row"><input type="checkbox" data-policy-action="read" checked><span>read relation grant</span><small>Grant read through the chosen relation; automatic owner access remains.</small></label>
+                    <label class="toggle-row"><input type="checkbox" data-policy-action="update" checked><span>update relation grant</span><small>Grant update through writer; automatic owner access remains.</small></label>
+                    <label class="toggle-row"><input type="checkbox" data-policy-action="delete"><span>delete relation grant</span><small>Grant delete through writer; automatic owner access remains.</small></label>
+                  </fieldset>
+                  <div class="builder-field"><div class="builder-field-label"><label for="reader-expression">Read access</label><button type="button" class="help-mark" data-tip="Owner access is automatic and cannot be removed by an authored expression. Choose whether the reader relation adds another grant." aria-label="About reader expression">?</button></div><select id="reader-expression"><option value="reader">automatic owner + reader relation</option><option value="owner">automatic owner only</option></select></div>
+                  <label class="toggle-row emphasized"><input id="policy-writer" type="checkbox" checked><span>Separate writer relation</span><small>Generate a writer relation for update/delete rather than owner-only changes.</small></label>
+                </div>
+              </article>
+              <article class="builder-code-panel">
+                <header><div><span>LIVE OUTPUT</span><strong id="policy-output-label">library-content.policy.yaml</strong></div><button type="button" data-copy-output="policy-output">Copy</button></header>
+                <pre id="policy-output" tabindex="0" aria-labelledby="policy-output-label"></pre>
+                <footer><span class="validation-state" id="policy-validation"><i aria-hidden="true">OK</i> Local input checks pass; server not consulted</span><span id="policy-runtime-state">Not added to a node</span></footer>
+              </article>
+            </div>
+            <div class="builder-connector" aria-hidden="true"><i></i><span>Saved draft reference</span><i></i></div>
+            <div class="builder-lab collection-builder">
+              <article class="builder-panel">
+                <header><div><span>GUIDED BUILDER 02</span><h3>Collection + schema draft</h3></div><span class="draft-pill">Linked fixture</span></header>
+                <div class="builder-fields">
+                  <div class="builder-field"><div class="builder-field-label"><label for="collection-name">Collection name</label><button type="button" class="help-mark" data-tip="The builder validates the GraphQL identifier and previews the exact SDL sent for the selected node contract." aria-label="About collection name">?</button></div><input id="collection-name" type="text" value="Book" aria-describedby="collection-name-error"><span class="field-error" id="collection-name-error"></span></div>
+                  <div class="builder-field"><div class="builder-field-label"><label for="collection-policy">Policy draft</label><button type="button" class="help-mark" data-tip="A local draft link is not an on-node binding. Dispatch first resolves or adds the policy, confirms its identifier, then asks for a separate schema mutation review." aria-label="About policy draft binding">?</button></div><select id="collection-policy"><option value="library-content">library-content (local draft)</option><option value="none">No policy</option></select></div>
+                  <fieldset><legend>Fields and behavior</legend>
+                    <div class="toggle-row"><input id="collection-rating" type="checkbox" data-collection-option="rating" checked><label for="collection-rating"><span>rating: Float</span><small>Optional scalar with a searchable index.</small></label><button type="button" class="help-mark" data-tip="The index is a separate node-local configuration choice; schema identity alone does not prove equal index configuration." aria-label="About rating field">?</button></div>
+                    <div class="toggle-row"><input id="collection-author" type="checkbox" data-collection-option="author" checked><label for="collection-author"><span>author: related author type</span><small>Generate a collision-safe related type and inverse books field together.</small></label><button type="button" class="help-mark" data-tip="The fixture emits both relation sides using a related type derived from the collection name. Changing either side later requires an explicit migration plan." aria-label="About author relation">?</button></div>
+                    <div class="toggle-row"><input id="collection-embedding" type="checkbox" data-collection-option="embedding"><label for="collection-embedding"><span>summary + embedding vector</span><small>Generate source text plus a Float32 vector embedding field.</small></label><button type="button" class="help-mark" data-tip="The embedding output is a Float32 vector derived from summary. Configuration storage remains distinct from observed model execution." aria-label="About embedding configuration">?</button></div>
+                    <div class="toggle-row"><input id="collection-lens" type="checkbox" data-collection-option="lens"><label for="collection-lens"><span>Lens transform</span><small>Add a versioned transformation draft and preview patch.</small></label><button type="button" class="help-mark" data-tip="Missing Lens inverse behavior can degrade to pass-through. Reversibility is never claimed without module, runtime, and fixture proof." aria-label="About Lens transform">?</button></div>
+                  </fieldset>
+                </div>
+              </article>
+              <article class="builder-code-panel">
+                <header><div><span>LIVE OUTPUT</span><strong id="collection-output-label">Book.schema.graphql</strong></div><button type="button" data-copy-output="collection-output">Copy</button></header>
+                <pre id="collection-output" tabindex="0" aria-labelledby="collection-output-label"></pre>
+                <footer><span class="validation-state" id="collection-validation"><i aria-hidden="true">OK</i> Local input checks pass; server not consulted</span><span id="collection-runtime-state">Policy ID unresolved</span></footer>
+              </article>
+            </div>
+            <span class="visually-hidden" id="builder-preview-status" role="status" aria-live="polite"></span>
+            <div class="utility-inventory">
+              <h3>Planned life-improving utilities</h3>
+              <div class="utility-grid">
+                <article><span>01</span><strong>Policy workbench</strong><p>Compose, lint, test fixtures, diff, save, resolve backend, and bind DAC policies.</p></article>
+                <article><span>02</span><strong>Schema composer</strong><p>Fields, relations, policy binding, indexes, views, embeddings, and generated schema SDL. Query examples stay in the query workbench.</p></article>
+                <article><span>03</span><strong>Relation mapper</strong><p>Cardinality, inverse fields, impact preview, sample documents, and migration checks.</p></article>
+                <article><span>04</span><strong>Lens workshop</strong><p>Resolved JSON Patch, module/hash/runtime evidence, fixture transforms, and inverse proof.</p></article>
+                <article><span>05</span><strong>Query laboratory</strong><p>Typed variables, saved snippets, normal/simple/debug/run-and-explain modes, and result recipes.</p></article>
+                <article><span>06</span><strong>History navigator</strong><p>CID inspection, DAG/list parity, time-travel caveats, signature checks, and comparisons.</p></article>
+                <article><span>07</span><strong>Replication planner</strong><p>Peer addresses, current collection snapshot, scope diff, retry state, and receipt review.</p></article>
+                <article><span>08</span><strong>Node launchpad</strong><p>Config, storage, keyring, node identity, NAC bootstrap owner, ports, start/stop, and logs.</p></article>
+                <article><span>09</span><strong>Identity cabinet</strong><p>Actor profiles, opaque signer handles, token scope, node-owner separation, and safe export.</p></article>
+                <article><span>10</span><strong>Capability doctor</strong><p>Probe actual adapter behavior, explain unavailable controls, and create shareable diagnostics.</p></article>
+                <article><span>11</span><strong>Migration planner</strong><p>Schema tree, affected collections, Lens route, compatibility fixtures, and rollback evidence.</p></article>
+                <article><span>12</span><strong>Receipt ledger</strong><p>Inputs, actor/runtime, normalized outcomes, warnings, postconditions, and retry guidance.</p></article>
+              </div>
+            </div>
+            <label class="notes-field"><span>Builder and utility notes</span><textarea name="builder_notes" rows="3" placeholder="Add another utility, workflow, or syntax option that should become visual and guided."></textarea></label>
+          </section>
+
+          <section class="workshop-section runtime-section" id="runtime" data-section="wasm_scope">
+            <header class="section-heading">
+              <span class="section-number">06 / D-R01-10-17</span>
+              <h2>Choose the honest runtime and authority boundaries.</h2>
+              <p>These questions come from the audited DefraDB behavior, not generic browser security advice. A method existing in a wrapper is not enough: the Studio gates on proved behavior and visible actor/owner/signer context.</p>
+            </header>
+
+            <article class="identity-separation">
+              <header><span>NODE LAUNCH / RESTART CEREMONY</span><strong>Three identities stay separate</strong></header>
+              <div class="identity-flow">
+                <div><span class="identity-icon node-identity-icon" aria-hidden="true">N</span><strong>Node identity</strong><small>Cryptographic node/KMS identity. Not an ordinary actor selector.</small></div>
+                <i aria-hidden="true">!=</i>
+                <div><span class="identity-icon owner-identity-icon" aria-hidden="true">O</span><strong>NAC bootstrap owner</strong><small>User-chosen actor when creating NAC or restarting an eligible stopped node into NAC.</small></div>
+                <i aria-hidden="true">!=</i>
+                <div><span class="identity-icon actor-identity-icon" aria-hidden="true">A</span><strong>Request actor</strong><small>Selected per-session identity for ordinary authorized work.</small></div>
+              </div>
+              <ol class="launch-steps">
+                <li><span>1</span><p><strong>Select target and runtime.</strong> New native node, stopped companion-owned node, running API node, or browser lab.</p></li>
+                <li><span>2</span><p><strong>Choose node identity handling.</strong> Generate, import through keyring, or select an opaque existing handle.</p></li>
+                <li><span>3</span><p><strong>Choose NAC state and bootstrap owner.</strong> A new or <code>not configured</code> NAC review names the requested owner DID. Recovered/disabled state shows authoritative owner evidence or <code>unknown / not enumerable</code>.</p></li>
+                <li><span>4</span><p><strong>Review effective authority.</strong> Owner, admin grants, DAC bypass implications, ports, storage, and companion capabilities are shown before start.</p></li>
+                <li><span>5</span><p><strong>Start and verify postconditions.</strong> Receipt separates process start, API readiness, NAC status, owner evidence, and unknown/non-enumerable facts.</p></li>
+              </ol>
+              <div class="capability-callout"><span>!</span><p><strong>Runtime-specific:</strong> the native/companion path can own this ceremony. The currently audited browser-WASM start path cannot pass the bootstrap actor into fresh NAC initialization, so it cannot pretend this owner choice was applied.</p></div>
+            </article>
+
+            <div class="architecture-questions">
+              <fieldset class="question-card">
+                <legend>Browser-WASM posture <button type="button" class="help-mark" data-tip="Browser data and ACP stores are not yet proven to restart together. A durable claim requires virtual-filesystem restart, recovery, export, and safe-wipe tests." aria-label="About browser WASM posture">?</button></legend>
+                <label class="recommended-choice"><input type="radio" name="wasm_scope" value="ephemeral" data-label="Disposable local lab until co-persistence is proven (recommended)"><span class="radio-mark" aria-hidden="true"></span><span><strong>Disposable lab</strong><small>Untrusted durability: database state may persist while ACP state does not. Export explicitly; closing is not a wipe.</small></span></label>
+                <label><input type="radio" name="wasm_scope" value="durable-after-proof" data-label="Durable embedded workspace only after persistence proof"><span class="radio-mark" aria-hidden="true"></span><span><strong>Durable after proof</strong><small>Keep the UI planned but unavailable until the persistence matrix passes.</small></span></label>
+                <label><input type="radio" name="wasm_scope" value="defer" data-label="Defer Browser-WASM"><span class="radio-mark" aria-hidden="true"></span><span><strong>Defer WASM</strong><small>Focus on connected nodes and companion control first.</small></span></label>
+              </fieldset>
+
+              <fieldset class="question-card">
+                <legend>Browser P2P <button type="button" class="help-mark" data-tip="The audited browser transport can dial WebTransport peers but cannot accept inbound dials. Established sessions are full-duplex and require compatible certificate hashes." aria-label="About browser P2P">?</button></legend>
+                <label class="recommended-choice"><input type="radio" name="browser_p2p" value="outbound-experimental" data-label="Experimental WebTransport dial-only mode (recommended)"><span class="radio-mark" aria-hidden="true"></span><span><strong>Dial-only experimental</strong><small>Full-duplex after dial; no listener claim.</small></span></label>
+                <label><input type="radio" name="browser_p2p" value="hide-v1" data-label="Hide browser P2P in v1"><span class="radio-mark" aria-hidden="true"></span><span><strong>Hide in v1</strong><small>Show P2P only for connected/native runtimes.</small></span></label>
+                <label><input type="radio" name="browser_p2p" value="proof-gated" data-label="Wait for dial and established-session interoperability proof"><span class="radio-mark" aria-hidden="true"></span><span><strong>Interop proof gate</strong><small>Release only after dial, full-duplex session, certificate, and recovery probes pass.</small></span></label>
+              </fieldset>
+
+              <fieldset class="question-card">
+                <legend>Fresh WASM NAC <button type="button" class="help-mark" data-tip="The current embedded start path does not carry the chosen actor into NAC bootstrap. Reopening proven durable NAC state would be a separate capability." aria-label="About fresh WASM NAC">?</button></legend>
+                <label class="recommended-choice"><input type="radio" name="fresh_wasm_nac" value="unavailable" data-label="Unavailable pending an upstream bootstrap bridge (recommended)"><span class="radio-mark" aria-hidden="true"></span><span><strong>Explicitly unavailable</strong><small>Recovered state is a separate future capability.</small></span></label>
+                <label><input type="radio" name="fresh_wasm_nac" value="defer-all" data-label="Defer every NAC-in-WASM workflow"><span class="radio-mark" aria-hidden="true"></span><span><strong>Defer all WASM NAC</strong><small>No NAC surface in embedded browser mode.</small></span></label>
+                <label><input type="radio" name="fresh_wasm_nac" value="require-bridge" data-label="Require an upstream/native bootstrap bridge before WASM release"><span class="radio-mark" aria-hidden="true"></span><span><strong>Block WASM release</strong><small>WASM does not ship until fresh owner bootstrap is supported.</small></span></label>
+              </fieldset>
+
+              <fieldset class="question-card critical-question">
+                <legend>NAC recovery posture <button type="button" class="help-mark" data-tip="Wildcard admin is always rejected because it can match an empty actor. Choose which exact-identity recovery ceremony remains available." aria-label="About NAC recovery posture">?</button></legend>
+                <div class="question-warning"><span>Blocked</span><p><code>admin -&gt; *</code> is never a break-glass option. Every recovery path uses an exact named identity.</p></div>
+                <label class="recommended-choice"><input type="radio" name="nac_recovery" value="named-admin" data-label="Reject wildcard and use a named recoverable administrator (recommended)"><span class="radio-mark" aria-hidden="true"></span><span><strong>Named recovery admin</strong><small>Validator rejects wildcard; ceremony grants one verified DID.</small></span></label>
+                <label><input type="radio" name="nac_recovery" value="companion-node-identity" data-label="Reject wildcard and reserve node-identity recovery for the local companion"><span class="radio-mark" aria-hidden="true"></span><span><strong>Companion recovery</strong><small>Separate local ceremony; never enters the ordinary actor picker.</small></span></label>
+                <label><input type="radio" name="nac_recovery" value="owner-only" data-label="Reject wildcard and rely on the bootstrap owner only"><span class="radio-mark" aria-hidden="true"></span><span><strong>Owner only</strong><small>No additional Studio recovery administrator is configured.</small></span></label>
+              </fieldset>
+
+              <fieldset class="question-card">
+                <legend>Node identity as request actor <button type="button" class="help-mark" data-tip="The node cryptographic identity has unconditional node-access behavior. It is distinct from the original configured bootstrap owner (not replaceable through ordinary APIs) and mutable admin grantees." aria-label="About node identity actor use">?</button></legend>
+                <label class="recommended-choice"><input type="radio" name="node_identity" value="never" data-label="Never expose the node identity as an ordinary actor (recommended)"><span class="radio-mark" aria-hidden="true"></span><span><strong>Never ordinary</strong><small>Node identity remains control-plane only.</small></span></label>
+                <label><input type="radio" name="node_identity" value="local-break-glass" data-label="Local companion break-glass use only"><span class="radio-mark" aria-hidden="true"></span><span><strong>Local break-glass</strong><small>Separate recovery ceremony; never in the normal actor picker.</small></span></label>
+              </fieldset>
+
+              <fieldset class="question-card">
+                <legend>SourceHub signing model <button type="button" class="help-mark" data-tip="Actor DID, authorized account, and transaction signer can be three different parties. The receipt must show their relationship before a write." aria-label="About SourceHub signing">?</button></legend>
+                <label class="recommended-choice"><input type="radio" name="sourcehub_signer" value="external-opaque" data-label="External or opaque signer handle (recommended)"><span class="radio-mark" aria-hidden="true"></span><span><strong>External / opaque</strong><small>Wallet or signer remains outside general app state.</small></span></label>
+                <label><input type="radio" name="sourcehub_signer" value="companion-keyring" data-label="Companion-managed OS keyring signer"><span class="radio-mark" aria-hidden="true"></span><span><strong>Companion keyring</strong><small>Studio receives an opaque key handle and scoped session.</small></span></label>
+                <label><input type="radio" name="sourcehub_signer" value="browser-wallet" data-label="Versioned browser wallet bridge"><span class="radio-mark" aria-hidden="true"></span><span><strong>Browser wallet</strong><small>Requires version, capability, actor, account, and signer handshake.</small></span></label>
+                <label><input type="radio" name="sourcehub_signer" value="both-bridges" data-label="Support companion and browser bridges"><span class="radio-mark" aria-hidden="true"></span><span><strong>Both bridges</strong><small>One normalized receipt model across both integrations.</small></span></label>
+              </fieldset>
+
+              <fieldset class="question-card">
+                <legend>Actor, node, and P2P identity persistence <button type="button" class="help-mark" data-tip="Node full identity, request actor, SourceHub signer, and P2P private key have different roles and must never be silently collapsed into one persisted profile." aria-label="About identity persistence">?</button></legend>
+                <label class="recommended-choice"><input type="radio" name="identity_persistence" value="memory-opt-in" data-label="Memory-only default with encrypted per-item opt-in (recommended)"><span class="radio-mark" aria-hidden="true"></span><span><strong>Memory + opt-in</strong><small>No silent persistence; vault consent is item-specific.</small></span></label>
+                <label><input type="radio" name="identity_persistence" value="encrypted-default" data-label="Encrypted local vault by default"><span class="radio-mark" aria-hidden="true"></span><span><strong>Encrypted default</strong><small>Persistent profiles after one vault ceremony.</small></span></label>
+                <label><input type="radio" name="identity_persistence" value="never" data-label="Never persist sensitive identity material"><span class="radio-mark" aria-hidden="true"></span><span><strong>Never persist</strong><small>Only external handles and public identifiers may remain.</small></span></label>
+              </fieldset>
+
+              <fieldset class="question-card">
+                <legend>Local companion scope <button type="button" class="help-mark" data-tip="The companion can expose typed node lifecycle and keyring capabilities, but never becomes an arbitrary shell, working-directory, environment, or unresolved-path bridge." aria-label="About companion scope">?</button></legend>
+                <label class="recommended-choice"><input type="radio" name="companion_scope" value="allowlisted" data-label="Strict allowlisted control plane (recommended)"><span class="radio-mark" aria-hidden="true"></span><span><strong>Allowlisted control plane</strong><small>Typed node, keyring, file-picker, start/stop, logs, version, and dump capabilities.</small></span></label>
+                <label><input type="radio" name="companion_scope" value="broader-automation" data-label="Broader reviewed local automation"><span class="radio-mark" aria-hidden="true"></span><span><strong>Broader automation</strong><small>More workflows, still no arbitrary shell or unresolved paths.</small></span></label>
+              </fieldset>
+            </div>
+            <label class="notes-field"><span>Runtime and authority notes</span><textarea name="runtime_notes" rows="4" placeholder="Clarify the node-owner ceremony, recovery behavior, signer custody, or runtime priority."></textarea></label>
+          </section>
+
+          <section class="workshop-section" id="delivery" data-section="draft_privacy">
+            <header class="section-heading">
+              <span class="section-number">07 / Delivery follow-ups</span>
+              <h2>Resolve the "support all" details.</h2>
+              <p>All platforms and package managers can be supported, but the repository still needs one canonical lockfile and companion releases need an order or an explicitly parallel investment.</p>
+            </header>
+            <div class="delivery-grid">
+              <fieldset class="question-card">
+                <legend>Query and builder draft privacy</legend>
+                <label class="recommended-choice"><input type="radio" name="draft_privacy" value="memory-opt-in-encrypted" data-label="Memory-only by default; configurable encrypted persistence (recommended)"><span class="radio-mark" aria-hidden="true"></span><span><strong>Memory default</strong><small>Users opt specific drafts into an encrypted local vault.</small></span></label>
+                <label><input type="radio" name="draft_privacy" value="encrypted-default" data-label="Encrypted local persistence by default"><span class="radio-mark" aria-hidden="true"></span><span><strong>Encrypted default</strong><small>Workspace drafts persist after vault setup; private mode remains available.</small></span></label>
+                <label><input type="radio" name="draft_privacy" value="workspace-configurable" data-label="Ask per workspace during onboarding"><span class="radio-mark" aria-hidden="true"></span><span><strong>Ask per workspace</strong><small>No universal default after the first explicit choice.</small></span></label>
+              </fieldset>
+              <fieldset class="question-card">
+                <legend>Canonical repository package manager</legend>
+                <p class="fieldset-context">The product may document npm, pnpm, Yarn, and Bun for consumers. This selects the one lockfile and CI truth.</p>
+                <label class="recommended-choice"><input type="radio" name="package_manager" value="npm" data-label="npm canonical; document all supported consumer managers (recommended from R00)"><span class="radio-mark" aria-hidden="true"></span><span><strong>npm</strong><small>Matches the earlier R00 selection.</small></span></label>
+                <label><input type="radio" name="package_manager" value="pnpm" data-label="pnpm canonical; document all supported consumer managers"><span class="radio-mark" aria-hidden="true"></span><span><strong>pnpm</strong><small>Strict dependency graph and efficient workspace storage.</small></span></label>
+                <label><input type="radio" name="package_manager" value="bun" data-label="Bun canonical; document all supported consumer managers"><span class="radio-mark" aria-hidden="true"></span><span><strong>Bun</strong><small>Fast toolchain, higher compatibility-governance burden.</small></span></label>
+                <label><input type="radio" name="package_manager" value="yarn" data-label="Yarn canonical; document all supported consumer managers"><span class="radio-mark" aria-hidden="true"></span><span><strong>Yarn</strong><small>Workspace maturity with another policy surface to maintain.</small></span></label>
+              </fieldset>
+              <fieldset class="question-card">
+                <legend>First companion release order</legend>
+                <label class="recommended-choice"><input type="radio" name="companion_order" value="parallel" data-label="Windows, macOS, and Linux in parallel"><span class="radio-mark" aria-hidden="true"></span><span><strong>Parallel</strong><small>All three are a release gate; slowest but matches "support all" literally.</small></span></label>
+                <label><input type="radio" name="companion_order" value="windows-linux-macos" data-label="Windows, then Linux, then macOS"><span class="radio-mark" aria-hidden="true"></span><span><strong>Windows -&gt; Linux -&gt; macOS</strong><small>Prioritize the current host and common operator environments.</small></span></label>
+                <label><input type="radio" name="companion_order" value="macos-linux-windows" data-label="macOS, then Linux, then Windows"><span class="radio-mark" aria-hidden="true"></span><span><strong>macOS -&gt; Linux -&gt; Windows</strong><small>Prioritize common local developer workstations.</small></span></label>
+                <label><input type="radio" name="companion_order" value="linux-macos-windows" data-label="Linux, then macOS, then Windows"><span class="radio-mark" aria-hidden="true"></span><span><strong>Linux -&gt; macOS -&gt; Windows</strong><small>Prioritize native node/operator environments.</small></span></label>
+              </fieldset>
+            </div>
+          </section>
+
+          <section class="workshop-section export-section" id="export">
+            <header class="section-heading">
+              <span class="section-number">08 / Local handoff</span>
+              <h2>Export the next draft.</h2>
+              <p>You can export incomplete feedback. The brief will state exactly what remains unanswered and will not imply production approval.</p>
+            </header>
+            <label class="notes-field"><span>Overall feedback</span><textarea name="overall_notes" rows="4" placeholder="What feels right now? What should the next visual round change before any design system is locked?"></textarea></label>
+            <div class="export-readiness" id="export-readiness" role="status"><span>0/17</span><p><strong>Draft is incomplete.</strong> You can still copy or download it.</p></div>
+            <label class="export-output-label" for="brief-output">Generated Markdown brief</label>
+            <textarea id="brief-output" class="brief-output" rows="18" readonly aria-readonly="true"></textarea>
+            <div class="export-actions">
+              <button class="button primary" id="copy-brief" type="button">Copy Markdown</button>
+              <button class="button secondary" id="download-brief" type="button">Download Markdown</button>
+              <button class="button secondary" id="download-json" type="button">Download JSON backup</button>
+              <button class="button quiet" type="button" data-clear-draft>Clear local draft</button>
+            </div>
+            <p class="export-privacy">Stored in this browser only. No analytics, fonts, images, choices, queries, or identifiers leave this local page.</p>
+          </section>
+        </form>
+      </main>
+    </div>
+
+    <div class="help-tooltip" id="help-tooltip" role="tooltip" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="refinement-model.js"></script>
+    <script src="refinement.js"></script>
+  </body>
+</html>

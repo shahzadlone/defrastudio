@@ -290,9 +290,11 @@ Inspect:
 
 ### Brand and legal inputs
 
-An asset refresh is a provenance bump. Diff hashes, source revision, license,
-trademark/redistribution authorization, color ownership, font licenses and
-accessibility. It cannot silently replace product tokens or an approved mark.
+An asset refresh is a provenance bump. Diff hashes, source revision,
+first-party ownership or third-party license/permission, color ownership, font
+terms and accessibility. It cannot silently replace product tokens or an
+approved mark. Source/DefraDB proprietary status is not a blocker under the
+maintainer's confirmed ownership.
 
 ## 9. Mandatory test matrix
 
@@ -345,6 +347,23 @@ At minimum retain fixtures for:
 - Data Import/Export omissions, DocID effects and development-mode gating;
 - truncate partial/nontransactional behavior and purge/dump endpoint safety;
 - browser transaction-header CORS behavior;
+- fresh Browser-WASM NAC bootstrap receives the selected owner actor or remains
+  unavailable;
+- database, Local DAC, and NAC co-persist and recover together through an
+  actual virtual-filesystem restart/export/wipe matrix;
+- every exported WASM operation performs an observed postcondition rather than
+  returning success as a no-op, especially collection-version sync and reset;
+- browser P2P remains dial-only/listener-less unless a live certificate-hash
+  interop matrix proves otherwise, while established full-duplex sessions stay
+  distinct from inbound-dial capability;
+- JS cancellation/transaction-handle cleanup and long-session boundedness;
+- browser SourceHub bridge revision/capabilities plus actor, authorized account,
+  and signer-account alignment;
+- NAC `admin -> *` anonymous/full-authority rejection;
+- empty replicator scope actor-visible snapshot, configuration-before-connect,
+  retry-state labels, and zero-versus-nonzero remaining-scope disconnect
+  behavior;
+- purge/reset reports success only after exact observable postconditions;
 - JS/WASM/native/C ABI capability drift.
 
 A changed sentinel can represent a valid upstream fix, but it must produce a

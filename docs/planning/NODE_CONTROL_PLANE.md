@@ -313,6 +313,26 @@ enabled or temporarily disabled node. `Disabled temporarily` is fail-open for
 ordinary node operations and receives its own Access Studio workflow rather
 than a profile toggle.
 
+The launchpad always shows three separate references:
+
+- node cryptographic identity/keyring handle;
+- original configured NAC bootstrap-owner actor for an unconfigured node (not
+  replaceable through ordinary relationship/startup APIs);
+- ordinary request actor selected for later Studio commands.
+
+For a new node, or an inspected stopped node whose store reports NAC `not
+configured`, the user may enable NAC and select the bootstrap owner before
+start. The companion must pass that actor through the native node-start context
+and verify observed NAC status after readiness. For a stopped node with an
+existing persisted NAC policy/status, the launchpad shows the stored state and
+does not offer to replace the owner through a startup flag. If owner evidence
+cannot be enumerated, it remains unknown rather than inferred from the selected
+request actor or node identity.
+
+The audited Browser-WASM `open` path cannot carry the selected actor into fresh
+NAC bootstrap. The same graphical field is therefore unavailable in that
+runtime with an exact reason; it is never accepted and ignored.
+
 ## 11. Process state machine
 
 ```text
@@ -336,12 +356,18 @@ healthy API is not ready.
 
 1. Validate session, permission, binary, root, path types, port, config, and
    secret references.
-2. Recompute the review digest.
-3. Refuse if profile changed after review.
-4. Start without shell interpolation using an argument vector or library API.
-5. Capture bounded structured logs.
-6. Observe process, ports, health, identity, and capabilities.
-7. Return requested versus effective evidence and receipt.
+2. Inspect the target root/store and classify NAC as new/not configured,
+   enabled, disabled temporarily, or unknown.
+3. When bootstrapping NAC, validate the selected recoverable owner and prove
+   the chosen adapter passes it into node-start context.
+4. Recompute the review digest.
+5. Refuse if profile, target store, actor, identity, or persisted NAC evidence
+   changed after review.
+6. Start without shell interpolation using an argument vector or library API.
+7. Capture bounded structured logs.
+8. Observe process, ports, health, node identity, NAC status, and capabilities.
+9. Return requested versus effective evidence, owner/status uncertainty, and
+   receipt.
 
 ### Stop
 

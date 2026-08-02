@@ -1,4 +1,43 @@
-# DefraStudio Makeover direction lab
+# DefraStudio visual decision labs
+
+## Current R01 workshop
+
+Open [`refinement.html`](refinement.html) for the current non-final spectral
+and architecture refinement round. It carries forward the maintainer's R00
+signal - Causal Atlas in dark, Sovereign Instrument in light, density 7,
+motion 5, and clean-room MIT - without treating those observations as a final
+production design lock.
+
+The R01 workshop includes:
+
+- ten coherent palettes staged into four comparison families, each with a real
+  light/dark workbench rendering;
+- one stable four-zone composition rather than theme-specific navigation;
+- a selected-pair stress panel for action, focus, semantic, integration,
+  syntax, and five-series collisions;
+- a discrete causal-DAG fixture and scroll-complete Query, Evidence, Objects,
+  and Operations mobile review;
+- six original DefraStudio SVG mark studies at multiple sizes;
+- locally bundled OFL Funnel Display and Inter specimens;
+- layered, flat, and limited ambient-glass depth choices;
+- configurable density scope and four purposeful motion signatures;
+- linked interactive DAC policy and collection/schema builders with live
+  generated source and contextual `?` help;
+- a native/companion node-launch ceremony that keeps node identity, NAC
+  bootstrap owner, and request actor distinct;
+- source-audited Browser-WASM, browser-P2P, NAC wildcard, SourceHub signer,
+  identity persistence, privacy, package-manager, and companion-order choices;
+- versioned local draft persistence and Markdown/JSON export.
+
+Nothing in the workshop connects to a node or sends a request. The marks,
+tokens, generated builder examples, and visual treatments remain provisional.
+Run its static/model/contrast checks with:
+
+```bash
+node design-lab/refinement-checks.mjs
+```
+
+## Historical R00 lab
 
 This is a no-dependency decision prototype for the R00 visual-direction gate.
 It is not the DefraStudio application, a production component library, an
@@ -47,7 +86,8 @@ repository root when local browser policy prefers an HTTP origin:
 python3 -m http.server 4173 --directory design-lab
 ```
 
-Then open `http://127.0.0.1:4173/`.
+Then open `http://127.0.0.1:4173/refinement.html` for R01 or
+`http://127.0.0.1:4173/` for the historical R00 direction lab.
 
 The URL hash is safe and shareable inside a local review:
 
@@ -55,9 +95,10 @@ The URL hash is safe and shareable inside a local review:
 - `#b-light` and `#b-dark`
 - `#c-light` and `#c-dark`
 
-No external font, image, analytics, or runtime request is made. The prototype
-uses local system-font fallbacks because production font files and brand marks
-remain behind the maintainer selection and provenance gates.
+No external font, image, analytics, or runtime request is made. The R00
+prototype uses system fallbacks. R01 uses local audited OFL font specimens and
+original provisional mark studies; production type and identity remain behind
+the maintainer selection gate.
 
 ## Interaction
 

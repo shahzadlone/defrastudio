@@ -8,10 +8,11 @@
 
 - Product: DefraStudio, a local-first development and operations interface for
   DefraDB.
-- Phase: R0 - capability discovery, workbench planning, and implementation
-  contract.
-- Current stage: R00 - product contract and real-pixel direction package
-  complete; maintainer decisions remain.
+- Phase: R0 - capability discovery, workbench planning, and non-final design
+  refinement.
+- Current stage: R01 refinement - R00 feedback received; spectral, identity,
+  privacy, delivery, and runtime/authority decisions remain.
+- Current workshop revision: `R01-SPECTRAL-02`.
 - Last updated: 2026-08-02.
 - Write boundary: this directory only.
 - Production code status: not started.
@@ -19,17 +20,23 @@
   67-command parity matrix, full capability map, and specialist DQL, Explain,
   history/time-travel, schema/Lens, ACP, node-control, architecture, quality,
   preservation, upstream-compatibility, design-direction contracts, the
-  no-dependency A/B/C light/dark Makeover lab, and the local visual decision
-  folio with Markdown/JSON feedback export.
-- Next action: maintainer uses `design-lab/review.html` to review all six
-  direction/theme combinations at wide and phone widths, records the seven
-  selections, and returns the generated decision brief.
+  no-dependency A/B/C light/dark Makeover lab, the historical R00 decision
+  folio, and the local R01 spectral refinement workshop with ten light/dark
+  palettes staged into four families, six original marks, selected-role stress
+  testing, a discrete causal-DAG fixture, scroll-complete mobile representations
+  of Query/Evidence/Objects/Operations, live guided-policy/schema builders,
+  source-audited runtime questions, and exact Markdown/JSON feedback export.
+- Next action: maintainer uses `design-lab/refinement.html` to review spectral
+  theme pairs, marks, depth/type/density/motion, guided builders, node-owner
+  ceremony, and runtime/privacy/delivery choices, then returns the draft brief.
 
 ## Stage plan
 
-- [>] R00 - Source/reference/capability/CLI/workbench audit, product contract,
-  and real-pixel candidates are complete; direction decisions remain.
-- [ ] R01 - Lock `DESIGN.md`, asset provenance, tokens, and UI-library contract.
+- [x] R00 - Source/reference/capability/CLI/workbench audit, product contract,
+  and first real-pixel candidates complete; draft maintainer feedback received.
+- [>] R01 - Refine spectral design/identity and runtime boundaries; lock
+  `DESIGN.md`, selected asset provenance, tokens, and UI-library contract only
+  after explicit maintainer approval.
 - [ ] R02 - Establish the React/TypeScript/Vite workspace and quality harness.
 - [ ] R03 - Build the framework-independent evidence and context kernel.
 - [ ] R04 - Build the fixture-first shell, routing, context bar, and inspector.
@@ -71,75 +78,56 @@
 
 ## Decisions needed from the maintainer
 
-The questions below are intentionally held until capability and command
-research is complete, so the maintainer can choose from a full system design
-rather than isolated styling options.
+R00 feedback is a draft signal, not final approval:
 
-### D-R00-1 - Brand relationship
+- call the product `DefraStudio` / `DefraStudio for DefraDB`, not
+  `DefraDB-endorsed`;
+- create a distinct DefraStudio symbol with abstract DefraDB/Source geometric
+  lineage, not the DefraDB mark itself;
+- combine Causal Atlas dark evidence behavior with Sovereign Instrument light
+  pane discipline;
+- keep Funnel Display + Inter lineage, density 7 with user overrides, motion 5,
+  clean-room MIT, and three runtime tiers;
+- replace the prior palettes with a futuristic indigo/navy spectral direction;
+- keep query-draft privacy configurable, support all major companion desktop
+  platforms, and document all major consumer package managers.
 
-Recommendation: **DefraDB-endorsed DefraStudio**.
+R01 now asks for seventeen explicit choices:
 
-- Keep the current DefraDB cyan symbol unchanged.
-- Typeset a distinct `DefraStudio` wordmark beside it after brand approval.
-- Use a small `by Source` endorsement only in About, onboarding, or release
-  surfaces.
-- Use SourceHub, Orbis, and LensVM marks only where those integrations are
-  actually active.
+1. spectral palette family or named hybrid;
+2. layered, flat, or limited ambient-glass surface depth;
+3. one of six original symbol metaphors or requested revision;
+4. Funnel/Inter division of labor plus a later licensed monospace;
+5. global/workspace/pane density override scope;
+6. causal-trace, context-fold, spectral-reveal, or discrete signature motion;
+7. query/builder draft privacy default;
+8. canonical repository lockfile/package manager while consumer support stays
+   broad;
+9. Windows/macOS/Linux companion release order or parallel gate;
+10. Browser-WASM disposable/untrusted, proof-gated durable, or deferred
+    posture;
+11. dial-only experimental, hidden, or proof-gated browser P2P, with
+    established-session full-duplex behavior kept explicit;
+12. fresh Browser-WASM NAC release posture;
+13. exact named-identity NAC recovery posture; wildcard admin remains
+    categorically prohibited;
+14. node-identity recovery use;
+15. SourceHub external, companion, browser, or dual signer bridge;
+16. sensitive identity/key persistence default;
+17. strict allowlisted or broader-but-still-typed companion scope.
 
-Alternatives are a standalone DefraStudio identity or a Source-master-brand
-ecosystem shell. See `docs/design/DIRECTION_CANDIDATES.md`.
-
-### D-R00-2 - Visual direction
-
-Recommendation: **Causal Atlas** with provisional dials:
-
-- DESIGN_VARIANCE: 7
-- MOTION_INTENSITY: 5
-- VISUAL_DENSITY: 7
-
-Alternatives are **Sovereign Instrument** and **Ledger and Signal**.
-
-### D-R00-3 - Source migration strategy
-
-Recommendation: **clean-room MIT implementation with selectively reviewed MIT
-utilities**.
-
-- Use the preservation manifest as a behavior contract, not an import list.
-- Build one vertical slice at a time behind domain and adapter boundaries.
-- Avoid importing Apache-2.0 or BSL application source so DefraStudio-authored
-  source keeps a simple MIT story and does not inherit known architecture or
-  safety debt.
-- A local MIT graph/editor reference provides candidate utilities and test
-  patterns. Any direct copy requires the original upstream MIT notice and a
-  file-level provenance entry.
-- The strongest current direct-copy candidate is dependency-free contrast
-  math; routing, graph lifecycle, validation, command palette, draft history,
-  onboarding, and round-trip tests should be adapted rather than transplanted.
-
-The controlled-migration alternative can still preserve selected permissively
-licensed source with its original license and notices, but adds mixed-source
-provenance, debt-removal, and architectural coupling work.
-
-### D-R00-4 - Node lifecycle control plane
-
-Recommendation: use a three-tier capability model.
-
-- Embedded/hosted browser mode operates the selected running node through
-  exposed APIs.
-- Browser-WASM mode runs supported in-process operations explicitly.
-- An optional local companion, installed and approved by the user, owns
-  filesystem, process, keyring, node start/stop, binary/version, and local
-  configuration tasks that a browser cannot safely perform.
-
-The local companion must be loopback-only by default, authenticate every
-session, expose a narrow versioned command contract, require command review,
-and never become a hidden general shell.
+The launchpad requirement is already confirmed: new native/companion nodes and
+eligible stopped nodes with NAC `not configured` let the user choose a
+recoverable bootstrap-owner actor. Node identity, bootstrap owner, and ordinary
+request actor remain distinct. Existing persisted NAC state wins on restart,
+and runtimes that cannot pass the actor into initialization make the choice
+unavailable instead of ignoring it.
 
 ## Blocking gates
 
-- Maintainer selection for D-R00-1 through D-R00-3.
-- Internal authorization to redistribute proprietary Source marks and
-  illustrations.
+- Maintainer feedback on the seventeen R01 refinement choices.
+- Explicit maintainer request before converting the chosen mark study into a
+  production logo/lockup or creating final `DESIGN.md`.
 - License/provenance decision for any historical-reference code or fixture
   copied into DefraStudio.
 - Dependency selection remains provisional until the architecture decision.
@@ -148,6 +136,9 @@ and never become a hidden general shell.
 
 - All writes remain inside `resources/defrastudio` for this effort.
 - DefraDB and Source brand repositories remain read-only.
+- Maintainer-confirmed Source/DefraDB ownership means first-party proprietary
+  status is not a project blocker; exact asset/source provenance and third-
+  party notices still remain required.
 - Production output is static ESM and needs no runtime Node.js server.
 - Embedded same-origin delivery is primary; hosted direct-connect is
   secondary.
@@ -158,18 +149,19 @@ and never become a hidden general shell.
 
 - No historical application history merge.
 - No production logo generation.
-- No production asset copy.
+- No production ecosystem mark/illustration copy. Two OFL variable-font files
+  and their notices are bundled only as R01 local specimens.
 - No dependency installation.
 - No DefraDB source modification.
 - No SourceHub transaction or key management.
-- No production UI or command execution before direction selection. The
-  no-dependency real-pixel direction lab is a decision artifact only.
+- No production UI or command execution before direction selection. The R00
+  lab and R01 refinement workshop are decision artifacts only.
 
 ## Current verification evidence
 
-- Documentation integrity, relative links, 67 CLI IDs, 256 normative
-  requirements, 75 preservation IDs, ASCII, fences, tables, and whitespace
-  checks pass.
+- Documentation integrity, relative links, 67 CLI IDs, normative requirements,
+  75 preservation IDs, ASCII, fences, tables, and whitespace checks pass after
+  the R01 contract update.
 - `node design-lab/checks.mjs` passes static source-presence checks for three
   candidates, two themes, the seven-choice decision folio, local persistence
   and export wiring, local-only resources, contextual-help wiring, unique IDs,
@@ -179,6 +171,15 @@ and never become a hidden general shell.
   prove conditional hybrid/runtime completeness, 7/7 plus 12/12 finalization,
   and visual-review invalidation when the lab revision changes.
 - Node syntax checks pass for the lab JavaScript and check script.
+- `node design-lab/refinement-checks.mjs` passes R01 HTML/CSS/model structure,
+  ten-palette/two-theme coverage, six original mark assets, seventeen choices,
+  all selected token contrast thresholds, local asset/font hashes and OFL
+  notices, four palette families, semantic/integration stress roles, local
+  persistence and exact review export, guided builder dependencies and field
+  validation, node-owner/NAC/P2P safety copy, real tooltip/touch/accessibility
+  hooks, product-reference rule, and revision-bound review invalidation.
+- Independent static visual, accessibility, and product-truth re-audits report
+  no remaining P0, P1, or P2 findings for revision 02.
 - This managed session blocks loopback sockets and Chromium/Electron startup,
   so automated pixel captures could not be produced here. Maintainer browser
   rendering and visual comparison remain required before selection.

@@ -187,6 +187,26 @@ it.
 Query-only `@exhaustive` and query/mutation `@explain` belong to the DQL
 workbench, not the schema modeler.
 
+### Guided collection/schema composer
+
+The structured composer exposes every selected-contract option above through
+typed controls while keeping schema SDL live and editable. Query-only DQL
+examples remain in the query workbench. Fields cover
+name, scalar/relation target, list/nullability, CRDT, default, constraints,
+primary/inverse relation, object/field indexes, encrypted index, embedding,
+materialized/view, branchable, and policy-draft binding. Each option has a
+focusable/clickable/hoverable `?` explaining its generated directive, global
+identity versus node-local overlay status, mutability, runtime support, common
+error, and migration consequence.
+
+The composer never hides an unsupported source construct. Switching a control
+updates the lossless AST and source without dispatch. A referenced policy draft
+is resolved/added and its returned policy ID/resource/backend verified before a
+separate collection command review; policy and collection writes are never
+presented as atomic. Relations generate both sides and show cardinality,
+primary storage, hidden ID/index effects, and required migration work before
+source changes.
+
 ### 5.1 Materialized and branchable
 
 - Materialized defaults true.

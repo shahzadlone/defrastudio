@@ -41,10 +41,13 @@ supports a controlled migration, subject to preserving notices and history.
 
 Playground contributes valuable workbench ideas: GraphiQL, OpenAPI reference,
 remote and browser-WASM modes, policy authoring, schema binding, actor
-relationships, access checks, and SourceHub integration. Direct source reuse
-is blocked by licensing ambiguity and serious safety behavior. Product
-requirements should be reimplemented behind DefraStudio's typed adapters and
-command gateway unless a separate provenance review approves specific files.
+relationships, access checks, and SourceHub integration. The maintainer has
+confirmed ownership of Source and DefraDB materials, so proprietary status is
+not itself a blocker for first-party use in this project. Direct reuse still
+passes a file-level provenance, compatibility, and safety review; the current
+clean-room decision favors reimplementation behind DefraStudio's typed
+adapters and command gateway unless a specific seam is demonstrably better to
+carry forward.
 
 The MIT visual-modeling reference contributes valuable patterns: draft
 separation, undo/redo, linked validation issues, interactive graphs, typed route
@@ -175,7 +178,9 @@ and the table remains the authoritative alternative.
 - BSL 1.1 notices identify DefraDB v0.18.0 with a 2029-06-13 change date.
 - Trademark/logo rights are excluded.
 - The package has no license field and file headers are inconsistent.
-- Provenance must be resolved file by file before copying source or fixtures.
+- Maintainer ownership removes a project-level proprietary-use blocker, but
+  provenance, compatibility, safety, and intended distribution treatment are
+  still resolved file by file before copying source or fixtures.
 
 ### Safety and correctness blockers
 
@@ -275,7 +280,8 @@ gate.
 
 | Identity | Canonical accent | Product use |
 |---|---|---|
-| DefraDB / DefraStudio lineage | `#10CBFF` | Product mark, focus, active selection, primary signal |
+| DefraDB | `#10CBFF` | DefraDB integration/lineage identity; not automatically the DefraStudio mark |
+| DefraStudio R01 | Provisional spectral system | Newly authored product mark/action selected in R01; separate from chart, status and integration colors |
 | Source corporate | `#06B250` | Source affiliation and ecosystem surfaces |
 | SourceHub | `#0EE09E` | SourceHub integration only |
 | Orbis | `#BFFF00` | Orbis integration only |
@@ -296,9 +302,13 @@ excluded until a brand owner resolves it.
 
 ### Asset use
 
-Reuse after provenance registration:
+Ecosystem ownership permits approved internal use, but provenance still keeps
+original versus ecosystem-owned assets legible to future contributors. Reuse
+after product selection and provenance registration:
 
-- current DefraDB cyan symbol and required logo variants;
+- current DefraDB cyan symbol and required logo variants only when DefraDB is
+  the subject or an approved `for DefraDB` endorsement, not as the primary
+  DefraStudio navigation mark;
 - Source mark for `by Source` and About contexts;
 - selected Source pixel/T1 SVGs for onboarding, empty states, and education;
 - one or two low-density pixel/grid patterns;
@@ -348,6 +358,8 @@ The proposed synthesis is:
 - Baseline screenshots at compact, medium, wide, and canvas widths.
 - Browser console, network, keyboard, screen-reader, theme, and deep-link
   evidence.
-- Internal trademark/brand authorization.
+- Exact provenance and product-role record for any first-party ecosystem asset
+  selected for production; maintainer-confirmed ownership means proprietary
+  status is not a separate approval gate.
 - Explicit maintainer approval for clean-room versus controlled source
   migration.
