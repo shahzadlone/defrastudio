@@ -33,7 +33,9 @@ includes:
   motion behavior;
 - an exact-revision ecosystem bump/certification policy; and
 - three concrete light/dark directions in a no-dependency real-pixel
-  [Makeover direction lab](design-lab/README.md).
+  [Makeover direction lab](design-lab/README.md), plus a guided
+  [visual decision folio](design-lab/review.html) that exports maintainer
+  feedback.
 
 The visual candidates are intentionally provisional. Makeover requires the
 maintainer to select the brand relationship, visual direction, typography,
@@ -106,10 +108,11 @@ implemented them. `STUDIO.md` records the status and caveats for each family.
    [node control](docs/planning/NODE_CONTROL_PLANE.md).
 7. Review the [workbench synthesis](docs/planning/WORKBENCH_SYNTHESIS.md).
 8. Compare the [visual directions](docs/design/DIRECTION_CANDIDATES.md).
-9. Open the [direction lab](design-lab/index.html) and switch every direction
-   between light and dark at wide and phone widths.
-10. Answer the direction and architecture questions recorded in
-   [state](docs/STATE.md).
+9. Open the [visual decision folio](design-lab/review.html), compare every
+   light/dark direction at wide and phone widths, and record the seven choices.
+10. Copy or download its generated decision brief and return it for the R01
+   design lock. The standalone [direction lab](design-lab/index.html) remains
+   available for full-size inspection.
 
 ## Non-negotiable product rules
 

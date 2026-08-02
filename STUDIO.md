@@ -1229,7 +1229,10 @@ release requirements. Theme changes never alter evidence meaning.
 The provisional direction package is in
 [DIRECTION_CANDIDATES.md](docs/design/DIRECTION_CANDIDATES.md), with the six
 renderable combinations in the
-[Makeover direction lab](design-lab/README.md). Production tokens and
+[Makeover direction lab](design-lab/README.md). The guided
+[visual decision folio](design-lab/review.html) records the seven maintainer
+choices, explicit viewport/theme review checks, rationale, and final R01
+approval without sending data over a network. Production tokens and
 `DESIGN.md` wait for maintainer selection after reviewing all three real-pixel
 directions in light and dark.
 

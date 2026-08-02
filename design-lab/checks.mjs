@@ -2,13 +2,20 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { createRequire } from "node:module";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const [html, css, js] = await Promise.all([
+const [html, css, js, reviewHtml, reviewCss, reviewModelJs, reviewJs] = await Promise.all([
   readFile(join(here, "index.html"), "utf8"),
   readFile(join(here, "styles.css"), "utf8"),
   readFile(join(here, "app.js"), "utf8"),
+  readFile(join(here, "review.html"), "utf8"),
+  readFile(join(here, "review.css"), "utf8"),
+  readFile(join(here, "review-model.js"), "utf8"),
+  readFile(join(here, "review.js"), "utf8"),
 ]);
+const require = createRequire(import.meta.url);
+const reviewModel = require(join(here, "review-model.js"));
 
 const failures = [];
 
@@ -36,15 +43,15 @@ function balancedHtml(source) {
   return stack.length === 0;
 }
 
-function cssBlock(selector) {
-  const start = css.indexOf(selector);
+function cssBlock(selector, source = css) {
+  const start = source.indexOf(selector);
   if (start < 0) return "";
-  const brace = css.indexOf("{", start);
+  const brace = source.indexOf("{", start);
   let depth = 0;
-  for (let index = brace; index < css.length; index += 1) {
-    if (css[index] === "{") depth += 1;
-    if (css[index] === "}") depth -= 1;
-    if (depth === 0) return css.slice(brace + 1, index);
+  for (let index = brace; index < source.length; index += 1) {
+    if (source[index] === "{") depth += 1;
+    if (source[index] === "}") depth -= 1;
+    if (depth === 0) return source.slice(brace + 1, index);
   }
   return "";
 }
@@ -102,11 +109,13 @@ check(
   !/<(?:script|link|img)[^>]+(?:src|href)="https?:/i.test(html),
   "the direction lab must not load external runtime assets"
 );
-for (const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
-  const reference = match[1];
-  if (/^(?:https?:|mailto:|#)/.test(reference)) continue;
-  const relativePath = decodeURIComponent(reference.split("#")[0]);
-  check(existsSync(join(here, relativePath)), `missing local reference: ${reference}`);
+for (const [source, surface] of [[html, "direction lab"], [reviewHtml, "review folio"]]) {
+  for (const match of source.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
+    const reference = match[1];
+    if (/^(?:https?:|mailto:|#)/.test(reference)) continue;
+    const relativePath = decodeURIComponent(reference.split("#")[0]);
+    check(existsSync(join(here, relativePath)), `${surface} missing local reference: ${reference}`);
+  }
 }
 check(balancedHtml(html), "HTML element nesting is unbalanced");
 for (const button of html.matchAll(/<button\b([^>]*)>/g)) {
@@ -252,17 +261,206 @@ const forbidden = [
   "Ontology" + "-Playground",
 ];
 for (const name of forbidden) {
-  check(!`${html}\n${css}\n${js}`.includes(name), `forbidden reference leaked: ${name}`);
+  check(!`${html}\n${css}\n${js}\n${reviewHtml}\n${reviewCss}\n${reviewModelJs}\n${reviewJs}`.includes(name), `forbidden reference leaked: ${name}`);
 }
 
 const ids = Array.from(html.matchAll(/\sid="([^"]+)"/g), (match) => match[1]);
 const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
 check(duplicateIds.length === 0, `duplicate ids: ${[...new Set(duplicateIds)].join(", ")}`);
 
+check(
+  !/<(?:script|link|img|iframe)[^>]+(?:src|href)="https?:/i.test(reviewHtml),
+  "the review folio must not load external runtime assets"
+);
+check(balancedHtml(reviewHtml), "review folio HTML element nesting is unbalanced");
+check(
+  (reviewCss.match(/{/g) || []).length === (reviewCss.match(/}/g) || []).length,
+  "review folio CSS block braces are unbalanced"
+);
+for (const button of reviewHtml.matchAll(/<button\b([^>]*)>/g)) {
+  check(/\btype="button"/.test(button[1]), "every review folio button needs an explicit type");
+}
+for (const decision of ["brand", "direction", "typography", "density", "motion", "source", "runtime"]) {
+  check(
+    new RegExp(`name="${decision}"`).test(reviewHtml),
+    `required review decision is missing: ${decision}`
+  );
+}
+check(
+  (reviewHtml.match(/<iframe\s/g) || []).length === 6 &&
+    ["a-light", "a-dark", "b-light", "b-dark", "c-light", "c-dark"].every((combination) => reviewHtml.includes(`index.html#${combination}`)),
+  "all six candidate/theme previews must be embedded"
+);
+check(
+  (reviewHtml.match(/<iframe[^>]+tabindex="-1"[^>]+aria-hidden="true"/g) || []).length === 6,
+  "scaled visual previews must stay outside keyboard and accessibility trees"
+);
+check(
+  reviewHtml.includes('data-preview-mode="wide"') &&
+    reviewHtml.includes('data-preview-mode="phone"') &&
+    reviewJs.includes("PREVIEW_DIMENSIONS"),
+  "wide and phone preview modes are required"
+);
+check(
+  reviewJs.includes("localStorage") &&
+    reviewJs.includes("defrastudio.r00-review.v1") &&
+    reviewHtml.includes('id="storage-status"') &&
+    reviewJs.includes("setStorageStatus") &&
+    reviewJs.includes("Local save unavailable") &&
+    reviewJs.includes("storageAvailable = true") &&
+    reviewCss.includes('.local-pill[data-storage="unavailable"]'),
+  "versioned local-only review persistence is required"
+);
+check(
+  reviewJs.includes("Copy Markdown") ||
+    (reviewHtml.includes("Copy Markdown") && reviewJs.includes("navigator.clipboard")),
+  "copyable Markdown feedback is required"
+);
+check(
+  reviewJs.includes("application/json") &&
+    reviewJs.includes("text/markdown") &&
+    reviewJs.includes("URL.createObjectURL"),
+  "Markdown and JSON downloads are required"
+);
+check(
+  reviewHtml.includes('name="finalize"') &&
+    reviewHtml.includes("a radio selection alone never implies approval") &&
+    reviewJs.includes("previewRemaining === 0") &&
+    reviewJs.includes("invalidateApproval") &&
+    reviewJs.includes("const approvalCleared = invalidateApproval();\n      captureFields();") &&
+    !/\schecked(?:\s|>)/.test(reviewHtml),
+  "final approval must be explicit and nothing may be preselected"
+);
+check(
+  reviewJs.includes("reviewKey(candidate, theme, mode)") &&
+    reviewJs.includes("12 complete") &&
+    reviewModelJs.includes("reviewedRevision") &&
+    reviewJs.includes('phone: { width: 360, height: 800 }') &&
+    reviewHtml.includes("Mark light / wide reviewed"),
+  "revision-bound wide and 360px review tracking is required"
+);
+check(
+  reviewHtml.includes("Apply this baseline") &&
+    reviewHtml.includes("Use A with its dials") &&
+    reviewJs.includes("RECOMMENDED_BASELINE") &&
+    reviewJs.includes("DIRECTION_BASELINES"),
+  "recommendations must be explicit actions with independent overrides"
+);
+check(
+  (reviewHtml.match(/data-clear-decision="(?:brand|direction|typography|density|motion|source|runtime)"/g) || []).length === 7 &&
+    reviewJs.includes("decisionIsComplete") &&
+    reviewModelJs.includes('value === "hybrid"') &&
+    reviewModelJs.includes('value === "custom"'),
+  "every decision needs an undecided path and conditional custom-detail validation"
+);
+check(
+  reviewCss.includes("@container") &&
+    reviewCss.includes("@media (max-width: 760px)") &&
+    reviewCss.includes("@media (prefers-reduced-motion: reduce)") &&
+    reviewCss.includes("@media (forced-colors: active)"),
+  "review folio adaptation, reduced-motion, and forced-color rules are required"
+);
+check(
+  reviewHtml.includes('class="mobile-step-nav"') &&
+    reviewCss.includes("scroll-snap-type: x mandatory") &&
+    reviewCss.includes('grid-template-columns: 1fr;') &&
+    reviewCss.includes('max-width: 360px') &&
+    reviewCss.includes('border: 0;'),
+  "review navigation and readable wide/phone preview composition are required"
+);
+check(
+  reviewHtml.includes('id="print-summary"') &&
+    reviewJs.includes("printSummary.textContent") &&
+    reviewCss.includes(".print-summary") &&
+    reviewCss.includes("white-space: pre-wrap"),
+  "Print must render the generated decision brief"
+);
+check(
+  reviewHtml.includes('class="baseline-reveal"') &&
+    reviewCss.includes('body[data-show-baseline="true"] .recommended') &&
+    reviewJs.includes("baselineReveal.addEventListener"),
+  "the proposed baseline must be an explicit reveal rather than a preselection"
+);
+check(
+  !reviewCss.includes("gradient(") && !reviewCss.includes("backdrop-filter"),
+  "review folio must not introduce decorative gradients or glass effects"
+);
+const reviewRoot = cssBlock(":root {", reviewCss);
+for (const [foreground, background] of [
+  ["ink", "paper"],
+  ["ink-soft", "paper-raised"],
+  ["ink-muted", "paper-raised"],
+  ["signal-ink", "signal-soft"],
+  ["success", "paper-raised"],
+  ["warning", "paper-raised"],
+]) {
+  const foregroundValue = oklchToken(reviewRoot, foreground);
+  const backgroundValue = oklchToken(reviewRoot, background);
+  check(
+    Boolean(foregroundValue && backgroundValue),
+    `review folio ${foreground} or ${background} token is missing`
+  );
+  if (foregroundValue && backgroundValue) {
+    const ratio = contrast(foregroundValue, backgroundValue);
+    check(
+      ratio >= 4.5,
+      `review folio ${foreground} on ${background} is ${ratio.toFixed(2)}:1`
+    );
+  }
+}
+check(
+  reviewHtml.includes("Illustrative fixtures") &&
+    reviewHtml.includes("None connected") &&
+    reviewHtml.includes("no product control sends a request") &&
+    reviewJs.includes("30498038191bd9c4a46e44cfd6a5f25f6ba92c51"),
+  "review provenance must remain visible and exportable"
+);
+const reviewIds = Array.from(reviewHtml.matchAll(/\sid="([^"]+)"/g), (match) => match[1]);
+const duplicateReviewIds = reviewIds.filter((id, index) => reviewIds.indexOf(id) !== index);
+check(duplicateReviewIds.length === 0, `duplicate review folio ids: ${[...new Set(duplicateReviewIds)].join(", ")}`);
+
+const recommendedFixture = {
+  brand: "endorsed",
+  direction: "a",
+  typography: "balanced",
+  density: "7",
+  motion: "5",
+  source: "clean-room",
+  runtime: "three-tier",
+};
+const allReviewedFixture = Object.fromEntries(reviewModel.expectedReviewKeys().map((key) => [key, true]));
+check(
+  reviewModel.gateStatus(recommendedFixture, {}, true).canFinalize === false,
+  "approval must not finalize before all visual checks"
+);
+check(
+  reviewModel.gateStatus({ ...recommendedFixture, direction: "hybrid", hybrid_name: "" }, allReviewedFixture, true).canFinalize === false,
+  "an unnamed hybrid must not finalize"
+);
+check(
+  reviewModel.gateStatus({ ...recommendedFixture, runtime: "custom", runtime_custom: "" }, allReviewedFixture, true).canFinalize === false,
+  "an undescribed custom runtime must not finalize"
+);
+check(
+  reviewModel.gateStatus(recommendedFixture, allReviewedFixture, true).canFinalize === true,
+  "a complete explicitly approved review should finalize"
+);
+const restoredRevisionFixture = reviewModel.restoreState(
+  { version: 1, fields: recommendedFixture, reviewed: allReviewedFixture, reviewedRevision: "old", updatedAt: "fixture" },
+  "current",
+  1
+);
+check(
+  restoredRevisionFixture.reviewInvalidated === true &&
+    reviewModel.countReviewed(restoredRevisionFixture.state.reviewed) === 0 &&
+    restoredRevisionFixture.state.fields.direction === "a",
+  "a lab revision change must clear visual attestations while preserving decisions"
+);
+
 if (failures.length) {
   console.error("Direction lab checks failed:");
   failures.forEach((failure) => console.error(`- ${failure}`));
   process.exitCode = 1;
 } else {
-  console.log("Static source checks passed: candidate/theme, fixture, safety, semantic contrast, and declared adaptation hooks are present. Rendered behavior was not evaluated.");
+  console.log("Static source checks passed: direction lab and review folio candidate/theme, decision, fixture, safety, export, semantic contrast, and declared adaptation hooks are present. Rendered behavior was not evaluated.");
 }

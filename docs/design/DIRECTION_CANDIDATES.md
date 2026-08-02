@@ -9,7 +9,9 @@ logo work, or application styling begins.
 
 Open the no-dependency
 [real-pixel direction lab](../../design-lab/README.md) to compare A/B/C in
-light and dark. The lab is a decision artifact and does not lock production
+light and dark, then use the
+[visual decision folio](../../design-lab/review.html) to record and export the
+seven selections. These are decision artifacts and do not lock production
 tokens, fonts, assets, components, or application architecture.
 
 All candidates share these invariants:

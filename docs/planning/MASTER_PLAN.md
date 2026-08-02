@@ -628,7 +628,10 @@ The default recommendation is:
 
 1. DefraDB-endorsed DefraStudio brand architecture.
 2. Causal Atlas visual direction at variance 7, motion 5, density 7.
-3. Incremental historical-source migration with history preserved.
+3. Clean-room MIT implementation using the preservation manifest as a behavior
+   contract, with direct reuse limited to separately reviewed MIT utilities
+   that retain upstream notices and file-level provenance. Controlled source
+   migration remains an explicit alternative, not the default.
 4. React + strict TypeScript + Vite static output, organized as a workspace of
    framework-independent domain/application packages and UI packages.
 5. A pnpm workspace is the Leveloper default, but npm is the historical

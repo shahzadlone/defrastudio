@@ -18,11 +18,12 @@
 - Current artifact status: canonical handbook, normative requirements, complete
   67-command parity matrix, full capability map, and specialist DQL, Explain,
   history/time-travel, schema/Lens, ACP, node-control, architecture, quality,
-  preservation, upstream-compatibility, design-direction contracts, and the
-  no-dependency A/B/C light/dark Makeover lab.
-- Next action: maintainer reviews all six direction/theme combinations at wide
-  and phone widths and selects the brand relationship, visual direction,
-  typography, density, motion, and migration strategy.
+  preservation, upstream-compatibility, design-direction contracts, the
+  no-dependency A/B/C light/dark Makeover lab, and the local visual decision
+  folio with Markdown/JSON feedback export.
+- Next action: maintainer uses `design-lab/review.html` to review all six
+  direction/theme combinations at wide and phone widths, records the seven
+  selections, and returns the generated decision brief.
 
 ## Stage plan
 
@@ -170,10 +171,13 @@ and never become a hidden general shell.
   requirements, 75 preservation IDs, ASCII, fences, tables, and whitespace
   checks pass.
 - `node design-lab/checks.mjs` passes static source-presence checks for three
-  candidates, two themes, local-only resources, contextual-help wiring, unique
-  IDs, selected semantic-token contrast pairs, declared phone/reduced-motion/
+  candidates, two themes, the seven-choice decision folio, local persistence
+  and export wiring, local-only resources, contextual-help wiring, unique IDs,
+  selected semantic-token contrast pairs, declared phone/reduced-motion/
   forced-color hooks, safety copy, and the product-reference rule. It does not
-  validate rendered layout or interaction.
+  validate rendered layout or interaction. Pure model checks additionally
+  prove conditional hybrid/runtime completeness, 7/7 plus 12/12 finalization,
+  and visual-review invalidation when the lab revision changes.
 - Node syntax checks pass for the lab JavaScript and check script.
 - This managed session blocks loopback sockets and Chromium/Electron startup,
   so automated pixel captures could not be produced here. Maintainer browser

@@ -17,6 +17,27 @@ show SourceHub and Local DAC alongside NAC, representative DefraDB workflows,
 typed validation, visible causal caveats, and focusable/clickable/hoverable
 `?` help. Essential warnings remain visible outside help.
 
+## Make and export the decisions
+
+Open [`review.html`](review.html) for the guided review workspace. It embeds all
+six direction/theme combinations and can resize them between specified wide
+and 360px phone viewports. The folio visually compares brand relationships,
+typography, density, motion, source strategy, and the browser/WASM/local-
+companion boundary.
+
+The seven required choices are never silently preselected. Use **Apply
+recommended baseline** when you want the proposed starting point, then override
+any choice independently. The folio also supports:
+
+- explicit wide/phone review checks for every direction and theme;
+- per-direction and per-decision notes;
+- versioned draft persistence in local browser storage;
+- an explicit R01 approval checkbox separate from ordinary selections; and
+- copyable or downloadable Markdown plus a JSON backup.
+
+No choice is submitted over a network. Copy the generated brief and paste it
+into the working conversation when ready.
+
 ## Open the lab
 
 Open [`index.html`](index.html) directly in a browser, or serve it from the
@@ -57,13 +78,14 @@ remain behind the maintainer selection and provenance gates.
 node design-lab/checks.mjs
 ```
 
-The check inspects source structure for candidate/theme coverage, local-only
-resources, required DefraDB safety copy, declared responsive/reduced-motion/
-forced-color hooks, keyboard direction-switching code, help focus-restoration
-code, unique IDs, selected semantic-token contrast pairs, and the product-facing
-reference boundary. It does not render the page, measure layout, evaluate every
-composited contrast case, exercise focus order, or prove browser behavior. Those
-remain manual review items in this environment.
+The check inspects source structure for candidate/theme coverage, all seven
+review decisions, local persistence/export wiring, local-only resources,
+required DefraDB safety copy, declared responsive/reduced-motion/forced-color
+hooks, keyboard direction-switching code, help focus restoration, unique IDs,
+selected semantic-token contrast pairs, and the product-facing reference
+boundary. It does not render the pages, measure layout, evaluate every
+composited contrast case, exercise focus order, or prove browser behavior.
+Those remain manual review items in this environment.
 
 ## Selection questions
 
