@@ -7,6 +7,11 @@ maintainer must select one direction and confirm its density, motion, type,
 and brand relationship before production `DESIGN.md`, production tokens,
 logo work, or application styling begins.
 
+Open the no-dependency
+[real-pixel direction lab](../../design-lab/README.md) to compare A/B/C in
+light and dark. The lab is a decision artifact and does not lock production
+tokens, fonts, assets, components, or application architecture.
+
 All candidates share these invariants:
 
 - precise, sovereign, lucid;
@@ -75,7 +80,7 @@ Text on light backgrounds uses the deeper accessible cyan derivative.
 | surface-3 | `oklch(91.4% 0.019 90)` | `oklch(23.5% 0.028 248)` |
 | text-1 | `oklch(18% 0.025 246)` | `oklch(94% 0.010 90)` |
 | text-2 | `oklch(38% 0.023 246)` | `oklch(76% 0.017 232)` |
-| text-3 | `oklch(54% 0.019 246)` | `oklch(61% 0.019 232)` |
+| text-3 | `oklch(49% 0.019 246)` | `oklch(62% 0.019 232)` |
 | border | `oklch(84% 0.022 90)` | `oklch(30% 0.028 248)` |
 | border-strong | `oklch(64% 0.025 246)` | `oklch(45% 0.035 228)` |
 | brand-raw | `#10CBFF` | `#10CBFF` |
@@ -83,7 +88,7 @@ Text on light backgrounds uses the deeper accessible cyan derivative.
 | accent-soft | `oklch(91% 0.075 214)` | `oklch(26% 0.070 222)` |
 | selection | `oklch(89% 0.090 213)` | `oklch(29% 0.085 222)` |
 | success | `oklch(49% 0.125 151)` | `oklch(72% 0.120 151)` |
-| warning | `oklch(61% 0.145 68)` | `oklch(79% 0.125 70)` |
+| warning | `oklch(54% 0.145 68)` | `oklch(79% 0.125 70)` |
 | danger | `oklch(53% 0.180 28)` | `oklch(71% 0.160 28)` |
 | unknown | `oklch(50% 0.105 302)` | `oklch(75% 0.105 302)` |
 
@@ -138,8 +143,8 @@ DefraDB cyan symbol is the only persistent product color in shell chrome.
 
 ### Typography
 
-- Display/UI: Inter variable with a wide hierarchy from 11px metadata through
-  30px workspace titles.
+- Display/UI: Inter variable with 9-10px coordinate/calibration labels, an 11px
+  floor for operational values and actions, and workspace titles up to 30px.
 - Funnel Display only for onboarding, About, or release surfaces above 36px.
 - Monospace is more prominent in context, coordinates, route IDs, and status
   evidence.
@@ -162,7 +167,7 @@ DefraDB cyan symbol is the only persistent product color in shell chrome.
 | surface-3 | `oklch(88.8% 0.013 240)` | `oklch(22.1% 0.022 252)` |
 | text-1 | `oklch(15.8% 0.020 252)` | `oklch(95% 0.006 240)` |
 | text-2 | `oklch(36% 0.019 250)` | `oklch(76% 0.012 240)` |
-| text-3 | `oklch(52% 0.017 248)` | `oklch(60% 0.014 240)` |
+| text-3 | `oklch(45% 0.017 248)` | `oklch(61% 0.014 240)` |
 | border | `oklch(78% 0.015 240)` | `oklch(29% 0.022 252)` |
 | border-strong | `oklch(55% 0.025 240)` | `oklch(48% 0.035 225)` |
 | brand-raw | `#10CBFF` | `#10CBFF` |
@@ -170,7 +175,7 @@ DefraDB cyan symbol is the only persistent product color in shell chrome.
 | accent-soft | `oklch(89% 0.060 216)` | `oklch(24% 0.075 225)` |
 | selection | `oklch(86% 0.085 214)` | `oklch(27% 0.095 224)` |
 | success | `oklch(46% 0.115 153)` | `oklch(70% 0.115 153)` |
-| warning | `oklch(59% 0.140 72)` | `oklch(78% 0.125 76)` |
+| warning | `oklch(50% 0.140 72)` | `oklch(78% 0.125 76)` |
 | danger | `oklch(50% 0.175 27)` | `oklch(69% 0.165 27)` |
 | unknown | `oklch(47% 0.085 290)` | `oklch(73% 0.095 290)` |
 
@@ -242,7 +247,7 @@ explicit approval.
 | surface-3 | `oklch(88.5% 0.032 80)` | `oklch(25.5% 0.027 55)` |
 | text-1 | `oklch(21% 0.035 48)` | `oklch(94% 0.018 85)` |
 | text-2 | `oklch(40% 0.032 50)` | `oklch(76% 0.022 78)` |
-| text-3 | `oklch(56% 0.026 56)` | `oklch(61% 0.023 72)` |
+| text-3 | `oklch(46% 0.026 56)` | `oklch(63% 0.023 72)` |
 | border | `oklch(80% 0.032 76)` | `oklch(31% 0.030 58)` |
 | border-strong | `oklch(60% 0.045 58)` | `oklch(48% 0.042 64)` |
 | brand-raw | `#10CBFF` | `#10CBFF` |
@@ -250,8 +255,8 @@ explicit approval.
 | accent-soft | `oklch(90% 0.072 212)` | `oklch(27% 0.068 222)` |
 | selection | `oklch(88% 0.085 210)` | `oklch(30% 0.078 220)` |
 | success | `oklch(47% 0.110 150)` | `oklch(71% 0.110 150)` |
-| warning | `oklch(60% 0.135 64)` | `oklch(78% 0.120 67)` |
-| danger | `oklch(55% 0.170 31)` | `oklch(72% 0.150 31)` |
+| warning | `oklch(50% 0.135 64)` | `oklch(78% 0.120 67)` |
+| danger | `oklch(53% 0.170 31)` | `oklch(72% 0.150 31)` |
 | unknown | `oklch(49% 0.095 306)` | `oklch(74% 0.100 306)` |
 
 ### Motion

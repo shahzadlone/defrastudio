@@ -10,23 +10,24 @@
   DefraDB.
 - Phase: R0 - capability discovery, workbench planning, and implementation
   contract.
-- Current stage: R00 - product contract complete; real-pixel direction package
-  and maintainer decisions remain.
+- Current stage: R00 - product contract and real-pixel direction package
+  complete; maintainer decisions remain.
 - Last updated: 2026-08-02.
 - Write boundary: this directory only.
 - Production code status: not started.
 - Current artifact status: canonical handbook, normative requirements, complete
   67-command parity matrix, full capability map, and specialist DQL, Explain,
   history/time-travel, schema/Lens, ACP, node-control, architecture, quality,
-  preservation, upstream-compatibility, and design-direction contracts.
-- Next action: validate the reconciled documentation baseline, commit it, then
-  build three real-pixel light/dark Makeover candidates for maintainer
-  selection.
+  preservation, upstream-compatibility, design-direction contracts, and the
+  no-dependency A/B/C light/dark Makeover lab.
+- Next action: maintainer reviews all six direction/theme combinations at wide
+  and phone widths and selects the brand relationship, visual direction,
+  typography, density, motion, and migration strategy.
 
 ## Stage plan
 
-- [>] R00 - Source/reference/capability/CLI/workbench audit and product contract
-  are complete; real-pixel candidates and direction decisions remain.
+- [>] R00 - Source/reference/capability/CLI/workbench audit, product contract,
+  and real-pixel candidates are complete; direction decisions remain.
 - [ ] R01 - Lock `DESIGN.md`, asset provenance, tokens, and UI-library contract.
 - [ ] R02 - Establish the React/TypeScript/Vite workspace and quality harness.
 - [ ] R03 - Build the framework-independent evidence and context kernel.
@@ -52,9 +53,9 @@
   requirements without naming or linking those products in DefraStudio.
 - [x] Every audited historical capability is classified as preserve,
   modernize, quarantine, or exclude.
-- [ ] Three meaningfully different visual directions exist in real pixels after
+- [x] Three meaningfully different visual directions exist in real pixels after
   capability and workflow requirements are stable.
-- [ ] Each visual direction has light and dark behavior and names its typography,
+- [x] Each visual direction has light and dark behavior and names its typography,
   density, motion, geometry, signature motif, and semantic color policy.
 - [x] The UI-library scope covers primitives, data display, editors, graphs,
   evidence states, safety flows, responsive behavior, and accessibility.
@@ -161,4 +162,19 @@ and never become a hidden general shell.
 - No DefraDB source modification.
 - No SourceHub transaction or key management.
 - No production UI or command execution before direction selection. The
-  no-dependency real-pixel direction lab is the next approved planning artifact.
+  no-dependency real-pixel direction lab is a decision artifact only.
+
+## Current verification evidence
+
+- Documentation integrity, relative links, 67 CLI IDs, 256 normative
+  requirements, 75 preservation IDs, ASCII, fences, tables, and whitespace
+  checks pass.
+- `node design-lab/checks.mjs` passes static source-presence checks for three
+  candidates, two themes, local-only resources, contextual-help wiring, unique
+  IDs, selected semantic-token contrast pairs, declared phone/reduced-motion/
+  forced-color hooks, safety copy, and the product-reference rule. It does not
+  validate rendered layout or interaction.
+- Node syntax checks pass for the lab JavaScript and check script.
+- This managed session blocks loopback sockets and Chromium/Electron startup,
+  so automated pixel captures could not be produced here. Maintainer browser
+  rendering and visual comparison remain required before selection.

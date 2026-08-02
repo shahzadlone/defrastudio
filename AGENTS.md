@@ -62,6 +62,7 @@ Read the relevant specialist contract before touching its area:
 - DAC/NAC/policies/identity: [ACCESS_CONTROL_STUDIO.md](docs/planning/ACCESS_CONTROL_STUDIO.md)
 - Local node/process/keyring work: [NODE_CONTROL_PLANE.md](docs/planning/NODE_CONTROL_PLANE.md)
 - DefraDB/Lens/ACP/SourceHub bumps: [UPSTREAM_COMPATIBILITY.md](docs/planning/UPSTREAM_COMPATIBILITY.md)
+- Real-pixel direction lab: [design-lab/README.md](design-lab/README.md)
 - Historical behavior parity: [FEATURE_PRESERVATION.md](docs/planning/FEATURE_PRESERVATION.md)
 - Workbench interaction model: [WORKBENCH_SYNTHESIS.md](docs/planning/WORKBENCH_SYNTHESIS.md)
 - Design candidates: [DIRECTION_CANDIDATES.md](docs/design/DIRECTION_CANDIDATES.md)
@@ -78,11 +79,11 @@ Read the relevant specialist contract before touching its area:
 - Repository license: MIT for DefraStudio-authored code/documentation.
 - Local Git repository: initialized on `main`.
 - Remote push: not required or authorized by the current task.
-- Design: three provisional directions exist; no final `DESIGN.md` yet.
+- Design: three provisional light/dark directions exist in `design-lab`; no
+  final `DESIGN.md` yet.
 - Architecture: proposed, not dependency-locked.
-- Current priority: reconcile and validate the complete DefraDB capability,
-  CLI, DQL, history, schema/Lens, and ACP contracts; then produce three real-
-  pixel light/dark direction prototypes and obtain maintainer decisions.
+- Current priority: obtain maintainer decisions for brand relationship,
+  direction, typography, density, motion, and migration strategy.
 
 Do not claim a planned feature is implemented. Use the status vocabulary in
 `STUDIO.md`.

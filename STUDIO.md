@@ -1227,9 +1227,11 @@ Light, dark and system are semantic peers. High contrast and forced colors are
 release requirements. Theme changes never alter evidence meaning.
 
 The provisional direction package is in
-[DIRECTION_CANDIDATES.md](docs/design/DIRECTION_CANDIDATES.md). Production
-tokens and `DESIGN.md` wait for maintainer selection after three real-pixel
-light/dark candidates.
+[DIRECTION_CANDIDATES.md](docs/design/DIRECTION_CANDIDATES.md), with the six
+renderable combinations in the
+[Makeover direction lab](design-lab/README.md). Production tokens and
+`DESIGN.md` wait for maintainer selection after reviewing all three real-pixel
+directions in light and dark.
 
 ## 28. Accessibility, responsive behavior and motion
 
@@ -1640,6 +1642,8 @@ The product does not invent savepoints or isolation modes.
   [DIRECTION_CANDIDATES.md](docs/design/DIRECTION_CANDIDATES.md)
 - UI library:
   [UI_LIBRARY_BLUEPRINT.md](docs/design/UI_LIBRARY_BLUEPRINT.md)
+- Real-pixel direction lab:
+  [design-lab/README.md](design-lab/README.md)
 - Assumptions/descopes: [ASSUMPTIONS.md](docs/ASSUMPTIONS.md) and
   [DESCOPED.md](docs/DESCOPED.md)
 - Contributor/agent context: [AGENTS.md](AGENTS.md)

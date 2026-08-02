@@ -31,8 +31,9 @@ includes:
 - a proposed application and package architecture;
 - a full UI-library blueprint for light, dark, high-contrast, and reduced
   motion behavior;
-- three concrete visual directions; and
-- a no-dependency real-pixel direction lab as the next R00 artifact.
+- an exact-revision ecosystem bump/certification policy; and
+- three concrete light/dark directions in a no-dependency real-pixel
+  [Makeover direction lab](design-lab/README.md).
 
 The visual candidates are intentionally provisional. Makeover requires the
 maintainer to select the brand relationship, visual direction, typography,
@@ -105,8 +106,8 @@ implemented them. `STUDIO.md` records the status and caveats for each family.
    [node control](docs/planning/NODE_CONTROL_PLANE.md).
 7. Review the [workbench synthesis](docs/planning/WORKBENCH_SYNTHESIS.md).
 8. Compare the [visual directions](docs/design/DIRECTION_CANDIDATES.md).
-9. After the research gate, open the direction lab and switch every direction
-   between light and dark.
+9. Open the [direction lab](design-lab/index.html) and switch every direction
+   between light and dark at wide and phone widths.
 10. Answer the direction and architecture questions recorded in
    [state](docs/STATE.md).
 
@@ -135,9 +136,9 @@ implemented them. `STUDIO.md` records the status and caveats for each family.
 ## Status
 
 Stage R00 is in progress. DefraDB capability discovery, complete CLI parity,
-node lifecycle/control-plane design, and workbench synthesis are complete.
-Real-pixel direction comparison and maintainer selection remain before
-production UI implementation.
+node lifecycle/control-plane design, workbench synthesis, upstream bump policy,
+and the real-pixel direction package are complete. Maintainer selection remains
+before production UI implementation.
 
 ## License
 
