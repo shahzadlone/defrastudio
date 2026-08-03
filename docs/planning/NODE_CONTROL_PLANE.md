@@ -28,7 +28,7 @@ environment map, or arbitrary executable path from the browser.
 
 ## 3. Deployment forms
 
-### First release recommendation
+### Initial release sequence
 
 A small separately installed native companion:
 
@@ -38,6 +38,13 @@ A small separately installed native companion:
 - exposes health, version, capabilities, pairing, and typed command endpoints;
 - can be stopped independently;
 - owns no remote account or cloud dependency.
+
+The reviewed packaging order is Linux, then macOS, then Windows. The contract
+is cross-platform from the start: each release must pass the same command,
+path, process, keyring, update, and recovery suites before that platform is
+claimed. The companion scope is broader reviewed local automation, not only
+node start/stop, but every capability still enters through an allowlisted,
+typed handler rather than a shell escape hatch.
 
 ### Later options
 
@@ -320,14 +327,27 @@ The launchpad always shows three separate references:
   replaceable through ordinary relationship/startup APIs);
 - ordinary request actor selected for later Studio commands.
 
-For a new node, or an inspected stopped node whose store reports NAC `not
-configured`, the user may enable NAC and select the bootstrap owner before
-start. The companion must pass that actor through the native node-start context
-and verify observed NAC status after readiness. For a stopped node with an
-existing persisted NAC policy/status, the launchpad shows the stored state and
-does not offer to replace the owner through a startup flag. If owner evidence
-cannot be enumerated, it remains unknown rather than inferred from the selected
-request actor or node identity.
+For a provably new target, the user may enable NAC and select the bootstrap
+owner before first start. The companion must pass that actor through the native
+node-start context and verify observed NAC status after readiness. Current
+DefraDB exposes no stable public contract for inspecting persisted NAC state or
+ownership while an existing node is stopped. Such a target therefore shows
+**unknown until started** and does not offer to replace an owner or override NAC
+through a startup flag. Internal store layouts and `server-dump` output are not
+a supported authority-inspection API. Any owner evidence that cannot be
+enumerated remains unknown rather than inferred from the request actor or node
+identity. If a controlled start without an owner override authoritatively
+observes `not configured`, Studio may stop under the same exclusive target
+lease and offer a separately reviewed owner-bootstrap restart.
+
+### Node-identity replacement
+
+Replacing the node identity for an existing root changes an inherently NAC-
+authorized principal. The review shows the old and new public fingerprints,
+exact root/store evidence, keyring source, and NAC consequence; requires an
+explicit authority-changing confirmation; and verifies identity and NAC state
+after restart. The workflow never presents the node identity as an ordinary
+actor or as proof of the persisted bootstrap owner.
 
 The audited Browser-WASM `open` path cannot carry the selected actor into fresh
 NAC bootstrap. The same graphical field is therefore unavailable in that
@@ -356,8 +376,9 @@ healthy API is not ready.
 
 1. Validate session, permission, binary, root, path types, port, config, and
    secret references.
-2. Inspect the target root/store and classify NAC as new/not configured,
-   enabled, disabled temporarily, or unknown.
+2. Classify a newly created target from Studio-owned creation evidence. Treat
+   a stopped existing target's NAC state as unknown unless a versioned public
+   offline inspection contract can prove otherwise.
 3. When bootstrapping NAC, validate the selected recoverable owner and prove
    the chosen adapter passes it into node-start context.
 4. Recompute the review digest.
@@ -402,6 +423,13 @@ failed, start does not proceed automatically.
   reference.
 
 ## 13. Keyring and secret safety
+
+The default Studio identity-persistence route is an encrypted local vault after
+an explicit creation/unlock ceremony. A memory-only private session remains
+available. Plaintext and decrypted private material never enters durable
+browser drafts, logs, analytics, command receipts, or general renderer state.
+Companion-backed OS/file keyrings remain distinct stores referenced through
+opaque handles; the Studio vault does not silently copy or replace them.
 
 - System and file keyring backends are distinct.
 - The UI lists safe metadata without retrieving private values.

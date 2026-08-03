@@ -391,11 +391,13 @@ Deliverables:
 - selected WOFF2 fonts and OFL/license files;
 - component-workbench skeleton and screenshot baseline.
 
-Entry: R00 draft feedback received. Production `DESIGN.md` and lockup work begin
-only after the maintainer explicitly resolves the R01 refinement choices.
+Entry: R00 draft feedback and all eighteen R01 refinement choices received.
+`R01_SELECTION_RECORD.md` is the canonical decision input.
 
-Exit: token contrast and theme parity tests pass; asset authorization is
-recorded; final styling is still isolated from product behavior.
+Exit: all eight selected-palette/mark visual checks, rendered theme/viewport,
+accessibility, optical, qualifier-free/compact/motion asset, provenance, and
+token contrast gates pass; asset authorization is recorded; final styling is
+still isolated from product behavior.
 
 ### R02 - Toolchain and quality harness
 
@@ -412,7 +414,8 @@ Deliverables:
 - deterministic fixture server/adapter;
 - CI and local commands with identical behavior.
 
-Entry: D-R00-3 and package-manager decision selected.
+Entry: D-R00-3 and npm as the canonical package-manager/lockfile/CI truth are
+selected; R01 validation gates are complete.
 
 Exit: empty shell builds deterministically and every cheap gate is automated.
 
@@ -627,31 +630,39 @@ These are existing project gates, not product claims:
 
 Any budget change requires an ADR and before/after evidence.
 
-## 13. Immediate decisions and next build slice
+## 13. Accepted R01 inputs and next build slice
 
-The current R01 hypotheses are:
+The current accepted R01 inputs are:
 
 1. `DefraStudio` / `DefraStudio for DefraDB` with a new Causal Aperture symbol,
    not the DefraDB symbol and not `DefraDB-endorsed` product copy.
 2. One Causal Atlas evidence structure with Sovereign Instrument pane
    discipline, the selected P11 Polar Aurora light/dark application palette,
-   the selected Spectral Aperture brand colorway, variance 7,
-   motion 5, density 7, and user-selectable density from 5 through 9.
+   the selected Spectral Aperture brand colorway, ambient framing around opaque
+   work panes, balanced Funnel/Inter roles, variance 7, causal-trace motion 5,
+   global density 7 with workspace/pane overrides, adaptive compact mark,
+   About-only companion line, and bounded 1.34 second brand reveal.
 3. Clean-room MIT implementation using the preservation manifest as a behavior
    contract, with direct reuse limited to separately reviewed MIT utilities
    that retain upstream notices and file-level provenance.
 4. React + strict TypeScript + Vite static output, organized as a workspace of
    framework-independent domain/application packages and UI packages.
-5. Consumer documentation may cover npm/pnpm/Yarn/Bun, but the maintainer still
-   selects one canonical lockfile and CI package manager before R02.
-6. Browser-WASM is disposable/untrusted or proof-gated, browser P2P is
-   dial-only experimental with full-duplex established sessions, fresh WASM
-   NAC is unavailable pending a bootstrap bridge, NAC wildcard admin is
-   prohibited, and the companion is an allowlisted control plane.
+5. npm owns the repository lockfile and CI truth; consumer documentation may
+   still cover npm, pnpm, Yarn, and Bun.
+6. Browser-WASM is disposable/untrusted, browser P2P stays unavailable until
+   dial/session/certificate/recovery proof, and fresh WASM NAC is unavailable
+   pending a bootstrap bridge.
+7. Studio adds no extra NAC recovery administrator, never offers node identity
+   as an ordinary actor, supports companion and browser SourceHub signer
+   bridges, and uses encrypted-vault identity/draft defaults with a visible
+   session-only mode.
+8. The companion uses a broader reviewed typed capability registry without
+   arbitrary shell/path/environment execution and gates Linux, then macOS,
+   then Windows.
 
-The Causal Aperture silhouette, its pictured brand colors, and the application
-palette are locked design inputs; production optical treatment and the remaining
-architecture decisions remain hypotheses. The next slice is maintainer review
-of the still-open choices in `design-lab/refinement.html`. After explicit R01
-completion, validated assets, semantic tokens, evidence primitives, and the
-component workbench can begin; R02 then establishes the tested scaffold.
+The exact values are recorded in `docs/design/R01_SELECTION_RECORD.md`.
+Selection is complete; implementation and validation are not. The next slice
+is the eight rendered visual checks plus browser/accessibility/optical and
+asset-gap evidence in `design-lab/refinement.html`. Once those R01 gates pass,
+validated assets, semantic tokens, evidence primitives, and the component
+workbench can begin; R02 then establishes the npm-based tested scaffold.

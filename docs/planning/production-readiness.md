@@ -9,10 +9,11 @@ Canonical depth lives in [`QUALITY_PLAN.md`](QUALITY_PLAN.md),
 
 ## Product and compatibility
 
-- [ ] Lock R01 visual, typography, motion, density, and asset decisions after
-  rendered maintainer review.
-- [ ] Select the production stack, package manager, lockfile, and dependency
-  policy through an ADR.
+- [ ] Validate the selected R01 visual, typography, motion, density, and asset
+  behavior through rendered maintainer review; all eight selected checks remain
+  open.
+- [ ] Select the production stack and dependency policy through an ADR, then
+  initialize the canonical npm workspace and npm lockfile.
 - [ ] Certify exact DefraDB, Lens, ACP, SourceHub, JS/WASM, and companion
   revisions with semantic sentinels.
 - [ ] Preserve every accepted CLI and historical-workbench behavior or expose
@@ -24,6 +25,10 @@ Canonical depth lives in [`QUALITY_PLAN.md`](QUALITY_PLAN.md),
   key boundaries per feature.
 - [ ] Prove actor/node/bootstrap-owner separation across start, stop, restart,
   recovery, DAC, and NAC workflows.
+- [ ] Prove encrypted local-vault draft/identity persistence, memory-only mode,
+  lock/expiry clearing, migration, corruption, and recovery semantics.
+- [ ] Keep shared/untrusted-node transactions quarantined until upstream binds
+  transaction IDs to authenticated actor/token context.
 - [ ] Enforce typed companion capabilities, origin-bound pairing, anti-replay,
   allowlisted paths/actions, and no general shell.
 - [ ] Add dependency, secret, license, and generated-contract scanning to CI.
@@ -61,8 +66,8 @@ Canonical depth lives in [`QUALITY_PLAN.md`](QUALITY_PLAN.md),
 
 ## Delivery and operations
 
-- [ ] Build signed Windows, macOS, and Linux companion artifacts with update,
-  rollback, diagnostics, and uninstallation paths.
+- [ ] Build signed Linux, then macOS, then Windows companion artifacts with
+  update, rollback, diagnostics, and uninstallation paths.
 - [ ] Prove embedded, hosted direct-connect, browser-WASM, and companion modes
   against their declared capability matrices.
 - [ ] Mirror cheap Leveloper gates in protected-branch CI and require review for

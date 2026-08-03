@@ -50,7 +50,7 @@ or table.
 | Same-origin browser | Running-node HTTP/GraphQL/SSE operations supported by the node |
 | Hosted direct-connect | The same browser artifact against a user-selected node, subject to TLS, CORS/PNA, token-audience and capability checks |
 | Hosted broker | Tenant-authorized running-node operations through a narrow broker |
-| Browser-WASM | Embedded client surface; disposable/untrusted durability until database/ACP co-persistence is proved; dial-only WebTransport with full-duplex established sessions; virtual files and explicit capability gaps |
+| Browser-WASM | Embedded disposable local lab until database/ACP co-persistence is proved; dial-only WebTransport exists in source, but product P2P controls remain hidden until dial and established-session interoperability are proved; virtual files and explicit capability gaps |
 | Local companion | Native node lifecycle, selected files, keyring, process, ports, logs, and offline inspection |
 
 The product does not hide envelope differences. Every command declares its
@@ -579,7 +579,9 @@ Current evaluation is more nuanced than `policy means private`:
 no policy -> public
 policy plus unregistered document -> public
 registered document -> evaluate policy
-node identity or NAC bypass-dac -> allowed
+enabled NAC bypass-dac -> allowed with that exact basis
+current node identity -> direct-document shortcut only on the audited path;
+  query, history, P2P, transfer, and control-plane paths remain separate
 wildcard relationship -> anonymous and authenticated actors can qualify
 ```
 
@@ -717,7 +719,12 @@ Exact NAC statuses are `not configured`, `enabled`, and `disabled temporarily`.
 - Locally aged is not server-expired.
 - Cross-origin direct browser requests are currently blocked because the
   transaction header is absent from allowed CORS headers.
-- Transaction ownership must be scoped to the paired Studio session.
+- At the audited revision, HTTP transaction IDs are not actor- or token-bound
+  server-side; commit/discard accept the numeric ID. Client context labels do
+  not repair that boundary. Shared or untrusted-node transaction workflows are
+  quarantined pending an upstream binding contract. In a trusted environment,
+  Studio additionally scopes locally known IDs to the paired session and never
+  presents that local guard as server authorization.
 
 ## 21. Explain and performance evidence
 

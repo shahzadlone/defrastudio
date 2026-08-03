@@ -7,6 +7,10 @@ project has not produced a production release.
 
 ### Added
 
+- Revision-06 checked-in maintainer baseline for all 18 draft refinement
+  selections, preserving the immutable Revision-03 asset payload and keeping
+  the eight selected visual checks plus browser/assistive-technology/optical/
+  release validation pending.
 - Revision-05 Decision Theater with 18 staged-versus-locked choices, 56 aligned
   alternatives, live dark/light visual specimens, truthful runtime boundary
   diagrams, and single-axis A/B handoff for depth, type, and motion.
@@ -27,16 +31,32 @@ project has not produced a production release.
 
 ### Changed
 
-- Color and symbol are resolved R01 decisions; seven visual/brand and eleven
-  privacy/delivery/runtime/authority choices remain. Optical,
-  rendered-accessibility, export, provenance, trademark, implementation, and
-  release validation stay open.
+- Color, symbol, and all 18 R01 refinement choices are now recorded as the
+  canonical draft baseline. The visual selections are ambient framing glass,
+  Funnel/Inter/approved-mono roles, global/workspace/pane density inheritance,
+  causal-trace continuity, the adaptive compact mark, an About/brand-detail-only
+  companion line, and a bounded 1.34 second brand reveal.
+- Runtime/privacy/delivery selections now record disposable Browser-WASM until
+  co-persistence proof, proof-gated browser P2P, unavailable fresh WASM NAC
+  pending a bootstrap bridge, no Studio recovery administrator beyond the
+  bootstrap owner, no ordinary node-identity actor, companion plus browser
+  SourceHub signer bridges, encrypted-default local draft and identity vaults,
+  broader reviewed typed companion automation, npm as canonical repository
+  tooling with broad consumer-manager guidance, and Linux/macOS/Windows
+  companion delivery order.
+- DefraStudio's authority boundary is explicit: Studio visualizes, configures,
+  and dispatches while DefraDB remains authoritative for engine behavior and
+  DAC/NAC authorization.
+- R01 remains in progress. All eight selected visual checks and rendered
+  browser, assistive-technology, optical, export, provenance, trademark,
+  implementation, and release validation stay open.
 - The existing logo, lockup, icon, favicon, motion, and social assets remain
   visually unchanged; the ordered Polar Aurora data-viz asset is explicitly an
   application-series reference rather than a brand palette.
 - The workshop now presents color and symbol as locked validation contracts,
-  keeps all eleven palettes as explicit auditions, and limits adoption to the
-  still-open surface, typography, and motion axes.
+  loads the accepted eighteen-choice draft baseline, keeps all eleven palettes
+  as explicit auditions, and limits alternate adoption to explicit local
+  surface, typography, and motion edits.
 - Added an immutable commit/tree/toolchain record and 39-file SHA-256 inventory
   for the current brand payload.
 - R01 workshop chrome now follows Polar Aurora instead of the earlier purple

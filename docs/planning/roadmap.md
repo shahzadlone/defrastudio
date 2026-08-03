@@ -7,7 +7,8 @@ second competing stage list.
 
 Current sequence:
 
-1. R01 - finish visual/runtime refinement and maintainer selection.
+1. R01 - finish rendered validation of the accepted visual/runtime selection
+   baseline and resolve the remaining production asset gaps.
 2. R02 - establish the tested production workspace and lockfile.
 3. R03 - build the evidence/context kernel.
 4. R04-R09 - deliver shell, preserved workflows, query, runtime modes, history,

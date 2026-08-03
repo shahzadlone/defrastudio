@@ -64,6 +64,8 @@ Every feature explicitly considers:
 - capability gates;
 - mutation serialization and explicit null/clear behavior;
 - storage migrations and preference clamping.
+- encrypted-vault envelope/version/lock/unlock/timeout/delete/export behavior,
+  memory-only private mode, and plaintext exclusion.
 
 ### Component
 
@@ -80,6 +82,9 @@ Every feature explicitly considers:
 
 - adapter -> domain -> application normalization;
 - node/actor/transaction cache isolation;
+- actor switch, token rotation, copied/guessed transaction ID, and commit/
+  discard possession tests proving local context labels never become server-
+  asserted ownership; shared/untrusted nodes remain quarantined;
 - context change cancellation and stale-response suppression;
 - command gateway enforcement and receipts;
 - endpoint validation and auth attachment;
@@ -94,8 +99,8 @@ Every feature explicitly considers:
   and embedding behavior;
 - route resolution and locally missing node keys;
 - WASM staged boot, disposable/untrusted co-persistence boundary, explicit ACP
-  mode, fresh-NAC-owner unavailability, dial-only P2P with full-duplex
-  established sessions, no-op detection,
+  mode, fresh-NAC-owner unavailability, proof-gated dial-only P2P with
+  certificate/full-duplex-established-session/recovery probes, no-op detection,
   detach-versus-cancel, and SourceHub bridge actor/signer handshake;
 - storage migration, corruption, and quota failure.
 
@@ -181,7 +186,7 @@ not just happy responses.
 #### Access
 
 - no-policy public, unregistered-policy public, registered policy evaluation,
-  node/NAC bypass, and wildcard;
+  path-specific node/NAC bypass, query-filter differences, and wildcard;
 - anonymous policy-bound creation blocked;
 - strict array policy, reserved owner/actor, owner-only blank expression,
   required permission labels, and expression grammar;
@@ -192,8 +197,9 @@ not just happy responses.
 - NAC exact statuses, bootstrap, admin, fail-open disable, and re-enable;
 - node identity/bootstrap owner/admin separation and categorical NAC
   `admin -> *` rejection;
-- native/companion new-node and stopped-unconfigured-node owner selection,
-  persisted-state-wins restart, and post-start owner/status uncertainty;
+- native/companion new-node owner selection, stopped-node offline NAC status
+  unknown, persisted-state-wins restart, and post-start owner/status
+  uncertainty;
 - browser-WASM fresh bootstrap unavailable, database/ACP co-persistence,
   collection-version sync no-op, and purge/reset postcondition sentinels;
 - replicator bypass, short P2P revocation cache, add replay/delete no replay;
@@ -286,6 +292,9 @@ screen-reader evidence.
 | Replicator bypass or revocation cache surprises operator | Trust-bypass evidence and revocation-delay warning in Access/Network |
 | Graph inference appears verified | Provenance union and presentation contract |
 | SourceHub failure changes authority mode | Explicit user selection and verified chain identity; fail closed |
+| Vault ciphertext, key, metadata, or decrypted state leaks | Versioned envelope, WebCrypto/OS-keyring boundary, memory-only cleartext, lock timeout, redaction, corruption/tamper, export/delete, cross-origin and rollback tests |
+| Local ACP prediction is shown as a server verdict | Applicability/evidence union, non-authoritative local label, adapter dispatch, returned verdict and postcondition verification |
+| Transaction ID is reused under another actor | Shared/untrusted-node quarantine, session/context guard, upstream actor-binding capability gate |
 | Malicious archive escapes extraction | Path/link/type/count/size validation, digest, signature/attestation, isolated staging |
 | Dependency or asset license violation | SCA, license scan, SBOM, asset provenance registry and internal authorization |
 
@@ -297,14 +306,23 @@ destruction updates this threat model and receives a separate security review.
 Remote analytics is off. Hosted mode sends requests only to the selected node
 and never through a Source-operated proxy.
 
-Do not persist or export by default:
+Never persist or export in plaintext by default:
 
 - tokens or auth headers;
 - raw endpoints;
-- private/public identities beyond explicitly approved safe fingerprints;
-- queries, variables, policy content, relationship content, document values;
+- private identity material beyond encrypted vault envelopes or opaque handles;
+- queries and builder drafts outside the selected encrypted vault; variables,
+  policy/relationship content, document values, and result metadata retain
+  separate explicit storage/export rules;
 - raw API responses or protected identifiers;
-- browser key material.
+- decrypted browser key material.
+
+After an explicit vault ceremony, query/builder drafts and approved identity
+profiles persist encrypted locally by default. Tests cover unlock failure,
+wrong key, tamper, corruption, quota, concurrent tabs, idle/background lock,
+crash recovery, schema migration, downgrade quarantine, selective delete,
+complete wipe, export disclosure, and memory-only/private mode. Ciphertext
+existence is never described as proof that a secret is recoverable.
 
 Local diagnostics use controlled event names, bucketed durations, hashed local
 node keys where allowed, actor kind, result category, correlation identity,

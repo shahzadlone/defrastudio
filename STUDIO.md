@@ -3,8 +3,8 @@
 ## Document status
 
 - Product: DefraStudio.
-- Handbook status: R00 working specification.
-- Last updated: 2026-08-02.
+- Handbook status: R01 working specification with accepted refinement inputs.
+- Last updated: 2026-08-03.
 - DefraDB evidence revision:
   `30498038191bd9c4a46e44cfd6a5f25f6ba92c51`.
 - DefraStudio implementation status: specification only; there is no runnable
@@ -108,9 +108,23 @@ query result != Explain result != client observation != server metric
 
 ### 2.5 Minimal without omission
 
+Progressive disclosure may simplify the first view, but it never removes a
+safe capability exposed by the selected audited DefraDB client. Adapter
+differences remain visible instead of forcing every runtime into a least-common-
+denominator interface.
+
 Minimal means the common task is obvious and advanced state is progressively
 revealed. It never means hiding a DefraDB capability or merging unlike states
 into one friendly but false label.
+
+### 2.6 DefraDB remains authoritative
+
+DefraStudio is a typed visualization, configuration, dispatch, and evidence
+layer. DefraDB and its configured ACP/backend remain authoritative for actual
+runtime behavior and authorization. Studio distinguishes requested
+configuration, detected capability, applicability, local validation, returned
+verdict, and verified postcondition. It never reimplements DefraDB policy
+evaluation or labels a local prediction as a server fact.
 
 ## 3. Status vocabulary
 
@@ -186,8 +200,10 @@ native DefraDB. At the audited revision, database and Local DAC/NAC stores are
 not proven to persist/recover together, fresh NAC bootstrap cannot receive the
 chosen owner actor through the JS start path, collection-version sync returns
 success without doing work, and calls expose no AbortSignal. These capabilities
-remain disposable/untrusted for durability, unavailable, or experimental until
-behavioral conformance proves them. Database state may persist while ACP state
+remain disposable/untrusted for durability or unavailable until behavioral
+conformance proves them. Browser P2P controls remain behind a dial,
+certificate, established-session, recovery, and compatibility proof gate.
+Database state may persist while ACP state
 does not; closing the browser is not presented as a wipe. An established
 WebTransport session is full-duplex even though the browser cannot listen for
 inbound dials.
@@ -196,11 +212,18 @@ inbound dials.
 
 An optional loopback-only companion owns native process, filesystem, ports,
 keyring, local configuration, logs, selected files, offline store inspection,
-and safe node lifecycle. The renderer receives a narrow versioned command
-contract, not shell access or arbitrary path access. New-node creation and an
-eligible stopped-node restart explicitly collect node identity handling,
-requested NAC state, and a recoverable bootstrap-owner actor as separate
-values, then verify the persisted status and owner evidence after start.
+and safe node lifecycle. The selected posture permits a broader reviewed typed
+capability registry, never shell access, arbitrary executables, inherited
+environment/working directories, globs, or unresolved paths. New-node creation
+collects node identity handling, requested NAC state, and a recoverable
+bootstrap-owner actor as separate values. The audited public contract cannot
+inspect persisted NAC state safely while a node is stopped, so restart shows
+that state as unknown until start unless a future versioned offline-profile
+capability proves it; startup never assumes an owner can be replaced.
+
+Companion delivery gates Linux first, macOS second, and Windows third. All
+three remain committed targets with independent signing, keyring, lifecycle,
+update, and rollback evidence.
 
 ### 5.5 Future remote operations agent
 
@@ -337,7 +360,7 @@ links, object inspectors and the command palette keep every capability close.
 | Views | Engine-backed with access caveat | All data-plane modes | Specified |
 | DAC local/SourceHub | Runtime/capability-limited | All supported modes | Specified |
 | NAC | Engine-backed | Authorized data-plane modes | Specified |
-| P2P and replication | Runtime-limited | Native/remote; dial-only experimental WASM with full-duplex established sessions | Specified |
+| P2P and replication | Runtime-limited | Native/remote; browser-WASM controls remain hidden until dial and established-session interoperability are proved | Specified |
 | Identity generation | Engine-backed local | Browser-safe ceremony/companion | Specified |
 | Native keyring | Companion-required | Companion | Specified |
 | Data Import/Export | Engine-backed but unsafe path contract | Companion/future broker stream | Specified |
@@ -627,7 +650,10 @@ live in
 
 Users can create read-only or writable transactions, bind them to work, commit
 and discard. The tray shows ID, node, actor, requested mode, local age, request
-count and dirty/unknown state.
+count and dirty/unknown state. The actor is captured client context, not server-
+proven ownership: at the audited revision, HTTP transaction IDs are not actor-
+or token-bound. Shared or untrusted-node transaction workflows are unavailable
+until an upstream binding contract is proved.
 
 DefraStudio does not invent isolation levels, savepoints, write sets, a server
 transaction list or an authoritative remaining TTL. Cross-origin direct
@@ -913,6 +939,14 @@ intentional-public expert path is retained.
 Document visibility and branchable collection-history visibility can differ,
 so Access Studio reports them separately.
 
+DAC is not one global enabled switch. Every access context separately reports
+backend, collection policy binding, observable object registration, actor or
+anonymous state, path-specific bypass basis, and the DefraDB verdict. The
+visible applicability vocabulary is `not applicable`, `public - no policy`,
+`public - unregistered`, `enforced`, `bypassed - <basis>`, `unknown`,
+`upstream ungated`, and `blocked by Studio safety policy`. Query results and
+counts are actor-visible, not global, unless the server proves otherwise.
+
 ### 21.3 Policies
 
 Policies can be authored in YAML/JSON source and a strongly typed structural
@@ -992,6 +1026,14 @@ picker entry. The current public API cannot authoritatively enumerate the
 bootstrap owner or all administrators, so unavailable evidence remains
 `unknown/not enumerable` rather than an inferred inventory.
 
+The selected Studio recovery posture configures no additional recovery
+administrator and relies on a recoverable bootstrap owner for its own guided
+ceremony. This does not change DefraDB's engine behavior: the current node
+identity remains inherently authorized for NAC at the audited revision, and
+ordinary authorized exact-admin add/remove workflows still exist. Studio never
+offers node identity in the ordinary actor picker or implies that an unreadable
+owner/admin roster contains only the bootstrap owner.
+
 DefraStudio categorically rejects a wildcard `admin -> *` relationship at
 validation and command-gateway boundaries. At the audited revision, wildcard
 matching can include an empty/anonymous actor while the built-in administrator
@@ -1009,7 +1051,15 @@ listed as security gaps.
 Node identity, actor DID/public key, token, token audience, native keyring
 entry and private key are separate types and labels. Raw private material is
 never shown by default. Reveal/copy/export is time-bounded, locally audited,
-excluded from logs and owned by a trusted vault/companion where possible.
+excluded from logs and owned by a trusted vault/companion where possible. After
+an explicit vault ceremony, approved identity profiles persist as encrypted-
+at-rest envelopes by default; decrypted material stays memory-only outside the
+vault boundary, and session-only mode remains available.
+
+SourceHub supports both a versioned browser signer bridge and a companion
+keyring bridge behind one normalized receipt contract. Actor DID, authorized
+account, signer handle, bridge/session revision, backend/network, dispatch, and
+finality remain separate evidence in both paths.
 
 ### 21.8 Strong typing and error help
 
@@ -1330,12 +1380,13 @@ system, the selected Spectral Aperture brand bridge, real local type
 specimens, guided builder fixtures, and runtime decisions in the
 [spectral refinement workshop](design-lab/refinement.html). Its primary guided
 Decision Theater presents one question at a time with every alternative in the
-same view. Seven visual/brand decisions use synchronized dark/light specimens;
+same view. The accepted eighteen-choice maintainer baseline loads by default;
+local auditions remain reversible and export as proposed revisions. Seven
+visual/brand decisions use synchronized dark/light specimens;
 eight runtime/authority and three privacy/delivery decisions use truthful
 capability, storage, platform, transport, authority, identity, signer, and
 companion-boundary diagrams. Choosing an option stages it; only an explicit
-per-field Lock enters the local Markdown/JSON decision state or advances the
-eighteen-choice completion count.
+per-field Lock changes the local Markdown/JSON revision.
 
 The advanced A/B workbench remains available for isolated depth, typography,
 and signature-motion inspection. A theater handoff changes one axis against the
@@ -1345,9 +1396,18 @@ or synchronized specimen strip and expose the complete decision queue through
 a keyboard/touch-operable sheet. The secondary mixer retains its readable 360
 fixture lens and focus-safe toggleable control tray.
 
-The workshop interaction/state contract is `R01-SPECTRAL-05`. The unchanged
-brand payload and checksum manifest remain `R01-SPECTRAL-03`; no R05 review
+The workshop interaction/state contract is `R01-SPECTRAL-06`. The unchanged
+brand payload and checksum manifest remain `R01-SPECTRAL-03`; no R06 review
 behavior implies an asset recolor or rendered-browser approval.
+
+Selected behavior uses ambient translucency only at framing/launcher/overlay
+surfaces; Funnel Display for branding and 32px+ display with Inter for
+operations; global density 7 with workspace and pane overrides; causal-trace
+motion; a simplified/monochrome 16px mark and two-tone mark from 20px;
+`FOR DEFRADB` only on About/brand-detail surfaces; and a static-by-default,
+user-triggered 1.34 second brand reveal. Current R03 assets still need the
+qualifier-free, compact, and single-cycle deliverables that implement those
+policies.
 
 Causal Aperture and its exact pictured two-tone colorway are locked. The working
 [design system](DESIGN.md) and asset matrix record its current geometry,
@@ -1382,10 +1442,13 @@ compressed columns. Node/actor context and Run/review controls remain sticky.
 - Credentials attach only after endpoint/origin/TLS/audience trust review.
 - Caches and streams are keyed by node, actor/token fingerprint, schema/API
   revision, transaction and authorization context.
-- Secrets are memory-only or opaque-vault handles by default.
+- After an explicit vault ceremony, approved identity profiles persist as
+  encrypted-at-rest envelopes by default; decrypted secrets remain memory-only
+  or opaque-vault handles outside that boundary.
 - No token, private key, keyring password or protected payload is logged.
-- Persistence of queries, variables and result metadata is opt-in and
-  redacted.
+- Query and builder drafts persist encrypted locally by default after vault
+  setup, with a visible memory-only/private mode. Variables, result metadata,
+  and protected recent references retain separate redaction and consent rules.
 - Analytics are off by default.
 - Screenshot/privacy mode can obscure configured sensitive values.
 - Companion commands use loopback/session authentication, exact origins,
@@ -1460,15 +1523,16 @@ architecture, safety boundaries, visual directions and maintainer decisions.
 
 ### R01 - design foundation
 
-Lock the brand silhouette and color direction; validate production color,
-typography, density, motion, light/dark/high-contrast behavior, and authorized
-assets. Maintain `DESIGN.md` as the working visual contract while approval
-evidence is collected.
+The eighteen design/runtime/privacy/delivery choices are selected. Validate
+production color, typography, density, motion, compact/qualifier-free assets,
+light/dark/high-contrast behavior, and authorized assets. Maintain `DESIGN.md`
+as the working visual contract while the eight visual checks and other
+approval evidence are collected.
 
 ### R02 - engineering foundation
 
-Create the application workspace, lockfile, quality harness, CI, provenance
-checks and verified README commands.
+Create the application workspace with npm as the canonical lockfile/CI truth,
+then add the quality harness, provenance checks, and verified README commands.
 
 ### R03-R04 - context kernel and shell
 
@@ -1579,6 +1643,18 @@ The following caveats are release-blocking whenever their feature is exposed:
 43. Purge/reset implementations include no-op and log-only failure paths;
     browser/WASM purge is unavailable and future companion purge verifies exact
     postconditions.
+44. The audited public contracts cannot safely inspect persisted NAC state for
+    a stopped node. Restart preflight reports it unknown until start and never
+    attempts an owner/bootstrap override from an offline guess.
+45. HTTP transaction IDs are not actor/token-bound at the audited revision;
+    shared or untrusted-node transaction workflows remain quarantined pending
+    an upstream binding.
+46. Node-identity authorization is path-specific. A direct-document short
+    circuit does not prove the same bypass for query filtering, history, P2P,
+    import/export, or host/control-plane operations.
+47. Basic import/export is not actor-aware and can expose raw data or create
+    unregistered public documents in policy-bound collections; it remains a
+    separately guarded companion/trusted-environment workflow.
 
 This register grows when source audit reveals a new semantic or safety limit.
 It only shrinks after a selected DefraDB contract and DefraStudio tests prove

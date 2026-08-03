@@ -111,7 +111,10 @@ them with estimates.
 
 ### Truth and safety
 
-- Zero tokens, private keys, secrets, or protected payloads persist by default.
+- Zero plaintext or decrypted tokens, private keys, secrets, or protected
+  payloads persist. Nothing sensitive persists before an explicit vault
+  ceremony; afterward, only approved encrypted envelopes or opaque external/
+  companion handles follow the selected encrypted-default policy.
 - Zero mutations automatically replay after reconnect, refresh, or context
   switch.
 - Zero silent runtime, ACP, authority, endpoint, or identity fallback.
@@ -342,6 +345,10 @@ authentication, supports read-only grants, and never appears automatically.
   verification. It never replays mutations or destructive commands.
 - R-CONN-007: A user can compare two contexts read-only. Cross-node mutation
   execution is excluded from the initial design.
+- R-CONN-008: Each audited DefraDB client or adapter exposes its fullest safe
+  capability set through one normalized registry. The UI does not hide a
+  supported capability merely because another runtime lacks it, and it never
+  upgrades an unknown or weaker adapter to the strongest observed behavior.
 
 ## 8. Node Lab and local lifecycle requirements
 
@@ -376,17 +383,25 @@ authentication, supports read-only grants, and never appears automatically.
   saved local profile without claiming the two formats are identical.
 - R-NODE-012: Browser-only modes explain why local process/file/keyring tasks
   require the optional companion and provide a safe installation handoff.
-- R-NODE-013: New-node creation and eligible stopped-node restart collect node
-  cryptographic identity, requested NAC state, NAC bootstrap-owner actor, and
-  ordinary request actor as separate typed values. The generated review names
-  which values are used at process start and which are session context.
-- R-NODE-014: A stopped node with persisted NAC state is inspected before
-  restart. Persisted `enabled` or `disabled temporarily` state wins; startup
-  choices cannot silently replace an existing owner or NAC policy.
-- R-NODE-015: Starting an unconfigured native/companion-owned node with NAC
+- R-NODE-013: New-node creation collects node cryptographic identity, requested
+  NAC state, NAC bootstrap-owner actor, and ordinary request actor as separate
+  typed values. An existing stopped target accepts no owner override until it
+  has been started without one and its NAC status is observed. The generated
+  review names which values are used at process start and which are session
+  context.
+- R-NODE-014: Persisted `enabled` or `disabled temporarily` NAC state wins on
+  restart; startup choices cannot replace an existing owner or policy. The
+  audited public contracts cannot inspect an offline stopped store safely, so
+  the launchpad reports persisted NAC state `unknown until started` unless a
+  future versioned offline-profile API proves it. It never attempts a bootstrap
+  override from an unverified stopped-node assumption.
+- R-NODE-015: First-starting a provably new native/companion-owned node with NAC
   requires a selected recoverable bootstrap owner and an exact runtime proof
-  that the actor reaches initialization. An adapter that cannot pass it reports
-  the workflow unavailable before accepting configuration.
+  that the actor reaches initialization. For an existing stopped target,
+  Studio first starts without an owner override, observes `not configured`,
+  stops under the same exclusive target lease, and only then offers the reviewed
+  owner bootstrap restart. An adapter that cannot pass the actor reports the
+  workflow unavailable before accepting configuration.
 - R-NODE-016: Start receipts separate process start, API readiness, observed
   node identity, requested/effective NAC status, bootstrap-owner evidence,
   ports, store, and unknown/non-enumerable authority facts.
@@ -614,6 +629,11 @@ authentication, supports read-only grants, and never appears automatically.
   node accepts the transaction header through CORS or the request is routed
   through an approved same-origin broker. The UI never drops the transaction
   header and executes outside the requested transaction.
+- R-TX-006: At the audited revision, HTTP transaction IDs are not bound to an
+  actor or token fingerprint by the server. DefraStudio treats transactions on
+  shared or untrusted nodes as unavailable or explicitly quarantined until an
+  upstream binding is proved; local UI context checks are not described as a
+  server authorization boundary.
 - R-ACTION-001: Node actions have normalized queued/running/succeeded/failed/
   unknown lifecycle, timestamps, target, result, error, and source evidence.
 - R-CMD-001: One command gateway owns every mutation, authority change,
@@ -813,14 +833,35 @@ authentication, supports read-only grants, and never appears automatically.
 - R-ACP-022: Browser-WASM fresh NAC bootstrap is unavailable until a tested
   adapter passes the selected owner actor into node-start context and proves
   owner/status persistence across restart.
+- R-ACP-023: Every access context reports DAC applicability as separate
+  evidence: backend, collection binding, observable object registration,
+  actor/anonymous context, path-specific bypass basis, and returned verdict.
+  It also reports NAC applicability as exact status, operation permission,
+  known enforcement gap, and returned verdict. `Not applicable`, public/no
+  policy, public/unregistered, enforced, bypassed, unknown, upstream ungated,
+  and blocked by Studio safety policy remain distinct.
+- R-ACP-024: DefraDB and its configured ACP backend remain authoritative for
+  authorization and behavior. Studio may strongly type inputs, show a local
+  non-authoritative preview, block an independently specified safety hazard,
+  dispatch a supported command, and verify postconditions. It never duplicates
+  the policy engine, infers protected graph edges, or presents its prediction
+  as the server verdict.
+- R-ACP-025: Node-identity authorization and DAC bypass are reported only for
+  the exact engine path that proves them. The node identity remains inherently
+  authorized for NAC at the audited revision even when Studio never offers it
+  as an ordinary actor. Direct-document, query-filter, history, P2P, import,
+  export, and control-plane paths are not collapsed into one universal bypass.
 - R-IDENT-001: Node identity, actor identity, DID/public identifier, private
   key, keyring entry name, and token audience use distinct labels and types.
 - R-IDENT-002: Private key material is never rendered by default. Reveal/copy/
   export is time-bounded, announced, audited locally, and excluded from logs.
 - R-IDENT-003: Identity and keyring creation/import flows warn about backup,
   backend, namespace, filesystem location, and ephemeral behavior.
-- R-IDENT-004: The browser stores only a vault reference or session-bound
-  secret handle where possible. Raw secrets are memory-only by default.
+- R-IDENT-004: After an explicit vault ceremony, approved identity profiles
+  persist by default as encrypted-at-rest envelopes through a versioned browser
+  vault, companion OS keyring, or opaque external handle. Decrypted/raw secret
+  material remains memory-only outside that boundary, and a visible session-
+  only mode remains available.
 - R-IDENT-005: Key deletion is not added merely because a backend exposes it;
   it requires a separately specified recovery and authority workflow.
 
@@ -1018,8 +1059,11 @@ authentication, supports read-only grants, and never appears automatically.
   environment map, working directory, glob, or unresolved renderer path.
 - R-PRIV-001: Analytics are off by default. Embedded and hosted direct-connect
   send no product data to a Source-operated proxy.
-- R-PRIV-002: Persistence is opt-in for query text, snippets, result metadata,
-  and recent protected object references, with clear quota and delete controls.
+- R-PRIV-002: After explicit local-vault setup, query and builder drafts persist
+  encrypted locally by default. A visible memory-only/private mode remains
+  available. Result metadata and recent protected object references remain
+  separately opt-in; every category has clear scope, quota, export, and delete
+  controls, and none is sent remotely merely because it was typed or stored.
 - R-PRIV-003: Screenshot/privacy mode can obscure configured sensitive values
   without changing the underlying authorization context.
 
@@ -1218,25 +1262,23 @@ authentication, supports read-only grants, and never appears automatically.
 - Making AI-generated operations authoritative or executable without the same
   deterministic validation and command review as human-authored operations.
 
-## 30. R01 decisions still required
+## 30. Accepted R01 decisions and remaining validation
 
-R00 draft feedback selected `DefraStudio` / `DefraStudio for DefraDB` product
-copy, a distinct newly authored symbol, Causal Atlas dark structure with
-Sovereign Instrument light discipline, density 7, motion 5, clean-room MIT,
-and browser/WASM/optional-companion tiers. R01 has additionally selected the P11
-Polar Aurora application palette and exact pictured Spectral Aperture brand
-colorway. Production completion still requires:
+R00 and R01 now select the product copy, distinct Causal Aperture symbol,
+Spectral Aperture brand bridge, P11 Polar Aurora application palette, ambient
+framing, balanced Funnel/Inter roles, workspace/pane density inheritance,
+causal-trace motion, adaptive compact mark, About-only companion line, bounded
+1.34 second brand motion, disposable Browser-WASM, proof-gated browser P2P,
+fresh WASM NAC unavailable pending a bridge, owner-only Studio recovery,
+node identity never as an ordinary actor, dual SourceHub signer bridges,
+encrypted-vault identity and draft persistence, broader typed companion
+automation, npm repository truth, and Linux then macOS then Windows companion
+delivery. The exact record is
+[`R01_SELECTION_RECORD.md`](design/R01_SELECTION_RECORD.md).
 
-- rendered light/dark/viewport color validation and surface-depth treatment;
-- Causal Aperture optical correction, minimum-size/wordmark validation, and
-  final UI/body/code type roles; its metaphor and silhouette are locked;
-- density override scope and signature motion behavior;
-- canonical workspace package manager/lockfile and companion platform release
-  order while all major desktop platforms remain supported targets;
-- query/builder draft privacy default and sensitive identity/key persistence;
-- proof-gated Browser-WASM durability/P2P/NAC behavior, exact-identity NAC
-  recovery posture, SourceHub signing bridge, and companion allowlist scope.
-
-These decisions block production design or dependency lock-in. They do not
-block the capability map, parity matrix, fixtures, command schemas, or design
-direction prototypes.
+Production completion still requires all eight selected-palette/mark visual
+checks; rendered light/dark/wide/360 behavior; compact and monochrome assets;
+optical correction; outlined and qualifier-free wordmarks; production mono;
+browser, keyboard, screen-reader, forced-color, reduced-motion/transparency,
+export, provenance, trademark, and release evidence. Decisions are complete;
+implementation and validation are not.

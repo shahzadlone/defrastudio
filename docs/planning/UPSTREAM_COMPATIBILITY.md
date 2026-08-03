@@ -347,6 +347,9 @@ At minimum retain fixtures for:
 - Data Import/Export omissions, DocID effects and development-mode gating;
 - truncate partial/nontransactional behavior and purge/dump endpoint safety;
 - browser transaction-header CORS behavior;
+- HTTP transaction IDs remain unbound to actor/token context at the audited
+  revision; shared or untrusted-node transaction controls stay quarantined
+  until a tested upstream binding exists;
 - fresh Browser-WASM NAC bootstrap receives the selected owner actor or remains
   unavailable;
 - database, Local DAC, and NAC co-persist and recover together through an
@@ -355,7 +358,8 @@ At minimum retain fixtures for:
   returning success as a no-op, especially collection-version sync and reset;
 - browser P2P remains dial-only/listener-less unless a live certificate-hash
   interop matrix proves otherwise, while established full-duplex sessions stay
-  distinct from inbound-dial capability;
+  distinct from inbound-dial capability; product controls stay hidden until
+  that dial and established-session proof exists;
 - JS cancellation/transaction-handle cleanup and long-session boundedness;
 - browser SourceHub bridge revision/capabilities plus actor, authorized account,
   and signer-account alignment;

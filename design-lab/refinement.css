@@ -742,6 +742,11 @@ label {
   color: var(--decision-action);
 }
 
+.decision-option-badge.is-maintainer {
+  color: #b8c5ff;
+  font-weight: 750;
+}
+
 .decision-option-radio {
   position: absolute;
   top: 12px;
@@ -1272,6 +1277,7 @@ label {
   gap: 4px;
   padding: 27px 6px 7px;
   background: #081724;
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .lockup-context {
@@ -1302,7 +1308,7 @@ label {
 }
 
 .lockup-specimen[data-value="secondary-only"] .lockup-context:first-child small,
-.lockup-specimen[data-value="about-only"] .lockup-context:not(:last-child) small {
+.lockup-specimen[data-value="about-only"] .lockup-context:nth-child(-n + 2) small {
   visibility: hidden;
 }
 
@@ -1445,6 +1451,10 @@ label {
 
 .decision-theater[data-preview-theme="light"] .decision-option-badge.is-recommended {
   color: #006e83;
+}
+
+.decision-theater[data-preview-theme="light"] .decision-option-badge.is-maintainer {
+  color: #4e5fd1;
 }
 
 .decision-theater[data-preview-theme="light"] .decision-option-copy > div {

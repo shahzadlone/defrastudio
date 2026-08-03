@@ -22,6 +22,11 @@ instrument. Ordinary DefraDB work should not require a terminal when a safe
 GUI, browser-WASM adapter, or explicitly approved local companion can expose
 the capability.
 
+DefraStudio visualizes observed state, configures supported inputs, and
+dispatches reviewed requests. DefraDB remains authoritative for engine
+behavior, capability applicability, and DAC/NAC authorization; Studio must not
+reimplement, predict, or override those decisions.
+
 The product must preserve DefraDB distinctions instead of imitating a generic
 relational client:
 
@@ -73,6 +78,8 @@ Read the relevant specialist contract before touching its area:
 - Design candidates: [DIRECTION_CANDIDATES.md](docs/design/DIRECTION_CANDIDATES.md)
 - Current non-final design brief:
   [R01_SPECTRAL_REFINEMENT.md](docs/design/R01_SPECTRAL_REFINEMENT.md)
+- Accepted R01 draft inputs:
+  [R01_SELECTION_RECORD.md](docs/design/R01_SELECTION_RECORD.md)
 - UI library: [UI_LIBRARY_BLUEPRINT.md](docs/design/UI_LIBRARY_BLUEPRINT.md)
 - Assumptions and approved descopes: [ASSUMPTIONS.md](docs/ASSUMPTIONS.md) and
   [DESCOPED.md](docs/DESCOPED.md)
@@ -81,27 +88,29 @@ Read the relevant specialist contract before touching its area:
 ## Current state
 
 - Stage: R01 refinement; the implementation contract is complete and the
-  maintainer has returned non-final R00 direction feedback.
+  maintainer has returned a complete, non-final R01 refinement brief.
 - Production application code: not started.
 - Repository license: MIT for DefraStudio-authored code/documentation.
 - Local Git repository: initialized on `main`.
 - Remote push: not required or authorized by the current task.
 - Design: historical R00 directions, the exported selection record, and the
-  revision 05 guided refinement workshop exist in `design-lab`; it contains a
+  revision 06 guided refinement workshop exist in `design-lab`; it contains a
   primary eighteen-question Decision Theater, a secondary single-axis A/B
   workbench, eleven archived palette auditions, the locked P11 Polar Aurora
   application palette, the locked Causal Aperture/Spectral Aperture working
   asset matrix, and an explicit staged-versus-locked decision boundary. The
-  interaction/state contract is `R01-SPECTRAL-05`; the unchanged asset payload
-  remains `R01-SPECTRAL-03`. `DESIGN.md` records the two-namespace contract;
-  optical/release validation and outlined lockups remain open.
+  interaction/state contract is `R01-SPECTRAL-06`; the unchanged asset payload
+  remains `R01-SPECTRAL-03`. All eighteen refinement choices are recorded as
+  the canonical draft baseline. `DESIGN.md` records the two-namespace contract;
+  all eight selected visual checks, browser/assistive-technology testing,
+  optical/release validation, and outlined lockups remain open.
 - Architecture: proposed, not dependency-locked.
-- Current priority: compare and explicitly lock seven visual/brand, eight
-  runtime/authority, and three privacy/delivery decisions in the Decision
-  Theater, then validate Polar Aurora and the pictured brand colors across
-  light/dark and wide/phone. Use the A/B workbench only for deeper single-axis
-  depth, type, or motion inspection. The Causal Aperture silhouette is no
-  longer an open choice.
+- Current priority: preserve the accepted eighteen-choice draft baseline, then
+  validate Polar Aurora, the selected surface/type/motion behavior, and the
+  pictured brand colors across light/dark and wide/phone. Complete keyboard,
+  assistive-technology, reduced-motion, forced-color, optical, and release
+  evidence. Use the A/B workbench only for deeper single-axis inspection; an
+  audition is not a new accepted selection.
 
 Do not claim a planned feature is implemented. Use the status vocabulary in
 `STUDIO.md`.
@@ -179,18 +188,20 @@ production UI work:
    calm under pressure; Causal Atlas evidence with Sovereign Instrument pane
    discipline; density 7 and motion 5.
 4. Preserve one information architecture across light and dark. Polar Aurora is
-   the locked application palette; compare archived palettes only as evidence,
-   while depth, typography, and density remain live fixture axes.
+   the locked application palette. Ambient glass is limited to framing;
+   Funnel/Inter/approved-mono roles and global/workspace/pane density inheritance
+   are the selected draft behavior. Archived alternatives remain evidence.
 5. Keep brand/action, ambient, data-series, semantic-status, and integration
    colors in separate namespaces.
 6. Use the locked, newly authored Causal Aperture symbol with the exact pictured
    Spectral Aperture bridge colors. Do not alias brand roles to application
    tokens, or copy/disguise the DefraDB cube/`D` or Source ribbons/`S`.
-7. Keep Decision Theater staging separate from saved decisions until the user
-   explicitly locks one field. For depth, typography, and motion, a theater
-   option may hand off to the mixer as an isolated A/B comparison; adopting
-   that result changes only the originating field. Theme, viewport, and numeric
-   density remain preview-only.
+7. Load the maintainer's eighteen accepted refinement choices as the checked-in
+   draft baseline. Keep later Decision Theater auditions separate until the
+   user explicitly locks and returns a revised field. For depth, typography,
+   and motion, a theater option may hand off to the mixer as an isolated A/B
+   comparison; adopting that result changes only the originating local field.
+   Theme, viewport, and numeric density remain preview-only.
 8. Treat the maintainer's P11 application and Spectral Aperture brand selections
    as immutable inputs. Do not call them release-approved until rendered
    accessibility, optical, wordmark, and provenance checks pass.
@@ -206,10 +217,25 @@ theater and mixer signatures replay once on request, and brand motion returns
 to its resolved poster.
 
 Current selected color direction is Polar Aurora for the application and
-Spectral Aperture for Causal Aperture. The remaining working direction uses layered opaque work panes, Funnel
-Display + Inter lineage, variance 7, motion 5, and density 7. Causal Aperture is
-the locked silhouette. Optical corrections, wordmark outlines, rendered
-validation, and component styling remain unapproved.
+Spectral Aperture for Causal Aperture. The accepted draft direction uses solid
+working panes with ambient glass only at framing surfaces; Funnel display,
+Inter UI, and an approved mono; variance 7; causal-trace motion at intensity 5;
+and density 7 with global, workspace, and pane inheritance. The adaptive mark
+is monochrome at 16px and two-tone from 20px, the companion line is limited to
+About and brand-detail surfaces, and brand motion is a bounded 1.34 second
+reveal. Causal Aperture is the locked silhouette. Optical corrections, wordmark
+outlines, rendered validation, and component styling remain unapproved.
+
+The accepted runtime/privacy/delivery baseline keeps Browser-WASM disposable
+until co-persistence proof, proof-gates browser P2P, exposes fresh WASM NAC as
+unavailable pending a bootstrap bridge, configures no Studio recovery
+administrator beyond the bootstrap owner, and never offers node identity as an
+ordinary actor. Ordinary DefraDB exact-admin management remains available where
+the engine authorizes it. The baseline supports
+companion and browser SourceHub signer bridges, encrypted-by-default local
+draft and identity vaults, broader reviewed but strictly typed companion
+automation, npm as the future canonical repository manager with broad consumer
+manager guidance, and companion delivery in Linux/macOS/Windows order.
 
 The maintainer explicitly approved futuristic spectral exploration. Controlled
 violet/cyan/magenta/coral/amber ambient light is permitted behind opaque panes.
@@ -364,9 +390,10 @@ manifest. A later phase is sequencing, not a descope.
 - Graceful stop and force kill are separate commands/reviews.
 - Purge, no-encryption initialization, key reveal/import, overwrite, and force
   kill are critical operations.
-- New-node creation and eligible stopped-node restart explicitly review node
-  identity, requested NAC state, bootstrap owner actor, persisted NAC status,
-  and the runtime's ability to pass that actor into initialization.
+- New-node creation explicitly reviews node identity, requested NAC state,
+  bootstrap owner actor, and the runtime's ability to pass that actor into
+  initialization. Existing stopped-node NAC state is unknown until started;
+  no bootstrap override is derived from offline store assumptions.
 - Remote process control requires a separately installed/authorized future
   agent; a remote node profile does not imply it.
 
@@ -423,9 +450,10 @@ bump must follow
 - Avoid destructive Git/filesystem commands.
 - Do not push unless the maintainer explicitly requests it again.
 
-When the application workspace is created, record exact package-manager,
-format, lint, typecheck, test, browser, accessibility, and build commands here
-and in `README.md`. Do not invent commands before the manifests exist.
+When the application workspace is created, record the exact npm/Node versions,
+lockfile policy, format, lint, typecheck, test, browser, accessibility, and
+build commands here and in `README.md`. Do not invent commands before the
+manifests exist.
 
 ## Git discipline
 

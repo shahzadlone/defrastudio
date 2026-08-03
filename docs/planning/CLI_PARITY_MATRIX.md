@@ -51,7 +51,7 @@ Runtime policy:
 | D | Destructive | Route-sized danger review, exact target, recovery/partial-failure statement |
 | I | Irreversible | Typed confirmation and proof that preconditions still match |
 | A | Authority-changing | Actor, authority mode, resource/relation/permission review and receipt |
-| S | Secret-bearing | Protected input/output, no default persistence/logging, reveal/export ceremony |
+| S | Secret-bearing | Protected input/output, no plaintext persistence/logging, encrypted-vault or memory-only handling, reveal/export ceremony |
 | P | Privileged host | Companion permission, resolved path/process target, local audit |
 
 Classes compose. `A/S`, for example, means authority-changing and
@@ -91,7 +91,7 @@ every auth path.
 |---|---|---|---|---|---|
 | CLI-001 | `defradb start` | Node profile editor; validate; start; readiness; logs; effective options; stop/restart | COMP | C/P; I for no-encryption | Missing config can be created by start; no separate init command. Typed controls must cover every start flag. No shell string. |
 | CLI-002 | `defradb server-dump` | Offline internal-store diagnostic/export | COMP | C/S/P | Reads local Badger internals and can expose the entire store. Require stopped/exclusive root lease and sensitive-output review. Not ordinary remote diagnostics. |
-| CLI-003 | `defradb identity new` | Identity creation ceremony and optional vault import | LOCAL or COMP | S | Supports secp256k1 and Ed25519; output includes private/public key and DID. Private material hidden by default and never logged/persisted in browser storage. |
+| CLI-003 | `defradb identity new` | Identity creation ceremony and encrypted-vault import by default | LOCAL or COMP | S | Supports secp256k1 and Ed25519; output includes private/public key and DID. Private material is hidden, never logged, and either encrypted in the unlocked local vault after ceremony or kept memory-only. |
 | CLI-004 | `defradb keyring new` | Initialize system/file keyring and required node keys | COMP | C/S/P; I on overwrite/no-encryption | Flags include no-encryption, no-peer-key, and force. Show every key omitted/created and exact overwrite target. |
 | CLI-005 | `defradb keyring add` | Import one named secret/key | COMP | C/S/P | Current command accepts arbitrary name/value and may overwrite. Validate known key types where possible and separate create from overwrite review. |
 | CLI-006 | `defradb keyring get` | High-risk private secret reveal/export | COMP | S/P | Raw hex output. Require reauthentication, explicit reveal/export, clipboard timeout guidance, and local audit; never used for normal identity selection. |
@@ -143,9 +143,9 @@ must show requested options separately from effective node options.
 | ID | Command | Graphical job | Runtime/API | Safety | Current caveats and acceptance |
 |---|---|---|---|---|---|
 | CLI-021 | `client query` | Persistent DQL workbench, variables, operation selection, results, subscriptions, Explain | HTTP, WASM | R/M based on parsed operation | Supports argument/stdin/file, operation, variables. Partial GraphQL data/errors stay together. Ordinary cancellation is Stop waiting unless server cancellation exists. |
-| CLI-022 | `client tx new` | Create read-only/writable transaction in transaction tray | HTTP, WASM | C for writable | Supports read-only and TTL. HTTP default idle TTL is 60s, but authoritative remaining TTL is not returned. Cross-origin use is currently blocked by missing `x-defradb-tx` CORS allowance. |
-| CLI-023 | `client tx commit` | Commit reviewed transaction | HTTP, WASM | C | Show locally known issued operations, not an invented server write set. Commit conflict can leave transaction available for retry/discard. |
-| CLI-024 | `client tx discard` | Discard/roll back transaction and verify result | HTTP, WASM | C | Verify HTTP discard directly; one current Go client path drops discard transport errors. Interrupted transaction remains uncertain until verified. |
+| CLI-022 | `client tx new` | Create read-only/writable transaction in transaction tray | HTTP, WASM | C for writable | Supports read-only and TTL. HTTP default idle TTL is 60s, but authoritative remaining TTL is not returned. Cross-origin use is currently blocked by missing `x-defradb-tx` CORS allowance. HTTP transaction IDs are not actor/token-bound server-side, so shared or untrusted-node use is quarantined. |
+| CLI-023 | `client tx commit` | Commit reviewed transaction | HTTP, WASM | C | Show locally known issued operations, not an invented server write set. Commit conflict can leave transaction available for retry/discard. Possession of an ID is not server-proven actor ownership at this revision. |
+| CLI-024 | `client tx discard` | Discard/roll back transaction and verify result | HTTP, WASM | C | Verify HTTP discard directly; one current Go client path drops discard transport errors. Interrupted transaction remains uncertain until verified, and an ID alone is not an actor-bound authorization fact. |
 
 Explain is a query directive rather than a separate CLI command. DefraStudio
 still treats its three modes as product capabilities:
@@ -216,9 +216,9 @@ more granular server behavior.
 | CLI-056 | `client p2p document delete` | Remove document interests | HTTP, WASM | C | Explain what locally present data and other movement intent remain. |
 | CLI-057 | `client p2p document list` | Document-interest inventory | HTTP, WASM | R | Do not call the list replicated or synchronized documents. |
 | CLI-058 | `client p2p document sync` | Bounded one-shot document sync job | HTTP, WASM | C | Requires collection and DocIDs; optional timeout. Final local presence/convergence requires separate verification. |
-| CLI-059 | `client p2p replicator add` | Add outbound replicator for current/selected collection snapshot | HTTP; WASM dial-only experimental | C/A | Empty collection scope expands at dispatch to IDs of collections visible to the current actor; future collections are not included. Configuration commits before asynchronous connect/head push. Configured replicators are a P2P document-read bypass; show actor, exact snapshot, direction, peer, retry and unknown initial delivery. |
-| CLI-060 | `client p2p replicator delete` | Remove all/selected replicator scope | HTTP; WASM dial-only experimental | C | A removal that leaves zero configured collection scope can asynchronously disconnect the peer; a removal that leaves scope does not. Neither removes separate interests. Show remaining scope, interests and connection state independently. |
-| CLI-061 | `client p2p replicator list` | Replicator configuration and retry-state inventory | HTTP; WASM dial-only experimental | R | `active/inactive` and `LastStatusChange` are retry bookkeeping, not peer health, last successful delivery, lag, remote acceptance or convergence. For a never-failed active replicator the timestamp is creation time; while inactive it is the failure/inactive-since transition; after recovery it can be zero. |
+| CLI-059 | `client p2p replicator add` | Add outbound replicator for current/selected collection snapshot | HTTP; WASM source candidate, product proof-gated | C/A | Empty collection scope expands at dispatch to IDs of collections visible to the current actor; future collections are not included. Configuration commits before asynchronous connect/head push. Configured replicators are a P2P document-read bypass; show actor, exact snapshot, direction, peer, retry and unknown initial delivery. Browser exposure waits for dial and established-session interoperability proof. |
+| CLI-060 | `client p2p replicator delete` | Remove all/selected replicator scope | HTTP; WASM source candidate, product proof-gated | C | A removal that leaves zero configured collection scope can asynchronously disconnect the peer; a removal that leaves scope does not. Neither removes separate interests. Show remaining scope, interests and connection state independently. |
+| CLI-061 | `client p2p replicator list` | Replicator configuration and retry-state inventory | HTTP; WASM source candidate, product proof-gated | R | `active/inactive` and `LastStatusChange` are retry bookkeeping, not peer health, last successful delivery, lag, remote acceptance or convergence. For a never-failed active replicator the timestamp is creation time; while inactive it is the failure/inactive-since transition; after recovery it can be zero. |
 
 ## 12. Operations and sensitive commands: 6
 
@@ -278,9 +278,13 @@ action operations, with notable gaps:
   handshake;
 - no P2P Lens sharing in the JS runtime.
 
+Browser P2P is a source-level candidate only. DefraStudio exposes no browser
+P2P product controls until recorded tests prove compatible dialing and useful
+full-duplex established-session behavior for the pinned runtime/build.
+
 ### Local companion
 
-Required for full CLI parity:
+Required for broader reviewed local automation and full safe CLI parity:
 
 - node start/stop/config/process status/logs;
 - binary version/digest and future controlled installation;

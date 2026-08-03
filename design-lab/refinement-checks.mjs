@@ -133,8 +133,8 @@ for (const image of html.matchAll(/<img\b([^>]*)>/g)) {
   check(/\bloading="lazy"/.test(image[1]) && /\bdecoding="async"/.test(image[1]), "below-fold refinement images need lazy loading and asynchronous decoding");
 }
 
-check(model.REVISION === "R01-SPECTRAL-05", "the workshop state revision must be R01-SPECTRAL-05");
-check(model.VERSION === 2, "the R05 decision expansion must preserve version-2 draft compatibility");
+check(model.REVISION === "R01-SPECTRAL-06", "the accepted-baseline workshop state revision must be R01-SPECTRAL-06");
+check(model.VERSION === 2, "the R06 accepted baseline must preserve version-2 draft compatibility");
 check(model.palettes.length === 11, "R01 must preserve all eleven palette studies as audition evidence");
 check(new Set(model.palettes.map((palette) => palette.id)).size === 11, "palette IDs must be unique");
 check(new Set(model.palettes.map((palette) => palette.family)).size === 4, "eleven palettes must be staged into four comparison families");
@@ -143,9 +143,9 @@ check(model.palettes.find((palette) => palette.id === "polar-aurora").recommende
 check(model.palettes.filter((palette) => palette.recommended).length === 1, "R01 must have exactly one suggested palette starting point");
 check(model.symbols.length === 6, "R01 must preserve six archived original mark studies");
 check(new Set(model.symbols.map((symbol) => symbol.id)).size === 6, "symbol IDs must be unique");
-check(model.requiredFields.length === 18, "R05 must expose exactly eighteen open choices");
+check(model.requiredFields.length === 18, "R06 must retain exactly eighteen refinement choices");
 check(new Set(model.requiredFields).size === model.requiredFields.length, "required choice names must be unique");
-check(decisionCatalog.decisions.length === 18, "the guided decision catalog must cover all eighteen open choices");
+check(decisionCatalog.decisions.length === 18, "the guided decision catalog must cover all eighteen refinement choices");
 check(JSON.stringify(decisionCatalog.groups.map((group) => group.id)) === JSON.stringify(["visual", "runtime-authority", "privacy-delivery"]), "the guided decision catalog must retain the three agreed groups");
 check(JSON.stringify(decisionCatalog.groups.map((group) => decisionCatalog.listByGroup(group.id).length)) === JSON.stringify([7, 8, 3]), "guided decision groups must retain their 7/8/3 coverage");
 check(JSON.stringify(decisionCatalog.decisions.map((decision) => decision.id).sort()) === JSON.stringify([...model.requiredFields].sort()), "guided decision coverage must match the model and exported brief");
@@ -153,7 +153,7 @@ for (const decision of decisionCatalog.decisions) {
   check(JSON.stringify(decision.options.map((option) => option.value)) === JSON.stringify(model.fieldOptions[decision.id]), `${decision.id} guided alternatives must match the model allowlist exactly`);
   check(decision.options.every((option) => option.whatChanges && option.tradeoff && option.neverChanges), `${decision.id} alternatives need change, trade-off, and invariant copy`);
 }
-check(html.includes('<span>0/18</span>') && html.includes("0 of 18 remaining choices") && !html.includes("0/15"), "static progress copy must match the eighteen-choice R05 model before JavaScript runs");
+check(html.includes('<span>18/18</span>') && html.includes("18 of 18 choices") && !html.includes("0 of 18 remaining choices"), "static progress copy must show the checked-in eighteen-choice maintainer baseline before JavaScript runs");
 const domFieldOptions = radioOptionsByName(html);
 check(Object.keys(model.fieldOptions).length === model.requiredFields.length, "every open field needs one model allowlist");
 for (const field of model.requiredFields) {
@@ -168,11 +168,11 @@ const expectedRequiredFields = [
   "fresh_wasm_nac", "nac_recovery", "node_identity", "sourcehub_signer",
   "identity_persistence", "companion_scope",
 ];
-check(JSON.stringify(model.requiredFields) === JSON.stringify(expectedRequiredFields), "R05 open choices must match the agreed seven visual/brand and eleven engineering/privacy decisions");
-check(!model.requiredFields.includes("palette") && !model.requiredFields.includes("symbol") && !model.requiredFields.includes("brand_colorway"), "locked identity choices must not count as open decisions");
+check(JSON.stringify(model.requiredFields) === JSON.stringify(expectedRequiredFields), "R06 refinement choices must match the agreed seven visual/brand and eleven engineering/privacy decisions");
+check(!model.requiredFields.includes("palette") && !model.requiredFields.includes("symbol") && !model.requiredFields.includes("brand_colorway"), "locked identity choices must not count as the eighteen behavior decisions");
 check(
   ["depth", "typography", "density_scope", "motion_signature", "small_mark_strategy", "companion_line_scope", "brand_motion_profile"].every((field) => model.requiredFields.includes(field)),
-  "the seven remaining visual and brand axes must stay in decision progress"
+  "the seven selected visual and brand axes must stay in decision progress"
 );
 const exactBrandDecisionOptions = {
   small_mark_strategy: ["adaptive", "two-tone-all", "mono-compact"],
@@ -180,7 +180,7 @@ const exactBrandDecisionOptions = {
   brand_motion_profile: ["bounded-1340", "quiet-1800", "static-only"],
 };
 for (const [field, options] of Object.entries(exactBrandDecisionOptions)) {
-  check(JSON.stringify(model.fieldOptions[field]) === JSON.stringify(options), `${field} must retain its explicit R05 allowlist and order`);
+  check(JSON.stringify(model.fieldOptions[field]) === JSON.stringify(options), `${field} must retain its explicit allowlist and order`);
   check(Object.isFrozen(model.fieldOptions[field]), `${field} allowlist must be immutable`);
 }
 
@@ -207,6 +207,30 @@ const exactBrandValues = {
 };
 check(JSON.stringify(locked && locked.brandValues) === JSON.stringify(exactBrandValues), "locked brand values must match the pictured Spectral Aperture assets exactly");
 check(Object.isFrozen(locked) && Object.isFrozen(locked.brandValues) && Object.isFrozen(locked.brandValues.darkSurface) && Object.isFrozen(locked.brandValues.lightSurface), "locked visual decisions must be immutable model data");
+const exactMaintainerSelections = {
+  depth: "ambient-glass",
+  typography: "lineage-balanced",
+  density_scope: "workspace-pane",
+  motion_signature: "causal-trace",
+  small_mark_strategy: "adaptive",
+  companion_line_scope: "about-only",
+  brand_motion_profile: "bounded-1340",
+  draft_privacy: "encrypted-default",
+  package_manager: "npm",
+  companion_order: "linux-macos-windows",
+  wasm_scope: "ephemeral",
+  browser_p2p: "proof-gated",
+  fresh_wasm_nac: "unavailable",
+  nac_recovery: "owner-only",
+  node_identity: "never",
+  sourcehub_signer: "both-bridges",
+  identity_persistence: "encrypted-default",
+  companion_scope: "broader-automation",
+};
+check(JSON.stringify(model.maintainerSelections) === JSON.stringify(exactMaintainerSelections), "the R06 model must encode the returned 18/18 maintainer selection set exactly");
+check(Object.isFrozen(model.maintainerSelections) && Object.isFrozen(model.maintainerSelectionRecord), "the maintainer selection baseline and provenance must be immutable model data");
+check(model.requiredFields.every((field) => model.fieldOptions[field].includes(model.maintainerSelections[field])), "every maintainer selection must remain in its exact model allowlist");
+check(model.maintainerSelectionRecord.selectedAt === "2026-08-03T12:24:19.725Z" && model.maintainerSelectionRecord.status === "draft-refinement-feedback", "the accepted baseline must retain the supplied timestamp and non-production status");
 check(brandManifest.revision === "R01-SPECTRAL-03", "the immutable asset payload must keep its own R01-SPECTRAL-03 revision");
 check(brandManifest.palette && brandManifest.palette.id === "P11" && brandManifest.palette.status === "locked", "the manifest must lock P11 as a separate application-palette namespace");
 check(brandManifest.colorway && brandManifest.colorway.name === "Spectral Aperture bridge" && brandManifest.colorway.status === "locked", "the manifest must lock the Spectral Aperture bridge as its own brand namespace");
@@ -243,6 +267,8 @@ for (const label of html.matchAll(/<label\b[^>]*>([\s\S]*?)<\/label>/gi)) {
 }
 check(html.includes("NAC bootstrap owner") && html.includes("Node identity") && html.includes("Request actor"), "node launch must separate node, owner, and actor identities");
 check(html.includes("cannot pass the bootstrap actor") && html.includes("Explicitly unavailable"), "fresh WASM NAC limitation must be visible");
+check(html.includes("unknown until started") && html.includes("provably new target") && html.includes("starts without an owner override"), "stopped-node NAC fixtures must not infer offline status or offer an owner override");
+check(html.includes("inherently NAC-authorized") && html.includes("query, history, P2P, transfer") && html.includes("Ordinary actor controls never use the node identity"), "node-identity help must scope authority by exact contract and keep it out of actor controls");
 check(html.includes("admin -&gt; *") && html.includes("never a break-glass option") && html.includes('name="nac_recovery"'), "wildcard NAC-admin prohibition and exact-identity recovery choice must be visible");
 check(html.includes("Dial-only experimental") && html.includes("Full-duplex after dial") && html.includes("no listener claim"), "browser P2P dial/listener/session boundaries must be visible");
 check(html.includes("database state may persist while ACP state does not") && html.includes("closing is not a wipe"), "browser durability must disclose split persistence and non-wipe close behavior");
@@ -264,18 +290,21 @@ check(html.includes('id="decision-theater-status" role="status" aria-live="polit
 check(js.includes("stagedDecisions") && js.includes("lockStagedDecision") && js.includes("clearCurrentDecision"), "Decision Theater auditions must remain staged until an explicit reversible lock");
 check(js.includes("selected && locked ? \"Locked\"") && js.includes("nextOpenDecisionAfterCurrent"), "Decision Theater card labels and next-open navigation must agree with persisted lock state");
 check(js.includes("decisionDemoMarkup") && js.includes('decision.id === "depth"') && js.includes("depth-profile"), "depth alternatives need synchronized workbench specimens and explicit profiles");
-check(js.includes("compareDecisionInMixer") && js.includes("mixerDecisionContext") && js.includes("Saves only"), "truthfully supported visual choices need a bounded single-axis handoff to the advanced mixer");
+check(js.includes("compareDecisionInMixer") && js.includes("mixerDecisionContext") && js.includes("Immediately saves only"), "truthfully supported visual choices need a bounded single-axis handoff to the advanced mixer");
 check(js.includes("The resolved Causal Aperture mark remains visible") && js.includes("The static rail keeps its three comparison checkpoints visible"), "reduced-motion replay copy must describe each decision fixture truthfully");
 check(functionBody(js, "compareDecisionInMixer").includes('mixerTitle.focus({ preventScroll: true })') && !functionBody(js, "compareDecisionInMixer").includes("setTimeout"), "mixer handoff focus must be immediate rather than a delayed override");
 check(js.includes("if (mixerDecisionContext && mixerDecisionContext.mixerField !== field) mixerDecisionContext = null;") && functionBody(js, "loadSavedDecisionIntoMixer").includes("mixerDecisionContext = null"), "unrelated field edits and saved-decision loading must clear stale single-axis mixer scope");
 check((functionBody(js, "setupMixerControls").match(/mixerDecisionContext = null/g) || []).length >= 4, "density, copy, swap, and undo mutations must clear stale single-axis mixer scope");
 check(functionBody(js, "adoptMixerDirection").includes("const context = mixerDecisionContext") && functionBody(js, "adoptMixerDirection").includes("mixerDecisionContext = null"), "single-axis adoption must consume and clear its scope exactly once");
-check(js.includes('stagedDecisions.set("depth", direction.depth);') && js.includes('stagedDecisions.set("typography", direction.typography);') && js.includes('stagedDecisions.set("motion_signature", direction.motion);'), "general mixer adoption must reconcile every visual staged value with its new saved lock");
+check(js.includes('stagedDecisions.delete("depth");') && js.includes('stagedDecisions.delete("typography");') && js.includes('stagedDecisions.delete("motion_signature");'), "general mixer adoption must clear theater-only staging after its explicit local revision");
+check(functionBody(js, "adoptMixerDirection").includes("as a local") && js.includes("Adopt ${mixerState.active.toUpperCase()} as a local revision"), "mixer adoption must disclose its immediate local-revision semantics");
+check(js.includes('if (decisionCatalog.getDecision(target.name)) stagedDecisions.delete(target.name);'), "direct long-form edits must save as local revisions without masquerading as staged theater choices");
 check(css.includes('.decision-theater[data-preview-theme="light"]') && html.includes("data-decision-theme"), "the guided comparison needs a shared live light/dark surface toggle");
 check(contrast("#233d4d", "#eef8fc") >= 4.5 && css.includes('.decision-theater[data-preview-theme="light"] .decision-stage-footer p span'), "light-theater decision status text must retain readable contrast");
 check(contrast("#006e83", "#eef8fc") >= 3 && css.includes('.decision-theater[data-preview-theme="light"] .decision-theater-stage :focus-visible'), "light-theater focus outlines need a 3:1 surface contrast");
 check(contrast("#007a91", "#fcfeff") >= 4.5 && css.includes('.decision-theater[data-preview-theme="light"] .scope-level.is-active b,') && css.includes('.decision-theater[data-preview-theme="light"] .boundary-arrow'), "light-theater scope values and boundary arrows need readable light action contrast");
 check(contrast("#506476", "#fcfeff") >= 4.5 && css.includes('.decision-theater[data-preview-theme="light"] .lockup-context small'), "light-theater companion-line specimens need readable qualifier contrast");
+check(js.includes("Social") && js.includes("Brand detail") && css.includes('.lockup-specimen[data-value="about-only"] .lockup-context:nth-child(-n + 2) small'), "About-only companion-line specimens must hide chrome/social while preserving brand-detail and About contexts");
 check(css.includes('.decision-theater[data-preview-theme="light"] .scope-level b'), "light-theater inherited density values need an explicit readable text role");
 check(css.includes(".decision-option-grid") && css.includes("--decision-option-count") && css.includes(".decision-option.is-staged"), "same-view alternatives need aligned columns and distinct staged state");
 check(html.includes('id="mixer-wipe" type="range"') && html.includes('name="mixer_view"') && html.includes('name="mixer_target"'), "the mixer needs keyboard-operable wipe, solo view, and edit-target controls");
@@ -372,6 +401,9 @@ check(/@media \(hover: none\), \(pointer: coarse\)[\s\S]*?\.palette-audition,[\s
 check(/@media \(max-width: 640px\)[\s\S]*?\.topbar-actions > a:not\(\[href="#direction-mixer"\]\)[\s\S]*?display:\s*none/.test(css) && css.includes(".local-status > span"), "small-screen topbar must remove redundant links without silencing draft status");
 
 check(js.includes("window.localStorage") && js.includes("STORAGE_KEY"), "R01 local draft persistence is missing");
+check(js.includes("model.maintainerBaselineState()") && js.includes("Maintainer selection") && js.includes("Original recommendation"), "the workshop must load and visibly distinguish the accepted maintainer baseline from archived recommendations");
+check(html.includes("Decision Theater choices stage until Lock") && html.includes("detailed controls below intentionally write an immediate local revision"), "the workshop must disclose its staged theater and direct long-form editing models before the form");
+check(js.includes('depth: maintainerSelections.depth || "ambient-glass"') && js.includes('depth: "ambient-glass"'), "the advanced workbench must use the selected ambient framing as its R06 visual baseline");
 check(js.includes("navigator.clipboard") && js.includes("application/json"), "Markdown/JSON export wiring is missing");
 check(js.includes("policyDraft") && js.includes("collectionDraft"), "live policy and schema source generators are missing");
 check(js.includes("quotedYaml") && js.includes("GraphQL name") && js.includes('rawName.startsWith("__")') && js.includes("[Float32!] @embedding") && js.includes("relatedTypeName"), "builders need safe YAML strings, GraphQL validation, valid embedding output, and inverse relation generation");
@@ -379,7 +411,7 @@ check(js.includes("syncPolicyDependencies") && js.includes("readerGrant.disabled
 check(js.includes("builder-preview-status") && js.includes("announceTimer") && js.includes('setAttribute("aria-invalid"'), "builder updates need short debounced announcements and explicit invalid state");
 check(js.includes("Visual fixture only. No request was sent."), "fixture controls need truthful no-request feedback");
 check(js.includes("window.confirm"), "destructive local-draft clearing needs confirmation");
-check(js.includes("let storageCleared = true;") && js.includes("Draft cleared in this view, but browser storage could not be changed."), "full-draft clearing must survive and disclose unavailable browser storage");
+check(js.includes("let storageCleared = true;") && js.includes("Baseline restored in this view, but browser storage could not be changed."), "baseline restore must survive and disclose unavailable browser storage");
 check(js.includes("data-clear-field") && js.includes("Leave this choice undecided"), "every radio group needs a reversible undecided action");
 
 const blank = model.blankState();
@@ -388,6 +420,12 @@ check(blank.fields.palette === "polar-aurora" && blank.fields.symbol === "causal
 check(model.expectedReviewKeys(blank).length === 8, "blank state must expose the eight applicable locked-pair review checks");
 check(model.symbolReviewKey("causal-aperture", "themes") === "symbol:causal-aperture:spectral-aperture:themes", "symbol review identity must include the locked colorway");
 check(model.symbolReviewKey("causal-aperture", "spectral-aperture", "16px") === "symbol:causal-aperture:spectral-aperture:16px", "explicit symbol review keys must include symbol, colorway, and mode");
+const maintainerBaseline = model.maintainerBaselineState();
+check(model.decisionProgress(maintainerBaseline) === 18 && model.matchesMaintainerSelections(maintainerBaseline), "the checked-in maintainer baseline must load all eighteen exact decisions");
+check(model.visualProgress(maintainerBaseline) === 0 && Object.keys(maintainerBaseline.reviewed).length === 0, "accepting decisions must not mark any of the eight rendered visual checks complete");
+check(maintainerBaseline.updatedAt === "2026-08-03T12:24:19.725Z" && maintainerBaseline.notes.overall_notes.includes("DefraDB remains authoritative"), "the default baseline must retain the supplied selection provenance and authority directive");
+const maintainerMarkdown = model.createMarkdown(maintainerBaseline, {});
+check(maintainerMarkdown.includes("**[D-R01-2] Surface depth:** ambient-glass") && maintainerMarkdown.includes("**[D-R01-8] Companion-line scope:** about-only") && maintainerMarkdown.includes("SourceHub signing: both-bridges"), "the generated maintainer brief must retain non-recommended selections as well as recommended ones");
 const complete = model.blankState();
 model.requiredFields.forEach((field) => { complete.fields[field] = model.fieldOptions[field][0]; });
 check(model.decisionProgress(complete) === 18, "complete state decision progress must be eighteen");
@@ -395,16 +433,28 @@ check(model.expectedReviewKeys(complete).length === 8, "the locked palette, symb
 model.expectedReviewKeys(complete).forEach((key) => { complete.reviewed[key] = true; });
 check(model.visualProgress(complete) === 8, "selected visual progress must reach eight");
 const markdown = model.createMarkdown(complete, {});
-check(markdown.includes("DRAFT - refinement feedback") && markdown.includes("18/18 complete"), "complete Markdown remains draft and reports all eighteen decisions");
-check(markdown.indexOf("## Locked visual decisions") < markdown.indexOf("## Remaining visual decisions") && markdown.indexOf("## Remaining visual decisions") < markdown.indexOf("## Engineering and privacy decisions"), "Markdown must split locked identity choices from remaining visual choices");
+check(markdown.includes("DRAFT - refinement feedback") && markdown.includes("18/18 locked"), "complete Markdown remains draft and reports all eighteen locked decisions");
+check(markdown.indexOf("## Locked visual decisions") < markdown.indexOf("## Selected visual and brand behavior") && markdown.indexOf("## Selected visual and brand behavior") < markdown.indexOf("## Selected engineering and privacy behavior"), "Markdown must split locked identity choices from selected visual and engineering behavior");
 check(markdown.includes("Polar Aurora (P11)") && markdown.includes("Causal Aperture (M01)") && markdown.includes("Spectral Aperture bridge"), "Markdown must identify all three locked visual decisions");
 check(markdown.includes("#47E0E5") && markdown.includes("#69D8E8") && markdown.includes("#8FA7FF") && markdown.includes("#007A91") && markdown.includes("#4E5FD1"), "Markdown must preserve the exact pictured brand-color contract");
-check(markdown.includes("**[D-R01-7] Small-mark strategy:** adaptive") && markdown.includes("**[D-R01-8] Companion-line scope:** secondary-only") && markdown.includes("**[D-R01-9] Brand-motion profile:** bounded-1340"), "Markdown must export all three R05 brand decisions");
+check(markdown.includes("**[D-R01-7] Small-mark strategy:** adaptive") && markdown.includes("**[D-R01-8] Companion-line scope:** secondary-only") && markdown.includes("**[D-R01-9] Brand-motion profile:** bounded-1340"), "Markdown must export all three brand decisions");
 const jsonSnapshot = JSON.parse(JSON.stringify(model.normalizeState(complete)));
-check(jsonSnapshot.fields.small_mark_strategy === "adaptive" && jsonSnapshot.fields.companion_line_scope === "secondary-only" && jsonSnapshot.fields.brand_motion_profile === "bounded-1340", "normalized JSON snapshots must retain all three R05 brand decisions");
+check(jsonSnapshot.fields.small_mark_strategy === "adaptive" && jsonSnapshot.fields.companion_line_scope === "secondary-only" && jsonSnapshot.fields.brand_motion_profile === "bounded-1340", "normalized JSON snapshots must retain all three brand decisions");
 model.expectedReviewKeys(complete).forEach((key) => {
   check(markdown.includes(`\`${key}\``), `Markdown export is missing exact review key ${key}`);
 });
+const divergentR05 = {
+  ...complete,
+  revision: "R01-SPECTRAL-05",
+  fields: { ...complete.fields, depth: "flat-spectral", companion_line_scope: "every-wordmark" },
+  notes: { retained: "keep this migration note" },
+  reviewed: { [model.paletteReviewKey("polar-aurora", "dark", "wide")]: true },
+  updatedAt: "2026-08-03T11:27:05Z",
+};
+const migratedR05 = model.normalizeState(divergentR05);
+check(model.matchesMaintainerSelections(migratedR05) && model.decisionProgress(migratedR05) === 18, "R05 drafts must migrate to the returned canonical R06 selection set rather than retaining stale alternatives");
+check(migratedR05.notes.retained === "keep this migration note" && migratedR05.updatedAt === model.maintainerSelectionRecord.selectedAt, "R05 migration must preserve notes while using the accepted baseline provenance timestamp");
+check(model.visualProgress(migratedR05) === 0 && Object.keys(migratedR05.reviewed).length === 0, "R05 migration must invalidate every visual check independently from accepted choices");
 const legacy = {
   ...complete,
   revision: "R01-SPECTRAL-04",
@@ -421,9 +471,9 @@ const legacy = {
 };
 for (const field of Object.keys(exactBrandDecisionOptions)) delete legacy.fields[field];
 const normalizedLegacy = model.normalizeState(legacy);
-check(normalizedLegacy.fields.palette === "polar-aurora" && normalizedLegacy.fields.symbol === "causal-aperture" && normalizedLegacy.fields.brand_colorway === "spectral-aperture", "normalization must override stale visual choices with all R05 locks");
-check(normalizedLegacy.fields.draft_privacy === "memory-opt-in-encrypted" && normalizedLegacy.notes.migration === "preserve me" && normalizedLegacy.updatedAt === legacy.updatedAt, "the R05 migration must preserve compatible open answers, notes, and timestamps");
-check(model.decisionProgress(normalizedLegacy) === 15 && Object.keys(exactBrandDecisionOptions).every((field) => !(field in normalizedLegacy.fields)), "an R04 draft must reopen the three new R05 decisions without losing its fifteen compatible answers");
+check(normalizedLegacy.fields.palette === "polar-aurora" && normalizedLegacy.fields.symbol === "causal-aperture" && normalizedLegacy.fields.brand_colorway === "spectral-aperture", "normalization must override stale visual choices with all identity locks");
+check(normalizedLegacy.fields.draft_privacy === "memory-opt-in-encrypted" && normalizedLegacy.notes.migration === "preserve me" && normalizedLegacy.updatedAt === legacy.updatedAt, "the current migration must preserve compatible earlier answers, notes, and timestamps");
+check(model.decisionProgress(normalizedLegacy) === 15 && Object.keys(exactBrandDecisionOptions).every((field) => !(field in normalizedLegacy.fields)), "an R04 draft must retain its fifteen compatible answers while the later three brand fields remain absent");
 check(Object.keys(normalizedLegacy.reviewed).length === 0, "colorway-dependent review checks must invalidate when the lab revision changes");
 const currentReviewed = model.normalizeState({
   version: model.VERSION,
@@ -439,7 +489,7 @@ check(model.decisionProgress(invalidOptions) === 0, "truthy stale option values 
 const normalizedInvalid = model.normalizeState(invalidOptions);
 check(model.requiredFields.every((field) => !(field in normalizedInvalid.fields)), "normalization must remove every value outside its current field allowlist");
 const invalidMarkdown = model.createMarkdown(invalidOptions, {});
-check(!invalidMarkdown.includes("removed-option") && invalidMarkdown.includes("0/18 complete"), "Markdown export must discard stale option values instead of reporting false completion");
+check(!invalidMarkdown.includes("removed-option") && invalidMarkdown.includes("0/18 locked"), "Markdown export must discard stale option values instead of reporting false completion");
 
 const expectedFonts = {
   "FunnelDisplay-VariableFont_wght.ttf": "fc66ad2d7950e93ab691382cc7ae189a9c36a976f3baac51d3a02590239590dd",

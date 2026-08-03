@@ -51,6 +51,9 @@ in [`TESTING_CHECKLIST.md`](TESTING_CHECKLIST.md).
 
 ## Current dependency policy
 
-R01 is intentionally dependency-free at runtime. Do not select the production
-workspace stack, package manager, lockfile, or component dependencies until its
-recorded architecture decision and maintainer gate are complete.
+The canonical repository package manager is npm. Commit the npm lockfile once
+the production workspace is initialized; documentation may show supported
+consumer commands for other package managers without creating competing
+canonical lockfiles. The current decision theater remains dependency-free at
+runtime. Add production dependencies only through the recorded architecture,
+license, provenance, bundle, and maintenance review.

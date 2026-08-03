@@ -36,7 +36,7 @@
         <span><strong>DefraStudio</strong><small>R01 spectral workshop</small></span>
       </a>
       <nav class="topbar-actions" aria-label="Workshop resources">
-        <span class="local-status" id="storage-status" role="status" aria-live="polite" aria-atomic="true"><i aria-hidden="true"></i><span>Local draft ready</span><b aria-hidden="true">Ready</b></span>
+        <span class="local-status" id="storage-status" role="status" aria-live="polite" aria-atomic="true"><i aria-hidden="true"></i><span>Maintainer baseline ready</span><b aria-hidden="true">Ready</b></span>
         <a href="#decision-theater" aria-label="Return to the guided decision theater">Decisions</a>
         <a href="#direction-mixer" aria-label="Open the advanced live direction mixer">Workbench</a>
         <a href="review.html" aria-label="Open the R00 decision record">R00</a>
@@ -48,15 +48,15 @@
     <section class="decision-theater" id="decision-theater" data-group="visual" tabindex="-1" aria-labelledby="decision-theater-title">
       <header class="decision-theater-header">
         <div>
-          <span class="decision-theater-kicker">R01 DECISION THEATER / LOCAL DRAFT</span>
-          <h1 id="decision-theater-title">See every consequence before you lock it.</h1>
-          <p>One question at a time, every alternative in the same view. Selecting stages an audition; only Lock adds it to progress and export. Visual choices use live specimens, while capability choices show truthful boundaries without pretending a node is connected.</p>
+          <span class="decision-theater-kicker">R01 MAINTAINER BASELINE / LOCAL AUDITION</span>
+          <h1 id="decision-theater-title">Review the accepted baseline without losing the alternatives.</h1>
+          <p>All eighteen maintainer selections are loaded. Every alternative remains in the same view: selecting one stages a local audition, and Lock creates a local revised brief. The eight rendered visual checks and release validation remain open.</p>
         </div>
         <div class="decision-theater-progress" aria-labelledby="decision-progress-title">
           <span id="decision-progress-title">Refinement progress</span>
-          <strong id="decision-theater-progress">0 / 18 locked</strong>
+          <strong id="decision-theater-progress">18 / 18 locked</strong>
           <div aria-hidden="true"><i id="decision-theater-progress-fill"></i></div>
-          <small id="decision-theater-next">Start with workspace depth</small>
+          <small id="decision-theater-next">All maintainer selections loaded</small>
         </div>
       </header>
 
@@ -70,7 +70,7 @@
         <aside class="decision-theater-queue" aria-labelledby="decision-queue-title">
           <header>
             <span id="decision-queue-title">Decision queue</span>
-            <strong id="decision-group-progress">0 / 7</strong>
+            <strong id="decision-group-progress">7 / 7</strong>
           </header>
           <nav id="decision-theater-nav" aria-label="Questions in this decision group"></nav>
           <div class="decision-fixture-note" role="note"><i aria-hidden="true">i</i><p><strong>Review fixture only.</strong> No node, signer, keyring, or network request is used here.</p></div>
@@ -94,7 +94,7 @@
             <legend class="visually-hidden">Stage one alternative for this decision</legend>
           </fieldset>
           <footer class="decision-stage-footer">
-            <p id="decision-current-state"><span>OPEN</span> Choose only after the differences are clear.</p>
+            <p id="decision-current-state"><span>MAINTAINER BASELINE</span> Ambient framing is loaded; JavaScript adds the full comparison.</p>
             <div class="decision-footer-actions">
               <button type="button" class="decision-clear" data-decision-clear disabled>Leave undecided</button>
               <button type="button" class="decision-lock" data-decision-lock disabled>Lock staged choice</button>
@@ -119,7 +119,7 @@
             <option value="hybrid-parity">Polar Aurora / dark and light</option>
             <option value="dark-origins">Polar Console vs Aurora Current / dark</option>
             <option value="light-energy">Luminous light color study</option>
-            <option value="surface-depth">Layered vs flat surface</option>
+            <option value="surface-depth">Selected ambient vs layered surface</option>
             <option value="type-strategy">Balanced vs instrument type</option>
             <option value="motion-signature">Causal trace vs spectral reveal</option>
             <option value="custom" disabled>Custom comparison</option>
@@ -182,8 +182,8 @@
             <div class="mixer-action-group decision" role="group" aria-labelledby="mixer-decision-label">
               <span id="mixer-decision-label">Decision boundary</span>
               <button type="button" data-mixer-load-decision disabled>No saved visual decision</button>
-              <button class="mixer-adopt" type="button" data-mixer-adopt aria-describedby="mixer-adopt-scope">Adopt open visual axes from A</button>
-              <small id="mixer-adopt-scope">Saves surface, type, and motion. Polar Aurora, the Spectral Aperture brand colorway, theme, viewport, and numeric density stay locked or preview-only.</small>
+              <button class="mixer-adopt" type="button" data-mixer-adopt aria-describedby="mixer-adopt-scope">Adopt A as a local revision</button>
+              <small id="mixer-adopt-scope">Immediately saves a local surface, type, and motion revision. Polar Aurora, the Spectral Aperture brand colorway, theme, viewport, and numeric density stay locked or preview-only.</small>
             </div>
           </div>
         </aside>
@@ -227,26 +227,26 @@
         <div class="rail-summary">
           <span class="rail-index">R01</span>
           <div>
-            <strong id="progress-label">0 of 18 remaining choices</strong>
+            <strong id="progress-label">18 of 18 choices</strong>
             <small id="review-label">0 of 8 selected checks</small>
           </div>
         </div>
         <div class="progress-track" aria-hidden="true"><i id="progress-fill"></i></div>
         <nav class="rail-nav" aria-label="Refinement sections">
           <a href="#palette"><span>01</span> Color contract <i class="is-set">Locked</i></a>
-          <a href="#depth"><span>02</span> Depth <i data-progress-for="depth">Open</i></a>
-          <a href="#symbol"><span>03</span> Symbol finish <i data-progress-fields="small_mark_strategy,companion_line_scope,brand_motion_profile">3 open</i></a>
-          <a href="#type-density"><span>04</span> Type + behavior <i data-progress-fields="typography,density_scope,motion_signature">3 open</i></a>
+          <a href="#depth"><span>02</span> Depth <i class="is-set" data-progress-for="depth">Set</i></a>
+          <a href="#symbol"><span>03</span> Symbol finish <i class="is-set" data-progress-fields="small_mark_strategy,companion_line_scope,brand_motion_profile">Set</i></a>
+          <a href="#type-density"><span>04</span> Type + behavior <i class="is-set" data-progress-fields="typography,density_scope,motion_signature">Set</i></a>
           <a href="#builders"><span>05</span> Guided builders <i>Review</i></a>
-          <a href="#runtime"><span>06</span> Runtime + authority <i data-progress-fields="wasm_scope,browser_p2p,fresh_wasm_nac,nac_recovery,node_identity,sourcehub_signer,identity_persistence,companion_scope">8 open</i></a>
-          <a href="#delivery"><span>07</span> Privacy + delivery <i data-progress-fields="draft_privacy,package_manager,companion_order">3 open</i></a>
+          <a href="#runtime"><span>06</span> Runtime + authority <i class="is-set" data-progress-fields="wasm_scope,browser_p2p,fresh_wasm_nac,nac_recovery,node_identity,sourcehub_signer,identity_persistence,companion_scope">Set</i></a>
+          <a href="#delivery"><span>07</span> Privacy + delivery <i class="is-set" data-progress-fields="draft_privacy,package_manager,companion_order">Set</i></a>
           <a href="#export"><span>08</span> Export <i>Draft</i></a>
         </nav>
         <div class="rail-callout">
-          <span>Direction locked; validation open</span>
-          <p>Polar Aurora, Causal Aperture, and its Spectral Aperture colorway are selected. Optical validation, typography, depth, motion, and capability boundaries remain open.</p>
+          <span>Selections locked; validation open</span>
+          <p>All eighteen R01 behavior selections are recorded. The eight light/dark, wide/phone, compact-mark, and optical checks remain open.</p>
         </div>
-        <button class="text-button" type="button" data-clear-draft>Clear this local draft</button>
+        <button class="text-button" type="button" data-clear-draft>Restore maintainer baseline</button>
       </aside>
 
       <div class="content">
@@ -255,7 +255,7 @@
             <span class="eyebrow">Non-final refinement / 03 August 2026</span>
             <h2 id="page-title">Tune the instrument, not just the mood.</h2>
             <p>
-              The guided theater keeps every remaining alternative visible in context while Polar Aurora anchors the application and the Spectral Aperture colorway anchors the mark. The advanced A/B workbench remains available for depth, typography, and motion auditions.
+              The accepted R01 baseline now anchors the guided theater while every alternative remains visible for local comparison. The advanced A/B workbench stays available for isolated depth, typography, and motion auditions.
             </p>
             <div class="intro-actions">
               <a class="button primary" href="#palette">Review the color contract</a>
@@ -294,7 +294,7 @@
 
         <div class="truth-note" role="note">
           <span aria-hidden="true">i</span>
-          <p><strong>Everything that looks live is a fixture.</strong> No node is connected, no identity is loaded, and no product-looking control sends a request. The application palette, Causal Aperture silhouette, and its pictured two-tone colorway are selected; optical approval, type, and runtime choices remain provisional.</p>
+          <p><strong>Everything that looks live is a fixture.</strong> No node is connected, no identity is loaded, and no product-looking control sends a request. All eighteen R01 selections are planning inputs; DefraDB remains authoritative for runtime behavior, and optical/browser approval remains open. <strong>Editing model:</strong> Decision Theater choices stage until Lock; the detailed controls below intentionally write an immediate local revision.</p>
         </div>
 
         <form id="refinement-form" novalidate>
@@ -554,9 +554,9 @@
 
           <section class="workshop-section" id="symbol" data-section="symbol">
             <header class="section-heading">
-              <span class="section-number">03 / D-R01-3 LOCKED / D-R01-7-9 OPEN</span>
+              <span class="section-number">03 / D-R01-3 + D-R01-7-9 SELECTED / VALIDATION OPEN</span>
               <h2>Causal Aperture is the DefraStudio silhouette.</h2>
-              <p>The selected mark keeps two open contexts around one evidence rail. Its pictured Spectral Aperture colorway is also locked; compact rendering, companion-line placement, motion timing, optical sizing, and release validation remain open.</p>
+              <p>The selected mark keeps two open contexts around one evidence rail. Its pictured Spectral Aperture colorway, adaptive compact strategy, About-only companion line, and bounded 1.34 second motion are selected; compact asset production, optical sizing, rendering, and release validation remain open.</p>
             </header>
             <input type="hidden" name="symbol" value="causal-aperture" data-label="Causal Aperture (M01)">
             <div class="locked-mark-showcase" id="symbol-grid">
@@ -587,7 +587,7 @@
                 <label><input type="checkbox" data-symbol-review="themes"><span>Works in both themes</span></label>
               </div>
             </fieldset>
-            <div class="brand-finish-grid" aria-label="Open Causal Aperture finish decisions">
+            <div class="brand-finish-grid" aria-label="Selected Causal Aperture finish behavior and alternatives">
               <fieldset class="question-card">
                 <legend>Small-mark strategy <button type="button" class="help-mark" data-tip="This decides when the full two-tone rail becomes too delicate for reliable rendering. The silhouette and accessible product name never change." aria-label="About small-mark strategy">?</button></legend>
                 <label class="recommended-choice"><input type="radio" name="small_mark_strategy" value="adaptive" data-label="Adaptive compact mark: monochrome at 16px, full two-tone from 20px (recommended)"><span class="radio-mark" aria-hidden="true"></span><span><strong>Adaptive</strong><small>Simplified monochrome at 16px; full two-tone mark from 20px upward.</small></span></label>
@@ -747,15 +747,15 @@
               <div class="identity-flow">
                 <div><span class="identity-icon node-identity-icon" aria-hidden="true">N</span><strong>Node identity</strong><small>Cryptographic node/KMS identity. Not an ordinary actor selector.</small></div>
                 <i aria-hidden="true">!=</i>
-                <div><span class="identity-icon owner-identity-icon" aria-hidden="true">O</span><strong>NAC bootstrap owner</strong><small>User-chosen actor when creating NAC or restarting an eligible stopped node into NAC.</small></div>
+                <div><span class="identity-icon owner-identity-icon" aria-hidden="true">O</span><strong>NAC bootstrap owner</strong><small>User-chosen only for a provably new target. Existing stopped-node status is unknown until started.</small></div>
                 <i aria-hidden="true">!=</i>
                 <div><span class="identity-icon actor-identity-icon" aria-hidden="true">A</span><strong>Request actor</strong><small>Selected per-session identity for ordinary authorized work.</small></div>
               </div>
               <ol class="launch-steps">
                 <li><span>1</span><p><strong>Select target and runtime.</strong> New native node, stopped companion-owned node, running API node, or browser lab.</p></li>
                 <li><span>2</span><p><strong>Choose node identity handling.</strong> Generate, import through keyring, or select an opaque existing handle.</p></li>
-                <li><span>3</span><p><strong>Choose NAC state and bootstrap owner.</strong> A new or <code>not configured</code> NAC review names the requested owner DID. Recovered/disabled state shows authoritative owner evidence or <code>unknown / not enumerable</code>.</p></li>
-                <li><span>4</span><p><strong>Review effective authority.</strong> Owner, admin grants, DAC bypass implications, ports, storage, and companion capabilities are shown before start.</p></li>
+                <li><span>3</span><p><strong>Choose NAC state and bootstrap owner only when proven.</strong> A provably new target can name the requested owner DID. An existing stopped target shows <code>unknown until started</code>; Studio starts without an owner override, observes status, and only then offers a supported next step.</p></li>
+                <li><span>4</span><p><strong>Review effective authority.</strong> Owner evidence, admin grants, NAC <code>bypass-dac</code>, path-specific node-identity consequences, ports, storage, and companion capabilities are shown before start.</p></li>
                 <li><span>5</span><p><strong>Start and verify postconditions.</strong> Receipt separates process start, API readiness, NAC status, owner evidence, and unknown/non-enumerable facts.</p></li>
               </ol>
               <div class="capability-callout"><span>!</span><p><strong>Runtime-specific:</strong> the native/companion path can own this ceremony. The currently audited browser-WASM start path cannot pass the bootstrap actor into fresh NAC initialization, so it cannot pretend this owner choice was applied.</p></div>
@@ -788,12 +788,12 @@
                 <div class="question-warning"><span>Blocked</span><p><code>admin -&gt; *</code> is never a break-glass option. Every recovery path uses an exact named identity.</p></div>
                 <label class="recommended-choice"><input type="radio" name="nac_recovery" value="named-admin" data-label="Reject wildcard and use a named recoverable administrator (recommended)"><span class="radio-mark" aria-hidden="true"></span><span><strong>Named recovery admin</strong><small>Validator rejects wildcard; ceremony grants one verified DID.</small></span></label>
                 <label><input type="radio" name="nac_recovery" value="companion-node-identity" data-label="Reject wildcard and reserve node-identity recovery for the local companion"><span class="radio-mark" aria-hidden="true"></span><span><strong>Companion recovery</strong><small>Separate local ceremony; never enters the ordinary actor picker.</small></span></label>
-                <label><input type="radio" name="nac_recovery" value="owner-only" data-label="Reject wildcard and rely on the bootstrap owner only"><span class="radio-mark" aria-hidden="true"></span><span><strong>Owner only</strong><small>No additional Studio recovery administrator is configured.</small></span></label>
+                <label><input type="radio" name="nac_recovery" value="owner-only" data-label="Reject wildcard and configure no additional Studio recovery administrator"><span class="radio-mark" aria-hidden="true"></span><span><strong>No added Studio admin</strong><small>Guided recovery safeguards the bootstrap owner; exact admins and node identity retain their DefraDB-defined authority.</small></span></label>
               </fieldset>
 
               <fieldset class="question-card">
-                <legend>Node identity as request actor <button type="button" class="help-mark" data-tip="The node cryptographic identity has unconditional node-access behavior. It is distinct from the original configured bootstrap owner (not replaceable through ordinary APIs) and mutable admin grantees." aria-label="About node identity actor use">?</button></legend>
-                <label class="recommended-choice"><input type="radio" name="node_identity" value="never" data-label="Never expose the node identity as an ordinary actor (recommended)"><span class="radio-mark" aria-hidden="true"></span><span><strong>Never ordinary</strong><small>Node identity remains control-plane only.</small></span></label>
+                <legend>Node identity as request actor <button type="button" class="help-mark" data-tip="The current node identity is inherently NAC-authorized. The audited direct-document path also has a specific shortcut, but query, history, P2P, transfer, and host/control-plane paths have separate contracts. It is distinct from the original bootstrap owner and mutable admins." aria-label="About node identity actor use">?</button></legend>
+                <label class="recommended-choice"><input type="radio" name="node_identity" value="never" data-label="Never expose the node identity as an ordinary actor (recommended)"><span class="radio-mark" aria-hidden="true"></span><span><strong>Never ordinary</strong><small>Ordinary actor controls never use the node identity.</small></span></label>
                 <label><input type="radio" name="node_identity" value="local-break-glass" data-label="Local companion break-glass use only"><span class="radio-mark" aria-hidden="true"></span><span><strong>Local break-glass</strong><small>Separate recovery ceremony; never in the normal actor picker.</small></span></label>
               </fieldset>
 
@@ -855,18 +855,18 @@
           <section class="workshop-section export-section" id="export">
             <header class="section-heading">
               <span class="section-number">08 / Local handoff</span>
-              <h2>Export the next draft.</h2>
-              <p>You can export incomplete feedback. The brief will state exactly what remains unanswered and will not imply production approval.</p>
+              <h2>Export the accepted baseline or a local revision.</h2>
+              <p>The checked-in maintainer baseline loads first. Any changed or open choice is exported truthfully as local refinement feedback and never implies production approval.</p>
             </header>
             <label class="notes-field"><span>Overall feedback</span><textarea name="overall_notes" rows="4" placeholder="What feels right now? What should change before R01 receives production and release approval?"></textarea></label>
-            <div class="export-readiness" id="export-readiness" role="status"><span>0/18</span><p><strong>Draft is incomplete.</strong> You can still copy or download it.</p></div>
+            <div class="export-readiness is-ready" id="export-readiness" role="status"><span>18/18</span><p><strong>The accepted R01 selection baseline is loaded.</strong> Eight rendered visual checks remain open.</p></div>
             <label class="export-output-label" for="brief-output">Generated Markdown brief</label>
             <textarea id="brief-output" class="brief-output" rows="18" readonly aria-readonly="true"></textarea>
             <div class="export-actions">
               <button class="button primary" id="copy-brief" type="button">Copy Markdown</button>
               <button class="button secondary" id="download-brief" type="button">Download Markdown</button>
               <button class="button secondary" id="download-json" type="button">Download JSON snapshot</button>
-              <button class="button quiet" type="button" data-clear-draft>Clear local draft</button>
+              <button class="button quiet" type="button" data-clear-draft>Restore maintainer baseline</button>
             </div>
             <p class="export-privacy">Stored in this browser only. No analytics, fonts, images, choices, queries, or identifiers leave this local page.</p>
           </section>

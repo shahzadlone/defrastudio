@@ -8,7 +8,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const REVISION = "R01-SPECTRAL-05";
+  const REVISION = "R01-SPECTRAL-06";
   const VERSION = 2;
 
   const semantics = {
@@ -403,6 +403,33 @@
     companion_scope: Object.freeze(["allowlisted", "broader-automation"]),
   });
 
+  const maintainerSelections = Object.freeze({
+    depth: "ambient-glass",
+    typography: "lineage-balanced",
+    density_scope: "workspace-pane",
+    motion_signature: "causal-trace",
+    small_mark_strategy: "adaptive",
+    companion_line_scope: "about-only",
+    brand_motion_profile: "bounded-1340",
+    draft_privacy: "encrypted-default",
+    package_manager: "npm",
+    companion_order: "linux-macos-windows",
+    wasm_scope: "ephemeral",
+    browser_p2p: "proof-gated",
+    fresh_wasm_nac: "unavailable",
+    nac_recovery: "owner-only",
+    node_identity: "never",
+    sourcehub_signer: "both-bridges",
+    identity_persistence: "encrypted-default",
+    companion_scope: "broader-automation",
+  });
+
+  const maintainerSelectionRecord = Object.freeze({
+    status: "draft-refinement-feedback",
+    selectedAt: "2026-08-03T12:24:19.725Z",
+    overallNote: "Mostly looks good. Support as many DefraDB options and client capabilities as practical. DefraStudio visualizes configuration, applicability, and observed outcomes; DefraDB remains authoritative for DAC, NAC, and other engine behavior.",
+  });
+
   function normalizeFields(candidate) {
     const source = candidate && typeof candidate === "object" ? candidate : {};
     const fields = {};
@@ -423,9 +450,35 @@
     };
   }
 
+  function maintainerBaselineState() {
+    return {
+      version: VERSION,
+      revision: REVISION,
+      fields: normalizeFields(maintainerSelections),
+      notes: { overall_notes: maintainerSelectionRecord.overallNote },
+      reviewed: {},
+      updatedAt: maintainerSelectionRecord.selectedAt,
+    };
+  }
+
+  function matchesMaintainerSelections(candidate) {
+    const fields = candidate && candidate.fields ? candidate.fields : candidate;
+    return requiredFields.every((field) => fields && fields[field] === maintainerSelections[field]);
+  }
+
   function normalizeState(candidate) {
     const blank = blankState();
     if (!candidate || typeof candidate !== "object" || candidate.version !== VERSION) return blank;
+    if (candidate.revision === "R01-SPECTRAL-05") {
+      const baseline = maintainerBaselineState();
+      return {
+        ...baseline,
+        notes: {
+          ...baseline.notes,
+          ...(candidate.notes && typeof candidate.notes === "object" ? candidate.notes : {}),
+        },
+      };
+    }
     return {
       ...blank,
       fields: normalizeFields(candidate.fields),
@@ -484,7 +537,7 @@
       "# DefraStudio R01 spectral refinement brief",
       "",
       "- Status: **DRAFT - refinement feedback; not production approval**",
-      `- Remaining decisions: **${decisionProgress(state)}/${requiredFields.length} complete**`,
+      `- Refinement decisions: **${decisionProgress(state)}/${requiredFields.length} locked**`,
       `- Selected visual checks: **${visualProgress(state)}/${expectedReviewKeys(state).length || 8} complete**`,
       `- Lab revision: \`${REVISION}\``,
       `- Updated: ${state.updatedAt || "Not saved"}`,
@@ -506,7 +559,7 @@
       `- Light surface: left/rail \`${lockedVisualDecisions.brandValues.lightSurface.leftContext}\`, right \`${lockedVisualDecisions.brandValues.lightSurface.rightContext}\`.`,
       `- **[D-R01-3] DefraStudio symbol:** ${chosenSymbol ? `${chosenSymbol.name} (${chosenSymbol.index})` : "Causal Aperture (M01)"}`,
       "",
-      "## Remaining visual decisions",
+      "## Selected visual and brand behavior",
       "",
       `1. **[D-R01-2] Surface depth:** ${fieldLabel("depth", state.fields.depth, labels)}`,
       `2. **[D-R01-4] Typography:** ${fieldLabel("typography", state.fields.typography, labels)}`,
@@ -516,7 +569,7 @@
       `6. **[D-R01-8] Companion-line scope:** ${fieldLabel("companion_line_scope", state.fields.companion_line_scope, labels)}`,
       `7. **[D-R01-9] Brand-motion profile:** ${fieldLabel("brand_motion_profile", state.fields.brand_motion_profile, labels)}`,
       "",
-      "## Engineering and privacy decisions",
+      "## Selected engineering and privacy behavior",
       "",
       `- Query draft privacy: ${fieldLabel("draft_privacy", state.fields.draft_privacy, labels)}`,
       `- Canonical repository package manager: ${fieldLabel("package_manager", state.fields.package_manager, labels)}`,
@@ -576,6 +629,7 @@
       "- All node, query, identity, timing, graph, policy, and result values are illustrative fixtures.",
       "- No node is connected and no product-looking control sends a request.",
       "- Causal Aperture and the Spectral Aperture bridge colorway are locked clean-room selections; release validation remains open.",
+      "- The checked-in R01 maintainer baseline is loaded by default; any changes made here remain a local draft until returned and accepted.",
       "- Draft state remained in this browser until explicitly copied or downloaded.",
       ""
     );
@@ -589,10 +643,14 @@
     symbols,
     semantics,
     lockedVisualDecisions,
+    maintainerSelections,
+    maintainerSelectionRecord,
     requiredFields,
     fieldOptions,
     normalizeFields,
     blankState,
+    maintainerBaselineState,
+    matchesMaintainerSelections,
     normalizeState,
     decisionProgress,
     paletteReviewKey,

@@ -28,12 +28,13 @@
   const lockedPaletteId = lockedVisualDecisions.palette || "polar-aurora";
   const lockedSymbolId = lockedVisualDecisions.symbol || "causal-aperture";
   const lockedBrandColorwayId = lockedVisualDecisions.brandColorway || "spectral-aperture";
+  const maintainerSelections = model.maintainerSelections || {};
   const visualDefault = Object.freeze({
     palette: lockedPaletteId,
     theme: "dark",
-    depth: "layered-instrument",
-    typography: "lineage-balanced",
-    motion: "causal-trace",
+    depth: maintainerSelections.depth || "ambient-glass",
+    typography: maintainerSelections.typography || "lineage-balanced",
+    motion: maintainerSelections.motion_signature || "causal-trace",
     density: "7",
     symbol: lockedSymbolId,
   });
@@ -51,8 +52,8 @@
       b: { palette: "aurora-current", theme: "light" },
     },
     "surface-depth": {
-      a: { palette: "polar-aurora", theme: "dark", depth: "layered-instrument" },
-      b: { palette: "polar-aurora", theme: "dark", depth: "flat-spectral" },
+      a: { palette: "polar-aurora", theme: "dark", depth: "ambient-glass" },
+      b: { palette: "polar-aurora", theme: "dark", depth: "layered-instrument" },
     },
     "type-strategy": {
       a: { palette: "polar-aurora", theme: "dark", typography: "lineage-balanced" },
@@ -92,9 +93,14 @@
 
   function loadState() {
     try {
-      return model.normalizeState(JSON.parse(window.localStorage.getItem(STORAGE_KEY)));
+      const serialized = window.localStorage.getItem(STORAGE_KEY);
+      if (!serialized) return model.maintainerBaselineState();
+      const candidate = JSON.parse(serialized);
+      return candidate && candidate.version === model.VERSION
+        ? model.normalizeState(candidate)
+        : model.maintainerBaselineState();
     } catch (_error) {
-      return model.blankState();
+      return model.maintainerBaselineState();
     }
   }
 
@@ -232,7 +238,7 @@
       return `<div class="decision-demo">${label}<div class="mark-scale-specimen" data-value="${escapeHtml(option.value)}"><span class="mark-size" style="--mark-size:16px">${causalApertureSvg("aperture-mark")}<b>16</b></span><span class="mark-size" style="--mark-size:20px">${causalApertureSvg("aperture-mark")}<b>20</b></span><span class="mark-size" style="--mark-size:32px">${causalApertureSvg("aperture-mark")}<b>32</b></span></div></div>`;
     }
     if (decision.id === "companion_line_scope") {
-      return `<div class="decision-demo">${label}<div class="lockup-specimen" data-value="${escapeHtml(option.value)}"><span class="lockup-context"><b>DefraStudio</b><small>FOR DEFRADB</small><i>Chrome</i></span><span class="lockup-context"><b>DefraStudio</b><small>FOR DEFRADB</small><i>Brand</i></span><span class="lockup-context"><b>DefraStudio</b><small>FOR DEFRADB</small><i>About</i></span></div></div>`;
+      return `<div class="decision-demo">${label}<div class="lockup-specimen" data-value="${escapeHtml(option.value)}"><span class="lockup-context"><b>DefraStudio</b><small>FOR DEFRADB</small><i>Chrome</i></span><span class="lockup-context"><b>DefraStudio</b><small>FOR DEFRADB</small><i>Social</i></span><span class="lockup-context"><b>DefraStudio</b><small>FOR DEFRADB</small><i>Brand detail</i></span><span class="lockup-context"><b>DefraStudio</b><small>FOR DEFRADB</small><i>About</i></span></div></div>`;
     }
     if (decision.id === "brand_motion_profile") {
       return `<div class="decision-demo">${label}<div class="brand-motion-specimen" data-value="${escapeHtml(option.value)}">${causalApertureSvg("aperture-mark brand-motion-mark")}</div></div>`;
@@ -246,13 +252,15 @@
     const id = `decision-option-${decision.id}-${index}`;
     const isStaged = stagedValue === option.value;
     const isLocked = savedValue === option.value;
+    const isMaintainerSelection = maintainerSelections[decision.id] === option.value;
     const recommended = decision.options.find((candidate) => candidate.recommended) || decision.options[0];
     const baselineValue = decisionCatalog.getOption(decision.id, savedValue) ? savedValue : recommended.value;
     const workbenchAction = decision.fullWorkbench && option.value !== baselineValue
       ? `<button type="button" data-decision-mixer="${escapeHtml(option.value)}">Open A/B</button>`
       : decision.fullWorkbench ? '<span class="decision-option-reference">A / reference</span>' : "";
-    return `<article class="decision-option${isStaged ? " is-staged" : ""}${isLocked ? " is-locked" : ""}" data-decision-option="${escapeHtml(option.value)}">
-      <header><span class="decision-option-badge${option.recommended ? " is-recommended" : ""}">${option.recommended ? "Recommended starting point" : "Alternative"}</span><label for="${id}"><strong>${escapeHtml(option.label)}</strong></label><input class="decision-option-radio" id="${id}" type="radio" name="decision_theater_choice" value="${escapeHtml(option.value)}"${isStaged ? " checked" : ""}></header>
+    const badge = isMaintainerSelection ? "Maintainer selection" : option.recommended ? "Original recommendation" : "Alternative";
+    return `<article class="decision-option${isStaged ? " is-staged" : ""}${isLocked ? " is-locked" : ""}${isMaintainerSelection ? " is-maintainer-selection" : ""}" data-decision-option="${escapeHtml(option.value)}">
+      <header><span class="decision-option-badge${isMaintainerSelection ? " is-maintainer" : option.recommended ? " is-recommended" : ""}">${badge}</span><label for="${id}"><strong>${escapeHtml(option.label)}</strong></label><input class="decision-option-radio" id="${id}" type="radio" name="decision_theater_choice" value="${escapeHtml(option.value)}"${isStaged ? " checked" : ""}></header>
       ${decisionDemoMarkup(decision, option)}
       <dl class="decision-option-copy"><div><dt>What changes</dt><dd>${escapeHtml(option.whatChanges)}</dd></div><div><dt>Trade-off</dt><dd>${escapeHtml(option.tradeoff)}</dd></div><div><dt>Never changes</dt><dd>${escapeHtml(option.neverChanges)}</dd></div></dl>
       <footer class="decision-option-actions"><label for="${id}">${isStaged && isLocked ? "Locked" : isStaged ? "Staged" : isLocked ? "Current lock" : "Stage choice"}</label>${workbenchAction}</footer>
@@ -289,8 +297,11 @@
     let stateCopy = "Stage an alternative; nothing is saved yet.";
     let stateClass = "";
     if (savedOption && stagedOption && savedValue === stagedValue) {
-      stateLabel = "LOCKED";
-      stateCopy = `${savedOption.label} is in the exported R01 brief.`;
+      const isMaintainerSelection = maintainerSelections[decision.id] === savedValue;
+      stateLabel = isMaintainerSelection ? "MAINTAINER LOCK" : "LOCAL REVISION";
+      stateCopy = isMaintainerSelection
+        ? `${savedOption.label} is in the accepted R01 refinement baseline.`
+        : `${savedOption.label} is locked only in this local revised brief.`;
       stateClass = "is-locked";
     } else if (stagedOption) {
       stateLabel = savedOption ? "CHANGE STAGED" : "STAGED";
@@ -394,8 +405,13 @@
     }
     input.checked = true;
     input.dispatchEvent(new Event("change", { bubbles: true }));
-    decisionAnnouncement(`${decision.title} locked as ${option.label}.`);
-    showToast(`${option.label} locked for ${decision.title.toLowerCase()}.`);
+    const baselineChanged = maintainerSelections[decision.id] !== value;
+    decisionAnnouncement(baselineChanged
+      ? `${decision.title} locally revised to ${option.label}; the checked-in maintainer baseline is unchanged until new feedback is accepted.`
+      : `${decision.title} restored to the maintainer selection, ${option.label}.`);
+    showToast(baselineChanged
+      ? `${option.label} locked in this local revision.`
+      : `${option.label} matches the maintainer baseline.`);
   }
 
   function clearCurrentDecision() {
@@ -404,8 +420,8 @@
     stagedDecisions.delete(decision.id);
     form.querySelectorAll(`input[type="radio"][name="${decision.id}"]`).forEach((input) => { input.checked = false; });
     updateAll({ save: true });
-    decisionAnnouncement(`${decision.title} is open and excluded from the exported brief.`);
-    showToast(`${decision.title} left undecided.`);
+    decisionAnnouncement(`${decision.title} is open in this local draft; the checked-in maintainer baseline remains recorded.`);
+    showToast(`${decision.title} left open locally.`);
   }
 
   function moveWithinDecisionGroup(offset) {
@@ -729,11 +745,11 @@
     const adopt = document.querySelector("[data-mixer-adopt]");
     const adoptScope = document.getElementById("mixer-adopt-scope");
     adopt.textContent = mixerDecisionContext
-      ? `Use ${mixerState.active.toUpperCase()} for ${mixerDecisionContext.title}`
-      : `Adopt open visual axes from ${mixerState.active.toUpperCase()}`;
+      ? `Apply ${mixerState.active.toUpperCase()} as a local ${mixerDecisionContext.title.toLowerCase()} revision`
+      : `Adopt ${mixerState.active.toUpperCase()} as a local revision`;
     adoptScope.textContent = mixerDecisionContext
-      ? `Saves only ${mixerDecisionContext.title.toLowerCase()}. Every other visual axis, locked brand choice, theme, viewport, and numeric density stays unchanged.`
-      : "Saves surface, type, and motion. Polar Aurora, the Spectral Aperture brand colorway, theme, viewport, and numeric density stay locked or preview-only.";
+      ? `Immediately saves only ${mixerDecisionContext.title.toLowerCase()} as a local revision. Every other visual axis, locked brand choice, theme, viewport, and numeric density stays unchanged.`
+      : "Immediately saves a local surface, type, and motion revision. Polar Aurora, the Spectral Aperture brand colorway, theme, viewport, and numeric density stay locked or preview-only.";
     document.querySelector("[data-mixer-undo]").disabled = !mixerHistory;
     const loadDecision = document.querySelector("[data-mixer-load-decision]");
     const savedVisualCount = ["depth", "typography", "motion_signature"]
@@ -834,24 +850,24 @@
       const field = context.field;
       const value = direction[context.mixerField];
       state.fields[field] = value;
-      stagedDecisions.set(field, value);
+      stagedDecisions.delete(field);
       mixerDecisionContext = null;
       applyStateToForm();
       updateAll({ save: true });
-      announceMixer(`Preview ${active.toUpperCase()} saved for ${context.title.toLowerCase()} only. Every other decision stayed unchanged.`);
-      showToast(`${context.title} locked from preview ${active.toUpperCase()}.`);
+      announceMixer(`Preview ${active.toUpperCase()} saved as a local ${context.title.toLowerCase()} revision only. Every other decision stayed unchanged.`);
+      showToast(`${context.title} local revision saved from preview ${active.toUpperCase()}.`);
       return;
     }
     state.fields.depth = direction.depth;
     state.fields.typography = direction.typography;
     state.fields.motion_signature = direction.motion;
-    stagedDecisions.set("depth", direction.depth);
-    stagedDecisions.set("typography", direction.typography);
-    stagedDecisions.set("motion_signature", direction.motion);
+    stagedDecisions.delete("depth");
+    stagedDecisions.delete("typography");
+    stagedDecisions.delete("motion_signature");
     applyStateToForm();
     updateAll({ save: true });
-    announceMixer(`Preview ${active.toUpperCase()} saved for surface, type, and motion. Polar Aurora, brand color, theme, viewport, and numeric density did not change.`);
-    showToast(`Direction ${active.toUpperCase()} adopted into the R01 brief.`);
+    announceMixer(`Preview ${active.toUpperCase()} saved as a local surface, type, and motion revision. Polar Aurora, brand color, theme, viewport, and numeric density did not change.`);
+    showToast(`Direction ${active.toUpperCase()} saved as a local R01 revision.`);
   }
 
   function loadSavedDecisionIntoMixer() {
@@ -1290,7 +1306,9 @@
     readiness.querySelector("span").textContent = `${count}/${total}`;
     const copy = readiness.querySelector("p");
     if (count === total) {
-      copy.innerHTML = "<strong>All requested choices are answered.</strong> This remains refinement feedback, not production approval.";
+      copy.innerHTML = model.matchesMaintainerSelections(state)
+        ? "<strong>The accepted R01 selection baseline is loaded.</strong> Eight rendered visual checks and release validation remain open."
+        : "<strong>All requested choices are answered in this local revision.</strong> Return the exported brief before treating any change as accepted.";
       readiness.classList.add("is-ready");
     } else {
       copy.innerHTML = `<strong>Draft is incomplete.</strong> ${total - count} choice${total - count === 1 ? "" : "s"} remain; you can still export it.`;
@@ -1495,7 +1513,7 @@
     const target = event.target;
     if (target.matches("input[type=radio][name]")) {
       state.fields[target.name] = target.value;
-      if (decisionCatalog.getDecision(target.name)) stagedDecisions.set(target.name, target.value);
+      if (decisionCatalog.getDecision(target.name)) stagedDecisions.delete(target.name);
       const mixerField = target.name === "motion_signature" ? "motion" : target.name;
       if (["palette", "depth", "typography", "motion"].includes(mixerField)) {
         mixerDecisionContext = null;
@@ -1595,8 +1613,8 @@
 
   document.querySelectorAll("[data-clear-draft]").forEach((button) => {
     button.addEventListener("click", () => {
-      if (!window.confirm("Clear every open R01 choice, note, and review check stored by this page? Polar Aurora and the locked Causal Aperture brand system will remain.")) return;
-      state = model.blankState();
+      if (!window.confirm("Restore the checked-in R01 maintainer selections and clear every local change, note, and visual review check stored by this page?")) return;
+      state = model.maintainerBaselineState();
       state.fields.palette = lockedPaletteId;
       state.fields.symbol = lockedSymbolId;
       state.fields.brand_colorway = lockedBrandColorwayId;
@@ -1619,6 +1637,7 @@
       mixer.dataset.rack = "open";
       syncMixerRackAccessibility();
       form.reset();
+      applyStateToForm();
       let storageCleared = true;
       try {
         window.localStorage.removeItem(STORAGE_KEY);
@@ -1628,10 +1647,10 @@
       }
       updateBuilders();
       updateAll();
-      setStorageStatus(storageCleared ? "Local draft cleared" : "Draft cleared in memory; browser storage unavailable", storageCleared);
+      setStorageStatus(storageCleared ? "Maintainer baseline restored" : "Baseline restored in memory; browser storage unavailable", storageCleared);
       showToast(storageCleared
-        ? "R01 local draft cleared; Polar Aurora and Causal Aperture remain locked."
-        : "Draft cleared in this view, but browser storage could not be changed.");
+        ? "R01 maintainer baseline restored; all eight visual checks remain open."
+        : "Baseline restored in this view, but browser storage could not be changed.");
     });
   });
 })();

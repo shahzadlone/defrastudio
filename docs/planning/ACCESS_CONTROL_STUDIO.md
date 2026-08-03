@@ -11,6 +11,11 @@
   ownership, actor relationships, P2P access, configuration, validation,
   diagnostics and missing contracts.
 - Product implementation status: specified, not implemented.
+- R01 selection overlay: DefraStudio configures no additional NAC recovery
+  administrator, never exposes node identity as an ordinary actor, supports
+  browser and companion SourceHub signer bridges, and uses encrypted-vault
+  identity persistence after an explicit ceremony. These are product choices;
+  they do not alter DefraDB engine semantics.
 
 This document owns access-control behavior. The product summary is in
 [STUDIO.md](../../STUDIO.md). Node host/keyring boundaries are in
@@ -30,6 +35,12 @@ DefraStudio presents four independent layers:
 Authentication does not imply DAC or NAC authorization. NAC administrator does
 not imply document ownership unless a bypass permission applies. Studio read-
 only mode is not a DefraDB policy.
+
+DefraStudio visualizes configuration, applicability, returned verdicts, and
+postconditions; DefraDB and the selected ACP backend remain authoritative. The
+UI may block a separately specified Studio safety hazard or validate a request
+locally, but it never duplicates policy evaluation or presents a local preview
+as the node's access decision.
 
 ## 3. Strong domain types
 
@@ -69,7 +80,7 @@ effective evaluation at the audited revision is:
 | Collection has policy but document object is unregistered | Public |
 | Document object registered | Evaluate policy |
 | Enabled NAC grants `bypass-dac` | Allowed |
-| Request uses node identity | Allowed |
+| Exact direct-document path uses current node identity | Allowed by that path's audited short circuit; do not generalize to query, history, P2P, transfer, or control-plane paths |
 | Relevant actor relationship is `*` | Anonymous and authenticated actors can qualify |
 
 ### 4.1 Critical public-document hazard
@@ -93,12 +104,31 @@ This warning is not a small toast and cannot be hidden behind `?` help.
 
 ### 4.2 Bypass paths
 
-- Node identity bypasses document ACP.
+- The exact direct-document access path has a current-node-identity short
+  circuit. Query filtering uses a different generic DAC check, and history,
+  P2P, import/export, and control-plane paths have their own contracts. Studio
+  never advertises one universal node-identity DAC bypass.
 - Enabled NAC can authorize `bypass-dac`.
 - Configured replicator peers are trusted as a P2P document-read bypass.
 
 Each basis must be visible in access evidence when the selected public contract
 can expose it. DefraStudio never reduces these to `allowed` without basis.
+
+The primary applicability vocabulary is:
+
+- `not applicable`;
+- `public - no policy`;
+- `public - unregistered`;
+- `enforced`;
+- `bypassed - <exact basis>`;
+- `unknown`;
+- `upstream ungated`;
+- `blocked by Studio safety policy`.
+
+Backend, collection binding, object registration, actor, bypass, returned
+verdict, provenance, and observation time are separate fields. Query rows,
+counts, and aggregates are actor-visible results, never global totals unless
+the server proves them.
 
 ## 5. Branchable collection access
 
@@ -163,6 +193,11 @@ log this failure and continue. Product purge receipts cannot claim SourceHub
 authority was erased.
 
 ### 6.3 SourceHub DAC, browser/WASM
+
+R01 selects both supported signing routes: a companion/native signer bridge
+and a browser bridge. They are separate capabilities with separate readiness,
+actor, account, network, and receipt evidence; selecting both never permits a
+silent fallback between them.
 
 The JS bridge depends on external global functions for policy, registration,
 relationship and access operations. Its response contract is looser than the
@@ -398,7 +433,9 @@ Exact public statuses are:
 - The bootstrap identity owns the fixed node object.
 - Persisted NAC status wins across restart; startup flags cannot override an
   already configured enabled/disabled instance.
-- The node identity is always authorized.
+- The current node identity is inherently authorized by the NAC check at the
+  audited revision. Its DAC behavior remains path-specific as described in
+  section 4.2.
 - Owner authority cannot be removed through ordinary relationship APIs.
 - Node identity, the original configured bootstrap owner, and mutable
   administrator grantees are separate. The configured owner is not replaceable
@@ -407,6 +444,13 @@ Exact public statuses are:
   the ordinary actor picker.
 - The public surface does not enumerate complete owner/admin membership;
   unavailable evidence remains unknown/not enumerable.
+- A stopped node has no public, stable offline contract for reading persisted
+  NAC status or ownership. Unless Studio already holds verifiable evidence for
+  a newly created target, the launchpad reports **unknown until started** and
+  does not derive an owner or startup override by reading internal store files.
+  A controlled no-override start may observe `not configured`; only after a
+  verified stop under the same target lease may Studio offer a new bootstrap
+  restart.
 - The audited Browser-WASM open path cannot pass a selected actor into fresh
   NAC bootstrap, so that workflow is unavailable pending a tested bridge.
 
@@ -428,6 +472,14 @@ match an empty/anonymous actor and the built-in administrator relation grants
 every permission declared by the built-in NAC policy, including DAC bypass.
 Document-relation wildcard is a separate high-risk workflow; it does not
 justify wildcard node administrator.
+
+The selected Studio recovery posture adds no dedicated recovery administrator
+and prioritizes a safeguarded bootstrap owner in its guided recovery ceremony.
+This does not remove DefraDB's ordinary exact-admin management or the current
+node identity's inherent NAC authorization. Those are engine facts, not extra
+Studio recovery principals. Node identity remains absent from the ordinary
+actor picker, and unreadable owner/admin membership is never reduced to an
+`owner only` inventory claim.
 
 ### 11.4 NAC workflows
 
@@ -540,6 +592,21 @@ not-before and expiry observations separately.
 
 No UI label uses just `Identity` when more than one role is present.
 
+### 14.4 Vault persistence and node-identity replacement
+
+Encrypted local-vault persistence is the R01 default after an explicit vault
+creation/unlock ceremony. Plaintext private material and decrypted vault
+contents are memory-only, are never placed in workspace drafts or telemetry,
+and are cleared on lock, sign-out, or session expiry. A user can choose a
+memory-only private session instead of durable encrypted persistence.
+
+Replacing the configured node identity for an existing root is an authority-
+changing operation because the current node identity is inherently NAC-
+authorized. Studio requires the old and new public fingerprints, exact root/store
+evidence, a NAC consequence warning, explicit confirmation, and a post-start
+receipt. It never describes this as a cosmetic signer or networking change and
+never equates the replacement identity with the original bootstrap owner.
+
 ## 15. P2P and access
 
 Permissioned P2P, replicators and indexes are supported at this revision;
@@ -572,7 +639,7 @@ relations.
 - public because unregistered;
 - owner;
 - wildcard;
-- node-identity bypass;
+- exact audited direct-document node-identity shortcut;
 - NAC `bypass-dac`;
 - trusted replicator bypass;
 - unknown/protected;

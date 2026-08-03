@@ -46,18 +46,22 @@ includes:
   and collection builders, local persistence, and Markdown/JSON feedback
   export.
 
-The remaining visual details are intentionally provisional. R00 feedback
+The remaining visual validation is intentionally provisional. R00 feedback
 established an A-dark/B-light structural signal, density 7, motion 5,
 clean-room MIT, and the need for a distinct DefraStudio symbol; R01 has since
 locked the P11 Polar Aurora application palette and the exact pictured
-Causal Aperture/Spectral Aperture brand colorway. R01 now validates those colors
-while comparing seven visual/brand, eight runtime/authority, and three
-privacy/delivery decisions. The workshop interaction/state contract is
-`R01-SPECTRAL-05`; the unchanged brand asset payload remains
+Causal Aperture/Spectral Aperture brand colorway. The maintainer's draft brief
+now supplies all seven visual/brand, eight runtime/authority, and three
+privacy/delivery selections; the canonical details are in the
+[R01 selection record](docs/design/R01_SELECTION_RECORD.md). The workshop
+interaction/state contract is
+`R01-SPECTRAL-06`; the unchanged brand asset payload remains
 `R01-SPECTRAL-03`. The working [design system](DESIGN.md) records the two
-independent color namespaces; release approval and component styling remain
-open. See the canonical [product handbook](STUDIO.md) for planned features,
-current engine support, product caveats, and implementation status.
+independent color namespaces and selected behavior. All eight visual review
+checks plus browser, assistive-technology, optical, provenance, and release
+validation remain open. See the canonical [product handbook](STUDIO.md) for
+planned features, current engine support, product caveats, and implementation
+status.
 
 ## Getting started today
 
@@ -75,7 +79,7 @@ Then:
 
 1. Read the [product handbook](STUDIO.md).
 2. Read the working [design system](DESIGN.md).
-3. Read the [current state](docs/STATE.md) and its open decisions.
+3. Read the [current state](docs/STATE.md) and pending validation gates.
 4. Use the [documentation map](docs/README.md) to find the canonical owner for
    the area you are reviewing.
 5. Read the [product requirements](docs/PRODUCT_REQUIREMENTS.md).
@@ -143,14 +147,14 @@ implemented them. `STUDIO.md` records the status and caveats for each family.
 7. Review the [workbench synthesis](docs/planning/WORKBENCH_SYNTHESIS.md).
 8. Read the R00 record in
    [visual directions](docs/design/DIRECTION_CANDIDATES.md).
-9. Open the [R01 spectral refinement workshop](design-lab/refinement.html), use
-   its primary Decision Theater to compare all alternatives for one question in
-   the same view, stage and explicitly lock all eighteen decisions, and inspect
-   the locked mark assets. Use the secondary A/B workbench for isolated
-   depth/type/motion comparisons, then exercise the guided builders and inspect
-   the full rationale below the theater.
-10. Copy or download its draft brief and return it for another refinement
-    round. The R00 [decision folio](design-lab/review.html) and standalone
+9. Open the [R01 spectral refinement workshop](design-lab/refinement.html) to
+   review the checked-in eighteen-choice draft baseline and inspect the locked
+   mark assets. The Decision Theater still exposes every alternative in one
+   view, and the secondary A/B workbench supports isolated depth/type/motion
+   auditions without silently revising the accepted baseline.
+10. Complete the eight selected visual checks, then copy or download a revised
+    brief only when feedback changes a selection. The R00
+    [decision folio](design-lab/review.html) and standalone
     [direction lab](design-lab/index.html) remain available as evidence.
 
 ## Non-negotiable product rules
@@ -170,6 +174,9 @@ implemented them. `STUDIO.md` records the status and caveats for each family.
   they are not generic semantic colors.
 - Normal DefraDB use should not require a CLI when a safe graphical workflow
   can expose the same capability.
+- DefraStudio visualizes and configures supported state and dispatches reviewed
+  requests; DefraDB remains authoritative for behavior, applicability, and
+  DAC/NAC authorization.
 - Historical and competing tools are internal research only. DefraStudio does
   not name, link to, or imitate them in product navigation, help, onboarding,
   marketing, or ordinary documentation. Required dependency/license notices
@@ -180,9 +187,11 @@ implemented them. `STUDIO.md` records the status and caveats for each family.
 Stage R01 refinement is in progress. DefraDB capability discovery, complete CLI
 parity, node lifecycle/control-plane design, workbench synthesis, upstream bump
 policy, R00 direction package, and the non-final spectral/identity review
-artifacts are complete. Eighteen explicit decisions and rendered browser,
-keyboard, assistive-technology, responsive, optical, and reduced-motion checks
-remain before production UI implementation.
+artifacts are complete, and all eighteen R01 refinement choices are recorded as
+the canonical draft baseline. The eight selected visual checks plus rendered
+browser, keyboard, assistive-technology, responsive, optical, provenance,
+release, and reduced-motion validation remain before production UI
+implementation.
 
 ## License
 

@@ -12,8 +12,9 @@ The R01 workshop includes:
 
 - a first-view guided Decision Theater with one question at a time, every
   alternative in the same view, staged auditions, explicit per-field locking,
-  an eighteen-decision queue, active open/staged/locked status, and locked
-  progress;
+  an eighteen-decision queue, selected/staged/locked status, and locked
+  progress; revision 06 loads the maintainer's complete draft baseline rather
+  than presenting unresolved defaults;
 - live dark/light specimens for the seven visual/brand decisions, including
   synchronized workbench depth/type comparisons, density inheritance, finite
   motion storyboards, real-size compact marks, companion-line contexts, and
@@ -48,21 +49,44 @@ The R01 workshop includes:
   identity persistence, privacy, package-manager, and companion-order choices;
 - versioned local draft persistence and Markdown/JSON export.
 
-The interaction/state contract is `R01-SPECTRAL-05`. The unchanged Causal
+The interaction/state contract is `R01-SPECTRAL-06`. The unchanged Causal
 Aperture asset payload and checksum manifest retain their independent
 `R01-SPECTRAL-03` revision.
 
 Nothing in the workshop connects to a node or sends a request. The Causal
 Aperture silhouette, its current colorway, and Polar Aurora application palette
-are selected; optical corrections, rendered validation, generated builder
-examples, and other treatments remain working inputs rather than release approval.
+are selected. The maintainer has also selected all eighteen refinement fields;
+they are checked-in draft inputs recorded in the
+[`R01 selection record`](../docs/design/R01_SELECTION_RECORD.md), not production
+approval. Optical corrections,
+all eight selected visual checks, rendered browser and assistive-technology
+validation, generated builder examples, and other treatments remain working
+inputs rather than release approval.
+
+The selected visual baseline uses ambient glass only for framing surfaces;
+Funnel for display, Inter for operational UI, and an approved mono for code;
+density 7 with global, workspace, and pane inheritance; causal-trace motion;
+an adaptive 16px-monochrome/20px-two-tone mark; the companion line only on
+About and brand-detail surfaces; and a bounded 1.34 second brand reveal.
+
+The selected runtime/privacy/delivery baseline treats Browser-WASM as a
+disposable lab pending co-persistence proof, proof-gates browser P2P, exposes
+fresh WASM NAC as unavailable pending a bootstrap bridge, configures no Studio
+recovery administrator beyond the bootstrap owner, never exposes node identity
+as an ordinary actor, leaves ordinary authorized exact-admin management to
+DefraDB,
+supports companion and browser SourceHub signer bridges, defaults drafts and
+identity material to encrypted local vaults, and permits broader reviewed local
+automation only through typed companion capabilities. npm is canonical for the
+future repository lockfile while consumer guidance remains broad; companion
+delivery proceeds Linux, then macOS, then Windows.
 Run its static/model/contrast checks with:
 
 ```bash
 node design-lab/refinement-checks.mjs
 ```
 
-The R05 suite checks source/model/catalog/export boundaries, the eighteen
+The R06 suite checks source/model/catalog/export boundaries, the eighteen
 allowlisted choices and 7/8/3 grouping, declared staging/lock and single-axis
 mixer hooks, unchanged R03 asset hashes, local-only references, contrast
 tokens, and declared accessibility/responsive hooks. It does not exercise the
@@ -147,14 +171,24 @@ For the current R01 workshop:
 
 - Start in the Decision Theater. Choose a visual/brand, runtime/authority, or
   privacy/delivery group, then use the decision queue or Previous/Next controls
-  to visit all eighteen questions.
+  to inspect all eighteen selected questions.
+- Revision 06 starts from the maintainer's complete accepted draft brief. This
+  is a refinement baseline, not production approval, and the eight rendered
+  visual-review checks are still empty.
 - Every option for the active question remains visible. Selecting an option
   stages it; only **Lock decision** writes it to the saved brief and advances
-  the locked count. **Leave undecided** clears a staged choice, and **Unlock and
-  leave open** clears an existing lock.
+  the locked count. **Leave undecided** clears a staged alternative, and
+  **Unlock and leave open** clears an existing local lock. Such local edits do
+  not replace the checked-in maintainer baseline until a revised brief is
+  returned and accepted.
+- The detailed controls below the theater are a direct-edit surface. Changing
+  one writes an immediate local revision; the fixture note discloses this before
+  the form. Use the theater when a staged comparison is preferred.
 - Use the shared light/dark control on visual specimens. Depth, typography, and
   motion can open the staged choice against the current baseline in the
-  advanced A/B workbench. That handoff changes only the originating axis.
+  advanced A/B workbench. Its explicit Adopt action writes an immediate local
+  revision and states whether it changes only the originating axis or the
+  composed surface/type/motion set.
 - Replay controls run finite motion once. Reduced-motion review uses static
   states/storyboards, and reduced-transparency review keeps solid framing
   fallbacks.
@@ -207,8 +241,8 @@ Review every direction in both themes at 1440px and 360px, then decide:
    or name a different security boundary?
 
 The working `DESIGN.md` and Causal Aperture source/export kit now capture the
-maintainer's explicit identity and color locks. R01 still requires approval
-of all eighteen staged-versus-locked decisions plus rendered browser,
-accessibility, optical, and responsive evidence before outlined wordmarks,
-additional fonts, application styling, or those working tokens are promoted to
-release status.
+maintainer's identity/color locks and all eighteen draft refinement selections.
+R01 remains in progress until the eight selected visual checks and rendered
+browser, accessibility, optical, responsive, provenance, and release evidence
+pass; only then may outlined wordmarks, additional fonts, application styling,
+or those working tokens be promoted to release status.

@@ -422,9 +422,10 @@ the list representation.
 
 ### Product identity
 
-- primary horizontal DefraStudio lockup for light/dark;
-- compact symbol/monogram for navigation;
-- approved `by Source` endorsement lockup;
+- primary qualifier-free horizontal DefraStudio lockup for light/dark;
+- adaptive compact Causal Aperture mark: optically simplified monochrome at
+  16px and full spectral two-tone from 20px;
+- `FOR DEFRADB` companion-line lockup only for About and brand-detail surfaces;
 - favicon and monochrome mask icon;
 - app/PWA icon matrix if installability is accepted;
 - About/build manifest treatment;
@@ -438,7 +439,11 @@ uses cyan/aqua/periwinkle roles independently from the locked P11 Polar Aurora
 application namespace; identical hex values are copied constants, not aliases.
 Production release still requires
 optical correction, minimum-size, outlined-wordmark, theme, and trademark
-review. The current visual contract is in `DESIGN.md`.
+review. The immutable R01-SPECTRAL-03 study does not yet supply the selected
+qualifier-free lockup, optically simplified 16px monochrome mark, or bounded
+1.34-second single-cycle motion export; those require a new versioned asset
+revision rather than overwriting study evidence. The current visual contract
+is in `DESIGN.md`.
 
 ### Integration identity
 

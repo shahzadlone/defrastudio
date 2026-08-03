@@ -2,9 +2,12 @@
 
 ## Status
 
-This is a recommendation, not a locked ADR. It is designed to preserve the
-useful historical stack while making DefraStudio's domain, safety, and delivery
-requirements enforceable.
+Most stack choices remain recommendations rather than locked ADRs. The R01
+maintainer record does lock npm as repository package-manager/CI truth,
+encrypted-vault defaults, disposable Browser-WASM, proof-gated browser P2P,
+dual SourceHub signer bridges, a broader reviewed typed companion registry,
+and Linux then macOS then Windows companion delivery. Those decisions do not
+claim their implementations or validation are complete.
 
 ## Runtime modes
 
@@ -42,12 +45,20 @@ requirements enforceable.
 - Fresh NAC bootstrap, collection-version sync, browser listener, purge/reset,
   and SourceHub actor/signer alignment are independent behavioral capability
   gates; exported method presence never enables them.
+- Browser P2P controls remain unavailable until dial, certificate,
+  established-session, recovery, and compatibility probes pass. Even then the
+  browser advertises dialing, never an inbound listener.
+- SourceHub may use a versioned browser signer bridge or a companion keyring
+  bridge behind one normalized actor/account/signer/session/receipt contract.
 - Heavy WASM/ACP code is excluded from remote/embedded initial bundles.
 
-### Optional desktop - later
+### Optional local companion - phased
 
-The domain and adapter seams should allow a desktop credential provider and
-filesystem integration later, but no desktop shell is required for v1.
+The loopback companion exposes a broader reviewed typed capability registry for
+approved lifecycle, filesystem, keyring, signer, log, and diagnostic work. It
+never accepts arbitrary executables, shell strings, environment maps, inherited
+working directories, globs, or unresolved paths. Linux is the first release
+gate, macOS second, and Windows third; no desktop shell is required.
 
 ## Layer model
 
@@ -289,6 +300,12 @@ It owns:
 
 The UI never interprets raw status codes or GraphQL envelopes.
 
+Adapters expose the fullest safe capability set they can prove instead of one
+least-common-denominator surface. Application/domain code distinguishes
+requested configuration, capability, applicability, local validation, server
+verdict, and postcondition evidence. DefraDB remains authoritative for behavior
+and authorization; no adapter synthesizes an ACP verdict from UI state.
+
 ## State and storage
 
 ### Server state
@@ -310,11 +327,15 @@ Persist only:
 - non-secret endpoint labels and normalized public configuration;
 - theme/density/motion preferences;
 - versioned pane/layout preferences;
-- local query text and snippets after a privacy warning;
+- query and builder drafts as encrypted-at-rest vault envelopes after an
+  explicit vault ceremony, with a visible session-only/private mode;
+- approved identity profiles as encrypted vault envelopes or opaque external/
+  companion handles; decrypted secrets remain memory-only outside the vault;
 - capability-safe recent object references where explicitly approved.
 
-Do not persist bearer tokens by default. Every persisted schema has a version,
-validator, migration, quota/error behavior, and corruption quarantine.
+Do not persist plaintext bearer tokens or decrypted private material. Every
+persisted schema has a version, validator, migration, quota/error behavior,
+corruption quarantine, export/delete semantics, and threat-model tests.
 
 ## Routing
 
@@ -372,6 +393,10 @@ redacts a manifest, then lets the user inspect it before download.
 
 ## Build and release
 
+npm owns the repository lockfile, contributor commands, CI cache, and
+dependency-update workflow. Consumer installation documentation may cover npm,
+pnpm, Yarn, and Bun without creating multiple repository lockfile truths.
+
 Every release produces:
 
 - content-hashed static `dist` tree;
@@ -389,8 +414,6 @@ expanded size and identity, then replaces the embedded tree atomically.
 
 ## Decisions still open
 
-- Incremental historical-source migration versus clean-room behavior parity.
-- npm versus pnpm workspace.
 - Router implementation.
 - Accessible headless primitive library versus app-owned primitives.
 - General operational icon library.

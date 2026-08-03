@@ -5,24 +5,25 @@
 > responsive, and visual inspection. Status values are PASS, FAIL, PARTIAL, and
 > PENDING.
 
-## Last full re-run
+## Last automated aggregate re-run
 
-- None yet for R01. The source/model suite and three independent source-level
-  audits ran, but the managed environment cannot bind the local preview socket
-  or launch Chrome past its Crashpad socket initialization. R01 therefore
-  remains in progress.
+- 2026-08-03T13:03:16Z - PASS for the complete R06 source, syntax, document,
+  and immutable-asset aggregate. The managed environment still cannot bind the
+  local preview socket or launch Chrome past its Crashpad socket initialization,
+  so R01 remains in progress pending rendered and assistive-technology evidence.
 
 ## Not run this stage - warnings
 
-- The `R01-SPECTRAL-05` source/model/catalog/export/manifest suite status is
-  recorded under A-001 and A-004. Rendered browser, keyboard, screen-reader,
-  responsive, reduced-motion/transparency, forced-color, and optical checks
+- The `R01-SPECTRAL-06` source/model/catalog/export/manifest and aggregate
+  statuses are recorded under A-001 through A-004. Rendered browser, keyboard,
+  screen-reader, responsive, reduced-motion/transparency, forced-color, and
+  optical checks
   remain pending; source PASS stamps must not be interpreted as visual release
   approval.
 - V-001 through V-005 - not run because Chrome 136 exits when Crashpad attempts
   a sandbox-disallowed socket, including with crash reporting disabled; the
   local Python preview server also receives `PermissionError: Operation not
-  permitted` while creating its socket. Resolve before R01 selection by running
+  permitted` while creating its socket. Resolve before R01 approval by running
   `./design-lab/serve.sh` in a browser-capable environment and saving evidence
   under `docs/qa/screenshots/`.
 - X-002 - not run with a real screen reader or Windows forced-colors runtime in
@@ -39,9 +40,9 @@
   validation, identity/NAC/P2P safety copy, unchanged asset matrix, and declared
   accessibility hooks. It does not exercise the complete browser DOM state
   machine.
-- Last run (builder): 2026-08-03T11:27:05Z - PASS for `R01-SPECTRAL-05`
-  automated source/model/catalog assertions.
-- Verified (reviewer): 2026-08-03T11:27:05Z - PASS for the R05 source contract
+- Last run (builder): 2026-08-03T13:03:16Z - PASS for
+  `R01-SPECTRAL-06` automated source/model/catalog assertions.
+- Verified (reviewer): 2026-08-03T13:03:29Z - PASS for the R06 source contract
   after an independent focused audit; behavioral DOM and rendered verification
   remain pending below.
 - Status: PASS for current automated/source assertions; behavioral DOM and
@@ -52,7 +53,7 @@
 - What: runs `node design-lab/checks.mjs`.
 - Why: protects the R00 evidence artifacts, local-only resource rule, review
   invalidation, selected contrast pairs, and reference boundary.
-- Last run (builder): 2026-08-03T04:46:16Z - PASS.
+- Last run (builder): 2026-08-03T13:03:16Z - PASS.
 - Verified (reviewer): 2026-08-03T02:58:53Z - PASS; independent source
   reviewer reran the suite.
 - Status: PASS
@@ -64,33 +65,51 @@
   `git diff --check`, and exact CLI/preservation/requirement counts.
 - Why: catches broken local delivery, missing assets, malformed metadata,
   accidental contract loss, and whitespace corruption.
-- Last run (builder): 2026-08-03T11:27:05Z - PASS for the
-  `R01-SPECTRAL-05` aggregate:
-  43 Markdown documents and 159 local targets, all design-lab JavaScript/MJS
-  syntax, JSON parsing, SVG XML parsing, `serve.sh` syntax, 39 brand checksums,
-  raster recognition, both source suites, and `git diff --check`.
-- Verified (reviewer): PASS for the aggregate source/hygiene scope after the R05
-  documentation update; rendered browser and assistive-technology evidence is
-  intentionally outside A-003.
-- Status: PASS for R05 aggregate source/hygiene scope.
+- Last run (builder): 2026-08-03T13:03:16Z - PASS for the
+  `R01-SPECTRAL-06` aggregate: 44 Markdown documents and 169 local targets,
+  all design-lab JavaScript/MJS syntax, JSON parsing, SVG/XML parsing,
+  `serve.sh` syntax, 39 brand checksums, raster recognition, both source suites,
+  and `git diff --check`.
+- Verified (reviewer): 2026-08-03T13:03:29Z - PASS for both source suites,
+  JavaScript syntax, all 39 immutable asset hashes, and `git diff --check`.
+  The complete document/JSON/XML aggregate remains builder evidence; rendered
+  browser/assistive-technology evidence is intentionally outside A-003.
+- Status: PASS for the builder aggregate and independently reviewed source/
+  asset subset; rendered evidence remains tracked separately.
 
 ### A-004 - Locked brand/application namespace contract
 
 - What: verify exact Spectral Aperture light/dark mark roles independently from
   exact P11 Polar Aurora application roles; confirm the current asset pixels are
   unchanged, inline marks cannot inherit palette/status state, static contrast
-  thresholds pass, persisted/exported decisions use the `R01-SPECTRAL-05`
-  schema, the required-choice count is eighteen, and the immutable asset
-  manifest remains `R01-SPECTRAL-03`.
-- Last run (builder): 2026-08-03T11:27:05Z - PASS for the R05 source/model/
+  thresholds pass, persisted/exported decisions use the `R01-SPECTRAL-06`
+  schema and canonical eighteen-choice draft baseline, the required-choice
+  count is eighteen, and the immutable asset manifest remains
+  `R01-SPECTRAL-03`.
+- Last run (builder): 2026-08-03T13:03:16Z - PASS for the R06 source/model/
   manifest contract and unchanged `R01-SPECTRAL-03` asset snapshot.
-- Verified (reviewer): 2026-08-03T11:27:05Z - PASS for the static R05 brand and
-  interaction contract; no binary recolor was needed. Rendered validation is
-  still pending.
-- Status: PASS for R05 automated/static assertions; rendered optical validation
+- Verified (reviewer): 2026-08-03T13:03:29Z - PASS for the R06 static brand/
+  interaction contract and unchanged 39-file asset payload. Rendered validation
+  is still pending.
+- Status: PASS for R06 automated/static assertions; rendered optical validation
   remains V-001 and V-004.
 
 ## Visual UI and interaction - live browser required
+
+Selected visual review record - 0/8 complete:
+
+- [ ] P11 Polar Aurora / Light / wide.
+- [ ] P11 Polar Aurora / Dark / wide.
+- [ ] P11 Polar Aurora / Light / 360.
+- [ ] P11 Polar Aurora / Dark / 360.
+- [ ] M01 Causal Aperture / readable at 16px.
+- [ ] M01 Causal Aperture / clear at 24px.
+- [ ] M01 Causal Aperture / works in one color.
+- [ ] M01 Causal Aperture / works in both themes.
+
+These checks require saved rendered evidence. Browser, keyboard,
+assistive-technology, optical, provenance, and release validation also remain
+pending; completing the eighteen decision fields does not satisfy them.
 
 ### V-001 - Decision Theater and advanced mixer render at declared widths
 
@@ -139,9 +158,11 @@
 
 ### V-005 - Local persistence and export states remain truthful
 
-- What: staging never advances progress or enters export; explicit Lock updates
-  exactly one field; changing or clearing a locked value stays coherent across
-  theater and long-form controls; normal save, rapid note typing,
+- What: Decision Theater staging never advances progress or enters export;
+  explicit Lock updates exactly one field; detailed long-form radios disclose
+  and apply an immediate local revision; changing or clearing a value stays
+  coherent across theater and long-form controls; mixer Adopt names and applies
+  its one-axis or three-axis local-revision scope; normal save, rapid note typing,
   quota/storage failure, stale revision, clear confirmation, Markdown copy/
   download, and JSON download do not claim a network submission or silently
   finalize R01.
@@ -173,9 +194,10 @@
 
 - What: reconcile specialist adversarial source reviews, then attempt separate
   Codex and Claude CLI review passes without permitting edits.
-- Last run (builder): 2026-08-03T11:27:05Z - three specialist reviews reported
-  no remaining P0-P1 source defects after fixes. The remaining P2 is the
-  explicitly recorded browser interaction-coverage gap in V-001 through V-005.
+- Last run (builder): 2026-08-03T13:03:29Z - final independent R06 audit reported
+  no remaining source-level blockers after fixture, authority, privacy, editing-
+  model, and companion-line corrections. The remaining gaps are the explicitly
+  recorded rendered/browser checks in V-001 through V-005 and X-002.
 - Verified (reviewer): 2026-08-03T02:58:53Z - specialist independence PASS;
   cross-model CLI gate PARTIAL. Codex could not initialize its in-process
   reviewer because its home state is read-only; Claude produced no result in
@@ -184,7 +206,9 @@
 
 ## Edge-case inventory revisited after implementation
 
-- Missing/corrupt/stale localStorage -> normalize or start blank without crash.
+- Missing/corrupt/wrong-version localStorage -> load the checked-in maintainer
+  baseline without crash; known R05 drafts migrate to that baseline while
+  retaining notes and clearing visual-review claims.
 - Storage quota/unavailability -> immediate visible and announced failure.
 - Rapid notes input -> one debounced save-success announcement after typing.
 - Theater option audition -> state, locked progress, and export remain unchanged.

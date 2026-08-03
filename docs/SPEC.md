@@ -25,6 +25,9 @@ safe without requiring the command line for ordinary work.
 - Preserve CLI parity through direct node, browser-WASM, or typed local-
   companion workflows; show explicitly unavailable states when no safe contract
   exists.
+- Let Studio visualize, configure, and dispatch without becoming the behavior
+  authority. DefraDB remains authoritative for capability applicability,
+  runtime behavior, and DAC/NAC authorization.
 
 ## Canonical specification owners
 
@@ -39,7 +42,8 @@ safe without requiring the command line for ordinary work.
 | DefraDB command coverage | [`planning/CLI_PARITY_MATRIX.md`](planning/CLI_PARITY_MATRIX.md) |
 | Full engine capability inventory | [`planning/DEFRADB_CAPABILITY_MAP.md`](planning/DEFRADB_CAPABILITY_MAP.md) |
 | Visual system | [`DESIGN.md`](../DESIGN.md) |
-| R01 visual and runtime decisions | [`design/R01_SPECTRAL_REFINEMENT.md`](design/R01_SPECTRAL_REFINEMENT.md) |
+| R01 accepted draft selections | [`design/R01_SELECTION_RECORD.md`](design/R01_SELECTION_RECORD.md) |
+| R01 visual and runtime contract | [`design/R01_SPECTRAL_REFINEMENT.md`](design/R01_SPECTRAL_REFINEMENT.md) |
 
 ## Feature stages
 
@@ -59,18 +63,20 @@ safe without requiring the command line for ordinary work.
   runtime/authority boundary diagrams.
 - Acceptance: the locked P11 Polar Aurora application palette, Spectral
   Aperture colorway, and Causal Aperture symbol pass rendered validation; the
-  maintainer explicitly locks all eighteen remaining R01 decisions - seven
-  visual/brand, eight runtime/authority, and three privacy/delivery; browser,
-  keyboard, screen-reader, responsive, reduced-motion, and provenance gates
-  pass before production styling is approved. Selecting an alternative for
-  preview does not satisfy this acceptance gate until it is explicitly locked.
+  maintainer's seven visual/brand, eight runtime/authority, and three
+  privacy/delivery selections remain recorded as the canonical draft baseline;
+  all eight selected visual checks plus browser, keyboard, screen-reader,
+  responsive, reduced-motion, optical, provenance, and release gates pass
+  before production styling is approved. Auditioning an alternative locally
+  does not revise the accepted baseline or satisfy a validation gate.
 - Current artifact: [`design-lab/refinement.html`](../design-lab/refinement.html).
-  Its interaction/state contract is `R01-SPECTRAL-05`; the unchanged brand
+  Its interaction/state contract is `R01-SPECTRAL-06`; the unchanged brand
   asset payload retains its independent `R01-SPECTRAL-03` revision.
 
 ### F03 - Production workspace and evidence kernel - planned
 
-- What: select the stack and lockfile, establish strict types and quality
+- What: establish the selected npm workspace and canonical lockfile, select the
+  remaining stack and dependencies, establish strict types and quality
   harnesses, then build the framework-independent evidence/context core.
 - Acceptance: R02 and R03 gates in
   [`planning/MASTER_PLAN.md`](planning/MASTER_PLAN.md).
@@ -93,7 +99,8 @@ safe without requiring the command line for ordinary work.
 
 - No live node request, process control, key operation, or SourceHub
   transaction.
-- No production framework, dependency, package manager, or lockfile choice.
+- No production framework or dependency is selected and no lockfile is
+  committed; npm is only the accepted future canonical repository manager.
 - No production token, outlined wordmark, trademark, or release approval.
 - No behavior copied from historical products without file-level provenance
   and an explicit reuse decision.

@@ -26,8 +26,9 @@ never becomes a closed cube or a DefraDB letter mark.
 ## Clear space and minimum size
 
 - Keep at least 10 master-grid units of clear space around the standalone mark.
-- Use the detailed mark at 16 px only after optical review; prefer 20 px or larger
-  in product UI.
+- The selected small-mark strategy uses an optically simplified monochrome mark
+  at 16 px and the full two-tone mark from 20 px. The current detailed 16 px
+  study remains validation evidence, not the production compact export.
 - Use the horizontal lockup at 128 px wide or larger.
 - Never close either context, add a D or S monogram, skew the evidence rail, or
   recolor the mark with semantic success, warning, or danger colors.
@@ -81,10 +82,19 @@ regenerated or overwritten.
 ## Motion
 
 The signature animation traces both contexts inward, resolves the evidence rail,
-then reveals the two nodes. It uses exponential ease-out, loops only in exported
-brand media, and becomes a static end state under `prefers-reduced-motion`.
-Product UI embeds the poster by default and may expose only a bounded one-cycle
-replay; the looping exports are for deliberate download and presentation use.
+then reveals the two nodes. The selected product profile is one bounded
+1.34-second reveal using causal-trace continuity; it becomes a static end state
+under `prefers-reduced-motion`. The immutable R01-SPECTRAL-03 GIFs are looping
+exploration media, not the selected product animation. Product UI embeds the
+poster by default and may expose only a user-initiated one-cycle replay. A new
+versioned asset revision must supply that bounded export.
+
+## Companion line
+
+The qualifier-free DefraStudio wordmark is the default product lockup.
+`FOR DEFRADB` appears only on About and brand-detail surfaces. The current R03
+lockups remain study evidence; qualifier-free production lockups require a new
+versioned asset revision.
 
 ## Source and license
 

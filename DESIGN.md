@@ -6,7 +6,7 @@ are locked design decisions. This is not release approval: optical correction,
 rendered accessibility, export, provenance, trademark, and production
 implementation validation remain open.
 
-Workshop interaction/state revision: `R01-SPECTRAL-05`. Immutable brand asset
+Workshop interaction/state revision: `R01-SPECTRAL-06`. Immutable brand asset
 payload revision: `R01-SPECTRAL-03`.
 
 Design read: a dense technical decision and operations instrument for DefraDB
@@ -123,7 +123,8 @@ label, or line pattern, so color is never the only carrier.
 ## 3. Typography rules
 
 - Display: Funnel Display, 500 through 700. Use for the DefraStudio wordmark,
-  page titles, major workspace titles, and high-level empty states.
+  page titles, major workspace titles, high-level empty states, and other
+  display text at 32px and above.
 - Operational: Inter variable, 450 through 700. This is an explicit ecosystem
   lineage choice, not a generic default. It owns controls, reading text, tables,
   and inspectors.
@@ -137,8 +138,10 @@ label, or line pattern, so color is never the only carrier.
 
 ## 4. Component styling
 
-- Instrument shell: hard 1 px boundaries, opaque navy chrome, 3 to 6 px inner
-  radii, and one 12 to 20 px outer radius only where the shell itself is raised.
+- Instrument shell: hard 1px boundaries with restrained ambient translucency
+  only at the outer frame, launcher, and bounded overlays. Use 3 to 6px inner
+  radii and one 12 to 20px outer radius only where the shell itself is raised.
+  Reduced-transparency mode uses an opaque equivalent.
 - Work panes: rely on boundaries and substrate steps, not card shadows.
 - Buttons: cyan only for the primary action. Secondary actions use a strong
   boundary and tinted substrate. Press feedback is a 1 px Y translation.
@@ -158,20 +161,23 @@ label, or line pattern, so color is never the only carrier.
   live specimens or truthful boundary diagrams, staged audition, and explicit
   per-field locking. The secondary expert workbench uses one aligned A/B wipe
   at readable scale with exact textual deltas. Audition state never silently
-  changes the saved decision.
+  changes the saved decision; its explicit Adopt action is labeled as an
+  immediate local revision and names whether it writes one axis or all three.
 
 ## 5. Layout principles
 
 - Grid-first application architecture with one stable information hierarchy in
   light and dark.
-- The guided Decision Theater gets the initial viewport. It keeps all
-  alternatives for the active question visible and exposes all eighteen
-  questions through a compact open/locked queue; the active stage labels an
-  audition as staged until Lock. The advanced A/B workbench, detailed rationale,
-  checks, builders, and export remain below it.
+- The guided Decision Theater gets the initial viewport. It loads the accepted
+  eighteen-choice maintainer baseline, keeps all alternatives for the active
+  question visible, and exposes baseline/local-revision/open state through a
+  compact queue. The active stage labels an audition as staged until Lock. The
+  advanced A/B workbench, detailed rationale, checks, builders, and export
+  remain below it.
 - Dense panes use dividers and negative space instead of nested cards.
 - Max application width is 1920 px; long-form content is contained at 1720 px.
-- Density 7 is balanced. Density 5 increases row and control breathing room;
+- Density 7 is the global balanced default. Users may set explicit workspace
+  and selected-pane overrides. Density 5 increases row/control breathing room;
   density 9 increases information throughput without removing evidence.
 - Spacing follows a 4 px base: 4, 8, 12, 16, 24, 32, 48, 64.
 
@@ -210,10 +216,12 @@ label, or line pattern, so color is never the only carrier.
 - Larger spatial transitions: 320 to 480 ms.
 - Primary easing: `cubic-bezier(0.22, 1, 0.36, 1)`.
 - No bounce or elastic easing.
-- Signature motion: two causal contexts trace inward, the evidence rail resolves,
-  then the selected nodes appear.
-- Decision options are static until an explicit Replay. Selecting an option
-  stages it; only Lock writes one field to the R01 brief and advances progress.
+- Signature motion: a bounded causal trace preserves continuity from selected
+  result to commit and evidence context without fabricating an edge or outcome.
+- Decision Theater options are static until an explicit Replay. Selecting an
+  option there stages it; only Lock writes one field to the local R01 brief and
+  advances progress. The detailed long-form controls intentionally write an
+  immediate local revision and disclose that behavior before the form.
 - A/B motion is paused by default and replays once in sync on request.
 - Animate transform and opacity. Do not animate width, height, top, or left.
 - Under `prefers-reduced-motion`, use the static resolved end state.
@@ -242,6 +250,14 @@ add an ecosystem letter monogram, recolor it from application state, or recolor
 it with semantic status colors. Optical, minimum-size, outlined-wordmark,
 export, rendered-accessibility, provenance, trademark, and release validation
 remain required even though the silhouette and pictured colors are locked.
+
+The accepted compact policy uses a simplified or monochrome mark at 16px and
+the full two-tone mark from 20px upward. `FOR DEFRADB` appears only on About and
+formal brand-detail surfaces, never ordinary application chrome. Current R03
+qualifier-bearing lockups, two-tone compact exports, and looping GIF studies
+remain immutable evidence; a later asset revision must add and validate
+qualifier-free lockups, the compact master, and a true single-cycle 1.34 second
+deliverable.
 
 ## 9. Voice, do, and never do
 
