@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "brand": "DefraStudio",
+  "assetRevision": "R01-SPECTRAL-03",
+  "mark": "Causal Aperture",
+  "colorway": {
+    "name": "Spectral Aperture bridge",
+    "status": "locked",
+    "lineage": "P01 Spectral Instrument concept, calibrated for P11 Polar Aurora surfaces"
+  },
+  "applicationPalette": {
+    "id": "P11",
+    "name": "Polar Aurora",
+    "status": "locked"
+  },
+  "sourceSnapshot": {
+    "commit": "a9f8f704934cd0f11cd4e21bfe6fb8c5f7af9d3d",
+    "brandTree": "961d32777c7b012482cca0de0731d75c4a603884",
+    "authorship": "DefraStudio-authored clean-room geometry and exports",
+    "license": "MIT"
+  },
+  "inventory": {
+    "algorithm": "SHA-256",
+    "payloadFiles": 39,
+    "fullInventory": "r01-spectral-03.sha256",
+    "excludes": [
+      "README.md",
+      "manifest.json",
+      "provenance metadata"
+    ]
+  },
+  "coreChecksums": {
+    "logo/causal-aperture-mark.svg": "03e09abaebd1a548f5d421b41a930d228e1177f12c39df62f2fab99ab9667652",
+    "logo/causal-aperture-lockup-dark.svg": "8acafc232eb797d0694cdac76d250e6e805829c3641313406fab8ae5753c593a",
+    "logo/causal-aperture-lockup-light.svg": "d84f2125d1fb3b4e16633fb6d91050dc7710b6751a291b061b0ac5f4dd3eac4b",
+    "favicon/app-icon-master.svg": "bd4ff30632fd61bdbb96c7a61360baeaf9b06421e1a675cea0b53dd9d41f0a56",
+    "favicon/favicon.svg": "3af2c31cf064e2ad415a251f171d80714a874174fd7ec44cd109e00dc536c48c",
+    "motion/causal-aperture-motion.svg": "48dd8804010f2c21885c52009e591a49b194f4cee5e278f16d58b0c7840af447",
+    "motion/causal-aperture-poster-dark.svg": "3cc8bcd61d6f811b52864589205e91ae7e5716aa83f4cb0a64803ab1cde0730c",
+    "motion/causal-aperture-poster-light.svg": "b75038befa995c9d38c2b59bef89f8ee290febe0eb9be10561259b339e9ca50b",
+    "social/defrastudio-social-master.svg": "3d9f3a7052f9e1d33a6b26e3d457848883ec0b9fd47913983d9ad4af560aaaeb",
+    "data-viz/polar-aurora-series.svg": "8a793d3e8b77becedbd091ee8da9fb78687e8d8b811e9879d750d9f87ce4ccd3"
+  },
+  "toolchain": {
+    "svgRasterizer": "rsvg-convert 2.59.2",
+    "rasterAndSocial": "ImageMagick 7.1.1-39 Q16-HDRI",
+    "motionInspection": "ffmpeg 7.0.2"
+  },
+  "reproduction": {
+    "byteReproducible": "Logo and app-icon PNGs use rsvg-convert with explicit width and height.",
+    "pixelReproducible": "Social previews use ImageMagick cover resize and centered extent; timestamps may change hashes.",
+    "canonicalBinaries": "GIF, profile, and ICO build scripts were not retained; verify and preserve the committed binaries."
+  }
+}

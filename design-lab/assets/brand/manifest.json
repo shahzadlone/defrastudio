@@ -3,7 +3,7 @@
   "revision": "R01-SPECTRAL-03",
   "status": {
     "silhouette": "locked",
-    "colors": "working-candidate",
+    "colors": "locked",
     "wordmarkOutlines": "pending",
     "trademarkReview": "pending"
   },
@@ -16,19 +16,46 @@
     "minimumUiPixels": 16,
     "preferredUiPixels": 20
   },
+  "colorway": {
+    "name": "Spectral Aperture bridge",
+    "status": "locked",
+    "lineage": "Conceptually derived from P01 Spectral Instrument and calibrated for P11 Polar Aurora surfaces.",
+    "darkSurface": {
+      "leftContext": "#47E0E5",
+      "rightContext": "#8FA7FF",
+      "evidenceRail": "#69D8E8",
+      "wordmark": "#F0FAFD",
+      "descriptor": "#A4C0CB"
+    },
+    "lightSurface": {
+      "leftContext": "#007A91",
+      "rightContext": "#4E5FD1",
+      "evidenceRail": "#007A91",
+      "wordmark": "#102033",
+      "descriptor": "#506476"
+    }
+  },
   "palette": {
     "name": "Polar Aurora",
     "id": "P11",
+    "status": "locked",
     "interactionAccentDark": "#47E0E5",
     "interactionAccentLight": "#006E83",
     "darkCanvas": "#06101C",
     "lightCanvas": "#EEF8FC"
+  },
+  "provenance": {
+    "record": "provenance/r01-spectral-03.json",
+    "sha256Inventory": "provenance/r01-spectral-03.sha256",
+    "sourceCommit": "a9f8f704934cd0f11cd4e21bfe6fb8c5f7af9d3d",
+    "sourceTree": "961d32777c7b012482cca0de0731d75c4a603884"
   },
   "directories": {
     "logo": "logo",
     "favicon": "favicon",
     "motion": "motion",
     "social": "social",
-    "dataVisualization": "data-viz"
+    "dataVisualization": "data-viz",
+    "provenance": "provenance"
   }
 }

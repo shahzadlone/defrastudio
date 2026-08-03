@@ -8,7 +8,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const REVISION = "R01-SPECTRAL-03";
+  const REVISION = "R01-SPECTRAL-04";
   const VERSION = 2;
 
   const semantics = {
@@ -346,18 +346,73 @@
     },
   ];
 
+  const lockedVisualDecisions = Object.freeze({
+    palette: "polar-aurora",
+    symbol: "causal-aperture",
+    brandColorway: "spectral-aperture",
+    brandValues: Object.freeze({
+      darkSurface: Object.freeze({
+        leftContext: "#47E0E5",
+        rightContext: "#8FA7FF",
+        evidenceRail: "#69D8E8",
+        wordmark: "#F0FAFD",
+        descriptor: "#A4C0CB",
+      }),
+      lightSurface: Object.freeze({
+        leftContext: "#007A91",
+        rightContext: "#4E5FD1",
+        evidenceRail: "#007A91",
+        wordmark: "#102033",
+        descriptor: "#506476",
+      }),
+    }),
+  });
+
+  const lockedFields = Object.freeze({
+    palette: lockedVisualDecisions.palette,
+    symbol: lockedVisualDecisions.symbol,
+    brand_colorway: lockedVisualDecisions.brandColorway,
+  });
+
   const requiredFields = [
-    "palette", "depth", "symbol", "typography", "density_scope", "motion_signature",
+    "depth", "typography", "density_scope", "motion_signature",
     "draft_privacy", "package_manager", "companion_order", "wasm_scope", "browser_p2p",
     "fresh_wasm_nac", "nac_recovery", "node_identity", "sourcehub_signer",
     "identity_persistence", "companion_scope",
   ];
 
+  const fieldOptions = Object.freeze({
+    depth: Object.freeze(["layered-instrument", "flat-spectral", "ambient-glass"]),
+    typography: Object.freeze(["lineage-balanced", "display-restrained", "funnel-instrument"]),
+    density_scope: Object.freeze(["workspace-pane", "workspace", "global"]),
+    motion_signature: Object.freeze(["causal-trace", "context-fold", "spectral-reveal", "minimal-state"]),
+    draft_privacy: Object.freeze(["memory-opt-in-encrypted", "encrypted-default", "workspace-configurable"]),
+    package_manager: Object.freeze(["npm", "pnpm", "bun", "yarn"]),
+    companion_order: Object.freeze(["parallel", "windows-linux-macos", "macos-linux-windows", "linux-macos-windows"]),
+    wasm_scope: Object.freeze(["ephemeral", "durable-after-proof", "defer"]),
+    browser_p2p: Object.freeze(["outbound-experimental", "hide-v1", "proof-gated"]),
+    fresh_wasm_nac: Object.freeze(["unavailable", "defer-all", "require-bridge"]),
+    nac_recovery: Object.freeze(["named-admin", "companion-node-identity", "owner-only"]),
+    node_identity: Object.freeze(["never", "local-break-glass"]),
+    sourcehub_signer: Object.freeze(["external-opaque", "companion-keyring", "browser-wallet", "both-bridges"]),
+    identity_persistence: Object.freeze(["memory-opt-in", "encrypted-default", "never"]),
+    companion_scope: Object.freeze(["allowlisted", "broader-automation"]),
+  });
+
+  function normalizeFields(candidate) {
+    const source = candidate && typeof candidate === "object" ? candidate : {};
+    const fields = {};
+    requiredFields.forEach((field) => {
+      if (fieldOptions[field].includes(source[field])) fields[field] = source[field];
+    });
+    return { ...fields, ...lockedFields };
+  }
+
   function blankState() {
     return {
       version: VERSION,
       revision: REVISION,
-      fields: {},
+      fields: normalizeFields(),
       notes: {},
       reviewed: {},
       updatedAt: null,
@@ -369,7 +424,7 @@
     if (!candidate || typeof candidate !== "object" || candidate.version !== VERSION) return blank;
     return {
       ...blank,
-      fields: candidate.fields && typeof candidate.fields === "object" ? candidate.fields : {},
+      fields: normalizeFields(candidate.fields),
       notes: candidate.notes && typeof candidate.notes === "object" ? candidate.notes : {},
       reviewed: candidate.revision === REVISION && candidate.reviewed && typeof candidate.reviewed === "object"
         ? candidate.reviewed
@@ -379,20 +434,23 @@
   }
 
   function decisionProgress(state) {
-    return requiredFields.filter((field) => Boolean(state && state.fields && state.fields[field])).length;
+    return requiredFields.filter((field) => fieldOptions[field].includes(state && state.fields && state.fields[field])).length;
   }
 
   function paletteReviewKey(palette, theme, mode) {
     return `palette:${palette}:${theme}:${mode}`;
   }
 
-  function symbolReviewKey(symbol, mode) {
-    return `symbol:${symbol}:${mode}`;
+  function symbolReviewKey(symbol, colorwayOrMode, maybeMode) {
+    const colorway = maybeMode ? colorwayOrMode : lockedVisualDecisions.brandColorway;
+    const mode = maybeMode || colorwayOrMode;
+    return `symbol:${symbol}:${colorway}:${mode}`;
   }
 
   function expectedReviewKeys(state) {
-    const palette = state && state.fields ? state.fields.palette : null;
-    const symbol = state && state.fields ? state.fields.symbol : null;
+    const palette = lockedVisualDecisions.palette;
+    const symbol = lockedVisualDecisions.symbol;
+    const colorway = lockedVisualDecisions.brandColorway;
     const keys = [];
     if (palette) {
       ["light", "dark"].forEach((theme) => {
@@ -400,7 +458,7 @@
       });
     }
     if (symbol) {
-      ["16px", "24px", "monochrome", "themes"].forEach((mode) => keys.push(symbolReviewKey(symbol, mode)));
+      ["16px", "24px", "monochrome", "themes"].forEach((mode) => keys.push(symbolReviewKey(symbol, colorway || lockedVisualDecisions.brandColorway, mode)));
     }
     return keys;
   }
@@ -415,13 +473,14 @@
   }
 
   function createMarkdown(state, labels) {
+    state = { ...(state || blankState()), fields: normalizeFields(state && state.fields) };
     const chosenPalette = palettes.find((palette) => palette.id === state.fields.palette);
     const chosenSymbol = symbols.find((symbol) => symbol.id === state.fields.symbol);
     const lines = [
       "# DefraStudio R01 spectral refinement brief",
       "",
       "- Status: **DRAFT - refinement feedback; not production approval**",
-      `- Required decisions: **${decisionProgress(state)}/${requiredFields.length} complete**`,
+      `- Remaining decisions: **${decisionProgress(state)}/${requiredFields.length} complete**`,
       `- Selected visual checks: **${visualProgress(state)}/${expectedReviewKeys(state).length || 8} complete**`,
       `- Lab revision: \`${REVISION}\``,
       `- Updated: ${state.updatedAt || "Not saved"}`,
@@ -435,14 +494,20 @@
       "- Motion: 5/10, purposeful.",
       "- Source strategy: clean-room MIT.",
       "",
-      "## R01 visual decisions",
+      "## Locked visual decisions",
       "",
-      `1. **[D-R01-1] Spectral palette:** ${chosenPalette ? `${chosenPalette.name} (${chosenPalette.index})` : "Undecided"}`,
-      `2. **[D-R01-2] Surface depth:** ${fieldLabel("depth", state.fields.depth, labels)}`,
-      `3. **[D-R01-3] DefraStudio symbol:** ${chosenSymbol ? `${chosenSymbol.name} (${chosenSymbol.index})` : "Undecided"}`,
-      `4. **[D-R01-4] Typography:** ${fieldLabel("typography", state.fields.typography, labels)}`,
-      `5. **[D-R01-5] Density scope:** ${fieldLabel("density_scope", state.fields.density_scope, labels)}`,
-      `6. **[D-R01-6] Signature motion:** ${fieldLabel("motion_signature", state.fields.motion_signature, labels)}`,
+      `- **[D-R01-1] Application palette:** ${chosenPalette ? `${chosenPalette.name} (${chosenPalette.index})` : "Polar Aurora (P11)"}`,
+      `- **[D-R01-1B] Logo colorway:** Spectral Aperture bridge (\`${lockedVisualDecisions.brandColorway}\`)`,
+      `- Dark surface: left \`${lockedVisualDecisions.brandValues.darkSurface.leftContext}\`, rail \`${lockedVisualDecisions.brandValues.darkSurface.evidenceRail}\`, right \`${lockedVisualDecisions.brandValues.darkSurface.rightContext}\`.`,
+      `- Light surface: left/rail \`${lockedVisualDecisions.brandValues.lightSurface.leftContext}\`, right \`${lockedVisualDecisions.brandValues.lightSurface.rightContext}\`.`,
+      `- **[D-R01-3] DefraStudio symbol:** ${chosenSymbol ? `${chosenSymbol.name} (${chosenSymbol.index})` : "Causal Aperture (M01)"}`,
+      "",
+      "## Remaining visual decisions",
+      "",
+      `1. **[D-R01-2] Surface depth:** ${fieldLabel("depth", state.fields.depth, labels)}`,
+      `2. **[D-R01-4] Typography:** ${fieldLabel("typography", state.fields.typography, labels)}`,
+      `3. **[D-R01-5] Density scope:** ${fieldLabel("density_scope", state.fields.density_scope, labels)}`,
+      `4. **[D-R01-6] Signature motion:** ${fieldLabel("motion_signature", state.fields.motion_signature, labels)}`,
       "",
       "## Engineering and privacy decisions",
       "",
@@ -481,7 +546,7 @@
         ["monochrome", "Works in one color"],
         ["themes", "Works in both themes"],
       ].forEach(([mode, label]) => {
-        const key = symbolReviewKey(chosenSymbol.id, mode);
+        const key = symbolReviewKey(chosenSymbol.id, state.fields.brand_colorway, mode);
         lines.push(`- [${state.reviewed[key] ? "x" : " "}] ${chosenSymbol.index} ${chosenSymbol.name} / ${label} (\`${key}\`)`);
       });
     } else {
@@ -503,7 +568,7 @@
       "- This is a local decision prototype, not the production DefraStudio UI.",
       "- All node, query, identity, timing, graph, policy, and result values are illustrative fixtures.",
       "- No node is connected and no product-looking control sends a request.",
-      "- Proposed marks are clean-room, provisional geometry; no Source or DefraDB mark is copied.",
+      "- Causal Aperture and the Spectral Aperture bridge colorway are locked clean-room selections; release validation remains open.",
       "- Draft state remained in this browser until explicitly copied or downloaded.",
       ""
     );
@@ -516,7 +581,10 @@
     palettes,
     symbols,
     semantics,
+    lockedVisualDecisions,
     requiredFields,
+    fieldOptions,
+    normalizeFields,
     blankState,
     normalizeState,
     decisionProgress,

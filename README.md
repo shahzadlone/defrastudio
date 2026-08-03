@@ -39,18 +39,20 @@ includes:
   [visual decision folio](design-lab/review.html); and
 - an R01 [spectral refinement workshop](design-lab/refinement.html) with an
   aligned live A/B wipe, eleven light/dark palette systems, a Polar Console and
-  Aurora Current hybrid, the locked Causal Aperture working asset kit, real local
+  Aurora Current hybrid, the locked Polar Aurora application system, the locked
+  Causal Aperture/Spectral Aperture working asset kit, real local
   font specimens, a readable narrow-screen comparison tray, bounded on-demand
   motion, guided DAC-policy and collection builders, node-owner/runtime decisions,
   local persistence, and Markdown/JSON feedback export.
 
-The remaining visual candidates are intentionally provisional. R00 feedback
+The remaining visual details are intentionally provisional. R00 feedback
 established an A-dark/B-light structural signal, density 7, motion 5,
 clean-room MIT, and the need for a distinct DefraStudio symbol; R01 has since
-locked the Causal Aperture silhouette. R01 now refines spectral color, optical
-treatment, type, depth, behavior, privacy, and runtime boundaries. The working
-[design system](DESIGN.md) records the current Causal Aperture and Polar Aurora
-contract while production color tokens and styling remain open. See the
+locked the P11 Polar Aurora application palette and the exact pictured
+Causal Aperture/Spectral Aperture brand colorway. R01 now validates those colors
+while refining optical treatment, type, depth, behavior, privacy, and runtime
+boundaries. The working [design system](DESIGN.md) records the two independent
+color namespaces; release approval and component styling remain open. See the
 canonical [product handbook](STUDIO.md) for planned features, current engine
 support, product caveats, and implementation status.
 

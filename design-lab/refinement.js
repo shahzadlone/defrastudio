@@ -20,9 +20,12 @@
   const mixerRackClose = document.querySelector("[data-mixer-rack-close]");
   const comparisonDeck = mixer.querySelector(".comparison-deck");
   const narrowMixerQuery = window.matchMedia("(max-width: 880px)");
-  const lockedSymbolId = "causal-aperture";
+  const lockedVisualDecisions = model.lockedVisualDecisions || {};
+  const lockedPaletteId = lockedVisualDecisions.palette || "polar-aurora";
+  const lockedSymbolId = lockedVisualDecisions.symbol || "causal-aperture";
+  const lockedBrandColorwayId = lockedVisualDecisions.brandColorway || "spectral-aperture";
   const visualDefault = Object.freeze({
-    palette: "polar-aurora",
+    palette: lockedPaletteId,
     theme: "dark",
     depth: "layered-instrument",
     typography: "lineage-balanced",
@@ -72,7 +75,9 @@
   let mixerHistory = null;
   let mixerStages = {};
   let state = loadState();
+  state.fields.palette = lockedPaletteId;
   state.fields.symbol = lockedSymbolId;
+  state.fields.brand_colorway = lockedBrandColorwayId;
 
   function loadState() {
     try {
@@ -82,7 +87,16 @@
     }
   }
 
+  function normalizedStateSnapshot() {
+    return model.normalizeState({
+      ...state,
+      version: model.VERSION,
+      revision: model.REVISION,
+    });
+  }
+
   function saveState() {
+    state = normalizedStateSnapshot();
     state.updatedAt = new Date().toISOString();
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -119,8 +133,11 @@
 
   function causalApertureSvg(className = "") {
     return `<svg class="${escapeHtml(className)}" viewBox="0 0 64 64" aria-hidden="true">
-      <path d="M25 10H13v44h12M39 10l13 8v28l-13 8M24 32h16"></path>
-      <circle cx="24" cy="32" r="3"></circle><circle cx="40" cy="32" r="3"></circle>
+      <path class="aperture-left" d="M25 10H13v44h12"></path>
+      <path class="aperture-right" d="M39 10l13 8v28l-13 8"></path>
+      <path class="aperture-rail" d="M24 32h16"></path>
+      <circle class="aperture-node-left" cx="24" cy="32" r="3"></circle>
+      <circle class="aperture-node-right" cx="40" cy="32" r="3"></circle>
     </svg>`;
   }
 
@@ -329,10 +346,10 @@
     document.getElementById("mixer-wipe").value = String(mixerState.wipe);
     document.getElementById("mixer-wipe").setAttribute("aria-valuetext", `A ${mixerState.wipe} percent revealed; B ${100 - mixerState.wipe} percent revealed`);
     document.getElementById("mixer-active-title").textContent = `Direction ${mixerState.active.toUpperCase()}`;
-    document.querySelector("[data-mixer-adopt]").textContent = `Adopt visual axes from ${mixerState.active.toUpperCase()}`;
+    document.querySelector("[data-mixer-adopt]").textContent = `Adopt open visual axes from ${mixerState.active.toUpperCase()}`;
     document.querySelector("[data-mixer-undo]").disabled = !mixerHistory;
     const loadDecision = document.querySelector("[data-mixer-load-decision]");
-    const savedVisualCount = ["palette", "depth", "typography", "motion_signature"]
+    const savedVisualCount = ["depth", "typography", "motion_signature"]
       .filter((field) => Boolean(state.fields[field])).length;
     loadDecision.disabled = savedVisualCount === 0;
     loadDecision.textContent = savedVisualCount
@@ -423,20 +440,18 @@
   function adoptMixerDirection() {
     const active = mixerState.active;
     const direction = mixerState.slots[active];
-    state.fields.palette = direction.palette;
     state.fields.depth = direction.depth;
     state.fields.typography = direction.typography;
     state.fields.motion_signature = direction.motion;
-    state.fields.symbol = lockedSymbolId;
     applyStateToForm();
     updateAll({ save: true });
-    announceMixer(`Preview ${active.toUpperCase()} saved as the current R01 visual decision. Theme, viewport, and numeric density remain preview settings.`);
+    announceMixer(`Preview ${active.toUpperCase()} saved for surface, type, and motion. Polar Aurora, brand color, theme, viewport, and numeric density did not change.`);
     showToast(`Direction ${active.toUpperCase()} adopted into the R01 brief.`);
   }
 
   function loadSavedDecisionIntoMixer() {
     const active = mixerState.active;
-    const savedFields = ["palette", "depth", "typography", "motion_signature"]
+    const savedFields = ["depth", "typography", "motion_signature"]
       .filter((field) => Boolean(state.fields[field]));
     if (!savedFields.length) {
       announceMixer("No saved R01 visual decision is available yet.");
@@ -445,14 +460,14 @@
     rememberMixerState();
     mixerState.slots[active] = resolveDirection({
       ...mixerState.slots[active],
-      ...(state.fields.palette ? { palette: state.fields.palette } : {}),
+      palette: lockedPaletteId,
       ...(state.fields.depth ? { depth: state.fields.depth } : {}),
       ...(state.fields.typography ? { typography: state.fields.typography } : {}),
       ...(state.fields.motion_signature ? { motion: state.fields.motion_signature } : {}),
     });
     mixerState.recipe = "custom";
     updateDirectionMixer();
-    announceMixer(`Loaded ${savedFields.length} saved visual ${savedFields.length === 1 ? "choice" : "choices"} into preview ${active.toUpperCase()}. Theme, viewport, and numeric density stayed preview-only.`);
+    announceMixer(`Loaded ${savedFields.length} open visual ${savedFields.length === 1 ? "choice" : "choices"} into preview ${active.toUpperCase()} with locked Polar Aurora. Theme, viewport, and numeric density stayed preview-only.`);
   }
 
   function replayMixerMotion() {
@@ -656,10 +671,8 @@
       { id: "warm-signal", name: "Warm signal", note: "Coral and amber energy against disciplined blue/orchid substrates." },
     ];
     const card = (palette) => `
-      <label class="palette-card${palette.recommended ? " recommended-choice" : ""}" data-palette-card="${palette.id}">
-        <input type="radio" name="palette" value="${palette.id}" data-label="${escapeHtml(palette.name)} (${palette.index})">
-        <span class="radio-mark" aria-hidden="true"></span>
-        ${palette.recommended ? '<span class="recommendation">Suggested starting point</span>' : ""}
+      <article class="palette-card${palette.id === lockedPaletteId ? " is-locked" : ""}" data-palette-card="${palette.id}">
+        ${palette.id === lockedPaletteId ? '<span class="recommendation">Locked application palette</span>' : palette.id === "spectral-instrument" ? '<span class="recommendation lineage">Brand lineage study</span>' : ""}
         <header><span>${palette.index}</span><div><strong>${escapeHtml(palette.name)}</strong><small>${escapeHtml(palette.mood)}</small></div></header>
         <div class="palette-pair">${paletteMiniature(palette, "dark")}${paletteMiniature(palette, "light")}</div>
         <p>${escapeHtml(palette.summary)}</p>
@@ -667,7 +680,8 @@
         <div class="swatch-row" aria-label="${escapeHtml(palette.name)} data series">
           ${palette.dark.series.map((color) => `<i style="--swatch:${color}"></i>`).join("")}
         </div>
-      </label>`;
+        <button class="palette-audition" type="button" data-audition-palette="${palette.id}">Audition ${palette.index} in the active mixer slot</button>
+      </article>`;
     paletteGrid.innerHTML = families.map((family) => `
       <div class="palette-family-head" role="heading" aria-level="3"><span>${escapeHtml(family.name)}</span><p>${escapeHtml(family.note)}</p></div>
       ${model.palettes.filter((palette) => palette.family === family.id).map(card).join("")}
@@ -779,8 +793,7 @@
   }
 
   function selectedPalette() {
-    return model.palettes.find((palette) => palette.id === state.fields.palette)
-      || model.palettes.find((palette) => palette.id === visualDefault.palette)
+    return model.palettes.find((palette) => palette.id === lockedPaletteId)
       || model.palettes[0];
   }
 
@@ -791,9 +804,7 @@
     applyTokens(paletteStress, tokens, stressTheme);
     paletteStress.dataset.theme = stressTheme;
     document.getElementById("palette-stress-title").textContent = `${palette.index} ${palette.name}`;
-    document.getElementById("preview-selection-state").textContent = state.fields.palette
-      ? `${palette.index} ${palette.name} - current R01 palette`
-      : "No palette adopted yet - mixer changes are auditions";
+    document.getElementById("preview-selection-state").textContent = `${palette.index} ${palette.name} / locked application palette`;
   }
 
   function updatePreview() {
@@ -1118,6 +1129,15 @@
     button.addEventListener("click", () => showToast("Visual fixture only. No request was sent."));
   });
 
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-audition-palette]");
+    if (!button) return;
+    applyMixerField("palette", button.dataset.auditionPalette);
+    mixer.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    document.getElementById("mixer-palette").focus({ preventScroll: true });
+    showToast(`${button.dataset.auditionPalette.replaceAll("-", " ")} loaded as an audition; Polar Aurora remains locked.`);
+  });
+
   document.querySelectorAll("[data-copy-output]").forEach((button) => {
     button.addEventListener("click", async () => {
       const source = document.getElementById(button.dataset.copyOutput).textContent;
@@ -1146,14 +1166,17 @@
   });
 
   document.getElementById("download-json").addEventListener("click", () => {
-    download("defrastudio-r01-refinement.json", "application/json;charset=utf-8", `${JSON.stringify(state, null, 2)}\n`);
+    const snapshot = normalizedStateSnapshot();
+    download("defrastudio-r01-refinement.json", "application/json;charset=utf-8", `${JSON.stringify(snapshot, null, 2)}\n`);
   });
 
   document.querySelectorAll("[data-clear-draft]").forEach((button) => {
     button.addEventListener("click", () => {
-      if (!window.confirm("Clear every open R01 choice, note, and review check stored by this page? The locked Causal Aperture silhouette will remain.")) return;
+      if (!window.confirm("Clear every open R01 choice, note, and review check stored by this page? Polar Aurora and the locked Causal Aperture brand system will remain.")) return;
       state = model.blankState();
+      state.fields.palette = lockedPaletteId;
       state.fields.symbol = lockedSymbolId;
+      state.fields.brand_colorway = lockedBrandColorwayId;
       mixerState = {
         active: "a",
         editMode: "isolate",
@@ -1176,7 +1199,7 @@
       updateBuilders();
       updateAll();
       setStorageStatus("Local draft cleared", true);
-      showToast("R01 local draft cleared; Causal Aperture remains locked.");
+      showToast("R01 local draft cleared; Polar Aurora and Causal Aperture remain locked.");
     });
   });
 })();

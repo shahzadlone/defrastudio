@@ -15,4 +15,5 @@ not active identity alternatives.
 The studies intentionally avoid the existing DefraDB closed cube/hex and
 inner `D`, Source interlocking ribbons/`S`, and copied ecosystem path geometry.
 Production-ready Causal Aperture assets now live under `../brand/`; its exact
-color tokens remain subject to the R01 palette review.
+pictured Spectral Aperture colorway is locked there. The single cyan in this
+archived construction study is historical evidence, not the active color master.

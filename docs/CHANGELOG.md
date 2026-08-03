@@ -7,6 +7,9 @@ project has not produced a production release.
 
 ### Added
 
+- Revision-04 design contract for the locked Spectral Aperture brand bridge and
+  independently locked P11 Polar Aurora application namespace, preserving the
+  exact current pictured asset colors.
 - Same-view Live Direction Mixer with aligned A/B wipe, exact differences,
   recipes, isolated/composed editing, saved-decision loading, copy/swap/undo,
   and bounded visual-axis adoption.
@@ -21,6 +24,18 @@ project has not produced a production release.
 
 ### Changed
 
+- Color and symbol are resolved R01 decisions; four visual and eleven
+  privacy/delivery/runtime/authority choices remain. Optical,
+  rendered-accessibility, export, provenance, trademark, implementation, and
+  release validation stay open.
+- The existing logo, lockup, icon, favicon, motion, and social assets remain
+  visually unchanged; the ordered Polar Aurora data-viz asset is explicitly an
+  application-series reference rather than a brand palette.
+- The workshop now presents color and symbol as locked validation contracts,
+  keeps all eleven palettes as explicit auditions, and limits adoption to the
+  still-open surface, typography, and motion axes.
+- Added an immutable commit/tree/toolchain record and 39-file SHA-256 inventory
+  for the current brand payload.
 - R01 workshop chrome now follows Polar Aurora instead of the earlier purple
   prototype substrate.
 - Narrow screens default to the readable 360 fixture and use a toggleable,
@@ -32,6 +47,12 @@ project has not produced a production release.
 - Preserved one primary landmark, skip target, live status visibility, truthful
   adoption scope, and keyboard-scrollable difference semantics.
 - Kept solo view and edit target synchronized across mixer and long-form paths.
+- Decoupled every inline Causal Aperture placement from auditioned application
+  palette values so its left context, rail, right context, and nodes remain
+  exact in both light and dark previews.
+- Normalized persisted and exported R01 state through per-field allowlists, so
+  removed option values cannot create false completion and all three visual
+  locks are reasserted at storage and JSON snapshot boundaries.
 - Added 3:1 component boundaries, 44 CSS pixel touch hit areas, forced-colors
   selection, storage-failure redundancy, debounced save announcements, and
   focus-preserving one-cycle brand replay.

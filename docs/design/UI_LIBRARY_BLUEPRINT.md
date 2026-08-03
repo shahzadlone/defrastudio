@@ -433,7 +433,10 @@ the list representation.
 Causal Aperture is the locked clean-room DefraStudio silhouette. Its working
 light/dark, horizontal, stacked, monochrome, favicon, motion, social, and
 construction exports live in `design-lab/assets/brand/`; the five alternate
-R01 studies are archived decision evidence. Production release still requires
+R01 studies are archived decision evidence. Its locked Spectral Aperture bridge
+uses cyan/aqua/periwinkle roles independently from the locked P11 Polar Aurora
+application namespace; identical hex values are copied constants, not aliases.
+Production release still requires
 optical correction, minimum-size, outlined-wordmark, theme, and trademark
 review. The current visual contract is in `DESIGN.md`.
 

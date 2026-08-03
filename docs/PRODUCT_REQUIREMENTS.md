@@ -1223,9 +1223,11 @@ authentication, supports read-only grants, and never appears automatically.
 R00 draft feedback selected `DefraStudio` / `DefraStudio for DefraDB` product
 copy, a distinct newly authored symbol, Causal Atlas dark structure with
 Sovereign Instrument light discipline, density 7, motion 5, clean-room MIT,
-and browser/WASM/optional-companion tiers. Production lock still requires:
+and browser/WASM/optional-companion tiers. R01 has additionally selected the P11
+Polar Aurora application palette and exact pictured Spectral Aperture brand
+colorway. Production completion still requires:
 
-- exact spectral light/dark palette and surface-depth treatment;
+- rendered light/dark/viewport color validation and surface-depth treatment;
 - Causal Aperture optical correction, minimum-size/wordmark validation, and
   final UI/body/code type roles; its metaphor and silhouette are locked;
 - density override scope and signature motion behavior;

@@ -14,6 +14,9 @@
 
 ## Not run this stage - warnings
 
+- R01-SPECTRAL-04 source/model/export/manifest checks pass. Rendered browser,
+  keyboard, screen-reader, responsive, forced-color, and optical checks remain
+  pending; source PASS stamps must not be interpreted as visual release approval.
 - V-001 through V-005 - not run because Chrome 136 exits when Crashpad attempts
   a sandbox-disallowed socket, including with crash reporting disabled; the
   local Python preview server also receives `PermissionError: Operation not
@@ -31,17 +34,18 @@
 - Why: guards the eleven-palette model, A/B mixer boundaries, local references,
   contrast thresholds, state normalization, builder validation, identity/NAC/
   P2P safety copy, locked asset matrix, and accessibility hooks.
-- Last run (builder): 2026-08-03T02:58:53Z - PASS.
-- Verified (reviewer): 2026-08-03T02:58:53Z - PASS; independent source
-  reviewer reran the suite and reconciled all P0-P2 findings.
-- Status: PASS
+- Last run (builder): 2026-08-03T04:46:16Z - PASS for R01-SPECTRAL-04.
+- Verified (reviewer): 2026-08-03T04:46:16Z - PASS; an independent source
+  reviewer authored the lock/migration assertions and reran the suite.
+- Status: PASS for automated/source scope; rendered checks remain V-001 through
+  V-005.
 
 ### A-002 - Historical direction-lab and decision-folio source checks
 
 - What: runs `node design-lab/checks.mjs`.
 - Why: protects the R00 evidence artifacts, local-only resource rule, review
   invalidation, selected contrast pairs, and reference boundary.
-- Last run (builder): 2026-08-03T02:58:53Z - PASS.
+- Last run (builder): 2026-08-03T04:46:16Z - PASS.
 - Verified (reviewer): 2026-08-03T02:58:53Z - PASS; independent source
   reviewer reran the suite.
 - Status: PASS
@@ -53,19 +57,36 @@
   `git diff --check`, and exact CLI/preservation/requirement counts.
 - Why: catches broken local delivery, missing assets, malformed metadata,
   accidental contract loss, and whitespace corruption.
-- Last run (builder): 2026-08-03T02:58:53Z - PASS.
-- Verified (reviewer): 2026-08-03T02:58:53Z - PASS; 43 Markdown documents,
-  156 local targets, 23 SVG/XML files, two JSON manifests, 21 raster assets,
-  two 13-frame GIFs, four fonts, six font/license hashes, and exact requirement
-  counts were independently checked.
-- Status: PASS
+- Last run (builder): 2026-08-03T04:46:16Z - PASS for R01-SPECTRAL-04; 43
+  Markdown documents and 158 local targets, XML/SVG parsing, JSON parsing,
+  47 raster/ICO/GIF frames or entries, JavaScript/shell syntax, ASCII, font
+  hashes, the 39-file brand checksum inventory, and whitespace were checked.
+- Verified (reviewer): PARTIAL - separate agents verified scoped documentation,
+  checksum/provenance, and R04 model assertions; no second full aggregate run.
+- Status: PASS for builder source/hygiene scope; independent aggregate rerun is
+  still desirable before release.
+
+### A-004 - Locked brand/application namespace contract
+
+- What: verify exact Spectral Aperture light/dark mark roles independently from
+  exact P11 Polar Aurora application roles; confirm the current asset pixels are
+  unchanged, inline marks cannot inherit palette/status state, static contrast
+  thresholds pass, persisted/exported decisions use the revision-04 schema, and
+  the required-choice count is fifteen.
+- Last run (builder): 2026-08-03T04:46:16Z - PASS for source/model/manifest and
+  unchanged-payload checks.
+- Verified (reviewer): 2026-08-03T04:46:16Z - PASS for source scope; independent
+  token and asset audits agreed that no binary recolor was needed.
+- Status: PASS for static scope; rendered optical validation remains V-001 and
+  V-004.
 
 ## Visual UI and interaction - live browser required
 
 ### V-001 - Live mixer renders at wide, tablet, and 320/360 compact widths
 
-- What: verify Polar Aurora dark/light, wipe alignment, readable phone default,
-  toggleable tray, no overflow, and no blank screen.
+- What: verify the locked Spectral Aperture mark stays visually fixed while P11
+  Polar Aurora dark/light application previews, wipe alignment, readable phone
+  default, toggleable tray, no overflow, and no blank screen remain correct.
 - How: serve with `./design-lab/serve.sh`; inspect 1440, 881, 880, 640, 360,
   and 320 CSS pixel widths; save screenshots and DOM rectangle evidence.
 - Last run (builder): PENDING - browser unavailable.
@@ -92,8 +113,10 @@
 
 ### V-004 - Light, dark, high contrast, and forced colors preserve meaning
 
-- What: verify text/control contrast, selected mixer radios, labeled series,
-  status redundancy, light wash clarity, and no color-only failure state.
+- What: verify brand-mark and application-token contrast independently,
+  selected mixer radios, labeled series, status redundancy, light wash clarity,
+  and no color-only failure state. Include small-size/antialiased mark review on
+  its intended light/dark surfaces.
 - Last run (builder): PENDING - browser/forced-colors runtime unavailable.
 - Verified (reviewer): PENDING - browser/forced-colors runtime unavailable.
 - Status: PENDING

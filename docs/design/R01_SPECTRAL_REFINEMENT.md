@@ -1,11 +1,13 @@
 # R01 spectral refinement brief
 
 Status: non-final maintainer review input. This file documents the second
-visual-selection round. Causal Aperture is now the locked silhouette and
-`DESIGN.md` records the working visual contract. Production color tokens,
-wordmark outlines, font stack, and component implementation remain unapproved.
+visual-selection round. Causal Aperture, its exact pictured Spectral Aperture
+bridge colors, and the P11 Polar Aurora application palette are locked design
+decisions. `DESIGN.md` records the working visual contract. Optical correction,
+rendered accessibility, wordmark outlines, export/provenance/trademark review,
+font stack, component implementation, and release approval remain open.
 
-Workshop revision: `R01-SPECTRAL-03`.
+Workshop contract revision: `R01-SPECTRAL-04`.
 
 ## 1. Carried R00 signal
 
@@ -48,21 +50,57 @@ boundaries, compact tabs, aligned rows, and opaque reading surfaces keep the
 shell scannable. Mobile changes the panes into ordered modes/sheets and keeps
 context, Run/review, evidence, and stop/recovery reachable.
 
-## 3. Color namespaces
+## 3. Locked color namespaces
 
-Spectral color is split into independent namespaces:
+Brand identity and application color are independent. Identical hex values are
+copied intentionally, not referenced across namespaces; a future application
+theme change cannot recolor Causal Aperture, and a future optical correction
+cannot change a control or evidence state.
 
-1. `brand/action`: the stable DefraStudio mark and primary interaction;
-2. `ambient`: broad low-alpha fields behind the workspace with no meaning;
-3. `series`: chart-only colors with direct labels and marker/line redundancy;
-4. `semantic`: success, warning, danger, unknown, and not-authorized;
+### Spectral Aperture brand bridge
+
+Spectral Aperture carries P01 Spectral Instrument's conceptual lineage - indigo
+precision, cyan energy, and spectral evidence - through the exact
+surface-calibrated colors already pictured in the current Causal Aperture
+assets. The current assets remain unchanged.
+
+| Brand role | On dark | On light |
+|---|---|---|
+| Presentation surface | `#06101C` | `#EEF8FC` |
+| Context A | `#47E0E5` | `#007A91` |
+| Evidence rail | `#69D8E8` | `#007A91` |
+| Context B | `#8FA7FF` | `#4E5FD1` |
+| Wordmark ink | `#F0FAFD` | `#102033` |
+| Qualifier ink | `#A4C0CB` | `#506476` |
+| Strong boundary | `#4D7183` | `#6D8A9B` |
+
+The static source-level contrast audit measured Context A / rail / Context B at
+11.89:1 / 11.46:1 / 8.32:1 on dark and 4.64:1 / 4.64:1 / 5.02:1 on light.
+Wordmark / qualifier measure 18.02:1 / 9.99:1 on dark and 15.25:1 / 5.68:1 on
+light. These measurements support the lock but do not replace rendered
+small-size, antialiasing, forced-colors, or optical validation.
+
+### P11 Polar Aurora application palette
+
+P11 is locked for application surfaces, interaction, evidence, atmosphere, and
+data series. Brand marks never derive their colors from P11 interaction or
+evidence state, even where the current numbers match.
+
+The remaining color namespaces are subordinate to the application contract:
+
+1. `application/interaction`: the single Polar Aurora action/focus accent;
+2. `application/ambient`: broad low-alpha fields with no state meaning;
+3. `application/series`: chart-only colors with direct labels and marker/line
+   redundancy;
+4. `application/semantic`: success, warning, danger, unknown, and
+   not-authorized;
 5. `integration`: DefraDB, SourceHub, LensVM, Orbis, and other ecosystem
    identities used only when that integration is the subject.
 
-No chart color becomes a status color by implication. No integration color is
-used as decoration or semantic status. Glow never substitutes for contrast,
-focus, or hierarchy. Ordinary panels, tables, editors, safety reviews, and
-confirmations remain opaque.
+No brand color becomes a control or status by implication. No chart color
+becomes a status color. No integration color is used as decoration or semantic
+status. Glow never substitutes for contrast, focus, or hierarchy. Ordinary
+panels, tables, editors, safety reviews, and confirmations remain opaque.
 
 ## 4. R01 palette families
 
@@ -83,10 +121,10 @@ contrast evidence for eleven palettes, staged as four comparison families:
 | P10 | Ultraviolet Mint | Violet command with fresh aqua evidence |
 | P11 | Polar Aurora | Polar navy structure with aurora evidence color |
 
-P11 is the requested hybrid of P02 Polar Console and P05 Aurora Current. Its
-dark theme keeps Polar Console's navy structure while borrowing Aurora
-Current's teal atmosphere, periwinkle evidence, rose, and pale gold. P02, P05,
-and P11 light themes use more visible aqua, periwinkle, and rose washes; their
+P11 is the locked application hybrid of P02 Polar Console and P05 Aurora
+Current. Its dark theme keeps Polar Console's navy structure while borrowing
+Aurora Current's teal atmosphere, periwinkle evidence, rose, and pale gold. P02,
+P05, and P11 light themes use more visible aqua, periwinkle, and rose washes; their
 series colors remain saturated mid-tones instead of becoming muddy near-black
 substitutions.
 
@@ -135,7 +173,11 @@ The working asset matrix lives under `design-lab/assets/brand/` and includes
 full-color and monochrome marks, horizontal and stacked lockups, construction
 geometry, @1x/@2x/@3x raster exports, adaptive favicon/app icons, dark/light
 animated SVG/GIF studies, social/OG masters, and the ordered Polar Aurora data
-series. It remains subject to optical, rendered, and trademark review.
+series. The pictured mark, lockup, icon, motion, and social colors already match
+the locked Spectral Aperture bridge and are not recolored. The data-visualization
+series remains a P11 application artifact, not a brand palette. All assets remain
+subject to optical, rendered-accessibility, export, provenance, trademark, and
+release review.
 
 ## 7. Typography
 
@@ -209,12 +251,11 @@ cross-command atomicity.
 
 ## 10. Remaining R01 decisions
 
+Color and symbol are resolved. Fifteen choices remain.
+
 Visual:
 
-- palette family or named hybrid;
 - surface depth treatment;
-- Causal Aperture optical corrections and asset validation; the metaphor and
-  silhouette are resolved;
 - typography division of labor;
 - density override scope;
 - signature motion.
@@ -236,12 +277,13 @@ Engineering and privacy:
 - strict or broader-but-typed companion scope.
 
 Selections remain draft feedback until the maintainer explicitly asks to lock
-R01 and the selected pair passes rendered browser, responsive, accessibility,
-brand, provenance, and product-truth review.
+the remaining R01 decisions. The color/symbol lock still requires rendered
+browser, responsive, accessibility, optical, export, provenance, trademark, and
+product-truth validation before production or release use.
 
 ## 11. Same-view comparison contract
 
-Revision 03 places the Live Direction Mixer before the long-form review. It
+Revision 03 placed the Live Direction Mixer before the long-form review. It
 uses one aligned A/B fixture and a keyboard-operable wipe so the preview remains
 readable instead of shrinking two full workbenches. A difference rail names
 palette, theme, surface, type, density, and motion changes explicitly.
@@ -252,8 +294,11 @@ changes. Pair recipes cover Polar Aurora dark/light parity, the P02/P05 dark
 origins, the brighter light study, depth, type, and motion. Copy, swap, and one-
 level undo do not alter the saved R01 brief. Either slot can load the current
 saved visual fields back into the comparison without importing preview-only
-state. Only `Adopt visual axes from A/B` commits compatible visual fields; preview
-theme, viewport, and numeric density stay preview-only.
+state. Revision 04 resolves color and symbol at the decision-contract level.
+Until the workshop/model receives its matching revision update, its prior
+palette-adoption output is revision-03 evidence and must not be read as an
+ability to override the locked Spectral Aperture/P11 selections. Theme,
+viewport, and numeric density remain preview-only.
 
 At 880 CSS pixels and below the comparison defaults to its readable 360 fixture
 lens. The rack becomes a toggleable, internally scrolling control tray while
@@ -274,22 +319,23 @@ restores the poster. Reduced-motion users retain the static state.
 
 ## 12. Static review record
 
-Independent source-level visual, accessibility, and DefraDB product-truth
-re-audits found no remaining P0/P1/P2 issues before revision 03. Automated checks
-cover structure, interaction hooks, exact review export, token contrast,
-builder dependency/validation behavior, local assets, runtime safety copy, and
-responsive/reduced-motion/forced-color declarations. Revision 03 additionally
-checks the 11-palette model, hybrid recipe, aligned A/B wipe, isolated audition
-boundary, explicit adoption, runtime ID namespacing, locked mark, and core asset
-matrix. Below-fold sections use intrinsic-size rendering deferral, brand imagery
-is dimensioned and lazy-loaded, and the runtime font subsets retain their
-audited masters and integrity hashes.
+Revision 04 aligns the workshop, model, v2 state migration, Markdown/JSON export,
+asset manifest, inline mark roles, and automated checks with the two locked
+color namespaces and fifteen-choice contract. The R04 source suite passes the
+11-palette audition inventory, hybrid recipe, aligned A/B wipe, bounded adoption,
+current-option allowlists, runtime ID namespacing, exact brand roles, 39-file
+asset inventory, and core asset matrix. Below-fold sections use intrinsic-size
+rendering deferral, brand imagery is dimensioned and lazy-loaded, and runtime
+font subsets retain audited masters and integrity hashes.
 
-The source-only technical audit currently scores 18/20: accessibility 4,
-performance 3, theming 4, responsive design 4, and anti-pattern resistance 3.
-There are no known P0 or P1 findings. The two P2 verification gaps are rendered
-composition/overflow at the declared viewports and real keyboard/screen-reader/
-200-percent-zoom behavior. The anti-pattern verdict passes with caution: the
+Independent R04 token/asset, state/architecture, and visual source audits found
+no unresolved P0 issue after their corrections. Source checks cover structure,
+interaction hooks, exact review export, token contrast, state normalization,
+builder dependency/validation behavior, local assets, runtime safety copy, and
+responsive/reduced-motion/forced-color declarations. They do not replace
+rendered composition/overflow at declared viewports or real keyboard,
+screen-reader, 200-percent-zoom, antialiasing, and forced-color behavior. The
+anti-pattern verdict passes with caution: the
 spectral fields are distinctive only because they stay behind opaque instrument
 panes and never become gradient text, neon controls, glass data surfaces, or
 invented metrics. The comparison critique reports moderate cognitive load (two

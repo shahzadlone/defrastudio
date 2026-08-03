@@ -14,12 +14,14 @@ The R01 workshop includes:
   labels, isolated or composed auditions, copy/swap/undo, and explicit adoption;
 - eleven coherent palettes staged into four comparison families, including the
   Polar Console and Aurora Current hybrid, each with a real light/dark workbench;
+  P11 Polar Aurora is locked while the other studies remain mixer-only evidence;
 - one stable four-zone composition rather than theme-specific navigation;
-- a selected-pair stress panel for action, focus, semantic, integration,
+- a locked-pair stress panel for action, focus, semantic, integration,
   syntax, and five-series collisions;
 - a discrete causal-DAG fixture and scroll-complete Query, Evidence, Objects,
   and Operations mobile review;
-- the locked Causal Aperture silhouette with static, favicon, app-icon, social,
+- the locked Causal Aperture silhouette and exact pictured Spectral Aperture
+  colorway with static, favicon, app-icon, social,
   data-viz, animated SVG, and dark/light GIF working assets; the other five mark
   studies remain archived design history;
 - locally bundled OFL Funnel Display and Inter specimens, with compact
@@ -35,9 +37,9 @@ The R01 workshop includes:
 - versioned local draft persistence and Markdown/JSON export.
 
 Nothing in the workshop connects to a node or sends a request. The Causal
-Aperture silhouette is locked; its optical corrections and exact production
-colors, generated builder examples, and other visual treatments remain working
-inputs rather than release approval.
+Aperture silhouette, its current colorway, and Polar Aurora application palette
+are selected; optical corrections, rendered validation, generated builder
+examples, and other treatments remain working inputs rather than release approval.
 Run its static/model/contrast checks with:
 
 ```bash
@@ -79,7 +81,7 @@ any choice independently. The folio also supports:
 - per-direction and per-decision notes;
 - versioned draft persistence in local browser storage;
 - an explicit R01 approval checkbox separate from ordinary selections; and
-- copyable or downloadable Markdown plus a JSON backup.
+- copyable or downloadable Markdown plus a one-way JSON snapshot.
 
 No choice is submitted over a network. Copy the generated brief and paste it
 into the working conversation when ready.
@@ -110,8 +112,8 @@ No external font, image, analytics, or runtime request is made. The R00
 prototype uses system fallbacks. R01 uses local audited OFL font specimens and
 runtime subsets documented in [`assets/fonts/README.md`](assets/fonts/README.md),
 the locked original Causal Aperture silhouette, and archived alternate mark
-studies. Production type, optical corrections, and styling remain behind the
-maintainer selection gate.
+studies. The brand/application color contract is selected; production type,
+optical corrections, and styling remain behind the validation gate.
 
 ## Interaction
 
@@ -158,6 +160,6 @@ Review every direction in both themes at 1440px and 360px, then decide:
    or name a different security boundary?
 
 The working `DESIGN.md` and Causal Aperture source/export kit now capture the
-maintainer's explicit identity lock. R01 still requires approval before exact
-production tokens, outlined wordmarks, additional fonts, or application styling
-are promoted to release status.
+maintainer's explicit identity and color locks. R01 still requires approval
+before outlined wordmarks, additional fonts, application styling, or those
+working tokens are promoted to release status.

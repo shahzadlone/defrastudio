@@ -1,7 +1,10 @@
 # DefraStudio Design System
 
-Status: R01 working contract. Causal Aperture is locked. Polar Aurora is the
-current hybrid candidate, not a production color-token lock.
+Status: R01 working contract. The Causal Aperture silhouette, its exact
+Spectral Aperture bridge colors, and the P11 Polar Aurora application palette
+are locked design decisions. This is not release approval: optical correction,
+rendered accessibility, export, provenance, trademark, and production
+implementation validation remain open.
 
 Design read: a dense technical decision and operations instrument for DefraDB
 maintainers and node operators, with polar clarity, aurora evidence color, and
@@ -13,11 +16,12 @@ an inspectable causal spine.
 
 ## 1. Visual theme and atmosphere
 
-The visual direction is called Polar Aurora Instrument. Polar Console supplies
-the disciplined navy shell, hard pane boundaries, and long-session calm. Aurora
-Current supplies teal atmosphere, periwinkle evidence, and a restrained rose and
-gold data spectrum. The interface should feel like a precise engineering tool
-with a live causal field behind it, not a generic neon dashboard.
+The application direction is called Polar Aurora Instrument. Polar Console
+supplies the disciplined navy shell, hard pane boundaries, and long-session
+calm. Aurora Current supplies teal atmosphere, periwinkle evidence, and a
+restrained rose and gold data spectrum. The interface should feel like a
+precise engineering tool with a live causal field behind it, not a generic
+neon dashboard.
 
 The memorable signature is Causal Aperture: two open contexts joined by one
 evidence rail. In product screens, the mark geometry reappears as comparison
@@ -32,12 +36,49 @@ inspected without losing its context.
 Avoid: closed product-family cubes, generic AI purple glows, glass on every pane,
 rainbow control states, terminal cosplay, and tiny unreadable dashboard chrome.
 
-## 2. Color palette and roles
+## 2. Color namespaces and roles
 
-Only polar cyan is an interaction accent. Periwinkle, rose, coral, and gold are
-data or atmosphere roles and never substitute for success, warning, or danger.
+Brand identity and application color are independent namespaces. Matching hex
+values are deliberate copies, never aliases: a later application-theme change
+must not recolor Causal Aperture, and a brand correction must not change a
+control, status, chart, or evidence state.
 
-### Dark - Polar Aurora
+### Locked brand - Spectral Aperture bridge
+
+Spectral Aperture carries P01 Spectral Instrument's conceptual lineage - indigo
+precision, cyan energy, and spectral evidence - through the exact
+surface-calibrated colors already pictured in the selected Causal Aperture
+lockups. Those pictured values are locked; no asset recolor is requested.
+
+| Brand role | On dark | On light |
+|---|---|---|
+| Presentation surface | `#06101C` | `#EEF8FC` |
+| Context A | `#47E0E5` | `#007A91` |
+| Evidence rail | `#69D8E8` | `#007A91` |
+| Context B | `#8FA7FF` | `#4E5FD1` |
+| Wordmark ink | `#F0FAFD` | `#102033` |
+| Qualifier ink | `#A4C0CB` | `#506476` |
+| Strong boundary | `#4D7183` | `#6D8A9B` |
+
+Brand presentation atmosphere may use dark teal `#10B9C1`, violet `#6E66F4`,
+rose `#D95DAE`, magenta `#EE80C6`, and gold `#E7D85F`; light presentation may
+use aqua `#BFEFF1`, periwinkle `#D9D2FF`, and rose `#FFD7E7`. These colors do
+not acquire interaction, status, or chart meaning merely because they appear
+in brand media.
+
+The current pairs clear the static graphical-contrast threshold on their
+intended surfaces: Context A / rail / Context B are respectively 11.89:1 /
+11.46:1 / 8.32:1 on dark and 4.64:1 / 4.64:1 / 5.02:1 on light. Wordmark and
+qualifier contrast are 18.02:1 / 9.99:1 on dark and 15.25:1 / 5.68:1 on light.
+Rendered antialiasing, small-size recognition, forced colors, and optical
+balance still require the recorded manual gates.
+
+### Locked application - P11 Polar Aurora dark
+
+Only Polar Aurora cyan is an application interaction accent. Periwinkle, rose,
+coral, and gold are data or atmosphere roles and never substitute for success,
+warning, or danger. Full-color brand marks use the brand namespace above, not
+application action or evidence tokens.
 
 - Polar Night `#06101C`, `oklch(17.0% 0.030 252.6)`: application canvas.
 - Deep Current `#0A1A26`, `oklch(21.0% 0.032 242.8)`: primary work surface.
@@ -54,7 +95,7 @@ data or atmosphere roles and never substitute for success, warning, or danger.
 Dark ordered chart series: `#58DEE1`, `#8EA6FF`, `#EE80C6`, `#FF967B`,
 `#E7D85F`. The order is stable across charts.
 
-### Light - Luminous Frost
+### Locked application - P11 Polar Aurora light / Luminous Frost
 
 - Luminous Frost `#EEF8FC`, `oklch(97.3% 0.012 223.5)`: application canvas.
 - Clear Surface `#FCFEFF`, `oklch(99.6% 0.003 228.8)`: primary work surface.
@@ -166,16 +207,22 @@ Causal Aperture is the primary mark. Use custom open geometry with round caps an
 one consistent stroke family. Product icons should describe objects and actions,
 not generic rockets, shields, sparkles, or mascots.
 
-The working asset system lives in `design-lab/assets/brand/`:
+The working asset system lives in `design-lab/assets/brand/`. Its pictured
+colors already implement the locked Spectral Aperture bridge and remain
+unchanged:
 
 - `logo/`: master, mono, horizontal, stacked, raster exports, construction.
 - `favicon/`: adaptive favicon, app icons, mask, manifest, platform metadata.
 - `motion/`: animated SVG, dark/light GIFs, and static posters.
 - `social/`: social master, OG, repository preview, square and round profiles.
-- `data-viz/`: ordered Polar Aurora series reference.
+- `data-viz/`: ordered Polar Aurora application-series reference; it is not a
+  brand palette.
 
 Keep the mark inside its documented clear space. Never close the right context,
-add an ecosystem letter monogram, or recolor it with semantic status colors.
+add an ecosystem letter monogram, recolor it from application state, or recolor
+it with semantic status colors. Optical, minimum-size, outlined-wordmark,
+export, rendered-accessibility, provenance, trademark, and release validation
+remain required even though the silhouette and pictured colors are locked.
 
 ## 9. Voice, do, and never do
 

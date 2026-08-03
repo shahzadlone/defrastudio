@@ -55,9 +55,11 @@ safe without requiring the command line for ordinary work.
 - What: same-view visual comparison, light/dark spectral systems, locked Causal
   Aperture assets, guided builder studies, and explicit runtime/authority
   decisions.
-- Acceptance: the maintainer reviews the selected visual pair and seventeen R01
-  decisions; rendered browser, keyboard, screen-reader, responsive, reduced-
-  motion, and provenance gates pass before production styling is locked.
+- Acceptance: the locked P11 Polar Aurora application palette, Spectral
+  Aperture colorway, and Causal Aperture symbol pass rendered validation; the
+  maintainer resolves the fifteen remaining R01 decisions; browser, keyboard,
+  screen-reader, responsive, reduced-motion, and provenance gates pass before
+  production styling is approved.
 - Current artifact: [`design-lab/refinement.html`](../design-lab/refinement.html).
 
 ### F03 - Production workspace and evidence kernel - planned

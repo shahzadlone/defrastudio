@@ -87,14 +87,15 @@ Read the relevant specialist contract before touching its area:
 - Local Git repository: initialized on `main`.
 - Remote push: not required or authorized by the current task.
 - Design: historical R00 directions, the exported selection record, and the
-  revision 03 live A/B refinement workshop exist in `design-lab`; it contains
-  eleven palettes, the Polar Aurora hybrid, the locked Causal Aperture working
-  asset matrix, and an explicit audition-to-decision boundary. `DESIGN.md`
-  records the working contract; production tokens and outlined lockups remain
+  revision 04 live A/B refinement workshop exist in `design-lab`; it contains
+  eleven archived palette auditions, the locked P11 Polar Aurora application
+  palette, the locked Causal Aperture/Spectral Aperture working asset matrix,
+  and an explicit audition-to-decision boundary. `DESIGN.md` records the
+  two-namespace contract; optical/release validation and outlined lockups remain
   open.
 - Architecture: proposed, not dependency-locked.
-- Current priority: obtain maintainer feedback on Polar Aurora and the brighter
-  light treatments, then depth, type behavior, density scope, signature motion,
+- Current priority: validate Polar Aurora and the pictured brand colors across
+  light/dark and wide/phone, then settle depth, type behavior, density scope, signature motion,
   draft privacy, companion delivery, and source-audited runtime/authority
   boundaries. The Causal Aperture silhouette is no longer an open choice.
 
@@ -173,17 +174,20 @@ production UI work:
 3. Preserve the design context: precise, sovereign, lucid, futuristic, and
    calm under pressure; Causal Atlas evidence with Sovereign Instrument pane
    discipline; density 7 and motion 5.
-4. Preserve one information architecture across light and dark. Compare
-   palette, depth, typography, and density on the same real fixture.
+4. Preserve one information architecture across light and dark. Polar Aurora is
+   the locked application palette; compare archived palettes only as evidence,
+   while depth, typography, and density remain live fixture axes.
 5. Keep brand/action, ambient, data-series, semantic-status, and integration
    colors in separate namespaces.
-6. Use the locked, newly authored Causal Aperture symbol. Do not copy or
-   disguise the DefraDB cube/`D` or Source ribbons/`S`.
+6. Use the locked, newly authored Causal Aperture symbol with the exact pictured
+   Spectral Aperture bridge colors. Do not alias brand roles to application
+   tokens, or copy/disguise the DefraDB cube/`D` or Source ribbons/`S`.
 7. Keep mixer audition state separate from saved decisions until the user
    explicitly adopts the bounded visual axes from A or B. Theme, viewport, and
    numeric density remain preview-only.
-8. Obtain maintainer selection from the R01 refinement workshop before locking
-   production colors, wordmark outlines, or application styling.
+8. Treat the maintainer's P11 application and Spectral Aperture brand selections
+   as immutable inputs. Do not call them release-approved until rendered
+   accessibility, optical, wordmark, and provenance checks pass.
 
 At 880 CSS pixels and below, default the mixer to its readable 360 fixture lens.
 Keep the live canvas visible with the toggleable control tray; while that tray
@@ -191,10 +195,11 @@ covers divider/replay controls, those controls must leave the focus order.
 Motion is finite: mixer signatures replay once on request, and the brand GIF is
 static by default with one bounded replay.
 
-Current working direction is Polar Aurora, layered opaque work panes, Funnel
+Current selected color direction is Polar Aurora for the application and
+Spectral Aperture for Causal Aperture. The remaining working direction uses layered opaque work panes, Funnel
 Display + Inter lineage, variance 7, motion 5, and density 7. Causal Aperture is
-the locked silhouette. Exact production colors, optical corrections, wordmark
-outlines, and component styling remain unapproved.
+the locked silhouette. Optical corrections, wordmark outlines, rendered
+validation, and component styling remain unapproved.
 
 The maintainer explicitly approved futuristic spectral exploration. Controlled
 violet/cyan/magenta/coral/amber ambient light is permitted behind opaque panes.

@@ -1,7 +1,7 @@
 # DefraStudio brand assets
 
-Status: R01 working assets. The Causal Aperture silhouette is locked; optical
-corrections, exact production color tokens, wordmark outlines, and trademark
+Status: R01 locked silhouette, locked Spectral Aperture bridge colorway, and
+locked P11 Polar Aurora application palette. Wordmark outlines and trademark
 review remain open.
 
 ## Brand idea
@@ -20,6 +20,8 @@ never becomes a closed cube or a DefraDB letter mark.
 - `motion/` contains the animated SVG, dark/light GIFs, and static posters.
 - `social/` contains the vector social master and its initial raster exports.
 - `data-viz/` records the ordered dark/light Polar Aurora series.
+- `provenance/` records the immutable source snapshot, toolchain, core hashes,
+  and full SHA-256 payload inventory for this revision.
 
 ## Clear space and minimum size
 
@@ -30,16 +32,51 @@ never becomes a closed cube or a DefraDB letter mark.
 - Never close either context, add a D or S monogram, skew the evidence rail, or
   recolor the mark with semantic success, warning, or danger colors.
 
-## Color roles
+## Locked color system
+
+The logo colorway is named **Spectral Aperture bridge**. It carries the
+high-chroma instrumental idea explored in P01 Spectral Instrument, but its exact
+values are calibrated to the locked P11 Polar Aurora application palette. The
+name records conceptual lineage; it does not introduce a second application
+palette.
+
+On dark surfaces:
 
 - Polar cyan `#47E0E5`: the left context and primary interaction lineage.
 - Aurora periwinkle `#8FA7FF`: the right context and evidence lineage.
 - Rail cyan `#69D8E8`: the bridge between contexts.
-- Polar navy `#06101C`: the dark presentation substrate.
-- Luminous frost `#EEF8FC`: the light presentation substrate.
+
+On light surfaces:
+
+- Deep polar cyan `#007A91`: the left context and evidence rail.
+- Deep periwinkle `#4E5FD1`: the right context.
+
+P11 Polar Aurora remains the application palette. Its presentation substrates
+are Polar navy `#06101C` and Luminous frost `#EEF8FC`.
 
 The full-color mark is for brand moments. Product controls use one interaction
 accent at a time; violet, rose, coral, and gold remain data or atmosphere colors.
+
+## Integrity and reproduction
+
+The exact R01-SPECTRAL-03 asset snapshot was introduced by Git commit
+`a9f8f704934cd0f11cd4e21bfe6fb8c5f7af9d3d`; its original brand tree is
+`961d32777c7b012482cca0de0731d75c4a603884`. The current visual payload is
+byte-locked by [r01-spectral-03.sha256](provenance/r01-spectral-03.sha256), with
+generation notes and core hashes in
+[r01-spectral-03.json](provenance/r01-spectral-03.json).
+
+From this directory, verify all 39 payload files with:
+
+```sh
+sha256sum -c provenance/r01-spectral-03.sha256
+```
+
+Logo and app-icon PNG exports reproduce byte-for-byte with `rsvg-convert`
+2.59.2. ImageMagick reproduces the social preview pixels, but embedded creation
+timestamps can change file hashes. The GIF, profile, and ICO build scripts were
+not retained; their committed binaries are canonical and must not be silently
+regenerated or overwritten.
 
 ## Motion
 

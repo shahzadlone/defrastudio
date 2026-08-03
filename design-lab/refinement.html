@@ -27,9 +27,11 @@
     <header class="topbar">
       <a class="topbar-brand" href="#direction-mixer" aria-label="Return to the live direction mixer">
         <svg class="aperture-mark" viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M25 10H13v44h12M39 10l13 8v28l-13 8M24 32h16"></path>
-          <circle cx="24" cy="32" r="3"></circle>
-          <circle cx="40" cy="32" r="3"></circle>
+          <path class="aperture-left" d="M25 10H13v44h12"></path>
+          <path class="aperture-right" d="M39 10l13 8v28l-13 8"></path>
+          <path class="aperture-rail" d="M24 32h16"></path>
+          <circle class="aperture-node-left" cx="24" cy="32" r="3"></circle>
+          <circle class="aperture-node-right" cx="40" cy="32" r="3"></circle>
         </svg>
         <span><strong>DefraStudio</strong><small>R01 spectral workshop</small></span>
       </a>
@@ -90,7 +92,7 @@
           </fieldset>
 
           <div class="mixer-fields">
-            <label for="mixer-palette"><span>Spectrum</span><select id="mixer-palette" data-mixer-field="palette"></select></label>
+            <label for="mixer-palette"><span>Palette audition <em>archived</em></span><select id="mixer-palette" data-mixer-field="palette" aria-describedby="mixer-palette-note"></select><small id="mixer-palette-note">Compare freely; the saved application palette stays Polar Aurora.</small></label>
             <label for="mixer-theme"><span>Theme</span><select id="mixer-theme" data-mixer-field="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
             <label for="mixer-depth"><span>Surface</span><select id="mixer-depth" data-mixer-field="depth"><option value="layered-instrument">Layered instrument</option><option value="flat-spectral">Flat spectral</option><option value="ambient-glass">Ambient framing</option></select></label>
             <label for="mixer-typography"><span>Typography</span><select id="mixer-typography" data-mixer-field="typography"><option value="lineage-balanced">Lineage balanced</option><option value="display-restrained">Display restrained</option><option value="funnel-instrument">Funnel instrument</option></select></label>
@@ -100,9 +102,9 @@
 
           <div class="mixer-lock-row">
             <span class="mixer-lock-mark" aria-hidden="true">
-              <svg class="aperture-mark" viewBox="0 0 64 64"><path d="M25 10H13v44h12M39 10l13 8v28l-13 8M24 32h16"></path><circle cx="24" cy="32" r="3"></circle><circle cx="40" cy="32" r="3"></circle></svg>
+              <svg class="aperture-mark" viewBox="0 0 64 64"><path class="aperture-left" d="M25 10H13v44h12"></path><path class="aperture-right" d="M39 10l13 8v28l-13 8"></path><path class="aperture-rail" d="M24 32h16"></path><circle class="aperture-node-left" cx="24" cy="32" r="3"></circle><circle class="aperture-node-right" cx="40" cy="32" r="3"></circle></svg>
             </span>
-            <span><small>Identity locked</small><strong>Causal Aperture</strong></span>
+            <span><small>Identity + brand color locked</small><strong>Causal Aperture / Spectral Aperture</strong></span>
             <a href="#symbol">Assets</a>
           </div>
 
@@ -117,8 +119,8 @@
             <div class="mixer-action-group decision" role="group" aria-labelledby="mixer-decision-label">
               <span id="mixer-decision-label">Decision boundary</span>
               <button type="button" data-mixer-load-decision disabled>No saved visual decision</button>
-              <button class="mixer-adopt" type="button" data-mixer-adopt aria-describedby="mixer-adopt-scope">Adopt visual axes from A</button>
-              <small id="mixer-adopt-scope">Saves spectrum pair, surface, type, and motion. Theme, viewport, and numeric density stay preview-only.</small>
+              <button class="mixer-adopt" type="button" data-mixer-adopt aria-describedby="mixer-adopt-scope">Adopt open visual axes from A</button>
+              <small id="mixer-adopt-scope">Saves surface, type, and motion. Polar Aurora, the Spectral Aperture brand colorway, theme, viewport, and numeric density stay locked or preview-only.</small>
             </div>
           </div>
         </aside>
@@ -162,15 +164,15 @@
         <div class="rail-summary">
           <span class="rail-index">R01</span>
           <div>
-            <strong id="progress-label">0 of 17 choices</strong>
+            <strong id="progress-label">0 of 15 remaining choices</strong>
             <small id="review-label">0 of 8 selected checks</small>
           </div>
         </div>
         <div class="progress-track" aria-hidden="true"><i id="progress-fill"></i></div>
         <nav class="rail-nav" aria-label="Refinement sections">
-          <a href="#palette"><span>01</span> Spectrum <i data-progress-for="palette">Open</i></a>
+          <a href="#palette"><span>01</span> Color contract <i class="is-set">Locked</i></a>
           <a href="#depth"><span>02</span> Depth <i data-progress-for="depth">Open</i></a>
-          <a href="#symbol"><span>03</span> Symbol <i data-progress-for="symbol">Open</i></a>
+          <a href="#symbol"><span>03</span> Symbol <i class="is-set">Locked</i></a>
           <a href="#type-density"><span>04</span> Type + behavior <i data-progress-for="typography">Open</i></a>
           <a href="#builders"><span>05</span> Guided builders <i>Review</i></a>
           <a href="#runtime"><span>06</span> Runtime + authority <i data-progress-for="wasm_scope">Open</i></a>
@@ -178,8 +180,8 @@
           <a href="#export"><span>08</span> Export <i>Draft</i></a>
         </nav>
         <div class="rail-callout">
-          <span>Not a final lock</span>
-          <p>Causal Aperture is locked. This round still refines color, optical details, typography, motion, and capability boundaries before production styling is approved.</p>
+          <span>Direction locked; validation open</span>
+          <p>Polar Aurora, Causal Aperture, and its Spectral Aperture colorway are selected. Optical validation, typography, depth, motion, and capability boundaries remain open.</p>
         </div>
         <button class="text-button" type="button" data-clear-draft>Clear this local draft</button>
       </aside>
@@ -187,13 +189,13 @@
       <div class="content">
         <section class="intro" aria-labelledby="page-title">
           <div class="intro-copy">
-            <span class="eyebrow">Non-final refinement / 02 August 2026</span>
+            <span class="eyebrow">Non-final refinement / 03 August 2026</span>
             <h2 id="page-title">Tune the instrument, not just the mood.</h2>
             <p>
-              The shell now keeps one stable A/B workbench while you compare eleven coherent spectra, the locked Causal Aperture mark, real typography, depth, motion, and the runtime decisions that shape what the interface may truthfully promise.
+              The shell keeps one stable A/B workbench while Polar Aurora anchors the application and the Spectral Aperture colorway anchors the mark. Eleven earlier spectra remain available for auditions; only depth, typography, motion, and runtime boundaries can enter the brief.
             </p>
             <div class="intro-actions">
-              <a class="button primary" href="#palette">Explore the spectra</a>
+              <a class="button primary" href="#palette">Review the color contract</a>
               <a class="button secondary" href="#runtime">Review authority boundaries</a>
             </div>
           </div>
@@ -229,7 +231,7 @@
 
         <div class="truth-note" role="note">
           <span aria-hidden="true">i</span>
-          <p><strong>Everything that looks live is a fixture.</strong> No node is connected, no identity is loaded, and no product-looking control sends a request. The Causal Aperture silhouette is locked; color, optical treatment, type, and runtime choices remain provisional.</p>
+          <p><strong>Everything that looks live is a fixture.</strong> No node is connected, no identity is loaded, and no product-looking control sends a request. The application palette, Causal Aperture silhouette, and its pictured two-tone colorway are selected; optical approval, type, and runtime choices remain provisional.</p>
         </div>
 
         <form id="refinement-form" novalidate>
@@ -237,14 +239,44 @@
             <header class="section-heading split-heading">
               <div>
                 <span class="section-number">01 / D-R01-1</span>
-                <h2>Choose a spectral operating range.</h2>
-                <p>These are eleven complete light/dark pairs, including a new Polar Console and Aurora Current hybrid. Every pair keeps the same workbench hierarchy and separates action, atmosphere, chart series, integrations, and semantic status.</p>
+                <h2>Color direction is selected. Validate the contract.</h2>
+                <p>Polar Aurora now owns application surfaces, interaction, atmosphere, and data. The pictured cyan-aqua-periwinkle Causal Aperture treatment is preserved independently as Spectral Aperture, so auditioning an older palette can never recolor the identity.</p>
               </div>
               <div class="longform-jump">
-                <span class="preview-selection-state" id="preview-selection-state">No palette adopted yet</span>
+                <span class="preview-selection-state" id="preview-selection-state">P11 Polar Aurora / locked application palette</span>
                 <a href="#direction-mixer">Return to the live mixer</a>
               </div>
             </header>
+
+            <input type="hidden" name="palette" value="polar-aurora">
+            <input type="hidden" name="brand_colorway" value="spectral-aperture">
+
+            <section class="locked-color-contract" aria-labelledby="locked-color-contract-title">
+              <header>
+                <span>LOCKED TWO-NAMESPACE CONTRACT</span>
+                <h3 id="locked-color-contract-title">One identity colorway. One application system.</h3>
+                <p>Equal-looking values are copied constants with different jobs, never aliases. Future application tuning cannot silently move the logo.</p>
+              </header>
+              <div class="color-contract-grid">
+                <article class="color-contract-namespace brand-namespace">
+                  <div class="contract-label"><span>BRAND / SPECTRAL APERTURE</span><strong>Identity</strong><small>P01 idea, calibrated to Polar Aurora surfaces</small></div>
+                  <div class="contract-mark-pair" aria-label="Causal Aperture two-tone mark on dark and light surfaces">
+                    <span class="contract-mark dark" aria-label="Dark surface mark">
+                      <svg class="aperture-mark" viewBox="0 0 64 64" role="img" aria-label="Cyan and periwinkle Causal Aperture mark"><path class="aperture-left" d="M25 10H13v44h12"></path><path class="aperture-right" d="M39 10l13 8v28l-13 8"></path><path class="aperture-rail" d="M24 32h16"></path><circle class="aperture-node-left" cx="24" cy="32" r="3"></circle><circle class="aperture-node-right" cx="40" cy="32" r="3"></circle></svg>
+                    </span>
+                    <span class="contract-mark light" aria-label="Light surface mark">
+                      <svg class="aperture-mark" viewBox="0 0 64 64" role="img" aria-label="Deep cyan and indigo Causal Aperture mark"><path class="aperture-left" d="M25 10H13v44h12"></path><path class="aperture-right" d="M39 10l13 8v28l-13 8"></path><path class="aperture-rail" d="M24 32h16"></path><circle class="aperture-node-left" cx="24" cy="32" r="3"></circle><circle class="aperture-node-right" cx="40" cy="32" r="3"></circle></svg>
+                    </span>
+                  </div>
+                  <div class="contract-swatches" aria-label="Dark and light brand mark colors"><i style="--contract-color:#47E0E5"><small>dark A</small></i><i style="--contract-color:#69D8E8"><small>dark rail</small></i><i style="--contract-color:#8FA7FF"><small>dark B</small></i><i style="--contract-color:#007A91"><small>light A</small></i><i style="--contract-color:#4E5FD1"><small>light B</small></i></div>
+                </article>
+                <article class="color-contract-namespace app-namespace">
+                  <div class="contract-label"><span>APPLICATION / P11 POLAR AURORA</span><strong>Instrument shell</strong><small>Light and dark are equal operating modes</small></div>
+                  <div class="contract-surface-stack" aria-label="Polar Aurora application surface and evidence roles"><i class="canvas"><small>canvas</small></i><i class="surface"><small>surface</small></i><i class="action"><small>action</small></i><i class="evidence"><small>evidence</small></i><i class="series"><small>series</small></i></div>
+                  <p>Cyan alone carries interaction. Periwinkle, rose, coral, and gold remain evidence, series, or atmosphere; semantic status keeps its own labeled namespace.</p>
+                </article>
+              </div>
+            </section>
 
             <div class="workbench-stage" id="workbench-stage" tabindex="-1">
               <div class="stage-ambient ambient-one" aria-hidden="true"></div>
@@ -393,7 +425,7 @@
             </div>
 
             <section class="palette-stress" id="palette-stress" aria-labelledby="palette-stress-title">
-              <header><div><span>SELECTED-PAIR STRESS PANEL</span><strong id="palette-stress-title">P01 Spectral Instrument</strong></div><small>Same roles in the active light/dark preview</small></header>
+              <header><div><span>LOCKED-PAIR STRESS PANEL</span><strong id="palette-stress-title">P11 Polar Aurora</strong></div><small>Application roles follow the active light/dark preview</small></header>
               <div class="stress-grid">
                 <div class="stress-actions"><span class="stress-label">Interaction</span><span class="stress-primary">Primary action</span><span class="stress-selected">Selected row</span><span class="stress-focus">Keyboard focus</span></div>
                 <div class="stress-semantics"><span class="stress-label">Semantic</span><span class="semantic-chip success">Success</span><span class="semantic-chip warning">Warning</span><span class="semantic-chip danger">Danger</span><span class="semantic-chip unknown">Unknown</span></div>
@@ -406,8 +438,8 @@
             </section>
 
             <fieldset class="selected-review">
-              <legend>Review the selected palette in context</legend>
-              <p>Checks follow the currently selected palette. Changing the selection starts a fresh four-view record for that palette.</p>
+              <legend>Validate Polar Aurora in context</legend>
+              <p>These are approval checks for the locked application direction, not a palette vote. Archived mixer auditions do not change this record.</p>
               <div class="check-grid">
                 <label><input type="checkbox" data-palette-review-theme="light" data-palette-review-mode="wide"><span>Light / wide</span></label>
                 <label><input type="checkbox" data-palette-review-theme="dark" data-palette-review-mode="wide"><span>Dark / wide</span></label>
@@ -416,11 +448,11 @@
               </div>
             </fieldset>
 
-            <fieldset>
-              <legend class="visually-hidden">Spectral palette selection</legend>
+            <details class="palette-archive">
+              <summary><span>Archived palette evidence</span><strong>Review all eleven studies</strong><small>Each remains available in the mixer for comparison; none can replace Polar Aurora in the saved brief.</small></summary>
               <div class="palette-grid" id="palette-grid"></div>
-            </fieldset>
-            <label class="notes-field"><span>Palette notes</span><textarea name="palette_notes" rows="3" placeholder="Combine a substrate from one option with the series or ambience of another, or name what still feels wrong."></textarea></label>
+            </details>
+            <label class="notes-field"><span>Color validation notes</span><textarea name="palette_notes" rows="3" placeholder="Record a contrast, fatigue, light-theme, data-series, or optical issue without reopening the selected direction."></textarea></label>
           </section>
 
           <section class="workshop-section" id="depth" data-section="depth">
@@ -461,7 +493,7 @@
             <header class="section-heading">
               <span class="section-number">03 / D-R01-3 / LOCKED</span>
               <h2>Causal Aperture is the DefraStudio silhouette.</h2>
-              <p>The selected mark keeps two open contexts around one evidence rail. It is newly drawn, remains distinct from the existing product-family marks, and now has a reusable static and motion asset set.</p>
+              <p>The selected mark keeps two open contexts around one evidence rail. Its pictured Spectral Aperture colorway is also locked; optical sizing, motion timing, outlined wordmarks, and release validation remain open.</p>
             </header>
             <input type="hidden" name="symbol" value="causal-aperture" data-label="Causal Aperture (M01)">
             <div class="locked-mark-showcase" id="symbol-grid">
@@ -743,14 +775,14 @@
               <h2>Export the next draft.</h2>
               <p>You can export incomplete feedback. The brief will state exactly what remains unanswered and will not imply production approval.</p>
             </header>
-            <label class="notes-field"><span>Overall feedback</span><textarea name="overall_notes" rows="4" placeholder="What feels right now? What should the next visual round change before any design system is locked?"></textarea></label>
-            <div class="export-readiness" id="export-readiness" role="status"><span>0/17</span><p><strong>Draft is incomplete.</strong> You can still copy or download it.</p></div>
+            <label class="notes-field"><span>Overall feedback</span><textarea name="overall_notes" rows="4" placeholder="What feels right now? What should change before R01 receives production and release approval?"></textarea></label>
+            <div class="export-readiness" id="export-readiness" role="status"><span>0/15</span><p><strong>Draft is incomplete.</strong> You can still copy or download it.</p></div>
             <label class="export-output-label" for="brief-output">Generated Markdown brief</label>
             <textarea id="brief-output" class="brief-output" rows="18" readonly aria-readonly="true"></textarea>
             <div class="export-actions">
               <button class="button primary" id="copy-brief" type="button">Copy Markdown</button>
               <button class="button secondary" id="download-brief" type="button">Download Markdown</button>
-              <button class="button secondary" id="download-json" type="button">Download JSON backup</button>
+              <button class="button secondary" id="download-json" type="button">Download JSON snapshot</button>
               <button class="button quiet" type="button" data-clear-draft>Clear local draft</button>
             </div>
             <p class="export-privacy">Stored in this browser only. No analytics, fonts, images, choices, queries, or identifiers leave this local page.</p>
