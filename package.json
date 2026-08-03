@@ -1,0 +1,47 @@
+{
+  "name": "defrastudio",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "npm@11.17.0",
+  "engines": {
+    "node": ">=24.13.1 <25",
+    "npm": "11.17.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @defrastudio/studio",
+    "check": "npm run check:toolchain && npm run format:check && npm run check:content && npm run lint && npm run typecheck && npm run test && npm run check:r01 && npm run check:boundaries && npm run build && npm run check:dist && npm run check:determinism && npm run check:licenses",
+    "check:boundaries": "node tools/quality/check-boundaries.mjs",
+    "check:content": "node tools/quality/check-content.mjs",
+    "check:determinism": "node tools/quality/check-determinism.mjs",
+    "check:dist": "node tools/quality/check-dist.mjs",
+    "check:licenses": "node tools/quality/check-licenses.mjs",
+    "check:r01": "node design-lab/refinement-checks.mjs && node --check design-lab/refinement.js && node --check design-lab/refinement-model.js && sh -n design-lab/serve.sh",
+    "check:toolchain": "node tools/quality/check-toolchain.mjs",
+    "check:toolchain:installed": "node tools/quality/check-toolchain.mjs --require-installed-vite",
+    "dev": "npm run dev --workspace @defrastudio/studio",
+    "format": "prettier --write package.json \"apps/**/*.{html,json,ts,tsx}\" \"fixtures/**/*.json\" \"tools/**/*.{json,mjs}\" \"*.config.mjs\" \"tsconfig*.json\" \".github/**/*.yml\"",
+    "format:check": "prettier --check package.json \"apps/**/*.{html,json,ts,tsx}\" \"fixtures/**/*.json\" \"tools/**/*.{json,mjs}\" \"*.config.mjs\" \"tsconfig*.json\" \".github/**/*.yml\"",
+    "lint": "eslint apps --max-warnings 0",
+    "preview": "npm run preview --workspace @defrastudio/studio",
+    "test": "node --test --test-isolation=none",
+    "typecheck": "tsc -b --pretty false && tsc -p tsconfig.tools.json --pretty false"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.13",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@typescript-eslint/eslint-plugin": "8.59.3",
+    "@typescript-eslint/parser": "8.59.3",
+    "eslint": "10.2.1",
+    "globals": "17.6.0",
+    "prettier": "3.9.6",
+    "typescript": "6.0.3",
+    "vite": "8.0.16"
+  }
+}

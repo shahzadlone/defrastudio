@@ -51,6 +51,41 @@ The archived SVG mark studies under `design-lab/assets/marks` and the active
 Causal Aperture asset system under `design-lab/assets/brand` are original
 DefraStudio-authored MIT assets, not copied Source or DefraDB marks.
 
+## R02 web runtime
+
+- Components: React 19.2.6, React DOM 19.2.6, and their Scheduler 0.27.0
+  transitive dependency.
+- Copyright: their respective upstream contributors and copyright holders.
+- License: MIT.
+- Source: exact npm registry packages recorded with integrity digests in
+  `package-lock.json`.
+- Use: dependencies only; no upstream source file was copied into
+  DefraStudio-authored source. Production Vite output contains the minified
+  runtime needed by the neutral React sentinel.
+- Distribution notice: `apps/studio/public/THIRD_PARTY_NOTICES.txt` contains a
+  complete MIT license section for each runtime package and is copied beside
+  every static build. `npm run check:dist` verifies package versions from the
+  exact lockfile, validates all three sections, and requires the emitted notice
+  to match this reviewed source byte-for-byte.
+
+## R02 development toolchain
+
+- Components: Vite 8.0.16, TypeScript 6.0.3, ESLint 10.2.1,
+  `@typescript-eslint/eslint-plugin` 8.59.3,
+  `@typescript-eslint/parser` 8.59.3, Prettier 3.9.6, Globals 17.6.0, and the
+  exact type/transitive packages in `package-lock.json`.
+- Licenses: reviewed permissive SPDX set recorded in
+  `docs/planning/DEPENDENCY_REGISTER.md`; the lockfile gate rejects missing or
+  unreviewed license metadata.
+- Source: exact npm registry packages with lockfile integrity digests.
+- Use: development dependencies only. Their source is not copied into
+  DefraStudio-authored source or the browser runtime artifact.
+
+The canonical package versions, security review, bundle evidence, and recheck
+policy are maintained in
+`docs/planning/DEPENDENCY_REGISTER.md`. A release still generates a complete
+machine-derived dependency notice and SBOM from the exact release lockfile.
+
 Before third-party code, fonts, icons, fixtures, media, or brand assets enter a
 release, this file must record:
 

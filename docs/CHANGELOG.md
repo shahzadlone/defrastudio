@@ -7,6 +7,18 @@ project has not produced a production release.
 
 ### Added
 
+- Neutral R02 npm workspace with React 19.2, strict TypeScript 6, a relative
+  Vite static build, and an intentionally unstyled sentinel that keeps product
+  UI visibly gated.
+- Exact foundation lockfile and dependency register; live advisory review
+  rejected vulnerable Vite 8.0.3 and selected patched Vite 8.0.16.
+- Native Node sentinel tests, typed lint, format/typecheck, production-import
+  boundaries, CSP/distribution and compressed-size budgets, deterministic
+  double-build comparison, lockfile license/runtime checks, and pinned CI.
+- Exact Node/npm and safe-launch guards, platform-separated browser/test/config
+  types, machine-enforced direct dependency policy, complete bundled runtime
+  notices, local-resource/CSP validation, repository content hygiene, and
+  focused negative tests for every custom boundary.
 - Revision-06 checked-in maintainer baseline for all 18 draft refinement
   selections, preserving the immutable Revision-03 asset payload and keeping
   the eight selected visual checks plus browser/assistive-technology/optical/
@@ -31,6 +43,9 @@ project has not produced a production release.
 
 ### Changed
 
+- Reviewed the official React 19.2.8 release as the next upgrade candidate
+  while retaining the actual React/React DOM 19.2.6 pins. No 19.2.8 manifest,
+  lockfile, install, audit, or compatibility approval is claimed.
 - Accepted React, strict TypeScript, Vite, and npm as the production web
   toolchain; authorized a neutral R02 scaffold alongside R01 manual validation;
   and moved formal trademark/legal clearance to the release gate while keeping

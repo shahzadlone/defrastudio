@@ -1,0 +1,106 @@
+{
+  "revision": "R02-FOUNDATION-02",
+  "directDependencies": [
+    {
+      "license": "MIT",
+      "manifest": "apps/studio/package.json",
+      "name": "react",
+      "scope": "runtime",
+      "version": "19.2.6"
+    },
+    {
+      "license": "MIT",
+      "manifest": "apps/studio/package.json",
+      "name": "react-dom",
+      "scope": "runtime",
+      "version": "19.2.6"
+    },
+    {
+      "license": "MIT",
+      "manifest": "package.json",
+      "name": "@types/node",
+      "scope": "development",
+      "version": "24.10.13"
+    },
+    {
+      "license": "MIT",
+      "manifest": "package.json",
+      "name": "@types/react",
+      "scope": "development",
+      "version": "19.2.14"
+    },
+    {
+      "license": "MIT",
+      "manifest": "package.json",
+      "name": "@types/react-dom",
+      "scope": "development",
+      "version": "19.2.3"
+    },
+    {
+      "license": "MIT",
+      "manifest": "package.json",
+      "name": "@typescript-eslint/eslint-plugin",
+      "scope": "development",
+      "version": "8.59.3"
+    },
+    {
+      "license": "MIT",
+      "manifest": "package.json",
+      "name": "@typescript-eslint/parser",
+      "scope": "development",
+      "version": "8.59.3"
+    },
+    {
+      "license": "MIT",
+      "manifest": "package.json",
+      "name": "eslint",
+      "scope": "development",
+      "version": "10.2.1"
+    },
+    {
+      "license": "MIT",
+      "manifest": "package.json",
+      "name": "globals",
+      "scope": "development",
+      "version": "17.6.0"
+    },
+    {
+      "license": "MIT",
+      "manifest": "package.json",
+      "name": "prettier",
+      "scope": "development",
+      "version": "3.9.6"
+    },
+    {
+      "license": "Apache-2.0",
+      "manifest": "package.json",
+      "name": "typescript",
+      "scope": "development",
+      "version": "6.0.3"
+    },
+    {
+      "license": "MIT",
+      "manifest": "package.json",
+      "name": "vite",
+      "scope": "development",
+      "version": "8.0.16"
+    }
+  ],
+  "distributedRuntimePackages": [
+    {
+      "license": "MIT",
+      "name": "react",
+      "version": "19.2.6"
+    },
+    {
+      "license": "MIT",
+      "name": "react-dom",
+      "version": "19.2.6"
+    },
+    {
+      "license": "MIT",
+      "name": "scheduler",
+      "version": "0.27.0"
+    }
+  ]
+}

@@ -19,10 +19,14 @@ onboarding, help, examples, marketing, and screenshots.
 
 ## Current status
 
-DefraStudio is currently in its specification and architecture stage. There is
-no runnable application in this repository yet, and no setup command is
-documented until the build manifests exist. The current specification baseline
-includes:
+DefraStudio is currently in R01 design validation with the disjoint R02
+tooling preflight underway. A runnable but intentionally unstyled engineering
+sentinel exercises the selected React, strict TypeScript, Vite, and npm source
+and build path; it is not the production interface and implements no DefraDB
+behavior. Exact installation of the locked Vite 8.0.16 graph and a live
+registry advisory audit remain pending. The current local source/build-probe
+aggregate passes; it cannot substitute for that exact graph or browser
+evidence. The current baseline includes:
 
 - the canonical product handbook and normative requirements;
 - a source-backed master delivery plan;
@@ -34,6 +38,8 @@ includes:
 - a full UI-library blueprint for light, dark, high-contrast, and reduced
   motion behavior;
 - an exact-revision ecosystem bump/certification policy;
+- a strict npm workspace, exact lockfile, static build, native Node test,
+  dependency-boundary, license, CSP/bundle, and deterministic-output gates;
 - a concise R00 [visual-direction record](docs/design/DIRECTION_CANDIDATES.md),
   with the retired prototypes retained in Git history; and
 - an R01 [spectral refinement workshop](design-lab/refinement.html) with an
@@ -64,12 +70,25 @@ status.
 
 ## Getting started today
 
-To review or contribute from an existing checkout:
+The contributor baseline is Node 24.13.1 and npm 11.17.0. From an existing
+checkout:
 
 ```bash
 cd defrastudio
-git status
+npm ci --ignore-scripts
+npm ls --all
+npm audit --audit-level=high
+npm run check
 ```
+
+The managed project environment has not yet completed that exact registry-
+backed install or the live advisory audit. Its cache contains Vite 8.0.3 only;
+that advisory-affected version was used solely for a non-server build probe and
+must not be used to serve either development or preview traffic. Run
+`npm run dev` only after `npm ci --ignore-scripts` and `npm ls --all` pass with
+the locked Vite 8.0.16 graph. The precise open evidence is tracked in the
+[current state](docs/STATE.md) and
+[dependency register](docs/planning/DEPENDENCY_REGISTER.md).
 
 The public clone command will be added after the repository is published; this
 workspace intentionally has no configured remote yet.
@@ -94,9 +113,21 @@ To open the current visual workshop without a blank-directory mismatch:
 
 Then visit `http://127.0.0.1:4173/refinement.html`.
 
-Application install, development, test, build, and release commands will be
-added in R02 when the actual workspace and lockfile are committed. This README
-will never direct users to placeholder commands that have not been verified.
+After the exact-install checks above pass, run the neutral engineering
+sentinel:
+
+```bash
+npm run dev
+```
+
+Open `http://127.0.0.1:5173/`. The page states that product UI remains gated;
+it does not connect to a node or preview the final visual system. Build the
+relative static artifact with `npm run build`; output is written to
+`dist/studio/`.
+
+npm is the repository's canonical package manager and the only lockfile truth.
+Later consumer documentation may cover npm, pnpm, Yarn, and Bun for consuming
+released artifacts without adding competing repository lockfiles.
 
 ## What DefraStudio is designed to do
 
@@ -184,14 +215,15 @@ family.
 
 ## Status
 
-Stage R01 refinement is in progress. DefraDB capability discovery, complete CLI
-parity, node lifecycle/control-plane design, workbench synthesis, upstream bump
-policy, R00 direction package, and the non-final spectral/identity review
-artifacts are complete, and all eighteen R01 refinement choices are recorded as
-the canonical draft baseline. The eight selected visual checks plus rendered
-browser, keyboard, assistive-technology, responsive, optical, provenance,
-release, and reduced-motion validation remain before production UI
-implementation.
+Stage R01 refinement and the tooling-only R02 preflight are in progress.
+DefraDB capability discovery, complete CLI parity, node lifecycle/control-plane
+design, workbench synthesis, upstream bump policy, R00 direction package, and
+the non-final spectral/identity review artifacts are complete. All eighteen R01
+choices are recorded as the canonical draft baseline. The neutral workspace
+builds and has cheap local quality gates, but contains no product behavior or
+production styling. The eight selected visual checks plus rendered browser,
+keyboard, assistive-technology, responsive, optical, provenance, release, and
+reduced-motion validation remain before production UI implementation.
 
 ## License
 

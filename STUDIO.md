@@ -7,8 +7,9 @@
 - Last updated: 2026-08-03.
 - DefraDB evidence revision:
   `30498038191bd9c4a46e44cfd6a5f25f6ba92c51`.
-- DefraStudio implementation status: specification only; there is no runnable
-  application in this repository yet.
+- DefraStudio implementation status: a neutral runnable R02 engineering
+  sentinel and quality harness exist; no DefraDB product UI, adapter, node
+  request, feature behavior, or production styling is implemented.
 - License: DefraStudio-authored material is MIT.
 
 This is the canonical product handbook. It explains what DefraStudio is, how
@@ -22,8 +23,8 @@ inventory lives in
 [DEFRADB_CAPABILITY_MAP.md](docs/planning/DEFRADB_CAPABILITY_MAP.md).
 
 No feature in this handbook should be read as already implemented unless it is
-explicitly marked **Implemented**. The current specification-stage repository
-contains no production feature implementation.
+explicitly marked **Implemented**. The current R01-validation/R02-preflight
+repository contains no production feature implementation.
 
 ## 1. Product definition
 
@@ -1533,11 +1534,12 @@ approval evidence are collected.
 
 ### R02 - engineering foundation
 
-Create the application workspace with npm as the canonical lockfile/CI truth,
-then add the quality harness, provenance checks, and verified README commands.
-[ADR-0002](docs/planning/decisions/0002-select-web-toolchain.md) permits this
-neutral scaffold to proceed while R01 manual validation continues; it contains
-no production styling, product behavior, or node calls.
+The application workspace, npm lockfile, strict compiler/linter, neutral static
+sentinel, native test, package-boundary, distribution, license, determinism,
+and CI definitions now exist. Exact registry-backed dependency certification
+and later browser/accessibility harnesses remain. [ADR-0002](docs/planning/decisions/0002-select-web-toolchain.md)
+permits this neutral scaffold while R01 manual validation continues; it
+contains no production styling, product behavior, or node calls.
 
 ### R03-R04 - context kernel and shell
 

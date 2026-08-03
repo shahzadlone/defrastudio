@@ -425,6 +425,15 @@ scaffold and cheap quality gates to begin while R01 validation remains open.
 Generated production tokens, component styling, and product behavior still
 require their owning R01/R02 gates.
 
+Current progress: the npm workspace, exact foundation lockfile, strict
+compiler/linter, neutral static sentinel, native test, import-boundary,
+distribution/CSP/bundle, license, deterministic-build, and CI definitions are
+implemented. Registry-backed exact `npm ci --ignore-scripts`/advisory
+certification and the remaining browser/accessibility/fixture deliverables stay
+open. Production tokens, styled component-workbench output, and its screenshots
+remain R01-gated. The concise ownership handoff is maintained in
+[`STATE.md`](../STATE.md#r02-remaining-handoff).
+
 Exit: empty shell builds deterministically and every cheap gate is automated.
 
 ### R03 - Evidence and context kernel

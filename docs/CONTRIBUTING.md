@@ -24,16 +24,35 @@ argument if 4173 is occupied.
 
 ## Required local checks
 
+Use Node 24.13.1 and npm 11. The repository records npm 11.17.0 as the
+canonical contributor version.
+
 ```bash
-node design-lab/refinement-checks.mjs
-node --check design-lab/refinement.js
-node --check design-lab/refinement-model.js
-sh -n design-lab/serve.sh
+npm ci --ignore-scripts
+npm ls --all
+npm audit --audit-level=high
+npm run check
 git diff --check
 ```
 
-These source checks do not replace the rendered and assistive-technology items
-in [`TESTING_CHECKLIST.md`](TESTING_CHECKLIST.md).
+The canonical install suppresses dependency lifecycle scripts. Any package
+that requires an exception needs a new dependency and security review before
+the exception is allowed.
+
+`npm run check` formats, lints, typechecks, runs native tests, preserves the R01
+source suite, checks package boundaries, builds the relative static artifact,
+enforces CSP and compressed-size limits, compares two isolated output
+directories built sequentially in one process, and
+audits lockfile licenses/runtime scope. The registry-backed audit remains a
+separate command so an unavailable network is reported rather than disguised
+as a pass. These checks do not replace the rendered browser and
+assistive-technology items in [`TESTING_CHECKLIST.md`](TESTING_CHECKLIST.md).
+
+Exact registry-backed installation of locked Vite 8.0.16 and the live audit
+remain pending in the managed environment. Cache-available Vite 8.0.3 was used
+only for a non-server build probe and must not run a development or preview
+server. Use `npm run dev` only after `npm ci --ignore-scripts` and
+`npm ls --all` pass against the locked graph.
 
 ## Workflow
 
@@ -50,9 +69,11 @@ in [`TESTING_CHECKLIST.md`](TESTING_CHECKLIST.md).
 
 ## Current dependency policy
 
-The canonical repository package manager is npm. Commit the npm lockfile once
-the production workspace is initialized; documentation may show supported
+The canonical repository package manager is npm and the root
+`package-lock.json` is the only lockfile truth. Documentation may show supported
 consumer commands for other package managers without creating competing
 canonical lockfiles. The current decision theater remains dependency-free at
-runtime. Add production dependencies only through the recorded architecture,
-license, provenance, bundle, and maintenance review.
+runtime. Review [`DEPENDENCY_REGISTER.md`](planning/DEPENDENCY_REGISTER.md)
+before adding or upgrading any package; manifest and lockfile changes must land
+together with vulnerability, license, maintenance, browser, CSP, bundle, and
+determinism evidence.

@@ -24,9 +24,9 @@
 - Selected visual review record: 0/8 complete; every required light/dark,
   wide/phone, minimum-size, monochrome, and dual-theme check remains pending.
 - Write boundary: this directory only.
-- Production code status: no product behavior or styling;
-  [ADR-0002](planning/decisions/0002-select-web-toolchain.md) authorizes the
-  neutral React/strict-TypeScript/Vite engineering scaffold.
+- Production code status: the neutral React/strict-TypeScript/Vite engineering
+  scaffold and quality harness are implemented; there is still no product
+  behavior or production styling.
 - Current artifact status: canonical handbook, normative requirements, complete
   67-command parity matrix, full capability map, and specialist DQL, Explain,
   history/time-travel, schema/Lens, ACP, node-control, architecture, quality,
@@ -40,16 +40,20 @@
   selected-role stress testing, a discrete causal-DAG fixture, scroll-complete
   mobile representations of Query/Evidence/Objects/Operations, live guided-
   policy/schema builders, source-audited runtime questions, and exact Markdown/
-  JSON feedback export. `DESIGN.md` records the working visual contract;
+  JSON feedback export. The R02 artifact now also includes a private npm
+  workspace, exact lockfile, unstyled static sentinel, strict compiler/linter,
+  native test, dependency boundary, distribution/CSP/bundle, license, and
+  deterministic-build gates. `DESIGN.md` records the working visual contract;
   `docs/SPEC.md` maps canonical scope owners and `docs/TESTING_CHECKLIST.md`
   records automated, reviewer, and still-pending rendered evidence.
 - Next action: preserve the accepted eighteen-choice draft baseline and perform
   all eight selected visual checks plus the pending rendered wide/phone,
   light/dark, keyboard, screen-reader, forced-color, reduced-motion,
   reduced-transparency, optical, provenance, asset, and release validation in a
-  browser-capable environment. In parallel, initialize and verify the neutral
-  R02 npm workspace and quality harness without product behavior or production
-  styling.
+  browser-capable environment. In parallel, run a registry-backed exact
+  `npm ci --ignore-scripts`, dependency-tree check, live audit, and exact-graph
+  aggregate suite for the locked R02 foundation graph. Do not begin production
+  components, tokens, or product behavior while R01 remains open.
 
 ## Stage plan
 
@@ -63,8 +67,11 @@
   accessibility, production-ready assets, the production-target token
   specification/static contrast evidence, and the final UI-library release
   contract still require explicit approval and evidence.
-- [>] R02 - Establish the React/strict TypeScript/Vite npm workspace and quality
-  harness under ADR-0002's tooling-only parallel boundary.
+- [>] R02 - The React/strict TypeScript/Vite npm workspace, lockfile, neutral
+  sentinel, CI definition, hardened quality harness, and current local source/
+  build-probe aggregate exist under ADR-0002's tooling-only parallel boundary.
+  Exact registry-backed install/audit/CI and later browser/accessibility
+  harnesses remain open.
 - [ ] R03 - Build the framework-independent evidence and context kernel.
 - [ ] R04 - Build the fixture-first shell, routing, context bar, and inspector.
 - [ ] R05 - Restore historical data-workflow parity behind normalized adapters.
@@ -73,6 +80,31 @@
 - [ ] R08 - Build Phase 1 development workflows.
 - [ ] R09 - Build Phase 2 history, verification, and network evidence.
 - [ ] R10 - Complete production hardening and release gates.
+
+## R02 remaining handoff
+
+The workspace, exact lockfile, neutral static sentinel, strict compiler/linter,
+native test, import boundary, static-output/CSP/bundle, deterministic-build,
+license/runtime-scope, and CI definitions are present.
+
+R02 still owns:
+
+- a registry-backed `npm ci --ignore-scripts` of the locked graph, exact
+  Node/npm verification, `npm ls --all`, live high-severity audit, pinned CI
+  execution, and a fresh `npm run check` against that exact installed graph;
+- an explicit React 19.2.8 upgrade decision through the dependency gate. React
+  and React DOM 19.2.6 remain the real pins until manifests and lockfile change
+  together and the exact install/audit/build/test evidence passes;
+- remaining secret, SCA, asset-provenance, exact package/runtime, browser,
+  accessibility, and static-delivery/CSP-header gates for the neutral sentinel;
+- the deterministic fixture server/adapter and package-boundary expansion as
+  real packages are introduced.
+
+Generated production tokens, final fonts/assets, production component styling,
+component-workbench screenshots, and the eight selected rendered visual checks
+are R01-gated dependencies, not part of the tooling-only overlap. They return
+to their normal R02 gates only after R01 closes. DefraDB evidence/context and
+feature behavior begin in R03 and later stages.
 
 ## R00 acceptance criteria
 
@@ -99,10 +131,11 @@
 - [x] DefraDB/Lens/ACP/SourceHub bumps have an exact-revision discovery,
   contract-diff, semantic-regression, migration, quarantine and rollback
   policy.
-- [x] No framework/dependency choice, production color-token lock, outlined
-  wordmark, or application styling is silently locked. npm is recorded only as
-  the future canonical repository manager. The maintainer explicitly locked
-  the Causal Aperture silhouette; the working `DESIGN.md` and exports record it.
+- [x] R00 did not silently lock a framework, dependency, production color-token
+  set, outlined wordmark, or application styling. The later maintainer decision
+  and ADR-0002 explicitly selected React, strict TypeScript, Vite, and npm while
+  keeping production styling gated. The maintainer explicitly locked the
+  Causal Aperture silhouette; the working `DESIGN.md` and exports record it.
 - [x] No reference repository is modified.
 
 ## Accepted R01 draft refinement baseline
@@ -163,7 +196,7 @@ Privacy and delivery - three selected:
 
 16. query and builder drafts default to encrypted local persistence after vault
     setup, with an explicit private mode;
-17. npm owns the future canonical repository lockfile and CI truth while
+17. npm owns the canonical repository lockfile and CI truth while
     consumer guidance covers npm, pnpm, Yarn, and Bun;
 18. companion delivery proceeds Linux, then macOS, then Windows, with each
     platform passing its own release gate before support is claimed.
@@ -193,6 +226,11 @@ ignoring it.
   asset set to production release status.
 - License/provenance review if historical-reference code or fixtures are later
   proposed for direct reuse; the current path remains clean-room.
+- A registry-backed exact `npm ci --ignore-scripts`, live high-severity
+  advisory audit, and complete `npm ls --all` result for the locked R02
+  foundation graph. The managed shell cannot resolve the npm registry; cached
+  Vite 8.0.3 was rejected after live advisory review and was used only as a
+  non-server build probe.
 
 ## Confirmed constraints
 
@@ -232,6 +270,28 @@ ignoring it.
   are retained in Git history.
 
 ## Current verification evidence
+
+- The root aggregate begun at 2026-08-03T15:47:09Z passes the exact Node/npm and
+  locked-version contract, formatting, 121-file/184-link content hygiene,
+  typed lint, strict TypeScript 6 project references, sixteen named native
+  tests, production/test/workspace boundaries, the complete R01 source suite,
+  static CSP/output and compressed-size policy, deterministic double-build
+  comparison, and the 138-package dependency/license/runtime-closure check.
+  The probe artifact contains three files: 58,960 gzip bytes of JavaScript,
+  353 gzip bytes of HTML, and a 796-gzip-byte complete runtime notice; total
+  gzip size is 60,109 bytes. This is a current source/build-probe PASS, not an
+  exact installed-graph or browser certification.
+- The committed dependency graph pins React/React DOM 19.2.6 and patched Vite
+  8.0.16. The
+  [official React 19.2.8 release page](https://github.com/facebook/react/releases/tag/v19.2.8)
+  identifies it as latest; it is a reviewed upgrade candidate, not an installed
+  or approved repository version. Because Vite 8.0.16 is not present in the
+  read-only local npm cache and the managed shell has no registry DNS, exact
+  `npm ci --ignore-scripts`, `npm ls --all`, and live `npm audit` remain
+  pending. The current local aggregate used cache-available Vite 8.0.3 strictly
+  as a build process. Exact-version guards reject that installed version before
+  either development or preview can start. This is degraded build evidence,
+  not exact dependency, CI, browser, or security certification.
 
 - At 2026-08-03T13:26:24Z, the post-cleanup source/hygiene aggregate passed:
   `node design-lab/refinement-checks.mjs`, all remaining design-lab

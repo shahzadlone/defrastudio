@@ -1,0 +1,6 @@
+{
+  "id": "r02-toolchain-ready",
+  "message": "The tooling scaffold is ready. Production UI remains gated by R01 validation.",
+  "productUiGated": true,
+  "status": "tooling-only"
+}

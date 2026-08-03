@@ -75,9 +75,11 @@ safe without requiring the command line for ordinary work.
 
 ### F03 - Production workspace and evidence kernel - tooling in progress
 
-- What: establish the selected npm workspace and canonical lockfile, select the
-  remaining stack and dependencies, establish strict types and quality
-  harnesses, then build the framework-independent evidence/context core.
+- What: the selected npm workspace, canonical lockfile, exact foundation set,
+  strict types, neutral static sentinel, and cheap quality harness now exist.
+  Exact registry-backed install/security certification and the later browser,
+  accessibility, fixture, component-workbench, and framework-independent
+  evidence/context work remain.
 - Acceptance: R02 and R03 gates in
   [`planning/MASTER_PLAN.md`](planning/MASTER_PLAN.md).
 

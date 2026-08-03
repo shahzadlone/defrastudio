@@ -7,6 +7,15 @@
 
 ## Last automated aggregate re-run
 
+- 2026-08-03T15:47:09Z - PASS for the current neutral R02 local source/build-
+  probe aggregate: exact Node/npm and locked-version contract, formatting,
+  121-file/184-link content hygiene, typed lint, strict TypeScript, sixteen
+  named native tests, R01 regression, production/test/workspace boundaries,
+  static build, exact CSP/local-asset/runtime-notice and compressed-size gates,
+  deterministic three-file output, and the 138-package exact dependency/
+  license/runtime-closure policy. Exact Vite 8.0.16 installation, live advisory
+  audit, complete dependency-tree verification, CI, and browser evidence remain
+  pending because the managed shell cannot resolve the registry.
 - 2026-08-03T13:26:24Z - PASS for the post-cleanup R06 source, syntax, document,
   and immutable-asset aggregate. The managed environment still cannot bind the
   local preview socket or launch Chrome past its Crashpad socket initialization,
@@ -28,6 +37,11 @@
   under `docs/qa/screenshots/`.
 - X-002 - not run with a real screen reader or Windows forced-colors runtime in
   this environment. Resolve with the R01 accessibility pass.
+- A-005 exact-install remainder - registry DNS is unavailable and patched Vite
+  8.0.16 is not present in the local cache. Run
+  `npm ci --ignore-scripts`, `npm ls --all`,
+  `npm audit --audit-level=high`, and `npm run check` with registry access.
+  The cached advisory-affected Vite 8.0.3 development server was never started.
 
 ## Automated and source-level regression
 
@@ -97,6 +111,34 @@
   is still pending.
 - Status: PASS for R06 automated/static assertions; rendered optical validation
   remains V-001 and V-004.
+
+### A-005 - Neutral R02 workspace and deterministic quality harness
+
+- What: runs `npm run check` across formatting, typed lint, strict project
+  references, sixteen named native Node tests, the R01 source suite, content
+  hygiene, import/workspace boundaries, relative static build, exact CSP/local-
+  asset/runtime-notice and compressed-size policies, two sequential manifests
+  from isolated output directories, and exact lockfile dependency/license/
+  runtime closure.
+- Last run (builder): 2026-08-03T15:47:09Z - PASS for the current source/build-
+  probe aggregate. Cache-available Vite 8.0.3 was used only as a build process;
+  the exact launch guard rejects it for development and preview. The three-file
+  artifact contains JavaScript at 58,960 gzip bytes, HTML at 353 gzip bytes,
+  and the complete runtime notice at 796 gzip bytes; both isolated output
+  directories match by path, size, and SHA-256.
+- Dependency result: the committed lockfile selects patched Vite 8.0.16 after
+  rejecting 8.0.3 under GHSA-p9ff-h696-f583. Exact 8.0.16 installation, live
+  `npm audit`, complete `npm ls`, CI execution, and browser execution were not
+  available in this managed shell. React and React DOM remain locked at 19.2.6;
+  current upstream 19.2.8 is a reviewed upgrade candidate only and has not been
+  installed, pinned, or certified. The
+  [dependency register](planning/DEPENDENCY_REGISTER.md) owns that decision.
+- Verified (reviewers): 2026-08-03 - PASS after three independent focused
+  contract, platform-boundary, and dependency/distribution audits; all P1
+  findings were corrected before this aggregate rerun.
+- Status: PARTIAL - the current source/build-probe aggregate and focused reviews
+  pass. Exact install/tree/audit/CI certification and browser/accessibility
+  evidence remain open.
 
 ## Visual UI and interaction - live browser required
 

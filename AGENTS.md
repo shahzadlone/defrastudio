@@ -58,7 +58,9 @@ Read these files in order before changing product behavior:
 9. [TESTING_CHECKLIST.md](docs/TESTING_CHECKLIST.md) - living regression and
    manual evidence ledger.
 10. [UPSTREAM_COMPATIBILITY.md](docs/planning/UPSTREAM_COMPATIBILITY.md) -
-   ecosystem bump discovery, certification, regression and rollback policy.
+    ecosystem bump discovery, certification, regression and rollback policy.
+11. [DEPENDENCY_REGISTER.md](docs/planning/DEPENDENCY_REGISTER.md) - accepted
+    packages and the evidence required before any add or upgrade.
 
 Read the relevant specialist contract before touching its area:
 
@@ -92,7 +94,8 @@ Read the relevant specialist contract before touching its area:
   [ADR-0002](docs/planning/decisions/0002-select-web-toolchain.md)'s disjoint
   R02 tooling-only preflight.
 - Production application behavior and styling: not started. The neutral
-  React/strict-TypeScript/Vite scaffold is authorized.
+  React/strict-TypeScript/Vite workspace, static sentinel, lockfile, and cheap
+  quality harness are implemented; they intentionally contain no product UI.
 - Repository license: MIT for DefraStudio-authored code/documentation.
 - Local Git repository: initialized on `main`.
 - Remote push: not required or authorized by the current task.
@@ -110,12 +113,13 @@ Read the relevant specialist contract before touching its area:
   optical/release validation, and outlined lockups remain open.
 - Architecture: React, strict TypeScript, Vite static output, and npm repository
   truth are locked by ADR-0002. All feature dependencies remain gated.
-- Current priority: preserve the accepted eighteen-choice draft baseline, then
-  validate Polar Aurora, the selected surface/type/motion behavior, and the
-  pictured brand colors across light/dark and wide/phone. Complete keyboard,
-  assistive-technology, reduced-motion, forced-color, optical, and release
-  evidence. Use the A/B workbench only for deeper single-axis inspection; an
-  audition is not a new accepted selection.
+- Current priority: preserve the accepted eighteen-choice draft baseline and
+  complete its light/dark, wide/phone, keyboard, assistive-technology,
+  reduced-motion, forced-color, optical, asset, and release evidence. In
+  parallel, certify an exact registry-backed `npm ci --ignore-scripts` for the
+  locked foundation graph and keep R02 limited to tooling. Use the A/B
+  workbench only for deeper single-axis inspection; an audition is not a new
+  accepted selection.
 
 Do not claim a planned feature is implemented. Use the status vocabulary in
 `STUDIO.md`.
@@ -136,6 +140,7 @@ Keep each fact in its owning document:
 | `docs/planning/MASTER_PLAN.md` | Delivery sequence, workflows, risks, budgets, stage acceptance |
 | `docs/planning/ARCHITECTURE.md` | Domain/application/adapter/infrastructure boundaries and ADR candidates |
 | `docs/planning/QUALITY_PLAN.md` | Tests, security, privacy, performance, CI, release, audit |
+| `docs/planning/DEPENDENCY_REGISTER.md` | Exact package decisions and pre-lock evidence |
 | `docs/planning/UPSTREAM_COMPATIBILITY.md` | Tracked ecosystem bump, certification, migration and rollback policy |
 | `docs/design/*` | Makeover candidates and final design-system preparation |
 | `THIRD_PARTY_NOTICES.md` | Notices for material actually incorporated into distributed artifacts |
@@ -239,8 +244,9 @@ ordinary actor. Ordinary DefraDB exact-admin management remains available where
 the engine authorizes it. The baseline supports
 companion and browser SourceHub signer bridges, encrypted-by-default local
 draft and identity vaults, broader reviewed but strictly typed companion
-automation, npm as the future canonical repository manager with broad consumer
-manager guidance, and companion delivery in Linux/macOS/Windows order.
+automation, npm as the current canonical repository manager and root lockfile
+truth with broad consumer-manager guidance, and companion delivery in
+Linux/macOS/Windows order.
 
 The maintainer explicitly approved futuristic spectral exploration. Controlled
 violet/cyan/magenta/coral/amber ambient light is permitted behind opaque panes.
@@ -455,10 +461,27 @@ bump must follow
 - Avoid destructive Git/filesystem commands.
 - Do not push unless the maintainer explicitly requests it again.
 
-When the application workspace is created, record the exact npm/Node versions,
-lockfile policy, format, lint, typecheck, test, browser, accessibility, and
-build commands here and in `README.md`. Do not invent commands before the
-manifests exist.
+Contributor baseline: Node 24.13.1 and npm 11.17.0. npm is canonical and the
+root `package-lock.json` is the only repository lockfile truth.
+
+```bash
+npm ci --ignore-scripts
+npm ls --all
+npm audit --audit-level=high
+npm run check
+```
+
+`npm run check` covers format, typed lint, strict TypeScript, native Node tests,
+the R01 source suite, production-import boundaries, static build, CSP/bundle
+budgets, deterministic double-build output, and lockfile license/runtime scope.
+It does not claim browser, accessibility, pixel, or live-registry validation.
+Those remain separate evidence gates. Registry-backed installation of the
+locked Vite 8.0.16 graph and its live audit are still pending; cached Vite
+8.0.3 was a build-only probe and must never serve development or preview
+traffic. Run `npm run dev` for the neutral R02 sentinel only after
+`npm ci --ignore-scripts` and `npm ls --all` pass. Use
+`./design-lab/serve.sh` for the R01 workshop; never confuse either surface with
+approved production UI.
 
 ## Git discipline
 

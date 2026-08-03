@@ -427,3 +427,6 @@ expanded size and identity, then replaces the embedded tree atomically.
 
 Each dependency decision requires license, maintenance, vulnerability, CSP,
 accessibility, browser, bundle, and fixture-test evidence before lock.
+The accepted R02 foundation evidence is recorded in
+[DEPENDENCY_REGISTER.md](DEPENDENCY_REGISTER.md); it does not approve any
+feature dependency.

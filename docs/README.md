@@ -17,6 +17,8 @@ records for the resource-contained DefraStudio project. Start with
 - [SECURITY.md](SECURITY.md) records security posture, threat models, and
   vulnerability-reporting guidance.
 - [CONTRIBUTING.md](CONTRIBUTING.md) explains the local workflow and gates.
+- [planning/DEPENDENCY_REGISTER.md](planning/DEPENDENCY_REGISTER.md) records
+  the exact accepted packages and their pre-lock evidence.
 - [planning/](planning/) contains the delivery plan, specialist contracts,
   production-readiness map, compatibility policy, and decision records.
 - [design/](design/) contains the visual direction and UI-library contracts.
