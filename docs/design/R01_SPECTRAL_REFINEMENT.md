@@ -7,7 +7,10 @@ decisions. `DESIGN.md` records the working visual contract. Optical correction,
 rendered accessibility, wordmark outlines, export/provenance/trademark review,
 font stack, component implementation, and release approval remain open.
 
-Workshop contract revision: `R01-SPECTRAL-04`.
+Workshop interaction/state contract revision: `R01-SPECTRAL-05`.
+
+Brand asset payload revision: `R01-SPECTRAL-03`. The R05 interaction update
+does not recolor, regenerate, or revise the immutable asset snapshot.
 
 ## 1. Carried R00 signal
 
@@ -179,6 +182,20 @@ series remains a P11 application artifact, not a brand palette. All assets remai
 subject to optical, rendered-accessibility, export, provenance, trademark, and
 release review.
 
+Revision 05 exposes three brand-finish decisions that were previously buried
+inside validation prose:
+
+- small-mark strategy: simplify/monochrome at 16px, retain two-tone at every
+  supported size, or use monochrome throughout compact application chrome;
+- companion-line scope: use `FOR DEFRADB` on secondary/formal lockups, every
+  wordmark, or About/brand-detail surfaces only;
+- brand-motion profile: the current purposeful 1.34 second bounded reveal, a
+  quieter 1.8 second reveal, or static assets only.
+
+These choices never reopen Causal Aperture geometry or the Spectral Aperture
+color values. They remain subject to real small-pixel, theme, reduced-motion,
+forced-color, and optical review.
+
 ## 7. Typography
 
 The verified local specimens are:
@@ -251,98 +268,127 @@ cross-command atomicity.
 
 ## 10. Remaining R01 decisions
 
-Color and symbol are resolved. Fifteen choices remain.
+Color and symbol are resolved. Eighteen choices remain: seven visual/brand,
+eight runtime/authority, and three privacy/delivery.
 
-Visual:
+Visual and brand - seven:
 
 - surface depth treatment;
 - typography division of labor;
 - density override scope;
-- signature motion.
+- signature motion;
+- small-mark strategy at compact sizes;
+- `FOR DEFRADB` companion-line scope;
+- bounded 1.34 second, quiet 1.8 second, or static-only brand motion.
 
-Engineering and privacy:
+Runtime and authority - eight:
+
+- Browser-WASM disposable/untrusted, proof-gated durable, or deferred posture;
+- experimental dial-only, hidden, or proof-gated browser P2P posture with
+  full-duplex established sessions kept explicit;
+- fresh Browser-WASM NAC release gate;
+- exact named-identity NAC recovery posture; wildcard admin is not an option;
+- node identity recovery use;
+- SourceHub external/companion/browser/dual signer model;
+- sensitive actor, node, signer, and P2P identity persistence;
+- strict allowlisted or broader-but-still-typed companion scope.
+
+Privacy and delivery - three:
 
 - query/builder draft privacy default and encrypted opt-in behavior;
 - canonical repository lockfile/package manager while documenting supported
   consumer managers;
-- Windows/macOS/Linux companion release order or a parallel gate;
-- Browser-WASM disposable/untrusted, proof-gated durable, or deferred posture;
-- experimental dial-only browser P2P posture with full-duplex established
-  sessions;
-- fresh Browser-WASM NAC release gate;
-- exact named-identity NAC recovery posture; wildcard admin is not an option;
-- node identity recovery use;
-- SourceHub external/companion/browser signer model;
-- sensitive identity/key persistence;
-- strict or broader-but-typed companion scope.
+- Windows/macOS/Linux companion release order or a parallel gate.
 
-Selections remain draft feedback until the maintainer explicitly asks to lock
-the remaining R01 decisions. The color/symbol lock still requires rendered
-browser, responsive, accessibility, optical, export, provenance, trademark, and
-product-truth validation before production or release use.
+An alternative can be staged for comparison without becoming a decision.
+Selections remain draft feedback until the maintainer explicitly locks each
+field. The color/symbol lock still requires rendered browser, responsive,
+accessibility, optical, export, provenance, trademark, and product-truth
+validation before production or release use.
 
-## 11. Same-view comparison contract
+## 11. Guided same-view decision contract
 
-Revision 03 placed the Live Direction Mixer before the long-form review. It
-uses one aligned A/B fixture and a keyboard-operable wipe so the preview remains
-readable instead of shrinking two full workbenches. A difference rail names
-palette, theme, surface, type, density, and motion changes explicitly.
+Revision 05 makes the guided Decision Theater the primary review surface. It
+shows one unresolved question at a time while keeping every alternative for
+that question visible in the same viewport. A compact queue covers all eighteen
+decisions, reports open/locked state without relying on color, and moves between
+the seven visual/brand, eight runtime/authority, and three privacy/delivery
+questions without forcing the reviewer to remember a prior page position. The
+active stage separately reports when its current alternative is only staged.
 
-Mixer state is an audition layer. Isolate mode copies the other direction before
-changing one axis so the wipe shows an exact difference. Compose mode accumulates
-changes. Pair recipes cover Polar Aurora dark/light parity, the P02/P05 dark
-origins, the brighter light study, depth, type, and motion. Copy, swap, and one-
-level undo do not alter the saved R01 brief. Either slot can load the current
-saved visual fields back into the comparison without importing preview-only
-state. Revision 04 resolves color and symbol at the decision-contract level.
-Until the workshop/model receives its matching revision update, its prior
-palette-adoption output is revision-03 evidence and must not be read as an
-ability to override the locked Spectral Aperture/P11 selections. Theme,
-viewport, and numeric density remain preview-only.
+Each option aligns three pieces of decision evidence: what changes, the
+trade-off, and what never changes. A recommended label is evidence, not a
+preselection. Choosing a radio stages an audition. Only the explicit Lock
+action writes the field into the saved R01 state, advances the locked count, or
+allows the selection into Markdown/JSON export. A staged change to an already
+locked field remains reversible until it is locked again. Leaving a decision
+open never produces false completion.
 
-At 880 CSS pixels and below the comparison defaults to its readable 360 fixture
-lens. The rack becomes a toggleable, internally scrolling control tray while
-the live canvas stays visible. Covered divider/replay controls leave the focus
-order until the tray closes. Solo A/B view and edit target follow one another,
-and the horizontally scrolling exact-difference rail is keyboard reachable.
-The sticky tray header has an in-context Close action; Escape closes the tray
-and restores focus to its command-bar toggle. Compact toggle and range-input
-hit areas meet the 44 CSS pixel touch contract.
+Visual decisions use live dark/light specimens with identical fixture content
+and change only the selected axis:
 
-Both fixture copies remain inert and hidden from assistive technology. Runtime
-cloning namespaces every ID and rewrites its ID references. A concise live
-status and textual A/B summaries expose deliberate changes without announcing
-visual motion frames. Motion is paused until one synchronized replay and stays
-static under reduced motion. The brand-motion showcase is a static poster by
-default; an explicit button plays the local GIF for one bounded cycle and then
-restores the poster. Reduced-motion users retain the static state.
+- depth compares the same explorer, editor, results, inspector, and open overlay
+  across layered, flat, and ambient-framing treatments; every reading surface
+  stays opaque, and glass is limited to framing/launcher/overlay roles;
+- typography compares identical operational text, code, identifiers, and data;
+- density scope diagrams global, workspace, and pane inheritance rather than
+  pretending scope is a numeric spacing preview;
+- motion uses finite, user-triggered replays and a static reduced-motion
+  storyboard;
+- small-mark, companion-line, and brand-motion decisions use real-size mark,
+  lockup-context, and bounded-timeline specimens.
+
+Nonvisual decisions use truthful capability, storage, platform, transport,
+authority, recovery, identity, signer, and companion-boundary diagrams. They
+must not invent runtime support, authorization, durability, performance, or
+release evidence. The visible fixture note states that no node, signer,
+keyring, or network request is active.
+
+The Live Direction Mixer remains a secondary expert workbench. Depth,
+typography, and signature motion can hand off one staged alternative against
+the current locked or recommended baseline. The handoff copies every unrelated
+axis identically and uses isolate mode; adopting the result can update only the
+originating field. Generic mixer recipes, A/B wipe, copy, swap, and undo remain
+auditions and cannot recolor the locked Spectral Aperture/P11 namespaces or
+silently commit multiple decisions. Theme, viewport, and numeric density remain
+preview-only.
+
+On narrow screens, all option names and essential differences remain visible
+in a compact grid or synchronized specimen strip rather than a memory-based
+carousel. The complete queue remains a horizontally reachable keyboard/touch
+decision list, and the lock/next controls remain reachable with safe-area
+padding and 44 CSS pixel targets. A short central body may scroll on a short
+viewport, but the question context and decision actions remain present.
+
+Decision navigation, native radio groups, Lock, Leave open, Replay, and mixer
+handoff are keyboard operable with visible focus and deterministic restoration.
+Only a concise status region announces staging, locking, clearing, and
+navigation; the full option grid is not a live region. Motion is static until
+Replay, completes once, never announces animation frames, and becomes static
+storyboard evidence under reduced motion. Reduced transparency preserves a
+solid ambient-framing fallback.
 
 ## 12. Static review record
 
-Revision 04 aligns the workshop, model, v2 state migration, Markdown/JSON export,
-asset manifest, inline mark roles, and automated checks with the two locked
-color namespaces and fifteen-choice contract. The R04 source suite passes the
-11-palette audition inventory, hybrid recipe, aligned A/B wipe, bounded adoption,
-current-option allowlists, runtime ID namespacing, exact brand roles, 39-file
-asset inventory, and core asset matrix. Below-fold sections use intrinsic-size
-rendering deferral, brand imagery is dimensioned and lazy-loaded, and runtime
-font subsets retain audited masters and integrity hashes.
+Revision 05 aligns the model, decision catalog, guided theater contract,
+versioned state normalization, Markdown/JSON export, and automated source
+checks with the two locked color namespaces and eighteen-choice contract. The
+asset manifest and its 39-file checksum inventory intentionally remain at
+`R01-SPECTRAL-03`; the pictured brand payload is unchanged.
 
-Independent R04 token/asset, state/architecture, and visual source audits found
-no unresolved P0 issue after their corrections. Source checks cover structure,
-interaction hooks, exact review export, token contrast, state normalization,
-builder dependency/validation behavior, local assets, runtime safety copy, and
-responsive/reduced-motion/forced-color declarations. They do not replace
-rendered composition/overflow at declared viewports or real keyboard,
-screen-reader, 200-percent-zoom, antialiasing, and forced-color behavior. The
-anti-pattern verdict passes with caution: the
-spectral fields are distinctive only because they stay behind opaque instrument
-panes and never become gradient text, neon controls, glass data surfaces, or
-invented metrics. The comparison critique reports moderate cognitive load (two
-of eight checklist failures) because six design axes remain visible; recipes,
-isolate mode, spatial A/B labels, grouped preview actions, textual differences,
-and the explicit decision boundary prevent that expert complexity from becoming
-a memory task.
+The source suite covers the 11-palette audition inventory, 18 decision/option
+allowlists, 7/8/3 grouping, declared staging/lock and single-axis
+depth/type/motion handoff hooks, runtime ID namespacing, exact brand roles,
+unchanged asset hashes, local references, state/export normalization, builder
+dependency/validation behavior, runtime safety copy, and declared responsive,
+reduced-motion, reduced-transparency, and forced-color hooks. Its latest exact
+status is recorded in `docs/TESTING_CHECKLIST.md`.
+
+Source checks do not replace rendered composition/overflow at declared
+viewports or real keyboard, screen-reader, 200-percent-zoom, antialiasing,
+reduced-motion/transparency, and forced-color behavior. The spectral fields
+remain acceptable only when they stay behind opaque instrument panes and never
+become gradient text, neon controls, glass data surfaces, or invented metrics.
 
 The managed environment has not produced a live browser verification pass.
 Chrome 136 is installed, but both wrapper and direct-binary headless launches

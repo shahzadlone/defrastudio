@@ -38,23 +38,26 @@ includes:
   [direction lab](design-lab/README.md), plus the original guided
   [visual decision folio](design-lab/review.html); and
 - an R01 [spectral refinement workshop](design-lab/refinement.html) with an
-  aligned live A/B wipe, eleven light/dark palette systems, a Polar Console and
-  Aurora Current hybrid, the locked Polar Aurora application system, the locked
-  Causal Aperture/Spectral Aperture working asset kit, real local
-  font specimens, a readable narrow-screen comparison tray, bounded on-demand
-  motion, guided DAC-policy and collection builders, node-owner/runtime decisions,
-  local persistence, and Markdown/JSON feedback export.
+  eighteen-question guided Decision Theater, same-view alternatives, staged
+  auditions and explicit locks, live light/dark specimens, truthful
+  runtime/authority diagrams, a secondary single-axis A/B workbench, eleven
+  light/dark palette systems, the locked Polar Aurora application system, the
+  locked Causal Aperture/Spectral Aperture working asset kit, guided DAC-policy
+  and collection builders, local persistence, and Markdown/JSON feedback
+  export.
 
 The remaining visual details are intentionally provisional. R00 feedback
 established an A-dark/B-light structural signal, density 7, motion 5,
 clean-room MIT, and the need for a distinct DefraStudio symbol; R01 has since
 locked the P11 Polar Aurora application palette and the exact pictured
 Causal Aperture/Spectral Aperture brand colorway. R01 now validates those colors
-while refining optical treatment, type, depth, behavior, privacy, and runtime
-boundaries. The working [design system](DESIGN.md) records the two independent
-color namespaces; release approval and component styling remain open. See the
-canonical [product handbook](STUDIO.md) for planned features, current engine
-support, product caveats, and implementation status.
+while comparing seven visual/brand, eight runtime/authority, and three
+privacy/delivery decisions. The workshop interaction/state contract is
+`R01-SPECTRAL-05`; the unchanged brand asset payload remains
+`R01-SPECTRAL-03`. The working [design system](DESIGN.md) records the two
+independent color namespaces; release approval and component styling remain
+open. See the canonical [product handbook](STUDIO.md) for planned features,
+current engine support, product caveats, and implementation status.
 
 ## Getting started today
 
@@ -141,9 +144,11 @@ implemented them. `STUDIO.md` records the status and caveats for each family.
 8. Read the R00 record in
    [visual directions](docs/design/DIRECTION_CANDIDATES.md).
 9. Open the [R01 spectral refinement workshop](design-lab/refinement.html), use
-   the first-view A/B wipe to compare palette, theme, surface, type, density,
-   and motion, inspect the locked mark assets, exercise the guided builders,
-   and answer the runtime/authority follow-ups.
+   its primary Decision Theater to compare all alternatives for one question in
+   the same view, stage and explicitly lock all eighteen decisions, and inspect
+   the locked mark assets. Use the secondary A/B workbench for isolated
+   depth/type/motion comparisons, then exercise the guided builders and inspect
+   the full rationale below the theater.
 10. Copy or download its draft brief and return it for another refinement
     round. The R00 [decision folio](design-lab/review.html) and standalone
     [direction lab](design-lab/index.html) remain available as evidence.
@@ -174,9 +179,10 @@ implemented them. `STUDIO.md` records the status and caveats for each family.
 
 Stage R01 refinement is in progress. DefraDB capability discovery, complete CLI
 parity, node lifecycle/control-plane design, workbench synthesis, upstream bump
-policy, R00 direction package, and the non-final spectral/identity refinement
-workshop are complete. Maintainer selection and another review remain before
-production UI implementation.
+policy, R00 direction package, and the non-final spectral/identity review
+artifacts are complete. Eighteen explicit decisions and rendered browser,
+keyboard, assistive-technology, responsive, optical, and reduced-motion checks
+remain before production UI implementation.
 
 ## License
 

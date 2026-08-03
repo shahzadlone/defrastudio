@@ -52,15 +52,21 @@ safe without requiring the command line for ordinary work.
 
 ### F02 - R01 visual and runtime refinement - in progress
 
-- What: same-view visual comparison, light/dark spectral systems, locked Causal
-  Aperture assets, guided builder studies, and explicit runtime/authority
-  decisions.
+- What: a primary guided Decision Theater that presents one question at a time
+  with every alternative in the same view, live light/dark visual specimens,
+  explicit staged-versus-locked state, a secondary single-axis A/B workbench,
+  locked Causal Aperture assets, guided builder studies, and truthful
+  runtime/authority boundary diagrams.
 - Acceptance: the locked P11 Polar Aurora application palette, Spectral
   Aperture colorway, and Causal Aperture symbol pass rendered validation; the
-  maintainer resolves the fifteen remaining R01 decisions; browser, keyboard,
-  screen-reader, responsive, reduced-motion, and provenance gates pass before
-  production styling is approved.
+  maintainer explicitly locks all eighteen remaining R01 decisions - seven
+  visual/brand, eight runtime/authority, and three privacy/delivery; browser,
+  keyboard, screen-reader, responsive, reduced-motion, and provenance gates
+  pass before production styling is approved. Selecting an alternative for
+  preview does not satisfy this acceptance gate until it is explicitly locked.
 - Current artifact: [`design-lab/refinement.html`](../design-lab/refinement.html).
+  Its interaction/state contract is `R01-SPECTRAL-05`; the unchanged brand
+  asset payload retains its independent `R01-SPECTRAL-03` revision.
 
 ### F03 - Production workspace and evidence kernel - planned
 

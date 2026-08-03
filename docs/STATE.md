@@ -12,11 +12,13 @@
   refinement.
 - Current stage: R01 refinement - Causal Aperture, its pictured Spectral
   Aperture bridge colors, and the P11 Polar Aurora application palette are
-  resolved; four visual and eleven privacy, delivery, and runtime/authority
-  choices remain.
-- Current workshop contract revision: `R01-SPECTRAL-04`. The decision page,
-  state migration, export, inline brand roles, asset manifest, and automated
-  source checks are aligned to this revision.
+  resolved; seven visual/brand, eight runtime/authority, and three
+  privacy/delivery choices remain.
+- Current workshop contract revision: `R01-SPECTRAL-05`. The Decision Theater,
+  decision catalog, state migration, export, inline brand roles, and automated
+  source checks use this revision. The immutable brand asset payload remains
+  revision `R01-SPECTRAL-03`; R05 changes review behavior and documentation, not
+  the asset pixels or payload manifest.
 - Last updated: 2026-08-03.
 - Write boundary: this directory only.
 - Production code status: not started.
@@ -25,9 +27,10 @@
   history/time-travel, schema/Lens, ACP, node-control, architecture, quality,
   preservation, upstream-compatibility, design-direction contracts, the
   no-dependency A/B/C light/dark Makeover lab, the historical R00 decision
-  folio, and the local R01 spectral refinement workshop with an aligned live A/B
-  wipe, eleven light/dark palettes staged into four families, the locked P11
-  Polar Aurora application palette, a locked Causal Aperture mark, its exact
+  folio, and the local R01 spectral refinement workshop with a primary guided
+  Decision Theater, eighteen explicitly lockable decisions, a secondary aligned
+  A/B workbench, eleven light/dark palettes staged into four families, the
+  locked P11 Polar Aurora application palette, a locked Causal Aperture mark, its exact
   pictured Spectral Aperture bridge colors, and a working brand-asset matrix,
   compact audited runtime-font subsets,
   selected-role stress testing, a discrete causal-DAG fixture, scroll-complete
@@ -36,10 +39,11 @@
   JSON feedback export. `DESIGN.md` records the working visual contract;
   `docs/SPEC.md` maps canonical scope owners and `docs/TESTING_CHECKLIST.md`
   records automated, reviewer, and still-pending rendered evidence.
-- Next action: use the Live Direction Mixer to review depth/type/density/motion,
-  complete the eleven remaining runtime/privacy/delivery choices, and perform
-  the pending rendered wide/phone, light/dark, keyboard, forced-color, and
-  optical validation in a browser-capable environment.
+- Next action: use the guided Decision Theater to compare and explicitly lock
+  the eighteen open choices. Use its single-axis A/B handoff for deeper
+  depth/type/motion inspection, then perform the pending rendered wide/phone,
+  light/dark, keyboard, screen-reader, forced-color, reduced-motion, and optical
+  validation in a browser-capable environment.
 
 ## Stage plan
 
@@ -47,8 +51,9 @@
   and first real-pixel candidates complete; draft maintainer feedback received.
 - [>] R01 - Refine spectral design/identity and runtime boundaries. The
   Spectral Aperture brand bridge and P11 application palette are locked design
-  selections, and the current payload has a checksum/provenance record. Outlined
-  lockups, optical/export validation, rendered accessibility, production
+  selections, and the unchanged `R01-SPECTRAL-03` asset payload has a
+  checksum/provenance record. Outlined lockups, optical/export validation,
+  rendered accessibility, production
   implementation, and the final UI-library release contract still require
   explicit approval and evidence.
 - [ ] R02 - Establish the React/TypeScript/Vite workspace and quality harness.
@@ -107,19 +112,23 @@ R00 feedback is a draft signal, not final approval:
 - keep query-draft privacy configurable, support all major companion desktop
   platforms, and document all major consumer package managers.
 
-R01 originally asked for seventeen explicit choices. Color and symbol are now
-resolved: the exact pictured Spectral Aperture bridge is locked independently
-from the locked P11 Polar Aurora application palette, and Causal Aperture is the
-locked silhouette. Fifteen choices remain:
+Color and symbol are resolved: the exact pictured Spectral Aperture bridge is
+locked independently from the locked P11 Polar Aurora application palette, and
+Causal Aperture is the locked silhouette. Revision 05 makes three previously
+implicit brand-finish questions explicit, so eighteen choices remain.
+
+Visual and brand - seven:
 
 1. layered, flat, or limited ambient-glass surface depth;
 2. Funnel/Inter division of labor plus a later licensed monospace;
 3. global/workspace/pane density override scope;
 4. causal-trace, context-fold, spectral-reveal, or discrete signature motion;
-5. query/builder draft privacy default;
-6. canonical repository lockfile/package manager while consumer support stays
-   broad;
-7. Windows/macOS/Linux companion release order or parallel gate;
+5. adaptive, always-two-tone, or compact-monochrome small-mark treatment;
+6. secondary, every-wordmark, or About-only `FOR DEFRADB` companion-line scope;
+7. purposeful 1.34 second, quiet 1.8 second, or static-only brand motion.
+
+Runtime and authority - eight:
+
 8. Browser-WASM disposable/untrusted, proof-gated durable, or deferred posture;
 9. dial-only experimental, hidden, or proof-gated browser P2P, with
    established-session full-duplex behavior kept explicit;
@@ -130,6 +139,13 @@ locked silhouette. Fifteen choices remain:
 13. SourceHub external, companion, browser, or dual signer bridge;
 14. sensitive identity/key persistence default;
 15. strict allowlisted or broader-but-still-typed companion scope.
+
+Privacy and delivery - three:
+
+16. query/builder draft privacy default;
+17. canonical repository lockfile/package manager while consumer support stays
+    broad;
+18. Windows/macOS/Linux companion release order or parallel gate.
 
 The color/symbol lock does not close optical correction, minimum-size,
 clear-space, outlined-wordmark, export, rendered-accessibility, provenance,
@@ -144,7 +160,8 @@ unavailable instead of ignoring it.
 
 ## Blocking gates
 
-- Maintainer feedback on the fifteen remaining R01 refinement choices.
+- Maintainer feedback and explicit locks for the eighteen remaining R01
+  refinement choices.
 - Rendered browser/accessibility and optical/export evidence before promoting
   the locked Spectral Aperture/P11 selections, outlined wordmark, or working
   asset set to production release status.
@@ -182,9 +199,11 @@ unavailable instead of ignoring it.
 
 ## Current verification evidence
 
-- Documentation integrity, relative links, 67 CLI IDs, normative requirements,
-  75 preservation IDs, ASCII, fences, tables, and whitespace checks pass after
-  the R01 contract update.
+- The aggregate R05 hygiene pass covers 43 Markdown documents and 159 local
+  targets, all design-lab JavaScript/MJS syntax, JSON, SVG XML, `serve.sh`, 39
+  brand checksums, raster recognition, both source suites, and
+  `git diff --check`. It passed; A-003 in `docs/TESTING_CHECKLIST.md` records
+  the exact source/hygiene boundary.
 - `node design-lab/checks.mjs` passes static source-presence checks for three
   candidates, two themes, the seven-choice decision folio, local persistence
   and export wiring, local-only resources, contextual-help wiring, unique IDs,
@@ -194,24 +213,24 @@ unavailable instead of ignoring it.
   prove conditional hybrid/runtime completeness, 7/7 plus 12/12 finalization,
   and visual-review invalidation when the lab revision changes.
 - Node syntax checks pass for the lab JavaScript and check script.
-- At the revision-04 run, `node design-lab/refinement-checks.mjs` passed R01
-  HTML/CSS/model structure,
-  eleven-palette/two-theme coverage, the Polar Aurora hybrid, six archived mark
-  studies, the locked Causal Aperture asset matrix, fifteen remaining choices,
-  all selected palette and mixer-shell contrast thresholds, local asset/font
-  subset/master hashes and OFL
-  notices, four palette families, semantic/integration stress roles, local
-  persistence and exact review export, guided builder dependencies and field
-  validation, node-owner/NAC/P2P safety copy, real tooltip/touch/accessibility
-  hooks, narrow-screen phone-lens default, tray focus boundaries, synchronized
-  solo/edit targets, finite motion, keyboard-scrollable differences,
-  product-reference rule, revision-bound review invalidation, immutable
-  brand/application namespaces, exact pictured inline mark roles, and v2 draft
-  migration. Rendered browser and assistive-technology validation remain open.
-- Independent visual-token/asset, architecture/state, and canonical-document
-  audits informed the revision-04 implementation; an independent agent authored
-  and reran the lock/migration regression assertions with no failing source
-  checks. This is a source-level result only; live
+- At 2026-08-03T11:27:05Z, `node design-lab/refinement-checks.mjs` passed the
+  `R01-SPECTRAL-05` automated source/model/catalog assertions. The suite covers
+  HTML/CSS/model/catalog structure, eleven-palette/two-theme coverage, the Polar
+  Aurora hybrid, archived mark studies, the locked Causal Aperture asset matrix,
+  eighteen allowlisted choices and their 7/8/3 grouping, declared Decision
+  Theater staging/locking and single-axis mixer hooks, selected palette and
+  mixer-shell contrast thresholds, local asset/font hashes and OFL notices,
+  the unchanged `R01-SPECTRAL-03` asset manifest, semantic/integration stress
+  roles, local persistence and exact review export, guided builder dependencies
+  and validation, node-owner/NAC/P2P safety copy, tooltip/touch/accessibility
+  hooks, narrow-screen declarations, finite motion, product-reference rules,
+  revision-bound invalidation, immutable brand/application namespaces, exact
+  inline mark roles, and draft migration.
+- The R05 result is source/model evidence only. An independent focused R05
+  source audit found no remaining P0-P1 defects after fixes; behavioral DOM
+  assertions remain open. Prior independent visual-token/asset,
+  architecture/state, and lock/migration audits are retained as historical
+  evidence. Live
   viewport composition/overflow, keyboard, screen-reader, 200-percent zoom,
   reduced-motion, and forced-colors behavior remain explicit manual evidence
   gaps in `docs/TESTING_CHECKLIST.md`.

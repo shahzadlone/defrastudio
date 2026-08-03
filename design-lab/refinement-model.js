@@ -8,7 +8,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const REVISION = "R01-SPECTRAL-04";
+  const REVISION = "R01-SPECTRAL-05";
   const VERSION = 2;
 
   const semantics = {
@@ -376,6 +376,7 @@
 
   const requiredFields = [
     "depth", "typography", "density_scope", "motion_signature",
+    "small_mark_strategy", "companion_line_scope", "brand_motion_profile",
     "draft_privacy", "package_manager", "companion_order", "wasm_scope", "browser_p2p",
     "fresh_wasm_nac", "nac_recovery", "node_identity", "sourcehub_signer",
     "identity_persistence", "companion_scope",
@@ -386,6 +387,9 @@
     typography: Object.freeze(["lineage-balanced", "display-restrained", "funnel-instrument"]),
     density_scope: Object.freeze(["workspace-pane", "workspace", "global"]),
     motion_signature: Object.freeze(["causal-trace", "context-fold", "spectral-reveal", "minimal-state"]),
+    small_mark_strategy: Object.freeze(["adaptive", "two-tone-all", "mono-compact"]),
+    companion_line_scope: Object.freeze(["secondary-only", "every-wordmark", "about-only"]),
+    brand_motion_profile: Object.freeze(["bounded-1340", "quiet-1800", "static-only"]),
     draft_privacy: Object.freeze(["memory-opt-in-encrypted", "encrypted-default", "workspace-configurable"]),
     package_manager: Object.freeze(["npm", "pnpm", "bun", "yarn"]),
     companion_order: Object.freeze(["parallel", "windows-linux-macos", "macos-linux-windows", "linux-macos-windows"]),
@@ -487,7 +491,7 @@
       "",
       "## Confirmed R00 direction",
       "",
-      "- Product name: DefraStudio / DefraStudio for DefraDB; do not say DefraDB-endorsed.",
+      "- Product name: DefraStudio / DefraStudio for DefraDB; keep the DefraStudio symbol distinct from the DefraDB mark.",
       "- Composition: Causal Atlas evidence model with Sovereign Instrument pane discipline.",
       "- Theme: dark and light are first-class and keep one stable information architecture.",
       "- Density: 7/10 default, configurable.",
@@ -508,6 +512,9 @@
       `2. **[D-R01-4] Typography:** ${fieldLabel("typography", state.fields.typography, labels)}`,
       `3. **[D-R01-5] Density scope:** ${fieldLabel("density_scope", state.fields.density_scope, labels)}`,
       `4. **[D-R01-6] Signature motion:** ${fieldLabel("motion_signature", state.fields.motion_signature, labels)}`,
+      `5. **[D-R01-7] Small-mark strategy:** ${fieldLabel("small_mark_strategy", state.fields.small_mark_strategy, labels)}`,
+      `6. **[D-R01-8] Companion-line scope:** ${fieldLabel("companion_line_scope", state.fields.companion_line_scope, labels)}`,
+      `7. **[D-R01-9] Brand-motion profile:** ${fieldLabel("brand_motion_profile", state.fields.brand_motion_profile, labels)}`,
       "",
       "## Engineering and privacy decisions",
       "",

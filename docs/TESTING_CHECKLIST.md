@@ -14,9 +14,11 @@
 
 ## Not run this stage - warnings
 
-- R01-SPECTRAL-04 source/model/export/manifest checks pass. Rendered browser,
-  keyboard, screen-reader, responsive, forced-color, and optical checks remain
-  pending; source PASS stamps must not be interpreted as visual release approval.
+- The `R01-SPECTRAL-05` source/model/catalog/export/manifest suite status is
+  recorded under A-001 and A-004. Rendered browser, keyboard, screen-reader,
+  responsive, reduced-motion/transparency, forced-color, and optical checks
+  remain pending; source PASS stamps must not be interpreted as visual release
+  approval.
 - V-001 through V-005 - not run because Chrome 136 exits when Crashpad attempts
   a sandbox-disallowed socket, including with crash reporting disabled; the
   local Python preview server also receives `PermissionError: Operation not
@@ -31,14 +33,19 @@
 ### A-001 - R01 model, structure, safety, contrast, and asset checks
 
 - What: runs `node design-lab/refinement-checks.mjs`.
-- Why: guards the eleven-palette model, A/B mixer boundaries, local references,
-  contrast thresholds, state normalization, builder validation, identity/NAC/
-  P2P safety copy, locked asset matrix, and accessibility hooks.
-- Last run (builder): 2026-08-03T04:46:16Z - PASS for R01-SPECTRAL-04.
-- Verified (reviewer): 2026-08-03T04:46:16Z - PASS; an independent source
-  reviewer authored the lock/migration assertions and reran the suite.
-- Status: PASS for automated/source scope; rendered checks remain V-001 through
-  V-005.
+- Why: guards the eleven-palette model, eighteen-decision catalog and 7/8/3
+  grouping, declared staged-versus-locked and single-axis depth/type/motion
+  hooks, local references, contrast thresholds, state normalization, builder
+  validation, identity/NAC/P2P safety copy, unchanged asset matrix, and declared
+  accessibility hooks. It does not exercise the complete browser DOM state
+  machine.
+- Last run (builder): 2026-08-03T11:27:05Z - PASS for `R01-SPECTRAL-05`
+  automated source/model/catalog assertions.
+- Verified (reviewer): 2026-08-03T11:27:05Z - PASS for the R05 source contract
+  after an independent focused audit; behavioral DOM and rendered verification
+  remain pending below.
+- Status: PASS for current automated/source assertions; behavioral DOM and
+  rendered checks remain V-001 through V-005 regardless of this result.
 
 ### A-002 - Historical direction-lab and decision-folio source checks
 
@@ -57,36 +64,41 @@
   `git diff --check`, and exact CLI/preservation/requirement counts.
 - Why: catches broken local delivery, missing assets, malformed metadata,
   accidental contract loss, and whitespace corruption.
-- Last run (builder): 2026-08-03T04:46:16Z - PASS for R01-SPECTRAL-04; 43
-  Markdown documents and 158 local targets, XML/SVG parsing, JSON parsing,
-  47 raster/ICO/GIF frames or entries, JavaScript/shell syntax, ASCII, font
-  hashes, the 39-file brand checksum inventory, and whitespace were checked.
-- Verified (reviewer): PARTIAL - separate agents verified scoped documentation,
-  checksum/provenance, and R04 model assertions; no second full aggregate run.
-- Status: PASS for builder source/hygiene scope; independent aggregate rerun is
-  still desirable before release.
+- Last run (builder): 2026-08-03T11:27:05Z - PASS for the
+  `R01-SPECTRAL-05` aggregate:
+  43 Markdown documents and 159 local targets, all design-lab JavaScript/MJS
+  syntax, JSON parsing, SVG XML parsing, `serve.sh` syntax, 39 brand checksums,
+  raster recognition, both source suites, and `git diff --check`.
+- Verified (reviewer): PASS for the aggregate source/hygiene scope after the R05
+  documentation update; rendered browser and assistive-technology evidence is
+  intentionally outside A-003.
+- Status: PASS for R05 aggregate source/hygiene scope.
 
 ### A-004 - Locked brand/application namespace contract
 
 - What: verify exact Spectral Aperture light/dark mark roles independently from
   exact P11 Polar Aurora application roles; confirm the current asset pixels are
   unchanged, inline marks cannot inherit palette/status state, static contrast
-  thresholds pass, persisted/exported decisions use the revision-04 schema, and
-  the required-choice count is fifteen.
-- Last run (builder): 2026-08-03T04:46:16Z - PASS for source/model/manifest and
-  unchanged-payload checks.
-- Verified (reviewer): 2026-08-03T04:46:16Z - PASS for source scope; independent
-  token and asset audits agreed that no binary recolor was needed.
-- Status: PASS for static scope; rendered optical validation remains V-001 and
-  V-004.
+  thresholds pass, persisted/exported decisions use the `R01-SPECTRAL-05`
+  schema, the required-choice count is eighteen, and the immutable asset
+  manifest remains `R01-SPECTRAL-03`.
+- Last run (builder): 2026-08-03T11:27:05Z - PASS for the R05 source/model/
+  manifest contract and unchanged `R01-SPECTRAL-03` asset snapshot.
+- Verified (reviewer): 2026-08-03T11:27:05Z - PASS for the static R05 brand and
+  interaction contract; no binary recolor was needed. Rendered validation is
+  still pending.
+- Status: PASS for R05 automated/static assertions; rendered optical validation
+  remains V-001 and V-004.
 
 ## Visual UI and interaction - live browser required
 
-### V-001 - Live mixer renders at wide, tablet, and 320/360 compact widths
+### V-001 - Decision Theater and advanced mixer render at declared widths
 
-- What: verify the locked Spectral Aperture mark stays visually fixed while P11
-  Polar Aurora dark/light application previews, wipe alignment, readable phone
-  default, toggleable tray, no overflow, and no blank screen remain correct.
+- What: verify the primary theater keeps all alternatives for one question in
+  the same view at wide, tablet, 360, and 320 widths; its depth/type/density/
+  motion/brand specimens remain readable; locked Spectral Aperture/P11 values
+  stay fixed; and the secondary A/B wipe, readable phone default, toggleable
+  tray, no-overflow, and no-blank-screen contracts remain correct.
 - How: serve with `./design-lab/serve.sh`; inspect 1440, 881, 880, 640, 360,
   and 320 CSS pixel widths; save screenshots and DOM rectangle evidence.
 - Last run (builder): PENDING - browser unavailable.
@@ -95,18 +107,21 @@
 
 ### V-002 - Keyboard and focus path is complete
 
-- What: skip link enters the mixer; A/B/wipe/edit controls work; the compact
-  tray Close and Escape paths restore focus; scrollable differences are
-  reachable; no inert or hidden target receives focus.
+- What: the skip link enters the theater; group tabs and all eighteen queue
+  entries work; native option radios stage without locking; Lock, Leave
+  undecided/Unlock, Previous/Next, Replay, and mixer handoff restore focus
+  correctly; A/B/wipe/edit and mixer Undo controls still work; and no inert or
+  hidden target receives focus.
 - Last run (builder): PENDING - browser unavailable.
 - Verified (reviewer): PENDING - browser unavailable.
 - Status: PENDING
 
 ### V-003 - Motion is bounded and reduced motion is static
 
-- What: mixer motion starts only on Replay and restarts on every request; brand
-  motion plays one 1.34 second cycle; reduced motion retains resolved posters;
-  focus and playback status remain stable.
+- What: theater and mixer motion starts only on Replay and restarts on every
+  request; 1.34 second, 1.8 second, and static brand options remain truthful;
+  reduced motion uses resolved states/storyboards; no option-grid or animation-
+  frame announcement flood occurs; focus and playback status remain stable.
 - Last run (builder): PENDING - browser unavailable.
 - Verified (reviewer): PENDING - browser unavailable.
 - Status: PENDING
@@ -114,18 +129,22 @@
 ### V-004 - Light, dark, high contrast, and forced colors preserve meaning
 
 - What: verify brand-mark and application-token contrast independently,
-  selected mixer radios, labeled series, status redundancy, light wash clarity,
-  and no color-only failure state. Include small-size/antialiased mark review on
-  its intended light/dark surfaces.
+  selected/staged/locked theater states, selected mixer radios, labeled series,
+  status redundancy, light wash clarity, and no color-only failure state.
+  Include actual 16/20/24/32px mark review, ambient-framing solid fallback, and
+  antialiased mark review on intended light/dark surfaces.
 - Last run (builder): PENDING - browser/forced-colors runtime unavailable.
 - Verified (reviewer): PENDING - browser/forced-colors runtime unavailable.
 - Status: PENDING
 
 ### V-005 - Local persistence and export states remain truthful
 
-- What: normal save, rapid note typing, quota/storage failure, stale revision,
-  clear confirmation, Markdown copy/download, and JSON download do not claim a
-  network submission or silently finalize R01.
+- What: staging never advances progress or enters export; explicit Lock updates
+  exactly one field; changing or clearing a locked value stays coherent across
+  theater and long-form controls; normal save, rapid note typing,
+  quota/storage failure, stale revision, clear confirmation, Markdown copy/
+  download, and JSON download do not claim a network submission or silently
+  finalize R01.
 - Last run (builder): PENDING - browser unavailable.
 - Verified (reviewer): PENDING - browser unavailable.
 - Status: PENDING
@@ -154,8 +173,9 @@
 
 - What: reconcile specialist adversarial source reviews, then attempt separate
   Codex and Claude CLI review passes without permitting edits.
-- Last run (builder): 2026-08-03T02:58:53Z - three specialist reviews reported
-  no remaining verified P0-P2 source issues after fixes.
+- Last run (builder): 2026-08-03T11:27:05Z - three specialist reviews reported
+  no remaining P0-P1 source defects after fixes. The remaining P2 is the
+  explicitly recorded browser interaction-coverage gap in V-001 through V-005.
 - Verified (reviewer): 2026-08-03T02:58:53Z - specialist independence PASS;
   cross-model CLI gate PARTIAL. Codex could not initialize its in-process
   reviewer because its home state is read-only; Claude produced no result in
@@ -167,11 +187,17 @@
 - Missing/corrupt/stale localStorage -> normalize or start blank without crash.
 - Storage quota/unavailability -> immediate visible and announced failure.
 - Rapid notes input -> one debounced save-success announcement after typing.
-- Solo A/B plus long-form choice -> view follows the actual edit target.
+- Theater option audition -> state, locked progress, and export remain unchanged.
+- Explicit Lock -> exactly one valid field changes and every duplicate control
+  reflects it.
+- Theater single-axis A/B handoff -> unrelated axes remain identical and a later
+  mixer edit cannot retain a stale adoption scope.
+- Solo A/B plus theater/long-form choice -> view follows the actual edit target.
 - Narrow open tray -> obscured comparison controls are inert; Close/Escape
   restores focus and access.
 - Repeated Replay -> animation timeline restarts deterministically.
 - Reduced motion -> no GIF or spatial replay starts.
-- Very narrow width -> readable 360 fixture default and compact status labels.
+- Very narrow width -> all active options remain identifiable, Lock/Next stays
+  reachable, and the secondary mixer keeps its readable 360 fixture default.
 - Forced colors -> mixer selection remains visible without authored color.
-- Unselected visual decision -> audition never mutates the exported R01 fields.
+- Staged but unlocked decision -> audition never mutates the exported R01 fields.

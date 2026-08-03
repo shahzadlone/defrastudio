@@ -10,8 +10,20 @@ production design lock.
 
 The R01 workshop includes:
 
-- a first-view Live Direction Mixer with an aligned A/B wipe, exact difference
-  labels, isolated or composed auditions, copy/swap/undo, and explicit adoption;
+- a first-view guided Decision Theater with one question at a time, every
+  alternative in the same view, staged auditions, explicit per-field locking,
+  an eighteen-decision queue, active open/staged/locked status, and locked
+  progress;
+- live dark/light specimens for the seven visual/brand decisions, including
+  synchronized workbench depth/type comparisons, density inheritance, finite
+  motion storyboards, real-size compact marks, companion-line contexts, and
+  bounded brand-motion profiles;
+- truthful capability, storage, platform, transport, NAC, identity, signer,
+  and companion-boundary diagrams for eight runtime/authority and three
+  privacy/delivery decisions;
+- a secondary Live Direction Mixer with an aligned A/B wipe, exact difference
+  labels, isolated or composed auditions, copy/swap/undo, and a single-axis
+  handoff for depth, typography, or signature motion;
 - eleven coherent palettes staged into four comparison families, including the
   Polar Console and Aurora Current hybrid, each with a real light/dark workbench;
   P11 Polar Aurora is locked while the other studies remain mixer-only evidence;
@@ -36,6 +48,10 @@ The R01 workshop includes:
   identity persistence, privacy, package-manager, and companion-order choices;
 - versioned local draft persistence and Markdown/JSON export.
 
+The interaction/state contract is `R01-SPECTRAL-05`. The unchanged Causal
+Aperture asset payload and checksum manifest retain their independent
+`R01-SPECTRAL-03` revision.
+
 Nothing in the workshop connects to a node or sends a request. The Causal
 Aperture silhouette, its current colorway, and Polar Aurora application palette
 are selected; optical corrections, rendered validation, generated builder
@@ -45,6 +61,16 @@ Run its static/model/contrast checks with:
 ```bash
 node design-lab/refinement-checks.mjs
 ```
+
+The R05 suite checks source/model/catalog/export boundaries, the eighteen
+allowlisted choices and 7/8/3 grouping, declared staging/lock and single-axis
+mixer hooks, unchanged R03 asset hashes, local-only references, contrast
+tokens, and declared accessibility/responsive hooks. It does not exercise the
+complete browser DOM state machine, render the theater or mixer, prove layout/
+focus behavior, inspect antialiasing, or replace browser, screen-reader, zoom,
+forced-color, reduced-motion, or reduced-transparency review. Current evidence
+status is recorded in
+[`../docs/TESTING_CHECKLIST.md`](../docs/TESTING_CHECKLIST.md).
 
 ## Historical R00 lab
 
@@ -117,6 +143,27 @@ optical corrections, and styling remain behind the validation gate.
 
 ## Interaction
 
+For the current R01 workshop:
+
+- Start in the Decision Theater. Choose a visual/brand, runtime/authority, or
+  privacy/delivery group, then use the decision queue or Previous/Next controls
+  to visit all eighteen questions.
+- Every option for the active question remains visible. Selecting an option
+  stages it; only **Lock decision** writes it to the saved brief and advances
+  the locked count. **Leave undecided** clears a staged choice, and **Unlock and
+  leave open** clears an existing lock.
+- Use the shared light/dark control on visual specimens. Depth, typography, and
+  motion can open the staged choice against the current baseline in the
+  advanced A/B workbench. That handoff changes only the originating axis.
+- Replay controls run finite motion once. Reduced-motion review uses static
+  states/storyboards, and reduced-transparency review keeps solid framing
+  fallbacks.
+- The nonvisual diagrams describe planned capability and authority boundaries;
+  they never simulate a connected node, signer, keyring, persistence proof, or
+  successful request.
+
+For the historical R00 lab:
+
 - Choose A/B/C in the top direction tabs. Left/right arrow keys move between
   tabs; Home/End jump to the first/last direction.
 - Switch Light/Dark in the top-right control.
@@ -134,8 +181,8 @@ optical corrections, and styling remain behind the validation gate.
 node design-lab/checks.mjs
 ```
 
-The check inspects source structure for candidate/theme coverage, all seven
-review decisions, local persistence/export wiring, local-only resources,
+The historical check inspects source structure for candidate/theme coverage,
+all seven R00 review decisions, local persistence/export wiring, local-only resources,
 required DefraDB safety copy, declared responsive/reduced-motion/forced-color
 hooks, keyboard direction-switching code, help focus restoration, unique IDs,
 selected semantic-token contrast pairs, and the product-facing reference
@@ -161,5 +208,7 @@ Review every direction in both themes at 1440px and 360px, then decide:
 
 The working `DESIGN.md` and Causal Aperture source/export kit now capture the
 maintainer's explicit identity and color locks. R01 still requires approval
-before outlined wordmarks, additional fonts, application styling, or those
-working tokens are promoted to release status.
+of all eighteen staged-versus-locked decisions plus rendered browser,
+accessibility, optical, and responsive evidence before outlined wordmarks,
+additional fonts, application styling, or those working tokens are promoted to
+release status.

@@ -87,17 +87,21 @@ Read the relevant specialist contract before touching its area:
 - Local Git repository: initialized on `main`.
 - Remote push: not required or authorized by the current task.
 - Design: historical R00 directions, the exported selection record, and the
-  revision 04 live A/B refinement workshop exist in `design-lab`; it contains
-  eleven archived palette auditions, the locked P11 Polar Aurora application
-  palette, the locked Causal Aperture/Spectral Aperture working asset matrix,
-  and an explicit audition-to-decision boundary. `DESIGN.md` records the
-  two-namespace contract; optical/release validation and outlined lockups remain
-  open.
+  revision 05 guided refinement workshop exist in `design-lab`; it contains a
+  primary eighteen-question Decision Theater, a secondary single-axis A/B
+  workbench, eleven archived palette auditions, the locked P11 Polar Aurora
+  application palette, the locked Causal Aperture/Spectral Aperture working
+  asset matrix, and an explicit staged-versus-locked decision boundary. The
+  interaction/state contract is `R01-SPECTRAL-05`; the unchanged asset payload
+  remains `R01-SPECTRAL-03`. `DESIGN.md` records the two-namespace contract;
+  optical/release validation and outlined lockups remain open.
 - Architecture: proposed, not dependency-locked.
-- Current priority: validate Polar Aurora and the pictured brand colors across
-  light/dark and wide/phone, then settle depth, type behavior, density scope, signature motion,
-  draft privacy, companion delivery, and source-audited runtime/authority
-  boundaries. The Causal Aperture silhouette is no longer an open choice.
+- Current priority: compare and explicitly lock seven visual/brand, eight
+  runtime/authority, and three privacy/delivery decisions in the Decision
+  Theater, then validate Polar Aurora and the pictured brand colors across
+  light/dark and wide/phone. Use the A/B workbench only for deeper single-axis
+  depth, type, or motion inspection. The Causal Aperture silhouette is no
+  longer an open choice.
 
 Do not claim a planned feature is implemented. Use the status vocabulary in
 `STUDIO.md`.
@@ -182,18 +186,24 @@ production UI work:
 6. Use the locked, newly authored Causal Aperture symbol with the exact pictured
    Spectral Aperture bridge colors. Do not alias brand roles to application
    tokens, or copy/disguise the DefraDB cube/`D` or Source ribbons/`S`.
-7. Keep mixer audition state separate from saved decisions until the user
-   explicitly adopts the bounded visual axes from A or B. Theme, viewport, and
-   numeric density remain preview-only.
+7. Keep Decision Theater staging separate from saved decisions until the user
+   explicitly locks one field. For depth, typography, and motion, a theater
+   option may hand off to the mixer as an isolated A/B comparison; adopting
+   that result changes only the originating field. Theme, viewport, and numeric
+   density remain preview-only.
 8. Treat the maintainer's P11 application and Spectral Aperture brand selections
    as immutable inputs. Do not call them release-approved until rendered
    accessibility, optical, wordmark, and provenance checks pass.
 
-At 880 CSS pixels and below, default the mixer to its readable 360 fixture lens.
-Keep the live canvas visible with the toggleable control tray; while that tray
-covers divider/replay controls, those controls must leave the focus order.
-Motion is finite: mixer signatures replay once on request, and the brand GIF is
-static by default with one bounded replay.
+At 880 CSS pixels and below, keep all active-decision option names and essential
+differences visible in a compact grid or synchronized specimen strip rather
+than a memory-based carousel. Keep Lock/Next reachable and expose all eighteen
+questions through a keyboard/touch-operable queue. The secondary mixer defaults
+to its readable 360 fixture lens and keeps the live canvas visible with a
+toggleable control tray; while that tray covers divider/replay controls, those
+controls must leave the focus order. Motion is finite and static by default:
+theater and mixer signatures replay once on request, and brand motion returns
+to its resolved poster.
 
 Current selected color direction is Polar Aurora for the application and
 Spectral Aperture for Causal Aperture. The remaining working direction uses layered opaque work panes, Funnel

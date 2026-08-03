@@ -2,7 +2,8 @@
   "use strict";
 
   const model = window.DefraStudioRefinementModel;
-  if (!model) return;
+  const decisionCatalog = window.DefraStudioDecisionCatalog;
+  if (!model || !decisionCatalog) return;
 
   const STORAGE_KEY = "defrastudio.r01.spectral.v2";
   const form = document.getElementById("refinement-form");
@@ -19,6 +20,9 @@
   const mixerRackToggle = document.querySelector("[data-mixer-rack-toggle]");
   const mixerRackClose = document.querySelector("[data-mixer-rack-close]");
   const comparisonDeck = mixer.querySelector(".comparison-deck");
+  const decisionTheater = document.getElementById("decision-theater");
+  const decisionOptionGrid = document.getElementById("decision-option-grid");
+  const decisionStatus = document.getElementById("decision-theater-status");
   const narrowMixerQuery = window.matchMedia("(max-width: 880px)");
   const lockedVisualDecisions = model.lockedVisualDecisions || {};
   const lockedPaletteId = lockedVisualDecisions.palette || "polar-aurora";
@@ -74,6 +78,13 @@
   let mixerViewportExplicit = false;
   let mixerHistory = null;
   let mixerStages = {};
+  let mixerDecisionContext = null;
+  const stagedDecisions = new Map();
+  let decisionTheaterState = {
+    group: decisionCatalog.groups[0].id,
+    field: decisionCatalog.listByGroup(decisionCatalog.groups[0].id)[0].id,
+    theme: "dark",
+  };
   let state = loadState();
   state.fields.palette = lockedPaletteId;
   state.fields.symbol = lockedSymbolId;
@@ -139,6 +150,375 @@
       <circle class="aperture-node-left" cx="24" cy="32" r="3"></circle>
       <circle class="aperture-node-right" cx="40" cy="32" r="3"></circle>
     </svg>`;
+  }
+
+  const decisionLongformTargets = Object.freeze({
+    depth: "#depth",
+    typography: "#type-density",
+    density_scope: "#type-density",
+    motion_signature: "#type-density",
+    small_mark_strategy: "#symbol",
+    companion_line_scope: "#symbol",
+    brand_motion_profile: "#symbol",
+    wasm_scope: "#runtime",
+    browser_p2p: "#runtime",
+    fresh_wasm_nac: "#runtime",
+    nac_recovery: "#runtime",
+    node_identity: "#runtime",
+    sourcehub_signer: "#runtime",
+    identity_persistence: "#runtime",
+    companion_scope: "#runtime",
+    draft_privacy: "#delivery",
+    package_manager: "#delivery",
+    companion_order: "#delivery",
+  });
+
+  const decisionContexts = Object.freeze({
+    depth: "The same tree, editor, inspector, overlay, theme, and density appear in every column. Only depth tokens change.",
+    typography: "The same title, navigation, operational copy, and query show exactly where each type family enters.",
+    density_scope: "This controls where a spacing preference is stored and overridden. It does not add or remove product capabilities.",
+    motion_signature: "Each finite storyboard preserves context differently. Replay runs every alternative once and never signals a real event.",
+    small_mark_strategy: "Compare real 16px, 20px, and 32px geometry. The silhouette and locked Spectral Aperture colors stay authoritative.",
+    companion_line_scope: "Compare compact chrome, formal brand use, and About context. This is the 'FOR DEFRADB' line, not the local companion.",
+    brand_motion_profile: "The resolved mark is the default. Replay compares exact finite durations and respects reduced-motion preferences.",
+  });
+
+  const boundaryLabels = Object.freeze({
+    wasm_scope: ["Browser lab", "Runtime promise"],
+    browser_p2p: ["Browser dial", "P2P surface"],
+    fresh_wasm_nac: ["Chosen owner", "Start contract"],
+    nac_recovery: ["Exact principal", "Recovery gate"],
+    node_identity: ["Node identity", "Actor boundary"],
+    sourcehub_signer: ["Actor + account", "Signer custody"],
+    identity_persistence: ["Identity role", "Stored state"],
+    companion_scope: ["Studio request", "Local capability"],
+    draft_privacy: ["Draft content", "Storage default"],
+    package_manager: ["Contributor", "Lockfile + CI"],
+    companion_order: ["Platform lanes", "Release gate"],
+  });
+
+  function decisionAnnouncement(message) {
+    window.clearTimeout(decisionAnnouncement.timer);
+    decisionAnnouncement.timer = window.setTimeout(() => {
+      decisionStatus.textContent = message;
+    }, 60);
+  }
+
+  function decisionDemoMarkup(decision, option) {
+    const label = `<span class="decision-demo-label">${escapeHtml(decision.demo.focus.replaceAll("-", " "))}</span>`;
+    if (decision.id === "depth") {
+      const profiles = {
+        "layered-instrument": "Opaque panes / 2 substrate steps / restrained float",
+        "flat-spectral": "Opaque panes / zero elevation / divider hierarchy",
+        "ambient-glass": "Opaque work / glass frame + overlay / solid fallback",
+      };
+      return `<div class="decision-demo">${label}<div class="depth-specimen" data-value="${escapeHtml(option.value)}"><div class="depth-shell"><header><i></i><i></i><i></i></header><div class="depth-layout"><div class="depth-tree"></div><div class="depth-editor"></div><div class="depth-inspector"></div><div class="depth-overlay"></div></div></div><span class="depth-profile">${escapeHtml(profiles[option.value])}</span></div></div>`;
+    }
+    if (decision.id === "typography") {
+      return `<div class="decision-demo">${label}<div class="type-specimen-deck" data-value="${escapeHtml(option.value)}"><b>Inspect every state.</b><span>Book / causal history / height 12</span><i>Selected document / evidence ready</i><code>query Library { Book { title } }</code></div></div>`;
+    }
+    if (decision.id === "density_scope") {
+      const active = {
+        "workspace-pane": [true, true, true],
+        workspace: [true, true, false],
+        global: [true, false, false],
+      }[option.value];
+      return `<div class="decision-demo">${label}<div class="scope-specimen"><div class="scope-level ${active[0] ? "is-active" : ""}"><span>Global default</span><b>D7</b></div><div class="scope-level ${active[1] ? "is-active" : ""}"><span>Workspace override</span><b>${active[1] ? "D6" : "inherits"}</b></div><div class="scope-level ${active[2] ? "is-active" : ""}"><span>Pane override</span><b>${active[2] ? "D8" : "inherits"}</b></div></div></div>`;
+    }
+    if (decision.id === "motion_signature") {
+      return `<div class="decision-demo">${label}<div class="motion-specimen" data-value="${escapeHtml(option.value)}"><div class="motion-rail"><i></i><i></i><i></i></div></div></div>`;
+    }
+    if (decision.id === "small_mark_strategy") {
+      return `<div class="decision-demo">${label}<div class="mark-scale-specimen" data-value="${escapeHtml(option.value)}"><span class="mark-size" style="--mark-size:16px">${causalApertureSvg("aperture-mark")}<b>16</b></span><span class="mark-size" style="--mark-size:20px">${causalApertureSvg("aperture-mark")}<b>20</b></span><span class="mark-size" style="--mark-size:32px">${causalApertureSvg("aperture-mark")}<b>32</b></span></div></div>`;
+    }
+    if (decision.id === "companion_line_scope") {
+      return `<div class="decision-demo">${label}<div class="lockup-specimen" data-value="${escapeHtml(option.value)}"><span class="lockup-context"><b>DefraStudio</b><small>FOR DEFRADB</small><i>Chrome</i></span><span class="lockup-context"><b>DefraStudio</b><small>FOR DEFRADB</small><i>Brand</i></span><span class="lockup-context"><b>DefraStudio</b><small>FOR DEFRADB</small><i>About</i></span></div></div>`;
+    }
+    if (decision.id === "brand_motion_profile") {
+      return `<div class="decision-demo">${label}<div class="brand-motion-specimen" data-value="${escapeHtml(option.value)}">${causalApertureSvg("aperture-mark brand-motion-mark")}</div></div>`;
+    }
+    const endpoints = boundaryLabels[decision.id] || ["User choice", "Product contract"];
+    const group = decision.group === "runtime-authority" ? "Capability boundary" : "Delivery policy";
+    return `<div class="decision-demo">${label}<div class="boundary-specimen"><div class="boundary-flow"><span class="boundary-node">${escapeHtml(endpoints[0])}</span><i class="boundary-arrow">-&gt;</i><span class="boundary-node is-choice">${escapeHtml(option.label)}</span><i class="boundary-arrow">-&gt;</i><span class="boundary-node">${escapeHtml(endpoints[1])}</span></div><div class="boundary-status"><span>${escapeHtml(group)}</span><b>planning fixture</b></div></div></div>`;
+  }
+
+  function decisionOptionMarkup(decision, option, stagedValue, savedValue, index) {
+    const id = `decision-option-${decision.id}-${index}`;
+    const isStaged = stagedValue === option.value;
+    const isLocked = savedValue === option.value;
+    const recommended = decision.options.find((candidate) => candidate.recommended) || decision.options[0];
+    const baselineValue = decisionCatalog.getOption(decision.id, savedValue) ? savedValue : recommended.value;
+    const workbenchAction = decision.fullWorkbench && option.value !== baselineValue
+      ? `<button type="button" data-decision-mixer="${escapeHtml(option.value)}">Open A/B</button>`
+      : decision.fullWorkbench ? '<span class="decision-option-reference">A / reference</span>' : "";
+    return `<article class="decision-option${isStaged ? " is-staged" : ""}${isLocked ? " is-locked" : ""}" data-decision-option="${escapeHtml(option.value)}">
+      <header><span class="decision-option-badge${option.recommended ? " is-recommended" : ""}">${option.recommended ? "Recommended starting point" : "Alternative"}</span><label for="${id}"><strong>${escapeHtml(option.label)}</strong></label><input class="decision-option-radio" id="${id}" type="radio" name="decision_theater_choice" value="${escapeHtml(option.value)}"${isStaged ? " checked" : ""}></header>
+      ${decisionDemoMarkup(decision, option)}
+      <dl class="decision-option-copy"><div><dt>What changes</dt><dd>${escapeHtml(option.whatChanges)}</dd></div><div><dt>Trade-off</dt><dd>${escapeHtml(option.tradeoff)}</dd></div><div><dt>Never changes</dt><dd>${escapeHtml(option.neverChanges)}</dd></div></dl>
+      <footer class="decision-option-actions"><label for="${id}">${isStaged && isLocked ? "Locked" : isStaged ? "Staged" : isLocked ? "Current lock" : "Stage choice"}</label>${workbenchAction}</footer>
+    </article>`;
+  }
+
+  function currentDecision() {
+    return decisionCatalog.getDecision(decisionTheaterState.field)
+      || decisionCatalog.listByGroup(decisionTheaterState.group)[0];
+  }
+
+  function stagedDecisionValue(decision) {
+    if (stagedDecisions.has(decision.id)) return stagedDecisions.get(decision.id);
+    return state.fields[decision.id] || "";
+  }
+
+  function updateDecisionStageSelection() {
+    const decision = currentDecision();
+    const savedValue = state.fields[decision.id] || "";
+    const stagedValue = stagedDecisionValue(decision);
+    decisionOptionGrid.querySelectorAll("[data-decision-option]").forEach((card) => {
+      const selected = card.dataset.decisionOption === stagedValue;
+      const locked = card.dataset.decisionOption === savedValue;
+      card.classList.toggle("is-staged", selected);
+      card.classList.toggle("is-locked", locked);
+      const input = card.querySelector('input[name="decision_theater_choice"]');
+      input.checked = selected;
+      card.querySelector(".decision-option-actions label").textContent = selected && locked ? "Locked" : selected ? "Staged" : locked ? "Current lock" : "Stage choice";
+    });
+    const currentState = document.getElementById("decision-current-state");
+    const stagedOption = decisionCatalog.getOption(decision.id, stagedValue);
+    const savedOption = decisionCatalog.getOption(decision.id, savedValue);
+    let stateLabel = "OPEN";
+    let stateCopy = "Stage an alternative; nothing is saved yet.";
+    let stateClass = "";
+    if (savedOption && stagedOption && savedValue === stagedValue) {
+      stateLabel = "LOCKED";
+      stateCopy = `${savedOption.label} is in the exported R01 brief.`;
+      stateClass = "is-locked";
+    } else if (stagedOption) {
+      stateLabel = savedOption ? "CHANGE STAGED" : "STAGED";
+      stateCopy = `${stagedOption.label} is only an audition until you lock it.`;
+      stateClass = "is-staged";
+    }
+    currentState.className = stateClass;
+    currentState.innerHTML = `<span>${escapeHtml(stateLabel)}</span>${escapeHtml(stateCopy)}`;
+    const lock = document.querySelector("[data-decision-lock]");
+    lock.disabled = !stagedOption || (savedOption && stagedValue === savedValue);
+    lock.textContent = stagedOption ? `Lock ${stagedOption.label}` : "Lock staged choice";
+    const clear = document.querySelector("[data-decision-clear]");
+    clear.disabled = !savedOption && !stagedOption;
+    clear.textContent = savedOption ? "Unlock and leave open" : "Leave undecided";
+  }
+
+  function firstOpenDecision(groupId) {
+    const inGroup = decisionCatalog.listByGroup(groupId);
+    return inGroup.find((decision) => !state.fields[decision.id]) || inGroup[0];
+  }
+
+  function nextOpenDecisionAfterCurrent() {
+    const currentIndex = decisionCatalog.decisions.findIndex((decision) => decision.id === decisionTheaterState.field);
+    const ordered = [...decisionCatalog.decisions.slice(currentIndex + 1), ...decisionCatalog.decisions.slice(0, currentIndex)];
+    return ordered.find((decision) => !state.fields[decision.id]) || null;
+  }
+
+  function renderDecisionTheater() {
+    let decision = currentDecision();
+    if (decision.group !== decisionTheaterState.group) {
+      decisionTheaterState.group = decision.group;
+    }
+    const group = decisionCatalog.groupById[decisionTheaterState.group];
+    const groupDecisions = decisionCatalog.listByGroup(group.id);
+    const groupIndex = groupDecisions.findIndex((candidate) => candidate.id === decision.id);
+    const savedValue = state.fields[decision.id] || "";
+    const stagedValue = stagedDecisionValue(decision);
+    const progress = model.decisionProgress(state);
+    const nextOpen = nextOpenDecisionAfterCurrent();
+    decisionTheater.dataset.group = group.id;
+    decisionTheater.dataset.previewTheme = decisionTheaterState.theme;
+    document.getElementById("decision-theater-progress").textContent = `${progress} / ${model.requiredFields.length} locked`;
+    document.getElementById("decision-theater-progress-fill").style.width = `${(progress / model.requiredFields.length) * 100}%`;
+    document.getElementById("decision-theater-next").textContent = nextOpen
+      ? `Next open: ${nextOpen.title}`
+      : progress === model.requiredFields.length ? "All requested choices are locked" : "This is the final open choice";
+    document.querySelectorAll("[data-decision-group]").forEach((button) => {
+      const selected = button.dataset.decisionGroup === group.id;
+      button.setAttribute("aria-selected", String(selected));
+      button.tabIndex = selected ? 0 : -1;
+    });
+    document.getElementById("decision-theater-panel").setAttribute("aria-labelledby", `decision-group-${group.id}`);
+    const groupLocked = groupDecisions.filter((candidate) => Boolean(state.fields[candidate.id])).length;
+    document.getElementById("decision-group-progress").textContent = `${groupLocked} / ${groupDecisions.length}`;
+    document.getElementById("decision-theater-nav").innerHTML = groupDecisions.map((candidate, index) => {
+      const locked = Boolean(state.fields[candidate.id]);
+      const active = candidate.id === decision.id;
+      return `<button type="button" class="decision-queue-button${locked ? " is-locked" : ""}" data-decision-field="${escapeHtml(candidate.id)}"${active ? ' aria-current="step"' : ""}><span>${String(index + 1).padStart(2, "0")}</span><strong>${escapeHtml(candidate.title)}</strong><small>${locked ? "Locked" : "Open"}</small></button>`;
+    }).join("");
+    document.getElementById("decision-question-index").textContent = `${group.title.toUpperCase()} ${String(groupIndex + 1).padStart(2, "0")} / ${String(groupDecisions.length).padStart(2, "0")}`;
+    document.getElementById("decision-question-title").textContent = decision.question;
+    document.getElementById("decision-question-context").textContent = decisionContexts[decision.id] || `${group.summary} Compare the consequence, trade-off, and invariant before locking one alternative.`;
+    decisionOptionGrid.style.setProperty("--decision-option-count", String(decision.options.length));
+    decisionOptionGrid.innerHTML = '<legend class="visually-hidden">Stage one alternative for this decision</legend>' + decision.options.map((option, index) => decisionOptionMarkup(decision, option, stagedValue, savedValue, index)).join("");
+    const replay = document.querySelector("[data-decision-replay]");
+    replay.hidden = !["motion_signature", "brand_motion_profile"].includes(decision.id);
+    document.querySelector("[data-decision-theme]").textContent = decisionTheaterState.theme === "dark" ? "Preview light" : "Preview dark";
+    const previous = document.querySelector("[data-decision-previous]");
+    const next = document.querySelector("[data-decision-next]");
+    previous.disabled = groupIndex === 0;
+    next.disabled = groupIndex === groupDecisions.length - 1;
+    const longform = document.getElementById("decision-longform-link");
+    longform.href = decisionLongformTargets[decision.id] || "#export";
+    longform.textContent = `Read ${decision.title.toLowerCase()} context`;
+    document.querySelector("[data-decision-next-open]").disabled = !nextOpen;
+    updateDecisionStageSelection();
+  }
+
+  function openDecision(field, options = {}) {
+    const decision = decisionCatalog.getDecision(field);
+    if (!decision) return;
+    decisionTheaterState.field = decision.id;
+    decisionTheaterState.group = decision.group;
+    renderDecisionTheater();
+    if (options.focus) {
+      const heading = document.getElementById("decision-question-title");
+      heading.tabIndex = -1;
+      window.requestAnimationFrame(() => heading.focus({ preventScroll: true }));
+    }
+  }
+
+  function lockStagedDecision() {
+    const decision = currentDecision();
+    const value = stagedDecisionValue(decision);
+    const option = decisionCatalog.getOption(decision.id, value);
+    if (!option) return;
+    const input = form.querySelector(`input[type="radio"][name="${decision.id}"][value="${value}"]`);
+    if (!input) {
+      decisionAnnouncement(`${decision.title} could not be locked because its source choice is missing.`);
+      return;
+    }
+    input.checked = true;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    decisionAnnouncement(`${decision.title} locked as ${option.label}.`);
+    showToast(`${option.label} locked for ${decision.title.toLowerCase()}.`);
+  }
+
+  function clearCurrentDecision() {
+    const decision = currentDecision();
+    delete state.fields[decision.id];
+    stagedDecisions.delete(decision.id);
+    form.querySelectorAll(`input[type="radio"][name="${decision.id}"]`).forEach((input) => { input.checked = false; });
+    updateAll({ save: true });
+    decisionAnnouncement(`${decision.title} is open and excluded from the exported brief.`);
+    showToast(`${decision.title} left undecided.`);
+  }
+
+  function moveWithinDecisionGroup(offset) {
+    const decisions = decisionCatalog.listByGroup(decisionTheaterState.group);
+    const index = decisions.findIndex((decision) => decision.id === decisionTheaterState.field);
+    const next = decisions[index + offset];
+    if (next) openDecision(next.id, { focus: true });
+  }
+
+  function openNextUnansweredDecision() {
+    const next = nextOpenDecisionAfterCurrent();
+    if (next) openDecision(next.id, { focus: true });
+  }
+
+  function replayDecisionDemos() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const copy = currentDecision().id === "brand_motion_profile"
+        ? "Reduced motion is active. The resolved Causal Aperture mark remains visible; no replay is run."
+        : "Reduced motion is active. The static rail keeps its three comparison checkpoints visible; no replay is run.";
+      decisionAnnouncement(copy);
+      return;
+    }
+    decisionTheater.classList.remove("is-replaying");
+    void decisionTheater.offsetWidth;
+    decisionTheater.classList.add("is-replaying");
+    window.clearTimeout(replayDecisionDemos.timer);
+    replayDecisionDemos.timer = window.setTimeout(() => decisionTheater.classList.remove("is-replaying"), 2100);
+    decisionAnnouncement(`Replaying all ${currentDecision().title.toLowerCase()} alternatives once.`);
+  }
+
+  function compareDecisionInMixer(value) {
+    const decision = currentDecision();
+    if (!decision.fullWorkbench) return;
+    const option = decisionCatalog.getOption(decision.id, value);
+    if (!option) return;
+    const recommendation = decision.options.find((candidate) => candidate.recommended) || decision.options[0];
+    const savedValue = state.fields[decision.id];
+    const baselineValue = decisionCatalog.getOption(decision.id, savedValue) ? savedValue : recommendation.value;
+    if (value === baselineValue) {
+      decisionAnnouncement(`${option.label} is already the A/B reference for ${decision.title.toLowerCase()}. Choose a different alternative to compare.`);
+      return;
+    }
+    const mixerField = decision.fullWorkbench.mixerField;
+    stagedDecisions.set(decision.id, value);
+    updateDecisionStageSelection();
+    rememberMixerState();
+    mixerState.slots.a = resolveDirection({ ...visualDefault, theme: decisionTheaterState.theme, [mixerField]: baselineValue });
+    mixerState.slots.b = resolveDirection({ ...mixerState.slots.a, [mixerField]: value });
+    mixerState.active = "b";
+    mixerState.editMode = "isolate";
+    mixerState.view = "wipe";
+    mixerState.wipe = 50;
+    mixerState.recipe = "custom";
+    mixerDecisionContext = { field: decision.id, mixerField, title: decision.title };
+    updateDirectionMixer();
+    const mixerTitle = document.getElementById("mixer-title");
+    mixerTitle.tabIndex = -1;
+    mixerTitle.focus({ preventScroll: true });
+    mixer.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    announceMixer(`A shows ${decisionCatalog.getOption(decision.id, baselineValue).label}; B shows ${option.label}. Only ${decision.title.toLowerCase()} differs.`);
+  }
+
+  function setupDecisionTheater() {
+    decisionOptionGrid.addEventListener("change", (event) => {
+      if (!event.target.matches('input[name="decision_theater_choice"]')) return;
+      const decision = currentDecision();
+      stagedDecisions.set(decision.id, event.target.value);
+      updateDecisionStageSelection();
+      const option = decisionCatalog.getOption(decision.id, event.target.value);
+      decisionAnnouncement(`${option.label} staged for ${decision.title.toLowerCase()}; not yet locked.`);
+    });
+    decisionOptionGrid.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-decision-mixer]");
+      if (button) compareDecisionInMixer(button.dataset.decisionMixer);
+    });
+    document.getElementById("decision-theater-nav").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-decision-field]");
+      if (button) openDecision(button.dataset.decisionField, { focus: true });
+    });
+    document.getElementById("decision-theater-nav").addEventListener("keydown", (event) => {
+      const buttons = [...event.currentTarget.querySelectorAll("[data-decision-field]")];
+      const index = buttons.indexOf(document.activeElement);
+      if (index < 0 || !["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const targetIndex = event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1 : (index + (["ArrowDown", "ArrowRight"].includes(event.key) ? 1 : -1) + buttons.length) % buttons.length;
+      const field = buttons[targetIndex].dataset.decisionField;
+      openDecision(field);
+      window.requestAnimationFrame(() => document.querySelector(`[data-decision-field="${field}"]`).focus());
+    });
+    const groupTabs = [...document.querySelectorAll("[data-decision-group]")];
+    groupTabs.forEach((button) => button.addEventListener("click", () => {
+      const next = firstOpenDecision(button.dataset.decisionGroup);
+      openDecision(next.id);
+    }));
+    document.querySelector(".decision-theater-groups").addEventListener("keydown", (event) => {
+      const index = groupTabs.indexOf(document.activeElement);
+      if (index < 0 || !["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const targetIndex = event.key === "Home" ? 0 : event.key === "End" ? groupTabs.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + groupTabs.length) % groupTabs.length;
+      groupTabs[targetIndex].focus();
+      groupTabs[targetIndex].click();
+    });
+    document.querySelector("[data-decision-previous]").addEventListener("click", () => moveWithinDecisionGroup(-1));
+    document.querySelector("[data-decision-next]").addEventListener("click", () => moveWithinDecisionGroup(1));
+    document.querySelector("[data-decision-next-open]").addEventListener("click", openNextUnansweredDecision);
+    document.querySelector("[data-decision-replay]").addEventListener("click", replayDecisionDemos);
+    document.querySelector("[data-decision-theme]").addEventListener("click", () => {
+      decisionTheaterState.theme = decisionTheaterState.theme === "dark" ? "light" : "dark";
+      renderDecisionTheater();
+      decisionAnnouncement(`${decisionTheaterState.theme === "dark" ? "Dark" : "Light"} comparison surface shown for every alternative.`);
+    });
+    document.querySelector("[data-decision-lock]").addEventListener("click", lockStagedDecision);
+    document.querySelector("[data-decision-clear]").addEventListener("click", clearCurrentDecision);
   }
 
   function cssVariables(tokens) {
@@ -346,7 +726,14 @@
     document.getElementById("mixer-wipe").value = String(mixerState.wipe);
     document.getElementById("mixer-wipe").setAttribute("aria-valuetext", `A ${mixerState.wipe} percent revealed; B ${100 - mixerState.wipe} percent revealed`);
     document.getElementById("mixer-active-title").textContent = `Direction ${mixerState.active.toUpperCase()}`;
-    document.querySelector("[data-mixer-adopt]").textContent = `Adopt open visual axes from ${mixerState.active.toUpperCase()}`;
+    const adopt = document.querySelector("[data-mixer-adopt]");
+    const adoptScope = document.getElementById("mixer-adopt-scope");
+    adopt.textContent = mixerDecisionContext
+      ? `Use ${mixerState.active.toUpperCase()} for ${mixerDecisionContext.title}`
+      : `Adopt open visual axes from ${mixerState.active.toUpperCase()}`;
+    adoptScope.textContent = mixerDecisionContext
+      ? `Saves only ${mixerDecisionContext.title.toLowerCase()}. Every other visual axis, locked brand choice, theme, viewport, and numeric density stays unchanged.`
+      : "Saves surface, type, and motion. Polar Aurora, the Spectral Aperture brand colorway, theme, viewport, and numeric density stay locked or preview-only.";
     document.querySelector("[data-mixer-undo]").disabled = !mixerHistory;
     const loadDecision = document.querySelector("[data-mixer-load-decision]");
     const savedVisualCount = ["depth", "typography", "motion_signature"]
@@ -418,12 +805,14 @@
     mixerState.slots.a = resolveDirection({ ...visualDefault, ...recipe.a });
     mixerState.slots.b = resolveDirection({ ...visualDefault, ...recipe.b });
     mixerState.recipe = recipeId;
+    mixerDecisionContext = null;
     updateDirectionMixer();
     if (options.announce !== false) announceMixer(`Loaded ${document.getElementById("mixer-comparison-recipe").selectedOptions[0].textContent}. Audition only.`);
   }
 
   function applyMixerField(field, value, options = {}) {
     if (options.remember !== false) rememberMixerState();
+    if (mixerDecisionContext && mixerDecisionContext.mixerField !== field) mixerDecisionContext = null;
     const active = mixerState.active;
     const other = active === "a" ? "b" : "a";
     if (mixerState.editMode === "isolate" && options.isolate !== false) {
@@ -440,9 +829,25 @@
   function adoptMixerDirection() {
     const active = mixerState.active;
     const direction = mixerState.slots[active];
+    if (mixerDecisionContext) {
+      const context = mixerDecisionContext;
+      const field = context.field;
+      const value = direction[context.mixerField];
+      state.fields[field] = value;
+      stagedDecisions.set(field, value);
+      mixerDecisionContext = null;
+      applyStateToForm();
+      updateAll({ save: true });
+      announceMixer(`Preview ${active.toUpperCase()} saved for ${context.title.toLowerCase()} only. Every other decision stayed unchanged.`);
+      showToast(`${context.title} locked from preview ${active.toUpperCase()}.`);
+      return;
+    }
     state.fields.depth = direction.depth;
     state.fields.typography = direction.typography;
     state.fields.motion_signature = direction.motion;
+    stagedDecisions.set("depth", direction.depth);
+    stagedDecisions.set("typography", direction.typography);
+    stagedDecisions.set("motion_signature", direction.motion);
     applyStateToForm();
     updateAll({ save: true });
     announceMixer(`Preview ${active.toUpperCase()} saved for surface, type, and motion. Polar Aurora, brand color, theme, viewport, and numeric density did not change.`);
@@ -458,6 +863,7 @@
       return;
     }
     rememberMixerState();
+    mixerDecisionContext = null;
     mixerState.slots[active] = resolveDirection({
       ...mixerState.slots[active],
       palette: lockedPaletteId,
@@ -561,6 +967,7 @@
     density.addEventListener("input", () => {
       if (!densityChanging) {
         rememberMixerState();
+        mixerDecisionContext = null;
         densityChanging = true;
         if (mixerState.editMode === "isolate") {
           const other = mixerState.active === "a" ? "b" : "a";
@@ -587,6 +994,7 @@
     document.querySelectorAll("[data-mixer-copy]").forEach((button) => {
       button.addEventListener("click", () => {
         rememberMixerState();
+        mixerDecisionContext = null;
         const [from, to] = button.dataset.mixerCopy.split("-");
         mixerState.slots[to] = { ...mixerState.slots[from] };
         mixerState.recipe = "custom";
@@ -596,6 +1004,7 @@
     });
     document.querySelector("[data-mixer-swap]").addEventListener("click", () => {
       rememberMixerState();
+      mixerDecisionContext = null;
       const a = mixerState.slots.a;
       mixerState.slots.a = mixerState.slots.b;
       mixerState.slots.b = a;
@@ -607,6 +1016,7 @@
       if (!mixerHistory) return;
       const previous = mixerHistory;
       mixerHistory = null;
+      mixerDecisionContext = null;
       mixerState.recipe = previous.recipe;
       mixerState.slots = {
         a: { ...previous.slots.a },
@@ -868,6 +1278,14 @@
       target.classList.toggle("is-set", Boolean(state.fields[field]));
     });
 
+    document.querySelectorAll("[data-progress-fields]").forEach((target) => {
+      const fields = target.dataset.progressFields.split(",");
+      const answered = fields.filter((field) => Boolean(state.fields[field])).length;
+      const open = fields.length - answered;
+      target.textContent = open ? `${open} open` : "Set";
+      target.classList.toggle("is-set", open === 0);
+    });
+
     const readiness = document.getElementById("export-readiness");
     readiness.querySelector("span").textContent = `${count}/${total}`;
     const copy = readiness.querySelector("p");
@@ -890,6 +1308,7 @@
     updateProgress();
     if (options.save) saveState();
     updateBrief();
+    renderDecisionTheater();
   }
 
   function showToast(message) {
@@ -1064,6 +1483,7 @@
   renderPalettes();
   setupDirectionStages();
   setupMixerControls();
+  setupDecisionTheater();
   setupBrandMotion();
   wireHelpTooltips();
   addClearChoiceButtons();
@@ -1075,8 +1495,10 @@
     const target = event.target;
     if (target.matches("input[type=radio][name]")) {
       state.fields[target.name] = target.value;
+      if (decisionCatalog.getDecision(target.name)) stagedDecisions.set(target.name, target.value);
       const mixerField = target.name === "motion_signature" ? "motion" : target.name;
       if (["palette", "depth", "typography", "motion"].includes(mixerField)) {
+        mixerDecisionContext = null;
         mixerState.slots.b = resolveDirection({ ...mixerState.slots.b, [mixerField]: target.value });
         selectMixerTarget("b");
         mixerState.recipe = "custom";
@@ -1117,6 +1539,7 @@
     button.addEventListener("click", () => {
       const name = button.dataset.clearField;
       delete state.fields[name];
+      stagedDecisions.delete(name);
       form.querySelectorAll(`input[type="radio"][name="${name}"]`).forEach((input) => {
         input.checked = false;
       });
@@ -1190,16 +1613,25 @@
         },
       };
       mixerHistory = null;
+      mixerDecisionContext = null;
+      stagedDecisions.clear();
       mixerViewportExplicit = false;
       mixer.dataset.rack = "open";
       syncMixerRackAccessibility();
       form.reset();
-      window.localStorage.removeItem(STORAGE_KEY);
-      window.localStorage.removeItem("defrastudio.r01.spectral.v1");
+      let storageCleared = true;
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+        window.localStorage.removeItem("defrastudio.r01.spectral.v1");
+      } catch (_error) {
+        storageCleared = false;
+      }
       updateBuilders();
       updateAll();
-      setStorageStatus("Local draft cleared", true);
-      showToast("R01 local draft cleared; Polar Aurora and Causal Aperture remain locked.");
+      setStorageStatus(storageCleared ? "Local draft cleared" : "Draft cleared in memory; browser storage unavailable", storageCleared);
+      showToast(storageCleared
+        ? "R01 local draft cleared; Polar Aurora and Causal Aperture remain locked."
+        : "Draft cleared in this view, but browser storage could not be changed.");
     });
   });
 })();

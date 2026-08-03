@@ -6,6 +6,9 @@ are locked design decisions. This is not release approval: optical correction,
 rendered accessibility, export, provenance, trademark, and production
 implementation validation remain open.
 
+Workshop interaction/state revision: `R01-SPECTRAL-05`. Immutable brand asset
+payload revision: `R01-SPECTRAL-03`.
+
 Design read: a dense technical decision and operations instrument for DefraDB
 maintainers and node operators, with polar clarity, aurora evidence color, and
 an inspectable causal spine.
@@ -150,14 +153,21 @@ label, or line pattern, so color is never the only carrier.
 - Series colors: always pair color with a direct label plus a marker, dash, or
   line shape. Coral and gold series must never appear as unlabeled dots because
   those hues can sit near danger and warning semantics.
-- Comparison: one aligned A/B wipe at readable scale, exact textual deltas, and
-  explicit adoption. Audition state never silently changes the saved decision.
+- Comparison: the primary Decision Theater shows one question at a time with
+  every alternative in the same view, aligned change/trade-off/invariant copy,
+  live specimens or truthful boundary diagrams, staged audition, and explicit
+  per-field locking. The secondary expert workbench uses one aligned A/B wipe
+  at readable scale with exact textual deltas. Audition state never silently
+  changes the saved decision.
 
 ## 5. Layout principles
 
 - Grid-first application architecture with one stable information hierarchy in
   light and dark.
-- The live comparison instrument gets the initial viewport. Detailed rationale,
+- The guided Decision Theater gets the initial viewport. It keeps all
+  alternatives for the active question visible and exposes all eighteen
+  questions through a compact open/locked queue; the active stage labels an
+  audition as staged until Lock. The advanced A/B workbench, detailed rationale,
   checks, builders, and export remain below it.
 - Dense panes use dividers and negative space instead of nested cards.
 - Max application width is 1920 px; long-form content is contained at 1720 px.
@@ -167,6 +177,13 @@ label, or line pattern, so color is never the only carrier.
 
 ## 6. Responsive behavior
 
+- The active Decision Theater question remains a same-view comparison at every
+  width. Desktop uses equal option columns; narrow layouts use a compact grid or
+  synchronized specimen strip plus a selected detail region, never a one-card
+  memory carousel.
+- On narrow screens, the eighteen-question queue becomes a keyboard/touch-
+  operable decision sheet and Lock/Next actions remain visible with safe-area
+  padding. Every option name and essential consequence remains present.
 - At 881 px and wider, the mixer uses a left control rack and a full-size
   aligned wipe canvas.
 - At 880 px and below, the compact control rack becomes a toggleable,
@@ -195,6 +212,8 @@ label, or line pattern, so color is never the only carrier.
 - No bounce or elastic easing.
 - Signature motion: two causal contexts trace inward, the evidence rail resolves,
   then the selected nodes appear.
+- Decision options are static until an explicit Replay. Selecting an option
+  stages it; only Lock writes one field to the R01 brief and advances progress.
 - A/B motion is paused by default and replays once in sync on request.
 - Animate transform and opacity. Do not animate width, height, top, or left.
 - Under `prefers-reduced-motion`, use the static resolved end state.
@@ -244,6 +263,8 @@ Never do:
 - Never use three equal marketing cards as a default composition.
 - Never shrink two complete workbenches into illegible side-by-side thumbnails.
 - Never make audition controls silently alter the saved decision.
+- Never count a staged theater alternative as locked or export it as a resolved
+  choice.
 - Never hide required evidence at compact density or on mobile.
 - Never use fake round metrics, generic names, filler copy, emojis, or decorative
   animation with no state meaning.

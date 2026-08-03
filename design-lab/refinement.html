@@ -22,10 +22,10 @@
     <link rel="stylesheet" href="refinement.css">
   </head>
   <body>
-    <a class="skip-link" href="#primary-content">Skip to live comparison and refinement choices</a>
+    <a class="skip-link" href="#decision-theater">Skip to the guided decision theater</a>
 
     <header class="topbar">
-      <a class="topbar-brand" href="#direction-mixer" aria-label="Return to the live direction mixer">
+      <a class="topbar-brand" href="#decision-theater" aria-label="Return to the guided decision theater">
         <svg class="aperture-mark" viewBox="0 0 64 64" aria-hidden="true">
           <path class="aperture-left" d="M25 10H13v44h12"></path>
           <path class="aperture-right" d="M39 10l13 8v28l-13 8"></path>
@@ -37,18 +37,81 @@
       </a>
       <nav class="topbar-actions" aria-label="Workshop resources">
         <span class="local-status" id="storage-status" role="status" aria-live="polite" aria-atomic="true"><i aria-hidden="true"></i><span>Local draft ready</span><b aria-hidden="true">Ready</b></span>
-        <a href="#direction-mixer" aria-label="Return to the live direction mixer">Mixer</a>
+        <a href="#decision-theater" aria-label="Return to the guided decision theater">Decisions</a>
+        <a href="#direction-mixer" aria-label="Open the advanced live direction mixer">Workbench</a>
         <a href="review.html" aria-label="Open the R00 decision record">R00</a>
         <a href="../STUDIO.md" target="_blank" rel="noreferrer" aria-label="Open the DefraStudio product specification">Spec</a>
       </nav>
     </header>
 
     <main id="primary-content" tabindex="-1">
+    <section class="decision-theater" id="decision-theater" data-group="visual" tabindex="-1" aria-labelledby="decision-theater-title">
+      <header class="decision-theater-header">
+        <div>
+          <span class="decision-theater-kicker">R01 DECISION THEATER / LOCAL DRAFT</span>
+          <h1 id="decision-theater-title">See every consequence before you lock it.</h1>
+          <p>One question at a time, every alternative in the same view. Selecting stages an audition; only Lock adds it to progress and export. Visual choices use live specimens, while capability choices show truthful boundaries without pretending a node is connected.</p>
+        </div>
+        <div class="decision-theater-progress" aria-labelledby="decision-progress-title">
+          <span id="decision-progress-title">Refinement progress</span>
+          <strong id="decision-theater-progress">0 / 18 locked</strong>
+          <div aria-hidden="true"><i id="decision-theater-progress-fill"></i></div>
+          <small id="decision-theater-next">Start with workspace depth</small>
+        </div>
+      </header>
+
+      <div class="decision-theater-groups" role="tablist" aria-label="Decision groups">
+        <button type="button" role="tab" id="decision-group-visual" aria-selected="true" aria-controls="decision-theater-panel" tabindex="0" data-decision-group="visual"><span>01</span><strong>Visual system</strong><small>7 choices</small></button>
+        <button type="button" role="tab" id="decision-group-runtime-authority" aria-selected="false" aria-controls="decision-theater-panel" tabindex="-1" data-decision-group="runtime-authority"><span>02</span><strong>Runtime + authority</strong><small>8 choices</small></button>
+        <button type="button" role="tab" id="decision-group-privacy-delivery" aria-selected="false" aria-controls="decision-theater-panel" tabindex="-1" data-decision-group="privacy-delivery"><span>03</span><strong>Privacy + delivery</strong><small>3 choices</small></button>
+      </div>
+
+      <div class="decision-theater-body" id="decision-theater-panel" role="tabpanel" aria-labelledby="decision-group-visual">
+        <aside class="decision-theater-queue" aria-labelledby="decision-queue-title">
+          <header>
+            <span id="decision-queue-title">Decision queue</span>
+            <strong id="decision-group-progress">0 / 7</strong>
+          </header>
+          <nav id="decision-theater-nav" aria-label="Questions in this decision group"></nav>
+          <div class="decision-fixture-note" role="note"><i aria-hidden="true">i</i><p><strong>Review fixture only.</strong> No node, signer, keyring, or network request is used here.</p></div>
+        </aside>
+
+        <section class="decision-theater-stage" aria-labelledby="decision-question-title">
+          <header class="decision-stage-header">
+            <div>
+              <span id="decision-question-index">VISUAL 01 / 07</span>
+              <h2 id="decision-question-title">How dimensional should the daily workspace feel?</h2>
+            </div>
+            <div class="decision-stage-controls" aria-label="Decision navigation">
+              <button type="button" data-decision-previous aria-label="Previous decision">Previous</button>
+              <button type="button" data-decision-theme>Preview light</button>
+              <button type="button" data-decision-replay>Replay demos</button>
+              <button type="button" data-decision-next>Next</button>
+            </div>
+          </header>
+          <p class="decision-question-context" id="decision-question-context">Compare the structure of the same working panes. Content and capabilities do not change.</p>
+          <fieldset class="decision-option-grid" id="decision-option-grid" aria-describedby="decision-question-context">
+            <legend class="visually-hidden">Stage one alternative for this decision</legend>
+          </fieldset>
+          <footer class="decision-stage-footer">
+            <p id="decision-current-state"><span>OPEN</span> Choose only after the differences are clear.</p>
+            <div class="decision-footer-actions">
+              <button type="button" class="decision-clear" data-decision-clear disabled>Leave undecided</button>
+              <button type="button" class="decision-lock" data-decision-lock disabled>Lock staged choice</button>
+              <button type="button" data-decision-next-open>Next open choice</button>
+              <a id="decision-longform-link" href="#depth">Read full context</a>
+            </div>
+            <span class="visually-hidden" id="decision-theater-status" role="status" aria-live="polite" aria-atomic="true"></span>
+          </footer>
+        </section>
+      </div>
+    </section>
+
     <section class="direction-mixer" id="direction-mixer" data-viewport="wide" data-rack="open" data-view="wipe" aria-labelledby="mixer-title">
       <header class="mixer-commandbar">
         <div class="mixer-title-block">
           <span class="mixer-kicker">LIVE DIRECTION MIXER / AUDITION ONLY</span>
-          <h1 id="mixer-title">Compare without relying on memory.</h1>
+          <h2 id="mixer-title">Compare without relying on memory.</h2>
         </div>
         <label class="mixer-recipe" for="mixer-comparison-recipe">
           <span>Comparison recipe</span>
@@ -164,7 +227,7 @@
         <div class="rail-summary">
           <span class="rail-index">R01</span>
           <div>
-            <strong id="progress-label">0 of 15 remaining choices</strong>
+            <strong id="progress-label">0 of 18 remaining choices</strong>
             <small id="review-label">0 of 8 selected checks</small>
           </div>
         </div>
@@ -172,11 +235,11 @@
         <nav class="rail-nav" aria-label="Refinement sections">
           <a href="#palette"><span>01</span> Color contract <i class="is-set">Locked</i></a>
           <a href="#depth"><span>02</span> Depth <i data-progress-for="depth">Open</i></a>
-          <a href="#symbol"><span>03</span> Symbol <i class="is-set">Locked</i></a>
-          <a href="#type-density"><span>04</span> Type + behavior <i data-progress-for="typography">Open</i></a>
+          <a href="#symbol"><span>03</span> Symbol finish <i data-progress-fields="small_mark_strategy,companion_line_scope,brand_motion_profile">3 open</i></a>
+          <a href="#type-density"><span>04</span> Type + behavior <i data-progress-fields="typography,density_scope,motion_signature">3 open</i></a>
           <a href="#builders"><span>05</span> Guided builders <i>Review</i></a>
-          <a href="#runtime"><span>06</span> Runtime + authority <i data-progress-for="wasm_scope">Open</i></a>
-          <a href="#delivery"><span>07</span> Privacy + delivery <i data-progress-for="draft_privacy">Open</i></a>
+          <a href="#runtime"><span>06</span> Runtime + authority <i data-progress-fields="wasm_scope,browser_p2p,fresh_wasm_nac,nac_recovery,node_identity,sourcehub_signer,identity_persistence,companion_scope">8 open</i></a>
+          <a href="#delivery"><span>07</span> Privacy + delivery <i data-progress-fields="draft_privacy,package_manager,companion_order">3 open</i></a>
           <a href="#export"><span>08</span> Export <i>Draft</i></a>
         </nav>
         <div class="rail-callout">
@@ -192,7 +255,7 @@
             <span class="eyebrow">Non-final refinement / 03 August 2026</span>
             <h2 id="page-title">Tune the instrument, not just the mood.</h2>
             <p>
-              The shell keeps one stable A/B workbench while Polar Aurora anchors the application and the Spectral Aperture colorway anchors the mark. Eleven earlier spectra remain available for auditions; only depth, typography, motion, and runtime boundaries can enter the brief.
+              The guided theater keeps every remaining alternative visible in context while Polar Aurora anchors the application and the Spectral Aperture colorway anchors the mark. The advanced A/B workbench remains available for depth, typography, and motion auditions.
             </p>
             <div class="intro-actions">
               <a class="button primary" href="#palette">Review the color contract</a>
@@ -491,9 +554,9 @@
 
           <section class="workshop-section" id="symbol" data-section="symbol">
             <header class="section-heading">
-              <span class="section-number">03 / D-R01-3 / LOCKED</span>
+              <span class="section-number">03 / D-R01-3 LOCKED / D-R01-7-9 OPEN</span>
               <h2>Causal Aperture is the DefraStudio silhouette.</h2>
-              <p>The selected mark keeps two open contexts around one evidence rail. Its pictured Spectral Aperture colorway is also locked; optical sizing, motion timing, outlined wordmarks, and release validation remain open.</p>
+              <p>The selected mark keeps two open contexts around one evidence rail. Its pictured Spectral Aperture colorway is also locked; compact rendering, companion-line placement, motion timing, optical sizing, and release validation remain open.</p>
             </header>
             <input type="hidden" name="symbol" value="causal-aperture" data-label="Causal Aperture (M01)">
             <div class="locked-mark-showcase" id="symbol-grid">
@@ -524,6 +587,26 @@
                 <label><input type="checkbox" data-symbol-review="themes"><span>Works in both themes</span></label>
               </div>
             </fieldset>
+            <div class="brand-finish-grid" aria-label="Open Causal Aperture finish decisions">
+              <fieldset class="question-card">
+                <legend>Small-mark strategy <button type="button" class="help-mark" data-tip="This decides when the full two-tone rail becomes too delicate for reliable rendering. The silhouette and accessible product name never change." aria-label="About small-mark strategy">?</button></legend>
+                <label class="recommended-choice"><input type="radio" name="small_mark_strategy" value="adaptive" data-label="Adaptive compact mark: monochrome at 16px, full two-tone from 20px (recommended)"><span class="radio-mark" aria-hidden="true"></span><span><strong>Adaptive</strong><small>Simplified monochrome at 16px; full two-tone mark from 20px upward.</small></span></label>
+                <label><input type="radio" name="small_mark_strategy" value="two-tone-all" data-label="Preserve the two-tone mark at every supported size"><span class="radio-mark" aria-hidden="true"></span><span><strong>Two-tone always</strong><small>Maximum continuity, with a stricter pixel-hinting and contrast burden at 16px.</small></span></label>
+                <label><input type="radio" name="small_mark_strategy" value="mono-compact" data-label="Use a monochrome mark in all compact application contexts"><span class="radio-mark" aria-hidden="true"></span><span><strong>Monochrome compact</strong><small>Navigation and favicons stay quiet; full color belongs to larger brand surfaces.</small></span></label>
+              </fieldset>
+              <fieldset class="question-card">
+                <legend><q>For DefraDB</q> companion-line scope <button type="button" class="help-mark" data-tip="The companion line explains product lineage while the DefraStudio symbol remains distinct. Compact application chrome can omit it when the context is already clear." aria-label="About companion-line scope">?</button></legend>
+                <label class="recommended-choice"><input type="radio" name="companion_line_scope" value="secondary-only" data-label="Show the companion line on secondary brand surfaces, not compact app chrome (recommended)"><span class="radio-mark" aria-hidden="true"></span><span><strong>Secondary surfaces</strong><small>Use it on About, social, and formal lockups; omit it from compact app chrome.</small></span></label>
+                <label><input type="radio" name="companion_line_scope" value="every-wordmark" data-label="Show the companion line with every wordmark"><span class="radio-mark" aria-hidden="true"></span><span><strong>Every wordmark</strong><small>Always communicates lineage, but makes compact navigation taller and busier.</small></span></label>
+                <label><input type="radio" name="companion_line_scope" value="about-only" data-label="Limit the companion line to About and brand-detail surfaces"><span class="radio-mark" aria-hidden="true"></span><span><strong>About only</strong><small>The product stands alone in most contexts; lineage appears only where it is explained.</small></span></label>
+              </fieldset>
+              <fieldset class="question-card">
+                <legend>Brand-motion profile <button type="button" class="help-mark" data-tip="Brand motion is bounded and user-triggered. It never loops, blocks a workflow, or overrides reduced-motion preferences." aria-label="About brand-motion profile">?</button></legend>
+                <label class="recommended-choice"><input type="radio" name="brand_motion_profile" value="bounded-1340" data-label="Purposeful 1.34 second bounded reveal (recommended)"><span class="radio-mark" aria-hidden="true"></span><span><strong>Purposeful / 1.34s</strong><small>Rail resolves between the two contexts with one confident, bounded trace.</small></span></label>
+                <label><input type="radio" name="brand_motion_profile" value="quiet-1800" data-label="Quiet 1.8 second bounded reveal"><span class="radio-mark" aria-hidden="true"></span><span><strong>Quiet / 1.8s</strong><small>Slower optical easing for launch and brand moments; still plays once.</small></span></label>
+                <label><input type="radio" name="brand_motion_profile" value="static-only" data-label="Static brand assets only"><span class="radio-mark" aria-hidden="true"></span><span><strong>Static only</strong><small>No identity animation beyond ordinary interface state transitions.</small></span></label>
+              </fieldset>
+            </div>
             <label class="notes-field"><span>Asset notes</span><textarea name="symbol_notes" rows="3" placeholder="Record optical corrections, clear-space issues, animation timing, or export needs for the locked mark."></textarea></label>
           </section>
 
@@ -740,7 +823,7 @@
 
           <section class="workshop-section" id="delivery" data-section="draft_privacy">
             <header class="section-heading">
-              <span class="section-number">07 / Delivery follow-ups</span>
+              <span class="section-number">07 / D-R01-18-20 / Delivery follow-ups</span>
               <h2>Resolve the "support all" details.</h2>
               <p>All platforms and package managers can be supported, but the repository still needs one canonical lockfile and companion releases need an order or an explicitly parallel investment.</p>
             </header>
@@ -776,7 +859,7 @@
               <p>You can export incomplete feedback. The brief will state exactly what remains unanswered and will not imply production approval.</p>
             </header>
             <label class="notes-field"><span>Overall feedback</span><textarea name="overall_notes" rows="4" placeholder="What feels right now? What should change before R01 receives production and release approval?"></textarea></label>
-            <div class="export-readiness" id="export-readiness" role="status"><span>0/15</span><p><strong>Draft is incomplete.</strong> You can still copy or download it.</p></div>
+            <div class="export-readiness" id="export-readiness" role="status"><span>0/18</span><p><strong>Draft is incomplete.</strong> You can still copy or download it.</p></div>
             <label class="export-output-label" for="brief-output">Generated Markdown brief</label>
             <textarea id="brief-output" class="brief-output" rows="18" readonly aria-readonly="true"></textarea>
             <div class="export-actions">
@@ -794,6 +877,7 @@
 
     <div class="help-tooltip" id="help-tooltip" role="tooltip" hidden></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="decision-catalog.js"></script>
     <script src="refinement-model.js"></script>
     <script src="refinement.js"></script>
   </body>

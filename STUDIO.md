@@ -1328,12 +1328,26 @@ is [R01_SPECTRAL_REFINEMENT.md](docs/design/R01_SPECTRAL_REFINEMENT.md), with
 eleven archived theme-pair auditions, the selected P11 Polar Aurora application
 system, the selected Spectral Aperture brand bridge, real local type
 specimens, guided builder fixtures, and runtime decisions in the
-[spectral refinement workshop](design-lab/refinement.html). Its first-view A/B
-wipe keeps comparisons aligned and names every differing visual dimension.
-Auditions stay separate from the local Markdown/JSON decision state until the
-user explicitly adopts the bounded visual axes from A or B. Narrow screens
-default to the readable 360 fixture lens and use a toggleable control tray;
-covered comparison controls leave the focus order until the tray closes.
+[spectral refinement workshop](design-lab/refinement.html). Its primary guided
+Decision Theater presents one question at a time with every alternative in the
+same view. Seven visual/brand decisions use synchronized dark/light specimens;
+eight runtime/authority and three privacy/delivery decisions use truthful
+capability, storage, platform, transport, authority, identity, signer, and
+companion-boundary diagrams. Choosing an option stages it; only an explicit
+per-field Lock enters the local Markdown/JSON decision state or advances the
+eighteen-choice completion count.
+
+The advanced A/B workbench remains available for isolated depth, typography,
+and signature-motion inspection. A theater handoff changes one axis against the
+current locked or recommended baseline; it cannot silently commit unrelated
+fields. Narrow screens keep all active alternatives visible in a compact grid
+or synchronized specimen strip and expose the complete decision queue through
+a keyboard/touch-operable sheet. The secondary mixer retains its readable 360
+fixture lens and focus-safe toggleable control tray.
+
+The workshop interaction/state contract is `R01-SPECTRAL-05`. The unchanged
+brand payload and checksum manifest remain `R01-SPECTRAL-03`; no R05 review
+behavior implies an asset recolor or rendered-browser approval.
 
 Causal Aperture and its exact pictured two-tone colorway are locked. The working
 [design system](DESIGN.md) and asset matrix record its current geometry,
