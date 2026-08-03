@@ -1,0 +1,295 @@
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #06101c;
+  --color-surface-1: #0a1a26;
+  --color-surface-2: #10283a;
+  --color-surface-3: #19364a;
+  --color-text-1: #f0fafd;
+  --color-text-2: #a4c0cb;
+  --color-text-3: #7e9ba8;
+  --color-border: #294758;
+  --color-border-strong: #4d7183;
+  --color-action: #47e0e5;
+  --color-action-hover: #69e7eb;
+  --color-action-pressed: #22cbd2;
+  --color-on-action: #06101c;
+  --color-action-soft: #123d4b;
+  --color-evidence: #8fa7ff;
+  --color-evidence-soft: #232f59;
+  --color-focus: #47e0e5;
+  --color-ambient-current: #10b9c1;
+  --color-ambient-orbit: #6e66f4;
+  --color-ambient-rose: #d95dae;
+  --color-series-1: #58dee1;
+  --color-series-2: #8ea6ff;
+  --color-series-3: #ee80c6;
+  --color-series-4: #ff967b;
+  --color-series-5: #e7d85f;
+  --color-known: #65d89a;
+  --color-unknown: #b2a8ff;
+  --status-success-fg: #5ed39a;
+  --status-success-bg: #0d3024;
+  --status-success-border: #2e7d58;
+  --status-warning-fg: #f4bd55;
+  --status-warning-bg: #32270f;
+  --status-warning-border: #8c681f;
+  --status-in-progress-fg: #47e0e5;
+  --status-in-progress-bg: #123d4b;
+  --status-in-progress-border: #2e7f89;
+  --status-attention-fg: #ee80c6;
+  --status-attention-bg: #3a1d32;
+  --status-attention-border: #96547d;
+  --status-danger-fg: #ff788a;
+  --status-danger-bg: #381822;
+  --status-danger-border: #9e4052;
+  --status-unknown-fg: #b89af8;
+  --status-unknown-bg: #2b2142;
+  --status-unknown-border: #7359a7;
+  --status-unsupported-fg: #a4c0cb;
+  --status-unsupported-bg: #10283a;
+  --status-unsupported-border: #4d7183;
+  --status-unauthorized-fg: #ff788a;
+  --status-unauthorized-bg: #381822;
+  --status-unauthorized-border: #9e4052;
+  --status-disabled-fg: #a4c0cb;
+  --status-disabled-bg: #0a1a26;
+  --status-disabled-border: #4d7183;
+  --status-not-applicable-fg: #b4c6ce;
+  --status-not-applicable-bg: #172b38;
+  --status-not-applicable-border: #587384;
+  --color-scrim: rgb(1 8 15 / 72%);
+  --color-shadow: rgb(0 8 18 / 42%);
+  --ambient-field:
+    radial-gradient(circle at 8% 4%, rgb(16 185 193 / 18%), transparent 34%),
+    radial-gradient(circle at 84% 0%, rgb(110 102 244 / 15%), transparent 31%),
+    radial-gradient(circle at 68% 100%, rgb(217 93 174 / 9%), transparent 34%);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --color-canvas: #eef8fc;
+  --color-surface-1: #fcfeff;
+  --color-surface-2: #e1f3f5;
+  --color-surface-3: #e9e7fa;
+  --color-text-1: #102033;
+  --color-text-2: #506476;
+  --color-text-3: #64798a;
+  --color-border: #bcd4df;
+  --color-border-strong: #6d8a9b;
+  --color-action: #006e83;
+  --color-action-hover: #005a6c;
+  --color-action-pressed: #004958;
+  --color-on-action: #fcfeff;
+  --color-action-soft: #d5eff2;
+  --color-evidence: #665fe8;
+  --color-evidence-soft: #e9e7fa;
+  --color-focus: #006e83;
+  --color-ambient-current: #bfeff1;
+  --color-ambient-orbit: #d9d2ff;
+  --color-ambient-rose: #ffd7e7;
+  --color-series-1: #007a91;
+  --color-series-2: #4e5fd1;
+  --color-series-3: #a33c94;
+  --color-series-4: #c34b48;
+  --color-series-5: #826800;
+  --color-known: #176b42;
+  --color-unknown: #5b4cb8;
+  --status-success-fg: #187a52;
+  --status-success-bg: #e0f2e8;
+  --status-success-border: #4c9876;
+  --status-warning-fg: #8a5a00;
+  --status-warning-bg: #fff0cf;
+  --status-warning-border: #a9791f;
+  --status-in-progress-fg: #006e83;
+  --status-in-progress-bg: #d5eff2;
+  --status-in-progress-border: #498b99;
+  --status-attention-fg: #8b2d78;
+  --status-attention-bg: #fbe7f5;
+  --status-attention-border: #a85a91;
+  --status-danger-fg: #b22e45;
+  --status-danger-bg: #ffe3e8;
+  --status-danger-border: #c05c6d;
+  --status-unknown-fg: #6c45b8;
+  --status-unknown-bg: #eee8ff;
+  --status-unknown-border: #8066bb;
+  --status-unsupported-fg: #506476;
+  --status-unsupported-bg: #e1f3f5;
+  --status-unsupported-border: #6d8a9b;
+  --status-unauthorized-fg: #b22e45;
+  --status-unauthorized-bg: #ffe3e8;
+  --status-unauthorized-border: #c05c6d;
+  --status-disabled-fg: #506476;
+  --status-disabled-bg: #e1f3f5;
+  --status-disabled-border: #6d8a9b;
+  --status-not-applicable-fg: #506476;
+  --status-not-applicable-bg: #eef3f6;
+  --status-not-applicable-border: #6d8a9b;
+  --color-scrim: rgb(16 32 51 / 32%);
+  --color-shadow: rgb(27 65 82 / 16%);
+  --ambient-field:
+    radial-gradient(circle at 8% 4%, rgb(191 239 241 / 72%), transparent 34%),
+    radial-gradient(circle at 84% 0%, rgb(217 210 255 / 65%), transparent 31%),
+    radial-gradient(circle at 68% 100%, rgb(255 215 231 / 52%), transparent 34%);
+}
+
+[data-brand-surface="dark"] {
+  --brand-presentation-surface: #06101c;
+  --brand-context-a: #47e0e5;
+  --brand-evidence-rail: #69d8e8;
+  --brand-context-b: #8fa7ff;
+  --brand-wordmark: #f0fafd;
+  --brand-qualifier: #a4c0cb;
+  --brand-boundary-strong: #4d7183;
+}
+
+[data-brand-surface="light"] {
+  --brand-presentation-surface: #eef8fc;
+  --brand-context-a: #007a91;
+  --brand-evidence-rail: #007a91;
+  --brand-context-b: #4e5fd1;
+  --brand-wordmark: #102033;
+  --brand-qualifier: #506476;
+  --brand-boundary-strong: #6d8a9b;
+}
+
+:root,
+[data-density="7"] {
+  --density-row: 2.25rem;
+  --density-control: 2.375rem;
+  --density-pane: 0.75rem;
+  --density-gap: 0.5rem;
+}
+
+[data-density="5"] {
+  --density-row: 2.75rem;
+  --density-control: 2.75rem;
+  --density-pane: 1rem;
+  --density-gap: 0.75rem;
+}
+
+[data-density="6"] {
+  --density-row: 2.5rem;
+  --density-control: 2.5rem;
+  --density-pane: 0.875rem;
+  --density-gap: 0.625rem;
+}
+
+[data-density="8"] {
+  --density-row: 2rem;
+  --density-control: 2.125rem;
+  --density-pane: 0.625rem;
+  --density-gap: 0.375rem;
+}
+
+[data-density="9"] {
+  --density-row: 1.875rem;
+  --density-control: 2rem;
+  --density-pane: 0.5rem;
+  --density-gap: 0.25rem;
+}
+
+:root,
+[data-motion="purposeful"] {
+  --motion-fast: 120ms;
+  --motion-state: 220ms;
+  --motion-context: 400ms;
+  --motion-brand: 1340ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --trace-distance: 1rem;
+}
+
+[data-motion="reduced"] {
+  --motion-fast: 0.01ms;
+  --motion-state: 0.01ms;
+  --motion-context: 0.01ms;
+  --motion-brand: 0.01ms;
+  --trace-distance: 0rem;
+}
+
+:root {
+  --frame-backdrop: blur(1.5rem) saturate(125%);
+  --frame-opacity: 88%;
+}
+
+[data-transparency="reduced"] {
+  --frame-backdrop: none;
+  --frame-opacity: 100%;
+}
+
+[data-contrast="high"] {
+  --color-canvas: Canvas;
+  --color-surface-1: Canvas;
+  --color-surface-2: Canvas;
+  --color-surface-3: Canvas;
+  --color-text-1: CanvasText;
+  --color-text-2: CanvasText;
+  --color-text-3: CanvasText;
+  --color-border: CanvasText;
+  --color-border-strong: CanvasText;
+  --color-action: LinkText;
+  --color-action-hover: LinkText;
+  --color-action-pressed: LinkText;
+  --color-on-action: Canvas;
+  --color-action-soft: Canvas;
+  --color-evidence: Highlight;
+  --color-evidence-soft: Canvas;
+  --color-focus: Highlight;
+  --status-success-fg: CanvasText;
+  --status-success-bg: Canvas;
+  --status-success-border: CanvasText;
+  --status-warning-fg: CanvasText;
+  --status-warning-bg: Canvas;
+  --status-warning-border: CanvasText;
+  --status-in-progress-fg: CanvasText;
+  --status-in-progress-bg: Canvas;
+  --status-in-progress-border: CanvasText;
+  --status-attention-fg: CanvasText;
+  --status-attention-bg: Canvas;
+  --status-attention-border: CanvasText;
+  --status-danger-fg: CanvasText;
+  --status-danger-bg: Canvas;
+  --status-danger-border: CanvasText;
+  --status-unknown-fg: CanvasText;
+  --status-unknown-bg: Canvas;
+  --status-unknown-border: CanvasText;
+  --status-unsupported-fg: GrayText;
+  --status-unsupported-bg: Canvas;
+  --status-unsupported-border: GrayText;
+  --status-unauthorized-fg: CanvasText;
+  --status-unauthorized-bg: Canvas;
+  --status-unauthorized-border: CanvasText;
+  --status-disabled-fg: GrayText;
+  --status-disabled-bg: Canvas;
+  --status-disabled-border: GrayText;
+  --status-not-applicable-fg: CanvasText;
+  --status-not-applicable-bg: Canvas;
+  --status-not-applicable-border: CanvasText;
+  --ambient-field: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-motion="purposeful"] {
+    --motion-fast: 0.01ms;
+    --motion-state: 0.01ms;
+    --motion-context: 0.01ms;
+    --motion-brand: 0.01ms;
+    --trace-distance: 0rem;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --frame-backdrop: none;
+    --frame-opacity: 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --ambient-field: none;
+    --frame-backdrop: none;
+    --frame-opacity: 100%;
+  }
+}

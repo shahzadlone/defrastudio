@@ -7,6 +7,13 @@ project has not produced a production release.
 
 ### Added
 
+- Separately built R01 component workbench with paired dark/light wide and 360
+  fixtures, exact candidate semantic tokens, density 5-9 contracts, bounded
+  causal-trace motion, reduced-motion/transparency and forced-color fallbacks,
+  Causal Aperture mark checks, fixture-only disclosures, and deterministic
+  distribution checks. It is not imported by the production application.
+- Validation-only candidate asset revision 07 with the missing locked-color
+  light-surface two-tone mark and an isolated provenance record.
 - Neutral R02 npm workspace with React 19.2, strict TypeScript 6, a relative
   Vite static build, and an intentionally unstyled sentinel that keeps product
   UI visibly gated.
@@ -19,10 +26,8 @@ project has not produced a production release.
   types, machine-enforced direct dependency policy, complete bundled runtime
   notices, local-resource/CSP validation, repository content hygiene, and
   focused negative tests for every custom boundary.
-- Revision-06 checked-in maintainer baseline for all 18 draft refinement
-  selections, preserving the immutable Revision-03 asset payload and keeping
-  the eight selected visual checks plus browser/assistive-technology/optical/
-  release validation pending.
+- Revision-06 checked-in maintainer baseline for all 18 refinement selections,
+  preserving the immutable Revision-03 asset payload.
 - Revision-05 Decision Theater with 18 staged-versus-locked choices, 56 aligned
   alternatives, live dark/light visual specimens, truthful runtime boundary
   diagrams, and single-axis A/B handoff for depth, type, and motion.
@@ -47,9 +52,10 @@ project has not produced a production release.
   while retaining the actual React/React DOM 19.2.6 pins. No 19.2.8 manifest,
   lockfile, install, audit, or compatibility approval is claimed.
 - Accepted React, strict TypeScript, Vite, and npm as the production web
-  toolchain; authorized a neutral R02 scaffold alongside R01 manual validation;
-  and moved formal trademark/legal clearance to the release gate while keeping
-  maintainer brand approval and asset authorization in R01.
+  toolchain; authorized a neutral R02 scaffold and isolated fixture-only R01
+  candidate workbench alongside technical validation; and moved formal
+  trademark/legal clearance to the release gate while keeping asset
+  authorization in R01.
 - Retired the superseded live R00 direction-lab and decision-folio code after
   carrying its accepted signal into R01. The prototypes originated at
   `530c211` and `2a5ff36`, and their final pre-cleanup tree is `1555221`;
@@ -71,10 +77,11 @@ project has not produced a production release.
 - DefraStudio's authority boundary is explicit: Studio visualizes, configures,
   and dispatches while DefraDB remains authoritative for engine behavior and
   DAC/NAC authorization.
-- R01 remains in progress. All eight selected visual checks and rendered
-  browser, assistive-technology, optical, export, provenance, maintainer brand
-  approval, implementation, and release validation stay open. Formal
-  trademark/legal clearance remains a release gate.
+- R01 remains in progress. Maintainer acceptance is recorded for all eight
+  selected visual conditions; reproducible rendered/DOM, browser, assistive-
+  technology, optical, export, provenance, asset-authorization, production-
+  promotion, and release validation stay open. Formal trademark/legal
+  clearance remains a release gate.
 - The existing logo, lockup, icon, favicon, motion, and social assets remain
   visually unchanged; the ordered Polar Aurora data-viz asset is explicitly an
   application-series reference rather than a brand palette.

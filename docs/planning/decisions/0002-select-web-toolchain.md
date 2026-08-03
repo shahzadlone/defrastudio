@@ -15,8 +15,9 @@ The maintainer approved three related decisions on 2026-08-03:
 
 1. React, strict TypeScript, and Vite are the production web stack.
 2. A tooling-only R02 slice may proceed alongside manual R01 validation.
-3. Maintainer brand approval is sufficient to close R01; formal trademark and
-   legal clearance is a release gate.
+3. Maintainer approval closes the R01 brand/design decision; formal trademark
+   and legal clearance is a release gate, while technical R01 validation gates
+   remain open.
 
 ## Options
 
@@ -45,16 +46,26 @@ Domain packages may never depend on React, browser APIs, Node APIs, transport
 clients, or storage. Presentation is the composition edge; adapters own wire
 and runtime differences.
 
-R02 may begin now only as a neutral engineering scaffold and quality harness.
-Until R01 validation closes, it must not promote provisional design tokens,
-ship production styling, select production fonts, build product behavior,
-connect to a node, add adapters, or claim visual approval. The generated token
-package and production component workbench remain gated by R01.
+R02 may begin now as a neutral engineering scaffold and quality harness. An
+isolated R01 candidate-validation workbench may also exercise the selected
+palette, density, motion, responsive, and mark contracts before production
+promotion. That workbench must:
+
+- build from its own HTML entry into `dist/component-workbench`;
+- carry a visible validation-only label and search-engine exclusion;
+- use illustrative fixtures only, make no node call, and claim no engine state;
+- remain outside the production application entry and package surface; and
+- keep provisional tokens and assets in candidate namespaces until their
+  rendered, accessibility, optical, provenance, and authorization gates pass.
+
+This exception validates R01 choices; it does not authorize product behavior,
+adapters, node connectivity, production fonts, or silent promotion into the
+shipping interface.
 
 Formal trademark and legal clearance does not block R01 design closure.
-Maintainer brand approval, optical/accessibility evidence, asset provenance,
-and asset authorization remain R01 gates. Formal clearance remains mandatory
-before a supported release.
+Maintainer brand approval and 8/8 visual-condition acceptance are satisfied.
+Optical/accessibility evidence, asset provenance, and asset authorization remain
+R01 gates. Formal clearance remains mandatory before a supported release.
 
 ## Consequences
 
@@ -65,8 +76,9 @@ before a supported release.
   workspace and updated through the upstream/dependency certification process.
 - A framework migration remains possible because domain and application
   contracts cannot import React.
-- R01 and R02 may overlap only at this explicit tooling boundary; product
-  styling and behavior remain sequential.
+- R01 candidate validation and the R02 harness may overlap only at the explicit
+  isolated-workbench boundary above; production promotion and product behavior
+  remain sequential.
 - Dependency vulnerability, license, CSP, bundle, browser, and maintenance
   evidence is required before each dependency is added or locked, including
   the initial stack, and is rechecked before release.

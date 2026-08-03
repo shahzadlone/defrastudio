@@ -22,7 +22,7 @@ marks, and fixtures.
 ## What is current
 
 The checked-in contract is `R01-SPECTRAL-06`. It loads the complete
-eighteen-choice maintainer draft baseline and keeps every alternative
+eighteen-choice maintainer selection baseline and keeps every alternative
 available for reversible local audition:
 
 - seven visual and brand behavior decisions;
@@ -44,6 +44,10 @@ not those asset pixels. See
 [`R01_SPECTRAL_REFINEMENT.md`](../docs/design/R01_SPECTRAL_REFINEMENT.md),
 and [`DESIGN.md`](../DESIGN.md) for the owning contracts.
 
+The README embedded inside that immutable asset payload records its historical
+Revision-03 approval state and is not rewritten. The current selection record
+supersedes only that approval-status wording; it does not alter the payload.
+
 ## Review semantics
 
 The accepted baseline loads by default. Choosing an alternative stages an
@@ -56,12 +60,17 @@ result values do not claim a live connection or engine response.
 
 ## Required validation
 
-All eight selected visual checks remain open:
+Maintainer acceptance is recorded for all eight selected visual conditions:
 
 - P11 Polar Aurora in light/dark at wide and 360 CSS pixels;
 - Causal Aperture at 16px and 24px;
 - Causal Aperture in one color; and
 - Causal Aperture in both themes.
+
+Saved rendered/DOM evidence for those eight conditions remains 0/8.
+The workshop checkboxes are optional browser-local review marks only; they do
+not attach an evidence artifact or satisfy the canonical technical gate. The
+maintainer does not need to return to this workshop unless a selection changes.
 
 R01 also requires rendered checks at 1440, 881, 880, 640, 360, and 320 CSS
 pixels; keyboard/focus and 200-percent zoom; real screen-reader and forced-color

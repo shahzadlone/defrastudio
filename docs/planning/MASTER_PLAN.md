@@ -395,11 +395,12 @@ Deliverables:
 Entry: R00 draft feedback and all eighteen R01 refinement choices received.
 `R01_SELECTION_RECORD.md` is the canonical decision input.
 
-Exit: all eight selected-palette/mark visual checks, rendered theme/viewport,
-accessibility, optical, qualifier-free/compact/motion asset, provenance, and
-static token-contrast gates pass; maintainer brand approval and asset
-authorization are recorded; final styling is still isolated from product
-behavior. Formal trademark/legal clearance remains an R10 release gate.
+Exit: 8/8 maintainer acceptance remains recorded and reproducible rendered/DOM
+evidence passes for every selected palette/mark condition; theme/viewport,
+accessibility, optical, qualifier-free/compact/motion asset, provenance, asset-
+authorization, and static token-contrast gates pass; final styling is still
+isolated from product behavior. Formal trademark/legal clearance remains an
+R10 release gate.
 
 ### R02 - Toolchain and quality harness
 
@@ -422,16 +423,18 @@ Entry: D-R00-3, React/strict TypeScript/Vite, and npm as the canonical
 package-manager/lockfile/CI truth are selected.
 [ADR-0002](decisions/0002-select-web-toolchain.md) permits the neutral tooling
 scaffold and cheap quality gates to begin while R01 validation remains open.
-Generated production tokens, component styling, and product behavior still
-require their owning R01/R02 gates.
+The fixture-only R01 candidate workbench permitted by ADR-0002 may validate
+candidate tokens and styling in a separate build. Production promotion and
+product behavior still require their owning R01/R02 gates.
 
 Current progress: the npm workspace, exact foundation lockfile, strict
 compiler/linter, neutral static sentinel, native test, import-boundary,
 distribution/CSP/bundle, license, deterministic-build, and CI definitions are
 implemented. Registry-backed exact `npm ci --ignore-scripts`/advisory
 certification and the remaining browser/accessibility/fixture deliverables stay
-open. Production tokens, styled component-workbench output, and its screenshots
-remain R01-gated. The concise ownership handoff is maintained in
+open. The separately built fixture-only candidate workbench exists; production
+tokens, promoted component-library output, and saved browser evidence remain
+R01-gated. The concise ownership handoff is maintained in
 [`STATE.md`](../STATE.md#r02-remaining-handoff).
 
 Exit: empty shell builds deterministically and every cheap gate is automated.
@@ -682,9 +685,10 @@ The current accepted R01 inputs are:
 
 The exact design, runtime, authority, privacy, and delivery values are recorded
 in `docs/design/R01_SELECTION_RECORD.md`; ADR-0002 records the accepted web
-stack and parallel-work boundary. Selection is complete; implementation and
-validation are not. R01 continues with the eight rendered visual checks plus
-browser/accessibility/optical and asset-gap evidence in
-`design-lab/refinement.html`. In parallel, R02 may establish the npm-based
-tested scaffold. Production semantic tokens, component styling, evidence
-primitives, and product behavior remain behind their owning gates.
+stack and parallel-work boundary. Selection and 8/8 maintainer visual
+acceptance are complete; technical validation and production promotion are not.
+R01 continues with reproducible rendered/DOM evidence plus browser/
+accessibility/optical and asset-gap evidence using the isolated component
+workbench. In parallel, R02 may establish the npm-based tested scaffold.
+Production semantic tokens, promoted component styling, evidence primitives,
+and product behavior remain behind their owning gates.

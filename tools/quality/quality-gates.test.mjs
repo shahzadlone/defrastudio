@@ -163,6 +163,20 @@ void test("manifest discovery traverses nested resources directories", () => {
 void test("CSP validator requires the exact reviewed directives", () => {
   const validHtml = `<html><head><meta content="${validCsp}" http-equiv="Content-Security-Policy"><script src="./app.js"></script></head></html>`;
   assert.deepEqual(validateCspDocument(validHtml), []);
+  assert.deepEqual(
+    validateCspDocument(
+      validHtml.replace("connect-src 'self'", "connect-src 'none'"),
+      {
+        connectSources: ["'none'"],
+      },
+    ),
+    [],
+  );
+  assert.ok(
+    validateCspDocument(validHtml, { connectSources: ["'none'"] }).some(
+      (failure) => failure.includes("connect-src must be exactly"),
+    ),
+  );
 
   assert.ok(
     validateCspDocument(

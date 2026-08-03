@@ -1,17 +1,17 @@
 # DefraStudio resource-workspace state
 
-> This file tracks only work inside `resources/defrastudio`. The existing
-> repository-level `docs/STATE.md` remains source evidence and is not modified
-> by this resource-contained stage.
+> This is the canonical state record for the nested DefraStudio repository. It
+> tracks only work inside `resources/defrastudio`; parent and sibling sources
+> remain read-only evidence.
 
 ## Snapshot
 
 - Product: DefraStudio, a local-first development and operations interface for
   DefraDB.
-- Phase: R0 - capability discovery, workbench planning, and non-final design
-  refinement.
-- Current stage: R01 manual design validation with the explicitly disjoint R02
-  tooling preflight authorized in parallel. Causal Aperture, its pictured
+- Phase: pre-production design and engineering foundations (R01/R02).
+- Current stage: R01 candidate implementation and technical design validation
+  with the explicitly disjoint R02 tooling preflight authorized in parallel.
+  Causal Aperture, its pictured
   Spectral Aperture bridge colors, and the P11 Polar Aurora application palette
   are resolved; all seven visual/brand, eight runtime/authority, and three
   privacy/delivery choices are recorded as canonical draft selections.
@@ -21,12 +21,16 @@
   revision `R01-SPECTRAL-03`; R06 changes selection state and documentation, not
   the asset pixels or payload manifest.
 - Last updated: 2026-08-03.
-- Selected visual review record: 0/8 complete; every required light/dark,
-  wide/phone, minimum-size, monochrome, and dual-theme check remains pending.
+- Maintainer visual acceptance: 8/8 selected light/dark, wide/phone, minimum-
+  size, monochrome, and dual-theme conditions accepted. Saved rendered/DOM
+  technical evidence: 0/8.
 - Write boundary: this directory only.
 - Production code status: the neutral React/strict-TypeScript/Vite engineering
-  scaffold and quality harness are implemented; there is still no product
-  behavior or production styling.
+  scaffold and quality harness are implemented. A separately built,
+  validation-only R01 component workbench now exercises candidate tokens,
+  responsive fixtures, causal-trace motion, and mark treatments without node
+  calls or production imports. There is still no product behavior or promoted
+  production styling.
 - Current artifact status: canonical handbook, normative requirements, complete
   67-command parity matrix, full capability map, and specialist DQL, Explain,
   history/time-travel, schema/Lens, ACP, node-control, architecture, quality,
@@ -46,14 +50,15 @@
   deterministic-build gates. `DESIGN.md` records the working visual contract;
   `docs/SPEC.md` maps canonical scope owners and `docs/TESTING_CHECKLIST.md`
   records automated, reviewer, and still-pending rendered evidence.
-- Next action: preserve the accepted eighteen-choice draft baseline and perform
-  all eight selected visual checks plus the pending rendered wide/phone,
-  light/dark, keyboard, screen-reader, forced-color, reduced-motion,
-  reduced-transparency, optical, provenance, asset, and release validation in a
-  browser-capable environment. In parallel, run a registry-backed exact
+- Next action: capture reproducible rendered/DOM evidence for the eight
+  maintainer-accepted conditions and perform the pending keyboard, screen-
+  reader, forced-color, reduced-motion, reduced-transparency, optical,
+  provenance, asset, and release validation in a browser-capable environment.
+  In parallel, run a registry-backed exact
   `npm ci --ignore-scripts`, dependency-tree check, live audit, and exact-graph
-  aggregate suite for the locked R02 foundation graph. Do not begin production
-  components, tokens, or product behavior while R01 remains open.
+  aggregate suite for the locked R02 foundation graph. Keep candidate tokens
+  and components isolated; do not promote them or begin product behavior while
+  the technical R01 gates remain open.
 
 ## Stage plan
 
@@ -62,11 +67,11 @@
 - [>] R01 - Refine spectral design/identity and runtime boundaries. The
   Spectral Aperture brand bridge, P11 application palette, and eighteen-choice
   draft refinement baseline are recorded, and the unchanged
-  `R01-SPECTRAL-03` asset payload has a checksum/provenance record. All eight
-  selected visual checks, outlined lockups, optical/export validation, rendered
-  accessibility, production-ready assets, the production-target token
-  specification/static contrast evidence, and the final UI-library release
-  contract still require explicit approval and evidence.
+  `R01-SPECTRAL-03` asset payload has a checksum/provenance record. Maintainer
+  acceptance covers all eight selected visual conditions. Saved rendered/DOM
+  evidence, outlined lockups, optical/export validation, rendered
+  accessibility, production-ready assets, and the final UI-library release
+  contract still require technical evidence.
 - [>] R02 - The React/strict TypeScript/Vite npm workspace, lockfile, neutral
   sentinel, CI definition, hardened quality harness, and current local source/
   build-probe aggregate exist under ADR-0002's tooling-only parallel boundary.
@@ -100,11 +105,12 @@ R02 still owns:
 - the deterministic fixture server/adapter and package-boundary expansion as
   real packages are introduced.
 
-Generated production tokens, final fonts/assets, production component styling,
-component-workbench screenshots, and the eight selected rendered visual checks
-are R01-gated dependencies, not part of the tooling-only overlap. They return
-to their normal R02 gates only after R01 closes. DefraDB evidence/context and
-feature behavior begin in R03 and later stages.
+Promoted production tokens, final fonts/assets, production component styling,
+component-workbench screenshots, and saved rendered evidence for the eight
+accepted visual conditions are R01-gated dependencies. ADR-0002 permits the
+separately built fixture-only candidate workbench, but not its production
+promotion. DefraDB evidence/context and feature behavior begin in R03 and later
+stages.
 
 ## R00 acceptance criteria
 
@@ -201,10 +207,10 @@ Privacy and delivery - three selected:
 18. companion delivery proceeds Linux, then macOS, then Windows, with each
     platform passing its own release gate before support is claimed.
 
-The color/symbol lock does not close optical correction, minimum-size,
-clear-space, outlined-wordmark, export, rendered-accessibility, provenance,
-maintainer brand approval, asset authorization, or release validation. Formal
-trademark/legal clearance remains a release gate.
+The color/symbol lock and 8/8 maintainer visual acceptance do not close optical
+correction, clear-space, outlined-wordmark, export, rendered-accessibility,
+provenance, asset authorization, or release validation. Formal trademark/legal
+clearance remains a release gate.
 
 The launchpad requirement is already confirmed: a provably new native/
 companion target lets the user choose a recoverable bootstrap-owner actor while
@@ -218,9 +224,9 @@ ignoring it.
 
 ## Blocking gates
 
-- All eight selected visual review checks plus rendered browser, keyboard,
-  assistive-technology, responsive, reduced-motion/transparency, forced-color,
-  and optical evidence.
+- Saved rendered/DOM evidence for all eight maintainer-accepted visual
+  conditions plus browser, keyboard, assistive-technology, responsive,
+  reduced-motion/transparency, forced-color, and optical evidence.
 - Rendered browser/accessibility and optical/export evidence before promoting
   the locked Spectral Aperture/P11 selections, outlined wordmark, or working
   asset set to production release status.
@@ -243,9 +249,9 @@ ignoring it.
 - Embedded same-origin delivery is primary; hosted direct-connect is
   secondary.
 - Testing and independent audit are never descoped.
-- ADR-0002 permits only the neutral R02 engineering scaffold to overlap R01;
-  production tokens, styling, component implementation, and product behavior
-  remain gated.
+- ADR-0002 permits the neutral R02 engineering scaffold and a separately built,
+  fixture-only R01 candidate workbench to overlap R01. Production promotion and
+  product behavior remain gated.
 - No remote push is required for local progress.
 - DefraStudio visualizes observed state, configures supported inputs, and
   dispatches reviewed requests; DefraDB remains authoritative for engine
@@ -264,13 +270,24 @@ ignoring it.
   architecture, license, security, bundle, and maintenance gate passes.
 - No DefraDB source modification.
 - No SourceHub transaction or key management.
-- No production UI, styling, or command execution before R01 validation. The
-  R02 surface is a neutral engineering sentinel only. The R01 refinement
-  workshop is a decision artifact; the superseded interactive R00 prototypes
+- No promoted production UI, styling, or command execution before R01 technical
+  validation. The R02 surface is a neutral engineering sentinel. The separate
+  R01 component workbench is a fixture-only candidate; the refinement workshop
+  remains a decision artifact, and the superseded interactive R00 prototypes
   are retained in Git history.
 
 ## Current verification evidence
 
+- The root aggregate begun at 2026-08-03T21:34:04Z passes the exact source/lock
+  Node/npm contract, formatting, 134-file/185-link content hygiene, typed lint,
+  strict TypeScript, 24 native tests, R01 source checks, 11-source-file
+  boundaries, separate production and candidate builds, CSP/local-asset/
+  runtime-notice and compressed-size gates, deterministic 15-file output across
+  two targets, and the 138-package dependency/license/runtime-closure policy.
+  The candidate workbench is twelve files and 200,042 total gzip bytes,
+  including two local font subsets and their two OFL notices. This is
+  current source/build-probe evidence, not exact installed-graph or browser
+  certification.
 - The root aggregate begun at 2026-08-03T15:47:09Z passes the exact Node/npm and
   locked-version contract, formatting, 121-file/184-link content hygiene,
   typed lint, strict TypeScript 6 project references, sixteen named native

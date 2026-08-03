@@ -4,7 +4,7 @@ import ts from "typescript";
 
 /** @typedef {"dynamic-import" | "export" | "import" | "import-equals" | "import-type" | "require"} ModuleReferenceKind */
 /** @typedef {{ kind: ModuleReferenceKind, specifier: string | null }} ModuleReference */
-/** @typedef {{ productionImports: ReadonlySet<string>, sourceRoot: string, testImports: ReadonlySet<string> }} WorkspaceRule */
+/** @typedef {{ isolatedSourceRoots: readonly string[], productionImports: ReadonlySet<string>, sourceRoot: string, testImports: ReadonlySet<string> }} WorkspaceRule */
 
 const browserImports = new Set(["react", "react-dom/client"]);
 const testImports = new Set([...browserImports, "react-dom/server"]);
@@ -12,6 +12,7 @@ const testImports = new Set([...browserImports, "react-dom/server"]);
 /** @type {Readonly<Record<string, WorkspaceRule>>} */
 export const workspaceRules = Object.freeze({
   "apps/studio": Object.freeze({
+    isolatedSourceRoots: Object.freeze(["apps/studio/src/component-workbench"]),
     productionImports: browserImports,
     sourceRoot: "apps/studio/src",
     testImports,
@@ -136,6 +137,15 @@ export function validateModuleReference({
 
   if (!isWithin(normalizedTarget, rule.sourceRoot)) {
     return `${displayPath}: import crosses its registered source boundary (${specifier})`;
+  }
+
+  for (const isolatedRoot of rule.isolatedSourceRoots) {
+    if (
+      isWithin(normalizedTarget, isolatedRoot) &&
+      !isWithin(displayPath, isolatedRoot)
+    ) {
+      return `${displayPath}: import crosses into isolated candidate source (${specifier})`;
+    }
   }
 
   if (!testFile && isTestPath(normalizedTarget)) {

@@ -437,9 +437,10 @@ construction exports live in `design-lab/assets/brand/`; the five alternate
 R01 studies are archived decision evidence. Its locked Spectral Aperture bridge
 uses cyan/aqua/periwinkle roles independently from the locked P11 Polar Aurora
 application namespace; identical hex values are copied constants, not aliases.
-R01 closure still requires optical correction, minimum-size,
-outlined-wordmark, theme evidence, maintainer brand approval, and asset
-authorization; formal trademark/legal clearance remains a release gate. The
+R01 closure still requires optical correction, outlined-wordmark, reproducible
+theme/minimum-size evidence, and asset authorization; 8/8 maintainer visual
+acceptance is already recorded. Formal trademark/legal clearance remains a
+release gate. The
 immutable R01-SPECTRAL-03 study does not yet supply the selected
 qualifier-free lockup, optically simplified 16px monochrome mark, or bounded
 1.34-second single-cycle motion export; those require a new versioned asset

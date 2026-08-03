@@ -50,7 +50,7 @@
         <div>
           <span class="decision-theater-kicker">R01 MAINTAINER BASELINE / LOCAL AUDITION</span>
           <h1 id="decision-theater-title">Review the accepted baseline without losing the alternatives.</h1>
-          <p>All eighteen maintainer selections are loaded. Every alternative remains in the same view: selecting one stages a local audition, and Lock creates a local revised brief. The eight rendered visual checks and release validation remain open.</p>
+          <p>All eighteen maintainer selections and 8/8 visual-condition acceptance are loaded. Every alternative remains in the same view: selecting one stages a local audition, and Lock creates a local revised brief. Saved rendered/DOM evidence and release validation remain open.</p>
         </div>
         <div class="decision-theater-progress" aria-labelledby="decision-progress-title">
           <span id="decision-progress-title">Refinement progress</span>
@@ -228,7 +228,7 @@
           <span class="rail-index">R01</span>
           <div>
             <strong id="progress-label">18 of 18 choices</strong>
-            <small id="review-label">0 of 8 selected checks</small>
+            <small id="review-label">0 of 8 optional review marks</small>
           </div>
         </div>
         <div class="progress-track" aria-hidden="true"><i id="progress-fill"></i></div>
@@ -243,8 +243,8 @@
           <a href="#export"><span>08</span> Export <i>Draft</i></a>
         </nav>
         <div class="rail-callout">
-          <span>Selections locked; validation open</span>
-          <p>All eighteen R01 behavior selections are recorded. The eight light/dark, wide/phone, compact-mark, and optical checks remain open.</p>
+          <span>Selections and visual acceptance locked</span>
+          <p>All eighteen R01 behavior selections and 8/8 visual-condition acceptance are recorded. Saved rendered/DOM and optical evidence remains open.</p>
         </div>
         <button class="text-button" type="button" data-clear-draft>Restore maintainer baseline</button>
       </aside>
@@ -501,8 +501,8 @@
             </section>
 
             <fieldset class="selected-review">
-              <legend>Validate Polar Aurora in context</legend>
-              <p>These are approval checks for the locked application direction, not a palette vote. Archived mixer auditions do not change this record.</p>
+              <legend>Optional local Polar Aurora review marks</legend>
+              <p>These browser-local reminders do not change 8/8 maintainer acceptance, count as saved rendered/DOM evidence, or satisfy a technical gate. Archived mixer auditions do not change the accepted record.</p>
               <div class="check-grid">
                 <label><input type="checkbox" data-palette-review-theme="light" data-palette-review-mode="wide"><span>Light / wide</span></label>
                 <label><input type="checkbox" data-palette-review-theme="dark" data-palette-review-mode="wide"><span>Dark / wide</span></label>
@@ -579,7 +579,8 @@
               </nav>
             </div>
             <fieldset class="selected-review symbol-review">
-              <legend>Validate the locked mark assets</legend>
+              <legend>Optional local locked-mark review marks</legend>
+              <p>These browser-local reminders do not satisfy the canonical technical-evidence gate. Maintainer acceptance of all four mark conditions is already recorded.</p>
               <div class="check-grid">
                 <label><input type="checkbox" data-symbol-review="16px"><span>Readable at 16px</span></label>
                 <label><input type="checkbox" data-symbol-review="24px"><span>Clear at 24px</span></label>
@@ -859,7 +860,7 @@
               <p>The checked-in maintainer baseline loads first. Any changed or open choice is exported truthfully as local refinement feedback and never implies production approval.</p>
             </header>
             <label class="notes-field"><span>Overall feedback</span><textarea name="overall_notes" rows="4" placeholder="What feels right now? What should change before R01 receives production and release approval?"></textarea></label>
-            <div class="export-readiness is-ready" id="export-readiness" role="status"><span>18/18</span><p><strong>The accepted R01 selection baseline is loaded.</strong> Eight rendered visual checks remain open.</p></div>
+            <div class="export-readiness is-ready" id="export-readiness" role="status"><span>18/18</span><p><strong>The accepted R01 selection baseline is loaded.</strong> Maintainer visual acceptance is 8/8; saved rendered/DOM evidence is 0/8.</p></div>
             <label class="export-output-label" for="brief-output">Generated Markdown brief</label>
             <textarea id="brief-output" class="brief-output" rows="18" readonly aria-readonly="true"></textarea>
             <div class="export-actions">

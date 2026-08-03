@@ -19,11 +19,13 @@ onboarding, help, examples, marketing, and screenshots.
 
 ## Current status
 
-DefraStudio is currently in R01 design validation with the disjoint R02
-tooling preflight underway. A runnable but intentionally unstyled engineering
-sentinel exercises the selected React, strict TypeScript, Vite, and npm source
-and build path; it is not the production interface and implements no DefraDB
-behavior. Exact installation of the locked Vite 8.0.16 graph and a live
+DefraStudio is currently in R01 candidate implementation and technical design
+validation with the disjoint R02 tooling preflight underway. A runnable but
+intentionally unstyled engineering sentinel exercises the selected React,
+strict TypeScript, Vite, and npm source and build path. A separately built R01
+component workbench exercises the accepted visual foundation with illustrative
+fixtures only. Neither surface is the production interface or implements
+DefraDB behavior. Exact installation of the locked Vite 8.0.16 graph and a live
 registry advisory audit remain pending. The current local source/build-probe
 aggregate passes; it cannot substitute for that exact graph or browser
 evidence. The current baseline includes:
@@ -62,8 +64,9 @@ privacy/delivery selections; the canonical details are in the
 interaction/state contract is
 `R01-SPECTRAL-06`; the unchanged brand asset payload remains
 `R01-SPECTRAL-03`. The working [design system](DESIGN.md) records the two
-independent color namespaces and selected behavior. All eight visual review
-checks plus browser, assistive-technology, optical, provenance, and release
+independent color namespaces and selected behavior. The maintainer has accepted
+all eight selected visual conditions. Reproducible rendered/DOM evidence plus
+browser, assistive-technology, optical, provenance, asset, and release
 validation remain open. See the canonical [product handbook](STUDIO.md) for
 planned features, current engine support, product caveats, and implementation
 status.
@@ -125,6 +128,19 @@ it does not connect to a node or preview the final visual system. Build the
 relative static artifact with `npm run build`; output is written to
 `dist/studio/`.
 
+The isolated R01 component workbench builds with:
+
+```bash
+npm run build:workbench
+npm run check:dist:workbench
+npm run preview:workbench
+```
+
+Its output is written to `dist/component-workbench/`. It is a fixture-only
+validation surface, carries a no-index directive, and is not imported by the
+shipping application entry. After the exact installed-toolchain guard passes,
+open the preview URL printed by Vite and select `workbench.html` if needed.
+
 npm is the repository's canonical package manager and the only lockfile truth.
 Later consumer documentation may cover npm, pnpm, Yarn, and Bun for consuming
 released artifacts without adding competing repository lockfiles.
@@ -184,9 +200,11 @@ family.
    mark assets. The Decision Theater still exposes every alternative in one
    view, and the secondary A/B workbench supports isolated depth/type/motion
    auditions without silently revising the accepted baseline.
-10. Complete the eight selected visual checks, then copy or download a revised
-    brief only when feedback changes a selection. The retired R00 prototypes
-    remain recoverable from the commits named in the visual-direction record.
+10. Treat the eight selected visual conditions as maintainer-accepted. Capture
+    their reproducible rendered/DOM evidence in the component workbench; copy
+    or download a revised workshop brief only when a selection changes. The
+    retired R00 prototypes remain recoverable from the commits named in the
+    visual-direction record.
 
 ## Non-negotiable product rules
 
@@ -215,15 +233,17 @@ family.
 
 ## Status
 
-Stage R01 refinement and the tooling-only R02 preflight are in progress.
+Stage R01 candidate implementation/technical validation and the tooling-only
+R02 preflight are in progress.
 DefraDB capability discovery, complete CLI parity, node lifecycle/control-plane
 design, workbench synthesis, upstream bump policy, R00 direction package, and
 the non-final spectral/identity review artifacts are complete. All eighteen R01
-choices are recorded as the canonical draft baseline. The neutral workspace
-builds and has cheap local quality gates, but contains no product behavior or
-production styling. The eight selected visual checks plus rendered browser,
-keyboard, assistive-technology, responsive, optical, provenance, release, and
-reduced-motion validation remain before production UI implementation.
+choices and 8/8 maintainer visual acceptance are recorded. The neutral workspace
+and isolated candidate workbench build and have cheap local quality gates, but
+contain no product behavior or promoted production styling. Saved rendered/DOM
+evidence plus browser, keyboard, assistive-technology, responsive, optical,
+provenance, release, and reduced-motion validation remain before production
+promotion.
 
 ## License
 

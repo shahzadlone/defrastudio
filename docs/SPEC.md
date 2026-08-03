@@ -64,22 +64,26 @@ safe without requiring the command line for ordinary work.
 - Acceptance: the locked P11 Polar Aurora application palette, Spectral
   Aperture colorway, and Causal Aperture symbol pass rendered validation; the
   maintainer's seven visual/brand, eight runtime/authority, and three
-  privacy/delivery selections remain recorded as the canonical draft baseline;
-  all eight selected visual checks plus browser, keyboard, screen-reader,
-  responsive, reduced-motion, optical, provenance, and release gates pass
-  before production styling is approved. Auditioning an alternative locally
-  does not revise the accepted baseline or satisfy a validation gate.
-- Current artifact: [`design-lab/refinement.html`](../design-lab/refinement.html).
-  Its interaction/state contract is `R01-SPECTRAL-06`; the unchanged brand
-  asset payload retains its independent `R01-SPECTRAL-03` revision.
+  privacy/delivery selections and 8/8 visual-condition acceptance remain
+  recorded as the canonical baseline; saved rendered/DOM evidence plus browser,
+  keyboard, screen-reader, responsive, reduced-motion, optical, provenance,
+  asset, and release gates pass before production styling is approved.
+  Auditioning an alternative locally does not revise the accepted baseline or
+  satisfy a technical validation gate.
+- Current artifacts: [`design-lab/refinement.html`](../design-lab/refinement.html)
+  retains the decision workshop; `apps/studio/workbench.html` is the separately
+  built fixture-only candidate validation surface. The workshop interaction/
+  state contract is `R01-SPECTRAL-06`; the unchanged brand asset payload
+  retains its independent `R01-SPECTRAL-03` revision.
 
 ### F03 - Production workspace and evidence kernel - tooling in progress
 
 - What: the selected npm workspace, canonical lockfile, exact foundation set,
   strict types, neutral static sentinel, and cheap quality harness now exist.
   Exact registry-backed install/security certification and the later browser,
-  accessibility, fixture, component-workbench, and framework-independent
-  evidence/context work remain.
+  accessibility, promoted component-library, fixture-adapter, and framework-
+  independent evidence/context work remain. The current candidate workbench is
+  an R01 validation implementation, not the production component library.
 - Acceptance: R02 and R03 gates in
   [`planning/MASTER_PLAN.md`](planning/MASTER_PLAN.md).
 
@@ -102,9 +106,10 @@ safe without requiring the command line for ordinary work.
 - No live node request, process control, key operation, or SourceHub
   transaction.
 - React, strict TypeScript, Vite, and npm are selected by
-  [ADR-0002](planning/decisions/0002-select-web-toolchain.md). R01 still permits
-  only the neutral tooling scaffold: no production styling, promoted token
-  package, domain behavior, adapter, or node request.
+  [ADR-0002](planning/decisions/0002-select-web-toolchain.md). R01 permits the
+  neutral tooling scaffold and separately built fixture-only candidate
+  workbench: no promoted production styling or token package, domain behavior,
+  adapter, or node request.
 - No production token, outlined wordmark, or release approval. Formal
   trademark/legal clearance is required at release, not for R01 closure.
 - No behavior copied from historical products without file-level provenance

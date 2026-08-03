@@ -107,10 +107,15 @@ function sameTokens(left, right) {
  * update this policy deliberately instead of weakening a source directive.
  *
  * @param {string} html
+ * @param {{ connectSources?: readonly string[] }} [options]
  * @returns {string[]}
  */
-export function validateCspDocument(html) {
+export function validateCspDocument(html, options = {}) {
   const failures = [];
+  const expectedCsp = new Map(requiredCsp);
+  expectedCsp.set("connect-src", [
+    ...(options.connectSources ?? requiredCsp.get("connect-src") ?? []),
+  ]);
   const headOpenTags = [...html.matchAll(/<head\b[^>]*>/gi)];
   const headCloseTags = [...html.matchAll(/<\/head\s*>/gi)];
   if (headOpenTags.length !== 1 || headCloseTags.length !== 1) {
@@ -144,7 +149,7 @@ export function validateCspDocument(html) {
     return failures;
   }
 
-  for (const [name, expectedSources] of requiredCsp) {
+  for (const [name, expectedSources] of expectedCsp) {
     const actualSources = directives.get(name);
     if (
       actualSources === undefined ||
@@ -156,7 +161,7 @@ export function validateCspDocument(html) {
     }
   }
   for (const name of directives.keys()) {
-    if (!requiredCsp.has(name)) {
+    if (!expectedCsp.has(name)) {
       failures.push(`CSP contains unreviewed directive ${name}.`);
     }
   }

@@ -9,9 +9,10 @@ Canonical depth lives in [`QUALITY_PLAN.md`](QUALITY_PLAN.md),
 
 ## Product and compatibility
 
-- [ ] Validate the selected R01 visual, typography, motion, density, and asset
-  behavior through rendered maintainer review; all eight selected checks remain
-  open.
+- [x] Record maintainer acceptance for all eight selected R01 visual
+  conditions.
+- [ ] Capture reproducible rendered/DOM, typography, motion, density, optical,
+  and asset evidence for those accepted conditions.
 - [x] Select React, strict TypeScript, Vite, npm, and the initial dependency
   boundary through [ADR-0002](decisions/0002-select-web-toolchain.md).
 - [x] Initialize the canonical npm workspace and npm lockfile with the accepted

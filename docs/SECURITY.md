@@ -9,11 +9,12 @@ proof in a public issue.
 
 ## Supported versions
 
-DefraStudio is in non-production R01 manual validation with a disjoint R02
-tooling preflight. No release is supported yet. Security defects in the
-planning and decision artifacts, npm workspace, neutral sentinel, lockfile,
-build/quality tools, or CI definition should still be reported and corrected
-before production implementation begins.
+DefraStudio is in non-production R01 candidate implementation/technical
+validation with a disjoint R02 tooling preflight. No release is supported yet.
+Security defects in the planning and decision artifacts, isolated component
+workbench, npm workspace, neutral sentinel, lockfile, build/quality tools, or
+CI definition should still be reported and corrected before production
+promotion.
 
 ## Current R01/R02 posture
 
@@ -29,6 +30,10 @@ before production implementation begins.
   repository-authored MIT work.
 - The R02 sentinel is static, intentionally unstyled, and contains no node
   adapter, product command, credential flow, remote asset, or network request.
+- The R01 component workbench builds separately into
+  `dist/component-workbench`, is visibly candidate-only and no-indexed, uses a
+  local-only CSP and illustrative fixtures, and contains no adapter, request,
+  credential, or node/network call. It is not imported by the production entry.
 - The lockfile pins React/React DOM 19.2.6 and patched Vite 8.0.16. A
   registry-backed `npm ci --ignore-scripts`, complete `npm ls --all`, and live
   `npm audit --audit-level=high` remain pending because the managed shell cannot
@@ -43,7 +48,9 @@ Assets:
 - maintainer choices and notes;
 - exact source/provenance records;
 - integrity of downloaded Markdown/JSON and brand assets;
-- integrity of the npm lockfile, static build output, and quality evidence.
+- integrity of candidate assets and their provenance;
+- integrity and isolation of both static build outputs; and
+- integrity of the npm lockfile and quality evidence.
 
 Trust boundaries:
 
@@ -61,6 +68,7 @@ Abuse and failure cases:
 - storage quota or privacy-mode failure hidden from the user;
 - downloaded output falsely implying submission or production approval;
 - a fixture accidentally becoming interactive;
+- candidate code or assets entering the production entry without promotion;
 - stale or substituted dependencies being mistaken for the locked graph.
 
 Mitigations:
@@ -69,6 +77,7 @@ Mitigations:
 - HTML escaping and text-only generated-source sinks;
 - visible plus announced storage errors and local-only disclosures;
 - inert fixture boundaries and no network adapter;
+- separate candidate build/import boundaries, local CSP, and no-index metadata;
 - incomplete exports remain labeled draft feedback;
 - exact dependency pins, lifecycle-script suppression during canonical install,
   lockfile license/runtime checks, and a fail-closed exact-install gate before

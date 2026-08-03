@@ -90,12 +90,14 @@ Read the relevant specialist contract before touching its area:
 
 ## Current state
 
-- Stage: R01 manual design validation plus
+- Stage: R01 candidate implementation and technical design validation plus
   [ADR-0002](docs/planning/decisions/0002-select-web-toolchain.md)'s disjoint
   R02 tooling-only preflight.
 - Production application behavior and styling: not started. The neutral
   React/strict-TypeScript/Vite workspace, static sentinel, lockfile, and cheap
-  quality harness are implemented; they intentionally contain no product UI.
+  quality harness are implemented. The isolated R01 component workbench is a
+  fixture-only candidate and must stay outside the production application
+  entry until its gates pass.
 - Repository license: MIT for DefraStudio-authored code/documentation.
 - Local Git repository: initialized on `main`.
 - Remote push: not required or authorized by the current task.
@@ -109,16 +111,17 @@ Read the relevant specialist contract before touching its area:
   interaction/state contract is `R01-SPECTRAL-06`; the unchanged asset payload
   remains `R01-SPECTRAL-03`. All eighteen refinement choices are recorded as
   the canonical draft baseline. `DESIGN.md` records the two-namespace contract;
-  all eight selected visual checks, browser/assistive-technology testing,
-  optical/release validation, and outlined lockups remain open.
+  maintainer acceptance is 8/8 for the selected visual conditions. Saved
+  rendered/DOM evidence, browser/assistive-technology testing, optical/release
+  validation, and outlined lockups remain open.
 - Architecture: React, strict TypeScript, Vite static output, and npm repository
   truth are locked by ADR-0002. All feature dependencies remain gated.
-- Current priority: preserve the accepted eighteen-choice draft baseline and
-  complete its light/dark, wide/phone, keyboard, assistive-technology,
-  reduced-motion, forced-color, optical, asset, and release evidence. In
-  parallel, certify an exact registry-backed `npm ci --ignore-scripts` for the
-  locked foundation graph and keep R02 limited to tooling. Use the A/B
-  workbench only for deeper single-axis inspection; an audition is not a new
+- Current priority: preserve the accepted eighteen-choice baseline, validate
+  the isolated component workbench, and capture light/dark, wide/phone,
+  keyboard, assistive-technology, reduced-motion, forced-color, optical, asset,
+  and release evidence. In parallel, certify an exact registry-backed
+  `npm ci --ignore-scripts` for the locked foundation graph. Use the A/B
+  workshop only for deeper single-axis inspection; an audition is not a new
   accepted selection.
 
 Do not claim a planned feature is implemented. Use the status vocabulary in

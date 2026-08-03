@@ -531,6 +531,7 @@
 
   function createMarkdown(state, labels) {
     state = { ...(state || blankState()), fields: normalizeFields(state && state.fields) };
+    const baselineMatches = matchesMaintainerSelections(state);
     const chosenPalette = palettes.find((palette) => palette.id === state.fields.palette);
     const chosenSymbol = symbols.find((symbol) => symbol.id === state.fields.symbol);
     const lines = [
@@ -538,7 +539,9 @@
       "",
       "- Status: **DRAFT - refinement feedback; not production approval**",
       `- Refinement decisions: **${decisionProgress(state)}/${requiredFields.length} locked**`,
-      `- Selected visual checks: **${visualProgress(state)}/${expectedReviewKeys(state).length || 8} complete**`,
+      "- Maintainer visual acceptance of the checked-in P11/M01 baseline: **8/8 complete**",
+      `- Optional local visual review marks: **${visualProgress(state)}/${expectedReviewKeys(state).length || 8} marked**`,
+      `- Acceptance scope: ${baselineMatches ? "This export still matches the accepted refinement fields." : "This local revision changes accepted refinement fields and is not maintainer-approved."}`,
       `- Lab revision: \`${REVISION}\``,
       `- Updated: ${state.updatedAt || "Not saved"}`,
       "",
@@ -583,7 +586,9 @@
       `- Identity/key persistence: ${fieldLabel("identity_persistence", state.fields.identity_persistence, labels)}`,
       `- Companion scope: ${fieldLabel("companion_scope", state.fields.companion_scope, labels)}`,
       "",
-      "## Selected visual review record",
+      "## Optional local visual review marks",
+      "",
+      "These browser-local marks are reminders only. They are not saved rendered/DOM evidence and do not satisfy the canonical technical gates.",
       "",
     ];
     if (chosenPalette) {

@@ -7,7 +7,8 @@
 - Checked-in interaction/state revision: `R01-SPECTRAL-06`.
 - Maintainer selection timestamp: `2026-08-03T12:24:19.725Z`.
 - Required decisions: 18 of 18 selected.
-- Required visual checks: 0 of 8 complete.
+- Maintainer acceptance of the eight selected visual conditions: 8 of 8.
+- Saved rendered/DOM technical evidence: 0 of 8.
 - Immutable brand asset payload: `R01-SPECTRAL-03`.
 
 This record is the canonical checked-in selection set for the R01 workshop.
@@ -97,50 +98,57 @@ This has the following normative interpretation:
 
 ## Post-selection maintainer confirmation
 
-On 2026-08-03 the maintainer confirmed all three proposed next-stage
-recommendations:
+On 2026-08-03 the maintainer confirmed four next-stage facts:
 
 1. React, strict TypeScript, and Vite are the accepted production web stack;
    npm remains the canonical repository package-manager and lockfile truth.
 2. A neutral R02 tooling scaffold may proceed in parallel with the remaining
    R01 rendered/manual checks. It may not promote production styling, tokens,
    component behavior, domain behavior, adapters, or node calls.
-3. Maintainer brand approval is sufficient for R01. Formal trademark and legal
-   clearance remains mandatory at the release gate rather than blocking R01.
+3. Maintainer approval is sufficient for the R01 brand/design decision. Formal
+   trademark and legal clearance remains mandatory at the release gate, while
+   technical R01 validation gates remain open.
+4. The maintainer subsequently answered yes to all eight selected visual
+   conditions. No additional workshop review is required unless a selection
+   changes.
 
 [ADR-0002](../planning/decisions/0002-select-web-toolchain.md) owns the
-architecture and parallel-work consequences. This confirmation does not
-complete any of the eight visual checks below.
+architecture and parallel-work consequences.
 
-## Validation still open
+## Maintainer visual acceptance - complete
 
-The 18 decisions do not satisfy the following eight checks:
+The maintainer accepted the selected treatment in all eight conditions:
 
-- [ ] P11 Polar Aurora / light / wide
+- [x] P11 Polar Aurora / light / wide
   (`palette:polar-aurora:light:wide`).
-- [ ] P11 Polar Aurora / dark / wide
+- [x] P11 Polar Aurora / dark / wide
   (`palette:polar-aurora:dark:wide`).
-- [ ] P11 Polar Aurora / light / 360
+- [x] P11 Polar Aurora / light / 360
   (`palette:polar-aurora:light:phone`).
-- [ ] P11 Polar Aurora / dark / 360
+- [x] P11 Polar Aurora / dark / 360
   (`palette:polar-aurora:dark:phone`).
-- [ ] M01 Causal Aperture / readable at 16px
+- [x] M01 Causal Aperture / readable at 16px
   (`symbol:causal-aperture:spectral-aperture:16px`).
-- [ ] M01 Causal Aperture / clear at 24px
+- [x] M01 Causal Aperture / clear at 24px
   (`symbol:causal-aperture:spectral-aperture:24px`).
-- [ ] M01 Causal Aperture / works in one color
+- [x] M01 Causal Aperture / works in one color
   (`symbol:causal-aperture:spectral-aperture:monochrome`).
-- [ ] M01 Causal Aperture / works in both themes
+- [x] M01 Causal Aperture / works in both themes
   (`symbol:causal-aperture:spectral-aperture:themes`).
 
-Browser layout, keyboard, screen-reader, forced-colors, reduced-motion,
-reduced-transparency, optical, outlined-wordmark, export, provenance,
-maintainer brand approval, asset authorization, and release validation also
-remain open. Formal trademark/legal clearance remains a release gate.
+## Technical validation still open
+
+Maintainer acceptance does not substitute for reproducible evidence. Saved
+rendered/DOM evidence for the eight conditions is still 0 of 8. Browser layout,
+keyboard, screen-reader, forced-colors, reduced-motion, reduced-transparency,
+optical, outlined-wordmark, export, provenance, asset authorization, and
+release validation also remain open. Formal trademark/legal clearance remains
+a release gate.
 
 ## Asset consequences
 
-The immutable R03 asset matrix remains evidence and is not rewritten in place.
+The immutable `R01-SPECTRAL-03` asset matrix remains evidence and is not
+rewritten in place.
 The selected behavior creates explicit follow-up assets for a later revision:
 
 - a qualifier-free horizontal wordmark for ordinary application chrome;

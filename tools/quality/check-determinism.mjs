@@ -8,6 +8,13 @@ import { build } from "vite";
 const repositoryRoot = resolve(import.meta.dirname, "../..");
 const appRoot = join(repositoryRoot, "apps/studio");
 const temporaryPrefix = join(tmpdir(), "defrastudio-determinism-");
+const buildTargets = Object.freeze([
+  Object.freeze({ configFile: "vite.config.ts", outputName: "studio" }),
+  Object.freeze({
+    configFile: "vite.workbench.config.ts",
+    outputName: "component-workbench",
+  }),
+]);
 
 /**
  * @typedef {{ digest: string, path: string, size: number }} ManifestRecord
@@ -44,15 +51,17 @@ async function collectManifest(directory, manifestRoot = directory) {
  * @returns {Promise<ManifestRecord[]>}
  */
 async function buildInto(outputDirectory) {
-  await build({
-    build: {
-      emptyOutDir: true,
-      outDir: outputDirectory,
-    },
-    configFile: join(appRoot, "vite.config.ts"),
-    logLevel: "silent",
-    root: appRoot,
-  });
+  for (const target of buildTargets) {
+    await build({
+      build: {
+        emptyOutDir: true,
+        outDir: join(outputDirectory, target.outputName),
+      },
+      configFile: join(appRoot, target.configFile),
+      logLevel: "silent",
+      root: appRoot,
+    });
+  }
 
   return collectManifest(outputDirectory);
 }
@@ -71,7 +80,9 @@ try {
     );
   }
 
-  console.log(`Deterministic build passed (${first.length} files).`);
+  console.log(
+    `Deterministic build passed (${first.length} files across ${buildTargets.length} targets).`,
+  );
 } finally {
   if (!temporaryRoot.startsWith(temporaryPrefix)) {
     throw new Error("Refusing to clean an unexpected determinism path.");

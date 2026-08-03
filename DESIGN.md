@@ -3,9 +3,10 @@
 Status: R01 working contract. The Causal Aperture silhouette, its exact
 Spectral Aperture bridge colors, and the P11 Polar Aurora application palette
 are locked design decisions. This is not release approval: optical correction,
-rendered accessibility, export, provenance, maintainer brand approval, and
-production implementation validation remain open. Formal trademark/legal
-clearance remains a release gate.
+rendered accessibility, export, provenance, asset authorization, and production
+implementation validation remain open. The maintainer has accepted all eight
+selected theme/viewport/mark conditions; saved rendered/DOM evidence remains
+open. Formal trademark/legal clearance remains a release gate.
 
 Workshop interaction/state revision: `R01-SPECTRAL-06`. Immutable brand asset
 payload revision: `R01-SPECTRAL-03`.
@@ -139,6 +140,11 @@ label, or line pattern, so color is never the only carrier.
 
 ## 4. Component styling
 
+The current coded specimen is an R01 validation implementation at
+`apps/studio/workbench.html`. It builds separately, uses fixtures only, and is
+not imported by the production application. Candidate tokens remain scoped to
+that workbench until the open technical gates pass.
+
 - Instrument shell: hard 1px boundaries with restrained ambient translucency
   only at the outer frame, launcher, and bounded overlays. Use 3 to 6px inner
   radii and one 12 to 20px outer radius only where the shell itself is raised.
@@ -246,13 +252,17 @@ unchanged:
 - `data-viz/`: ordered Polar Aurora application-series reference; it is not a
   brand palette.
 
+`design-lab/assets/candidate-r07/` is a separate validation-only revision. It
+adds the missing light-surface two-tone mark needed by the isolated component
+workbench without rewriting or promoting the immutable R01-SPECTRAL-03 payload.
+
 Keep the mark inside its documented clear space. Never close the right context,
 add an ecosystem letter monogram, recolor it from application state, or recolor
 it with semantic status colors. Optical, minimum-size, outlined-wordmark,
-export, rendered-accessibility, provenance, maintainer brand approval, and
-release validation remain required even though the silhouette and pictured
-colors are locked. Formal trademark/legal clearance is required before release,
-not before R01 design closure.
+export, rendered-accessibility, provenance, asset authorization, and release
+validation remain required even though the silhouette, pictured colors, and
+eight selected visual conditions are maintainer-accepted. Formal trademark/
+legal clearance is required before release, not before R01 design closure.
 
 The accepted compact policy uses a simplified or monochrome mark at 16px and
 the full two-tone mark from 20px upward. `FOR DEFRADB` appears only on About and

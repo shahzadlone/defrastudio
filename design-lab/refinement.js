@@ -1285,7 +1285,7 @@
     const expected = model.expectedReviewKeys(state);
     const reviewed = model.visualProgress(state);
     document.getElementById("progress-label").textContent = `${count} of ${total} choices`;
-    document.getElementById("review-label").textContent = `${reviewed} of ${expected.length || 8} selected checks`;
+    document.getElementById("review-label").textContent = `${reviewed} of ${expected.length || 8} optional review marks`;
     document.getElementById("progress-fill").style.width = `${(count / total) * 100}%`;
 
     document.querySelectorAll("[data-progress-for]").forEach((target) => {
@@ -1307,7 +1307,7 @@
     const copy = readiness.querySelector("p");
     if (count === total) {
       copy.innerHTML = model.matchesMaintainerSelections(state)
-        ? "<strong>The accepted R01 selection baseline is loaded.</strong> Eight rendered visual checks and release validation remain open."
+        ? "<strong>The accepted R01 selection baseline and 8/8 visual acceptance are loaded.</strong> Saved rendered/DOM evidence and release validation remain open."
         : "<strong>All requested choices are answered in this local revision.</strong> Return the exported brief before treating any change as accepted.";
       readiness.classList.add("is-ready");
     } else {
@@ -1613,7 +1613,7 @@
 
   document.querySelectorAll("[data-clear-draft]").forEach((button) => {
     button.addEventListener("click", () => {
-      if (!window.confirm("Restore the checked-in R01 maintainer selections and clear every local change, note, and visual review check stored by this page?")) return;
+      if (!window.confirm("Restore the checked-in R01 maintainer selections and clear every local change, note, and optional visual review mark stored by this page?")) return;
       state = model.maintainerBaselineState();
       state.fields.palette = lockedPaletteId;
       state.fields.symbol = lockedSymbolId;
@@ -1649,7 +1649,7 @@
       updateAll();
       setStorageStatus(storageCleared ? "Maintainer baseline restored" : "Baseline restored in memory; browser storage unavailable", storageCleared);
       showToast(storageCleared
-        ? "R01 maintainer baseline restored; all eight visual checks remain open."
+        ? "R01 maintainer baseline restored; visual acceptance remains 8/8, optional local review marks are cleared, and canonical technical evidence remains 0/8."
         : "Baseline restored in this view, but browser storage could not be changed.");
     });
   });

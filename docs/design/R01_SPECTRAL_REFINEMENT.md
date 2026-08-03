@@ -4,11 +4,12 @@ Status: accepted R01 refinement inputs; not production or release approval.
 The maintainer has selected all eighteen visual, runtime, authority, privacy,
 and delivery decisions. Causal Aperture, its exact pictured Spectral Aperture
 bridge colors, and the P11 Polar Aurora application palette remain locked
-design decisions. `DESIGN.md` records the working visual contract. The eight
-rendered visual checks, optical correction, wordmark outlines,
-export/provenance review, maintainer brand approval, production monospace,
-component implementation, and release approval remain open. Formal trademark/
-legal clearance is a release gate rather than an R01 blocker.
+design decisions. `DESIGN.md` records the working visual contract. The
+maintainer has accepted all eight selected visual conditions; reproducible
+rendered/DOM evidence, optical correction, wordmark outlines, export/provenance
+review, asset authorization, production monospace, production promotion, and
+release approval remain open. Formal trademark/legal clearance is a release
+gate rather than an R01 blocker.
 
 Workshop interaction/state contract revision: `R01-SPECTRAL-06`.
 
@@ -299,10 +300,10 @@ All eighteen choices are selected as draft refinement inputs:
 The exact model IDs, consequences, and provenance are canonical in
 [R01_SELECTION_RECORD.md](R01_SELECTION_RECORD.md). These choices remain
 planning and implementation inputs rather than proof that the behavior is
-implemented. Eight rendered visual checks plus browser, responsive,
-accessibility, optical, export, provenance, maintainer brand approval, and
-product-truth validation remain required before production use. Formal
-trademark/legal clearance remains required before release.
+implemented. Saved rendered/DOM evidence for the eight accepted conditions plus
+browser, responsive, accessibility, optical, export, provenance, asset
+authorization, and product-truth validation remain required before production
+use. Formal trademark/legal clearance remains required before release.
 
 DefraStudio exposes, configures, dispatches, and visualizes the safe capability
 surface available through each audited client. DefraDB remains authoritative
@@ -329,8 +330,8 @@ audition and only the explicit Lock action writes a local revision. The
 detailed long-form controls are an intentional direct-edit surface: changing a
 radio there writes a local revision immediately, with this behavior disclosed
 before the form. A staged theater change remains reversible, and resetting
-local changes restores the checked-in baseline with all eight visual checks
-open.
+local changes restores the checked-in decision baseline; it does not revoke the
+separately recorded 8/8 maintainer acceptance.
 
 Visual decisions use live dark/light specimens with identical fixture content
 and change only the selected axis:

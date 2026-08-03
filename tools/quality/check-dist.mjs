@@ -15,7 +15,40 @@ import {
 } from "./distribution-policy.mjs";
 
 const repositoryRoot = resolve(import.meta.dirname, "../..");
-const distributionRoot = join(repositoryRoot, "dist/studio");
+const targetConfigurations = Object.freeze({
+  "component-workbench": Object.freeze({
+    connectSources: Object.freeze(["'none'"]),
+    entryFileName: "workbench.html",
+    requiredAssetFragments: Object.freeze([
+      "Funnel-OFL",
+      "FunnelDisplay-Latin",
+      "Inter-Latin",
+      "Inter-OFL",
+      "causal-aperture-mark-on-light",
+    ]),
+  }),
+  studio: Object.freeze({
+    connectSources: Object.freeze(["'self'"]),
+    entryFileName: "index.html",
+    requiredAssetFragments: Object.freeze([]),
+  }),
+});
+const targetArgumentIndex = process.argv.indexOf("--target");
+const requestedTarget =
+  targetArgumentIndex === -1 ? "studio" : process.argv[targetArgumentIndex + 1];
+if (
+  requestedTarget === undefined ||
+  !Object.hasOwn(targetConfigurations, requestedTarget)
+) {
+  throw new Error(
+    `Unknown distribution target ${JSON.stringify(requestedTarget)}.`,
+  );
+}
+const target = /** @type {keyof typeof targetConfigurations} */ (
+  requestedTarget
+);
+const targetConfiguration = targetConfigurations[target];
+const distributionRoot = join(repositoryRoot, "dist", target);
 const noticeFileName = "THIRD_PARTY_NOTICES.txt";
 const noticeSourcePath = join(
   repositoryRoot,
@@ -31,6 +64,7 @@ const allowedExtensions = new Set([
   ".json",
   ".png",
   ".svg",
+  ".ttf",
   ".txt",
   ".webp",
   ".woff2",
@@ -88,9 +122,13 @@ function distributionPath(filePath) {
   return relative(distributionRoot, filePath).split("\\").join("/");
 }
 
-const indexPath = join(distributionRoot, "index.html");
-const indexStats = await stat(indexPath);
-if (!indexStats.isFile()) throw new Error("dist/studio/index.html is missing.");
+const entryPath = join(distributionRoot, targetConfiguration.entryFileName);
+const entryStats = await stat(entryPath);
+if (!entryStats.isFile()) {
+  throw new Error(
+    `dist/${target}/${targetConfiguration.entryFileName} is missing.`,
+  );
+}
 
 const files = await collectFiles(distributionRoot);
 if (files.length > budgets.maximumFiles) {
@@ -101,6 +139,11 @@ if (files.length > budgets.maximumFiles) {
 const distributionFiles = new Set(files.map(distributionPath));
 if (!distributionFiles.has(noticeFileName)) {
   throw new Error(`${noticeFileName} is missing from the static distribution.`);
+}
+for (const fragment of targetConfiguration.requiredAssetFragments) {
+  if (![...distributionFiles].some((path) => path.includes(fragment))) {
+    throw new Error(`Required ${target} asset ${fragment} is missing.`);
+  }
 }
 
 const lock = JSON.parse(await readFile(lockPath, "utf8"));
@@ -169,6 +212,22 @@ for (const file of files) {
   if (extension === ".js") javascriptGzip += compressedSize;
 
   const source = bytes.toString("utf8");
+  if (extension === ".html") {
+    const cspFailures = validateCspDocument(source, {
+      connectSources: targetConfiguration.connectSources,
+    });
+    if (cspFailures.length > 0) {
+      throw new Error(
+        `${path} static CSP check failed:\n${cspFailures.join("\n")}`,
+      );
+    }
+    if (/<script\b(?![^>]*\bsrc\s*=)[^>]*>/i.test(source)) {
+      throw new Error(`${path} contains an inline script element.`);
+    }
+    if (/<style\b|\sstyle\s*=/i.test(source)) {
+      throw new Error(`${path} contains an inline style.`);
+    }
+  }
   if (extension === ".js") {
     const unsafeJavaScript = findUnsafeJavaScript(source);
     if (unsafeJavaScript.length > 0) {
@@ -215,23 +274,13 @@ if (totalGzip > budgets.initialGzip) {
   throw new Error(`Initial-route gzip budget exceeded: ${totalGzip} bytes.`);
 }
 
-const index = await readFile(indexPath, "utf8");
-const cspFailures = validateCspDocument(index);
-if (cspFailures.length > 0) {
-  throw new Error(`Static CSP check failed:\n${cspFailures.join("\n")}`);
-}
-if (/<script\b(?![^>]*\bsrc\s*=)[^>]*>/i.test(index)) {
-  throw new Error("Inline script element found in the static entry document.");
-}
-if (/<style\b|\sstyle\s*=/i.test(index)) {
-  throw new Error("Inline style found in the static entry document.");
-}
-
 console.log(
   JSON.stringify(
     {
       budgets,
+      entry: targetConfiguration.entryFileName,
       files: manifest,
+      target,
       totals: { cssGzip, javascriptGzip, totalGzip },
     },
     null,

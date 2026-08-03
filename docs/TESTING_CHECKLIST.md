@@ -7,6 +7,17 @@
 
 ## Last automated aggregate re-run
 
+- 2026-08-03T21:34:04Z - PASS for the current R01 candidate/R02 local source-
+  build probe: exact source/lock toolchain contract, formatting, 134-file/185-
+  link content hygiene, typed lint, strict TypeScript, 24 native tests, R01
+  regression, boundaries, separate production and candidate distributions,
+  CSP/local-asset/runtime-notice and compressed-size gates, deterministic
+  15-file output across two targets, and the 138-package dependency/license/
+  runtime-closure policy. The candidate workbench contributes a twelve-file,
+  200,042-gzip-byte artifact, including locally emitted display/UI font subsets
+  and their OFL notices. Exact Vite 8.0.16 installation, live advisory
+  audit, complete dependency-tree verification, CI, and rendered browser
+  evidence remain pending.
 - 2026-08-03T15:47:09Z - PASS for the current neutral R02 local source/build-
   probe aggregate: exact Node/npm and locked-version contract, formatting,
   121-file/184-link content hygiene, typed lint, strict TypeScript, sixteen
@@ -42,6 +53,10 @@
   `npm ci --ignore-scripts`, `npm ls --all`,
   `npm audit --audit-level=high`, and `npm run check` with registry access.
   The cached advisory-affected Vite 8.0.3 development server was never started.
+- A-006 rendered remainder - the isolated component workbench builds and its
+  source contracts pass, but this environment cannot launch a browser or bind a
+  preview socket. Capture its four viewport/theme and four mark checks in a
+  browser-capable environment before promotion.
 
 ## Automated and source-level regression
 
@@ -115,17 +130,16 @@
 ### A-005 - Neutral R02 workspace and deterministic quality harness
 
 - What: runs `npm run check` across formatting, typed lint, strict project
-  references, sixteen named native Node tests, the R01 source suite, content
+  references, 24 named native Node tests, the R01 source suite, content
   hygiene, import/workspace boundaries, relative static build, exact CSP/local-
   asset/runtime-notice and compressed-size policies, two sequential manifests
   from isolated output directories, and exact lockfile dependency/license/
   runtime closure.
-- Last run (builder): 2026-08-03T15:47:09Z - PASS for the current source/build-
+- Last run (builder): 2026-08-03T21:34:04Z - PASS for the current source/build-
   probe aggregate. Cache-available Vite 8.0.3 was used only as a build process;
-  the exact launch guard rejects it for development and preview. The three-file
-  artifact contains JavaScript at 58,960 gzip bytes, HTML at 353 gzip bytes,
-  and the complete runtime notice at 796 gzip bytes; both isolated output
-  directories match by path, size, and SHA-256.
+  the exact launch guard rejects it for development and preview. The production
+  artifact remains three files and 60,109 total gzip bytes. Both production and
+  candidate targets match by path, size, and SHA-256 across isolated builds.
 - Dependency result: the committed lockfile selects patched Vite 8.0.16 after
   rejecting 8.0.3 under GHSA-p9ff-h696-f583. Exact 8.0.16 installation, live
   `npm audit`, complete `npm ls`, CI execution, and browser execution were not
@@ -140,9 +154,44 @@
   pass. Exact install/tree/audit/CI certification and browser/accessibility
   evidence remain open.
 
+### A-006 - Isolated R01 component-workbench contract
+
+- What: builds `apps/studio/workbench.html` separately into
+  `dist/component-workbench`, validates exact light/dark token-key parity and
+  primary/secondary text, action, focus, boundary, and status contrast; declares
+  density 5 through 9 with density 7 default; unit-tests global/workspace/pane
+  precedence; exposes live density and motion controls; and checks declared
+  reduced-motion/transparency/forced-color and responsive-container rules,
+  candidate-only disclosure, no-index metadata, local assets, CSP, and
+  deterministic output.
+- Why: turns the accepted R01 direction into inspectable code without importing
+  provisional styling or behavior into the production application.
+- Last run (builder): 2026-08-03T21:34:04Z - PASS for 24 native tests, separate
+  build and distribution checks, and deterministic comparison. The twelve-file
+  artifact totals 200,042 gzip bytes: 62,625 JavaScript, 5,201 CSS, two local
+  font subsets, two OFL notices, four SVGs, HTML, and the complete runtime
+  notice.
+- Verified (reviewers): 2026-08-03 - PASS after independent code, UX,
+  accessibility, and documentation audits; every reported source-level P1 was
+  corrected before the final aggregate. Rendered browser/AT evidence remains
+  open.
+- Status: PARTIAL - automated source/build checks exist; rendered browser,
+  keyboard, assistive-technology, optical, and screenshot evidence remain open.
+
 ## Visual UI and interaction - live browser required
 
-Selected visual review record - 0/8 complete:
+Maintainer acceptance - 8/8 complete:
+
+- [x] P11 Polar Aurora / Light / wide.
+- [x] P11 Polar Aurora / Dark / wide.
+- [x] P11 Polar Aurora / Light / 360.
+- [x] P11 Polar Aurora / Dark / 360.
+- [x] M01 Causal Aperture / readable at 16px.
+- [x] M01 Causal Aperture / clear at 24px.
+- [x] M01 Causal Aperture / works in one color.
+- [x] M01 Causal Aperture / works in both themes.
+
+Saved rendered/DOM technical evidence - 0/8 complete:
 
 - [ ] P11 Polar Aurora / Light / wide.
 - [ ] P11 Polar Aurora / Dark / wide.
@@ -153,9 +202,9 @@ Selected visual review record - 0/8 complete:
 - [ ] M01 Causal Aperture / works in one color.
 - [ ] M01 Causal Aperture / works in both themes.
 
-These checks require saved rendered evidence. Browser, keyboard,
-assistive-technology, optical, provenance, and release validation also remain
-pending; completing the eighteen decision fields does not satisfy them.
+Browser, keyboard, assistive-technology, optical, provenance, asset, and
+release validation also remain pending. The accepted checkboxes record the
+maintainer decision; the open checklist records reproducible technical proof.
 
 ### V-001 - Decision Theater and advanced mixer render at declared widths
 
@@ -216,6 +265,27 @@ pending; completing the eighteen decision fields does not satisfy them.
 - Verified (reviewer): PENDING - browser unavailable.
 - Status: PENDING
 
+### V-006 - Component workbench captures the eight accepted conditions
+
+- What: use the isolated component workbench—not the decision workshop—to
+  capture P11 light/dark at wide and 360, M01 at 16px and 24px, monochrome, and
+  both-theme evidence. Also verify the controlled `?` help by hover, focus,
+  click/touch, and Escape; density inheritance at 5/7/9; purposeful and reduced
+  motion; local Funnel/Inter subsets; no horizontal overflow; forced-color mark
+  fallback; and the visible no-node/no-data disclosures.
+- Preconditions: run `npm ci --ignore-scripts`,
+  `npm run check:toolchain:installed`, `npm ls --all`, `npm run check`, and
+  `npm run preview:workbench` with the exact locked graph. Do not serve with the
+  cache-only Vite 8.0.3 installation.
+- Evidence: save screenshots, accessibility-tree/DOM rectangle captures, and a
+  verdict under `docs/qa/screenshots/r01-component-workbench/`. Record Git
+  revision, Node/npm/Vite/browser/OS versions, viewport, device-pixel ratio,
+  zoom, input mode, color/contrast/motion preferences, timestamp, and SHA-256
+  for every artifact.
+- Last run (builder): PENDING - browser and exact installed graph unavailable.
+- Verified (reviewer): PENDING - independent browser reviewer unavailable.
+- Status: PENDING
+
 ## Cross-cutting
 
 ### X-001 - Local-only and offline-safe artifact loading
@@ -243,7 +313,7 @@ pending; completing the eighteen decision fields does not satisfy them.
 - Last run (builder): 2026-08-03T13:03:29Z - final independent R06 audit reported
   no remaining source-level blockers after fixture, authority, privacy, editing-
   model, and companion-line corrections. The remaining gaps are the explicitly
-  recorded rendered/browser checks in V-001 through V-005 and X-002.
+  recorded rendered/browser checks in V-001 through V-006 and X-002.
 - Verified (reviewer): 2026-08-03T02:58:53Z - specialist independence PASS;
   cross-model CLI gate PARTIAL. Codex could not initialize its in-process
   reviewer because its home state is read-only; Claude produced no result in

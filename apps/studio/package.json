@@ -6,10 +6,15 @@
   "license": "MIT",
   "scripts": {
     "build": "vite build",
+    "build:workbench": "vite build --config vite.workbench.config.ts",
     "dev": "vite --host 127.0.0.1 --strictPort",
+    "dev:workbench": "vite --config vite.workbench.config.ts --host 127.0.0.1 --strictPort",
     "predev": "node ../../tools/quality/check-toolchain.mjs --require-installed-vite",
+    "predev:workbench": "node ../../tools/quality/check-toolchain.mjs --require-installed-vite",
     "prepreview": "node ../../tools/quality/check-toolchain.mjs --require-installed-vite",
-    "preview": "vite preview --host 127.0.0.1 --strictPort"
+    "prepreview:workbench": "node ../../tools/quality/check-toolchain.mjs --require-installed-vite",
+    "preview": "vite preview --host 127.0.0.1 --strictPort",
+    "preview:workbench": "vite preview --config vite.workbench.config.ts --host 127.0.0.1 --strictPort"
   },
   "dependencies": {
     "react": "19.2.6",

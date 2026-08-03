@@ -1276,10 +1276,12 @@ automation, npm repository truth, and Linux then macOS then Windows companion
 delivery. The exact record is
 [`R01_SELECTION_RECORD.md`](design/R01_SELECTION_RECORD.md).
 
-Production completion still requires all eight selected-palette/mark visual
-checks; rendered light/dark/wide/360 behavior; compact and monochrome assets;
+Maintainer acceptance is recorded for all eight selected-palette/mark visual
+conditions. Production completion still requires reproducible rendered/DOM
+evidence; rendered light/dark/wide/360 behavior; compact and monochrome assets;
 optical correction; outlined and qualifier-free wordmarks; production mono;
 browser, keyboard, screen-reader, forced-color, reduced-motion/transparency,
-export, provenance, maintainer brand approval, and release evidence. Formal
-trademark/legal clearance remains a release gate. Decisions are complete;
-implementation and validation are not.
+export, provenance, asset authorization, and release evidence. Formal
+trademark/legal clearance remains a release gate. Decisions and maintainer
+visual acceptance are complete; technical validation and production promotion
+are not.

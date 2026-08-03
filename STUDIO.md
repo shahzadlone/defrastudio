@@ -1526,11 +1526,12 @@ architecture, safety boundaries, visual directions and maintainer decisions.
 
 ### R01 - design foundation
 
-The eighteen design/runtime/privacy/delivery choices are selected. Validate
+The eighteen design/runtime/privacy/delivery choices are selected, and the
+maintainer has accepted all eight selected visual conditions. Validate
 production color, typography, density, motion, compact/qualifier-free assets,
 light/dark/high-contrast behavior, and authorized assets. Maintain `DESIGN.md`
-as the working visual contract while the eight visual checks and other
-approval evidence are collected.
+as the working visual contract while reproducible rendered/DOM and other
+technical evidence are collected.
 
 ### R02 - engineering foundation
 
@@ -1539,7 +1540,10 @@ sentinel, native test, package-boundary, distribution, license, determinism,
 and CI definitions now exist. Exact registry-backed dependency certification
 and later browser/accessibility harnesses remain. [ADR-0002](docs/planning/decisions/0002-select-web-toolchain.md)
 permits this neutral scaffold while R01 manual validation continues; it
-contains no production styling, product behavior, or node calls.
+contains no production styling, product behavior, or node calls. ADR-0002 also
+permits the separately built fixture-only R01 candidate workbench; candidate
+tokens and assets cannot enter the shipping application until promotion gates
+pass.
 
 ### R03-R04 - context kernel and shell
 

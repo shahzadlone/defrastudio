@@ -73,6 +73,10 @@ void test("production code cannot enter Node, server, test, fixture, or tool sur
       /crosses its registered source boundary/,
     ],
     [reference("import", "./server/render.ts"), /server-only source/],
+    [
+      reference("import", "./component-workbench/workbench.tsx"),
+      /isolated candidate source/,
+    ],
   ];
 
   for (const [moduleReference, expected] of cases) {

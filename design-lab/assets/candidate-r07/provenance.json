@@ -1,0 +1,43 @@
+{
+  "revision": "R01-CANDIDATE-07",
+  "status": "validation-only",
+  "license": "MIT",
+  "authorship": "DefraStudio clean-room asset adaptation",
+  "source": {
+    "geometry": {
+      "path": "../brand/logo/causal-aperture-mark.svg",
+      "sha256": "03e09abaebd1a548f5d421b41a930d228e1177f12c39df62f2fab99ab9667652",
+      "revision": "R01-SPECTRAL-03",
+      "sourceCommit": "a9f8f704934cd0f11cd4e21bfe6fb8c5f7af9d3d",
+      "sourceTree": "961d32777c7b012482cca0de0731d75c4a603884"
+    },
+    "colors": {
+      "contract": "../../../DESIGN.md",
+      "contextA": "#007A91",
+      "evidenceRail": "#007A91",
+      "contextB": "#4E5FD1"
+    }
+  },
+  "transformation": {
+    "performed": "Visual geometry, viewBox, path data, stroke widths, caps, joins, node positions, and description were preserved; locked light-surface stroke/fill roles were remapped and the accessible title was updated to identify the candidate.",
+    "allowed": "No additional transformation is approved. Future optical, geometry, color, or export changes require a new versioned candidate and provenance record."
+  },
+  "accessibility": {
+    "decorativeUse": "Use an empty alt attribute or aria-hidden when adjacent text already names DefraStudio.",
+    "informativeUse": "Provide a concise descriptive alt or accessible SVG title naming the Causal Aperture mark.",
+    "minimumSize": "The 24px two-tone specimen and existing 16px monochrome asset are validation-only. No production compact mark is approved until optical/rendered evidence and a new versioned export pass."
+  },
+  "files": [
+    {
+      "path": "causal-aperture-mark-on-light.svg",
+      "sha256": "86c6c97bbec64a31141aea573662ef7bda2e646235a1b866bafdeb4d16d3d5f1",
+      "purpose": "Two-tone Causal Aperture validation on the locked light brand surface"
+    }
+  ],
+  "promotionGates": [
+    "rendered browser evidence",
+    "optical and small-size review",
+    "forced-colors review",
+    "asset authorization"
+  ]
+}
