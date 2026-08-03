@@ -88,9 +88,11 @@ Read the relevant specialist contract before touching its area:
 
 ## Current state
 
-- Stage: R01 refinement; the implementation contract is complete and the
-  maintainer has returned a complete, non-final R01 refinement brief.
-- Production application code: not started.
+- Stage: R01 manual design validation plus
+  [ADR-0002](docs/planning/decisions/0002-select-web-toolchain.md)'s disjoint
+  R02 tooling-only preflight.
+- Production application behavior and styling: not started. The neutral
+  React/strict-TypeScript/Vite scaffold is authorized.
 - Repository license: MIT for DefraStudio-authored code/documentation.
 - Local Git repository: initialized on `main`.
 - Remote push: not required or authorized by the current task.
@@ -106,7 +108,8 @@ Read the relevant specialist contract before touching its area:
   the canonical draft baseline. `DESIGN.md` records the two-namespace contract;
   all eight selected visual checks, browser/assistive-technology testing,
   optical/release validation, and outlined lockups remain open.
-- Architecture: proposed, not dependency-locked.
+- Architecture: React, strict TypeScript, Vite static output, and npm repository
+  truth are locked by ADR-0002. All feature dependencies remain gated.
 - Current priority: preserve the accepted eighteen-choice draft baseline, then
   validate Polar Aurora, the selected surface/type/motion behavior, and the
   pictured brand colors across light/dark and wide/phone. Complete keyboard,

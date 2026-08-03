@@ -95,6 +95,23 @@ This has the following normative interpretation:
 8. Unknown, protected, unavailable, not applicable, and unsupported stay
    distinct.
 
+## Post-selection maintainer confirmation
+
+On 2026-08-03 the maintainer confirmed all three proposed next-stage
+recommendations:
+
+1. React, strict TypeScript, and Vite are the accepted production web stack;
+   npm remains the canonical repository package-manager and lockfile truth.
+2. A neutral R02 tooling scaffold may proceed in parallel with the remaining
+   R01 rendered/manual checks. It may not promote production styling, tokens,
+   component behavior, domain behavior, adapters, or node calls.
+3. Maintainer brand approval is sufficient for R01. Formal trademark and legal
+   clearance remains mandatory at the release gate rather than blocking R01.
+
+[ADR-0002](../planning/decisions/0002-select-web-toolchain.md) owns the
+architecture and parallel-work consequences. This confirmation does not
+complete any of the eight visual checks below.
+
 ## Validation still open
 
 The 18 decisions do not satisfy the following eight checks:
@@ -118,7 +135,8 @@ The 18 decisions do not satisfy the following eight checks:
 
 Browser layout, keyboard, screen-reader, forced-colors, reduced-motion,
 reduced-transparency, optical, outlined-wordmark, export, provenance,
-trademark, and release validation also remain open.
+maintainer brand approval, asset authorization, and release validation also
+remain open. Formal trademark/legal clearance remains a release gate.
 
 ## Asset consequences
 

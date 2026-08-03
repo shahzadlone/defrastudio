@@ -10,9 +10,10 @@
   DefraDB.
 - Phase: R0 - capability discovery, workbench planning, and non-final design
   refinement.
-- Current stage: R01 refinement - Causal Aperture, its pictured Spectral
-  Aperture bridge colors, and the P11 Polar Aurora application palette are
-  resolved; all seven visual/brand, eight runtime/authority, and three
+- Current stage: R01 manual design validation with the explicitly disjoint R02
+  tooling preflight authorized in parallel. Causal Aperture, its pictured
+  Spectral Aperture bridge colors, and the P11 Polar Aurora application palette
+  are resolved; all seven visual/brand, eight runtime/authority, and three
   privacy/delivery choices are recorded as canonical draft selections.
 - Current workshop contract revision: `R01-SPECTRAL-06`. The Decision Theater,
   decision catalog, state migration, export, inline brand roles, and automated
@@ -23,7 +24,9 @@
 - Selected visual review record: 0/8 complete; every required light/dark,
   wide/phone, minimum-size, monochrome, and dual-theme check remains pending.
 - Write boundary: this directory only.
-- Production code status: not started.
+- Production code status: no product behavior or styling;
+  [ADR-0002](planning/decisions/0002-select-web-toolchain.md) authorizes the
+  neutral React/strict-TypeScript/Vite engineering scaffold.
 - Current artifact status: canonical handbook, normative requirements, complete
   67-command parity matrix, full capability map, and specialist DQL, Explain,
   history/time-travel, schema/Lens, ACP, node-control, architecture, quality,
@@ -43,9 +46,10 @@
 - Next action: preserve the accepted eighteen-choice draft baseline and perform
   all eight selected visual checks plus the pending rendered wide/phone,
   light/dark, keyboard, screen-reader, forced-color, reduced-motion,
-  reduced-transparency, optical, provenance, and release validation in a
-  browser-capable environment. The A/B workbench remains available for
-  isolated auditions, not silent baseline changes.
+  reduced-transparency, optical, provenance, asset, and release validation in a
+  browser-capable environment. In parallel, initialize and verify the neutral
+  R02 npm workspace and quality harness without product behavior or production
+  styling.
 
 ## Stage plan
 
@@ -59,8 +63,8 @@
   accessibility, production-ready assets, the production-target token
   specification/static contrast evidence, and the final UI-library release
   contract still require explicit approval and evidence.
-- [ ] R02 - Establish the selected web workspace and quality harness;
-  React/strict TypeScript/Vite remains the recommended stack pending its ADR.
+- [>] R02 - Establish the React/strict TypeScript/Vite npm workspace and quality
+  harness under ADR-0002's tooling-only parallel boundary.
 - [ ] R03 - Build the framework-independent evidence and context kernel.
 - [ ] R04 - Build the fixture-first shell, routing, context bar, and inspector.
 - [ ] R05 - Restore historical data-workflow parity behind normalized adapters.
@@ -166,7 +170,8 @@ Privacy and delivery - three selected:
 
 The color/symbol lock does not close optical correction, minimum-size,
 clear-space, outlined-wordmark, export, rendered-accessibility, provenance,
-trademark, or release validation.
+maintainer brand approval, asset authorization, or release validation. Formal
+trademark/legal clearance remains a release gate.
 
 The launchpad requirement is already confirmed: a provably new native/
 companion target lets the user choose a recoverable bootstrap-owner actor while
@@ -188,9 +193,6 @@ ignoring it.
   asset set to production release status.
 - License/provenance review if historical-reference code or fixtures are later
   proposed for direct reuse; the current path remains clean-room.
-- Framework and dependency selection remains provisional until the architecture
-  ADR; React/strict TypeScript/Vite is the current recommendation and npm is
-  already selected as the future canonical repository manager.
 
 ## Confirmed constraints
 
@@ -203,6 +205,9 @@ ignoring it.
 - Embedded same-origin delivery is primary; hosted direct-connect is
   secondary.
 - Testing and independent audit are never descoped.
+- ADR-0002 permits only the neutral R02 engineering scaffold to overlap R01;
+  production tokens, styling, component implementation, and product behavior
+  remain gated.
 - No remote push is required for local progress.
 - DefraStudio visualizes observed state, configures supported inputs, and
   dispatches reviewed requests; DefraDB remains authoritative for engine
@@ -217,12 +222,14 @@ ignoring it.
 - No production ecosystem mark/illustration copy. Two OFL variable-font masters,
   their two Latin/Latin-1 runtime subsets, and their notices are bundled only as
   R01 local specimens.
-- No dependency installation.
+- No feature dependency beyond the accepted foundation stack until its own
+  architecture, license, security, bundle, and maintenance gate passes.
 - No DefraDB source modification.
 - No SourceHub transaction or key management.
-- No production UI or command execution before R01 validation. The R01
-  refinement workshop is a decision artifact only; the superseded interactive
-  R00 prototypes are retained in Git history.
+- No production UI, styling, or command execution before R01 validation. The
+  R02 surface is a neutral engineering sentinel only. The R01 refinement
+  workshop is a decision artifact; the superseded interactive R00 prototypes
+  are retained in Git history.
 
 ## Current verification evidence
 

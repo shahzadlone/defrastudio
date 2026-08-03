@@ -397,8 +397,9 @@ Entry: R00 draft feedback and all eighteen R01 refinement choices received.
 
 Exit: all eight selected-palette/mark visual checks, rendered theme/viewport,
 accessibility, optical, qualifier-free/compact/motion asset, provenance, and
-static token-contrast gates pass; asset authorization is recorded; final
-styling is still isolated from product behavior.
+static token-contrast gates pass; maintainer brand approval and asset
+authorization are recorded; final styling is still isolated from product
+behavior. Formal trademark/legal clearance remains an R10 release gate.
 
 ### R02 - Toolchain and quality harness
 
@@ -407,7 +408,7 @@ Goal: establish a production-shaped, static TypeScript workspace.
 Deliverables:
 
 - strict TypeScript with `noUncheckedIndexedAccess` and explicit module rules;
-- static React/Vite build or accepted alternative;
+- static React/Vite build;
 - package boundaries and dependency rules;
 - generated semantic-token package and a production component-workbench
   skeleton with deterministic screenshot baselines;
@@ -417,8 +418,12 @@ Deliverables:
 - deterministic fixture server/adapter;
 - CI and local commands with identical behavior.
 
-Entry: D-R00-3 and npm as the canonical package-manager/lockfile/CI truth are
-selected; R01 validation gates are complete.
+Entry: D-R00-3, React/strict TypeScript/Vite, and npm as the canonical
+package-manager/lockfile/CI truth are selected.
+[ADR-0002](decisions/0002-select-web-toolchain.md) permits the neutral tooling
+scaffold and cheap quality gates to begin while R01 validation remains open.
+Generated production tokens, component styling, and product behavior still
+require their owning R01/R02 gates.
 
 Exit: empty shell builds deterministically and every cheap gate is automated.
 
@@ -559,9 +564,12 @@ Deliverables:
 | Delivery | embed, hosted-direct, artifact identity, rollback | static build and DefraDB integration |
 | Quality/security | tests, threat models, accessibility, performance, SCA | every stage, not a final phase |
 
-Only one committable stage is current in a single working tree. Independent
-research and review may run in parallel, but implementation slices do not
-share mutable state without separate branches/worktrees.
+Only one product-behavior stage is current in a single working tree.
+Independent research and review may run in parallel. ADR-0002 additionally
+permits the disjoint R02 tooling scaffold to overlap R01 manual design
+validation, but no production styling, token promotion, or product behavior
+crosses that boundary. Other implementation slices do not share mutable state
+without separate branches/worktrees.
 
 ## 9. Definition of ready
 
@@ -633,7 +641,7 @@ These are existing project gates, not product claims:
 
 Any budget change requires an ADR and before/after evidence.
 
-## 13. Accepted R01 inputs and proposed next build slice
+## 13. Accepted R01 inputs and parallel tooling slice
 
 The current accepted R01 inputs are:
 
@@ -648,8 +656,7 @@ The current accepted R01 inputs are:
 3. Clean-room MIT implementation using the preservation manifest as a behavior
    contract, with direct reuse limited to separately reviewed MIT utilities
    that retain upstream notices and file-level provenance.
-4. Proposed build stack, pending an ADR and maintainer confirmation: React +
-   strict TypeScript + Vite static output, organized as a workspace of
+4. React + strict TypeScript + Vite static output, organized as a workspace of
    framework-independent domain/application packages and UI packages.
 5. npm owns the repository lockfile and CI truth; consumer documentation may
    still cover npm, pnpm, Yarn, and Bun.
@@ -665,11 +672,10 @@ The current accepted R01 inputs are:
    then Windows.
 
 The exact design, runtime, authority, privacy, and delivery values are recorded
-in `docs/design/R01_SELECTION_RECORD.md`. The framework recommendation is not
-one of those selections and remains provisional until its ADR is accepted.
-Selection is complete; implementation and validation are not. Under the
-current stage gate, the next slice is the eight rendered visual checks plus
+in `docs/design/R01_SELECTION_RECORD.md`; ADR-0002 records the accepted web
+stack and parallel-work boundary. Selection is complete; implementation and
+validation are not. R01 continues with the eight rendered visual checks plus
 browser/accessibility/optical and asset-gap evidence in
-`design-lab/refinement.html`. Once those R01 gates pass, R02 establishes the
-npm-based tested scaffold before production semantic tokens, evidence
-primitives, and the component workbench are added.
+`design-lab/refinement.html`. In parallel, R02 may establish the npm-based
+tested scaffold. Production semantic tokens, component styling, evidence
+primitives, and product behavior remain behind their owning gates.

@@ -1280,5 +1280,6 @@ Production completion still requires all eight selected-palette/mark visual
 checks; rendered light/dark/wide/360 behavior; compact and monochrome assets;
 optical correction; outlined and qualifier-free wordmarks; production mono;
 browser, keyboard, screen-reader, forced-color, reduced-motion/transparency,
-export, provenance, trademark, and release evidence. Decisions are complete;
+export, provenance, maintainer brand approval, and release evidence. Formal
+trademark/legal clearance remains a release gate. Decisions are complete;
 implementation and validation are not.

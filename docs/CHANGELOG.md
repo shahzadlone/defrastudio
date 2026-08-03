@@ -31,6 +31,10 @@ project has not produced a production release.
 
 ### Changed
 
+- Accepted React, strict TypeScript, Vite, and npm as the production web
+  toolchain; authorized a neutral R02 scaffold alongside R01 manual validation;
+  and moved formal trademark/legal clearance to the release gate while keeping
+  maintainer brand approval and asset authorization in R01.
 - Retired the superseded live R00 direction-lab and decision-folio code after
   carrying its accepted signal into R01. The prototypes originated at
   `530c211` and `2a5ff36`, and their final pre-cleanup tree is `1555221`;
@@ -53,8 +57,9 @@ project has not produced a production release.
   and dispatches while DefraDB remains authoritative for engine behavior and
   DAC/NAC authorization.
 - R01 remains in progress. All eight selected visual checks and rendered
-  browser, assistive-technology, optical, export, provenance, trademark,
-  implementation, and release validation stay open.
+  browser, assistive-technology, optical, export, provenance, maintainer brand
+  approval, implementation, and release validation stay open. Formal
+  trademark/legal clearance remains a release gate.
 - The existing logo, lockup, icon, favicon, motion, and social assets remain
   visually unchanged; the ordered Polar Aurora data-viz asset is explicitly an
   application-series reference rather than a brand palette.

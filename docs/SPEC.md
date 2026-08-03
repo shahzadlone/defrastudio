@@ -73,7 +73,7 @@ safe without requiring the command line for ordinary work.
   Its interaction/state contract is `R01-SPECTRAL-06`; the unchanged brand
   asset payload retains its independent `R01-SPECTRAL-03` revision.
 
-### F03 - Production workspace and evidence kernel - planned
+### F03 - Production workspace and evidence kernel - tooling in progress
 
 - What: establish the selected npm workspace and canonical lockfile, select the
   remaining stack and dependencies, establish strict types and quality
@@ -99,9 +99,12 @@ safe without requiring the command line for ordinary work.
 
 - No live node request, process control, key operation, or SourceHub
   transaction.
-- No production framework or dependency is selected and no lockfile is
-  committed; npm is only the accepted future canonical repository manager.
-- No production token, outlined wordmark, trademark, or release approval.
+- React, strict TypeScript, Vite, and npm are selected by
+  [ADR-0002](planning/decisions/0002-select-web-toolchain.md). R01 still permits
+  only the neutral tooling scaffold: no production styling, promoted token
+  package, domain behavior, adapter, or node request.
+- No production token, outlined wordmark, or release approval. Formal
+  trademark/legal clearance is required at release, not for R01 closure.
 - No behavior copied from historical products without file-level provenance
   and an explicit reuse decision.
 

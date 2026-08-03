@@ -2,12 +2,15 @@
 
 ## Status
 
-Most stack choices remain recommendations rather than locked ADRs. The R01
-maintainer record does lock npm as repository package-manager/CI truth,
-encrypted-vault defaults, disposable Browser-WASM, proof-gated browser P2P,
-dual SourceHub signer bridges, a broader reviewed typed companion registry,
-and Linux then macOS then Windows companion delivery. Those decisions do not
-claim their implementations or validation are complete.
+[ADR-0002](decisions/0002-select-web-toolchain.md) locks React, strict
+TypeScript, Vite static output, and npm as the production web toolchain and
+repository package-manager/CI truth. The R01
+maintainer record also locks encrypted-vault defaults, disposable
+Browser-WASM, proof-gated browser P2P, dual SourceHub signer bridges, a broader
+reviewed typed companion registry, and Linux then macOS then Windows companion
+delivery. Those decisions do not claim their implementations or validation are
+complete. Router, state, UI primitives, editor, graph, WASM, companion, and
+other feature dependencies remain open behind their individual gates.
 
 ## Runtime modes
 
@@ -93,7 +96,7 @@ infrastructure supports application and adapters
 domain imports no browser, storage, network, React, or UI package
 ```
 
-## Proposed workspace
+## Selected workspace shape
 
 ```text
 apps/

@@ -1535,6 +1535,9 @@ approval evidence are collected.
 
 Create the application workspace with npm as the canonical lockfile/CI truth,
 then add the quality harness, provenance checks, and verified README commands.
+[ADR-0002](docs/planning/decisions/0002-select-web-toolchain.md) permits this
+neutral scaffold to proceed while R01 manual validation continues; it contains
+no production styling, product behavior, or node calls.
 
 ### R03-R04 - context kernel and shell
 

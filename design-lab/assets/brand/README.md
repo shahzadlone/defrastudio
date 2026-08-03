@@ -1,8 +1,9 @@
 # DefraStudio brand assets
 
 Status: R01 locked silhouette, locked Spectral Aperture bridge colorway, and
-locked P11 Polar Aurora application palette. Wordmark outlines and trademark
-review remain open.
+locked P11 Polar Aurora application palette. Wordmark outlines, optical review,
+maintainer brand approval, and asset authorization remain open. Formal
+trademark/legal clearance remains a release gate.
 
 ## Brand idea
 

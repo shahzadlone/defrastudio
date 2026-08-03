@@ -406,6 +406,7 @@ A release is complete only with:
 - semantic version and commit identity;
 - immutable static artifact;
 - checksum, SBOM, provenance/attestation, and signature where available;
+- formal trademark/legal clearance and recorded asset authorization;
 - compatibility matrix and release notes;
 - exact tracked upstream revisions, contract fingerprints, certification
   status and capability quarantines;

@@ -12,8 +12,9 @@ Canonical depth lives in [`QUALITY_PLAN.md`](QUALITY_PLAN.md),
 - [ ] Validate the selected R01 visual, typography, motion, density, and asset
   behavior through rendered maintainer review; all eight selected checks remain
   open.
-- [ ] Select the production stack and dependency policy through an ADR, then
-  initialize the canonical npm workspace and npm lockfile.
+- [x] Select React, strict TypeScript, Vite, npm, and the initial dependency
+  boundary through [ADR-0002](decisions/0002-select-web-toolchain.md).
+- [ ] Initialize and verify the canonical npm workspace and npm lockfile.
 - [ ] Certify exact DefraDB, Lens, ACP, SourceHub, JS/WASM, and companion
   revisions with semantic sentinels.
 - [ ] Preserve every accepted CLI and historical-workbench behavior or expose

@@ -6,8 +6,9 @@ and delivery decisions. Causal Aperture, its exact pictured Spectral Aperture
 bridge colors, and the P11 Polar Aurora application palette remain locked
 design decisions. `DESIGN.md` records the working visual contract. The eight
 rendered visual checks, optical correction, wordmark outlines,
-export/provenance/trademark review, production monospace, component
-implementation, and release approval remain open.
+export/provenance review, maintainer brand approval, production monospace,
+component implementation, and release approval remain open. Formal trademark/
+legal clearance is a release gate rather than an R01 blocker.
 
 Workshop interaction/state contract revision: `R01-SPECTRAL-06`.
 
@@ -187,8 +188,9 @@ animated SVG/GIF studies, social/OG masters, and the ordered Polar Aurora data
 series. The pictured mark, lockup, icon, motion, and social colors already match
 the locked Spectral Aperture bridge and are not recolored. The data-visualization
 series remains a P11 application artifact, not a brand palette. All assets remain
-subject to optical, rendered-accessibility, export, provenance, trademark, and
-release review.
+subject to optical, rendered-accessibility, export, provenance, maintainer
+brand approval, and release review. Formal trademark/legal clearance is
+deferred to the release gate.
 
 Revision 05 exposed three brand-finish decisions that were previously buried
 inside validation prose. Revision 06 records their accepted behavior:
@@ -298,8 +300,9 @@ The exact model IDs, consequences, and provenance are canonical in
 [R01_SELECTION_RECORD.md](R01_SELECTION_RECORD.md). These choices remain
 planning and implementation inputs rather than proof that the behavior is
 implemented. Eight rendered visual checks plus browser, responsive,
-accessibility, optical, export, provenance, trademark, and product-truth
-validation remain required before production or release use.
+accessibility, optical, export, provenance, maintainer brand approval, and
+product-truth validation remain required before production use. Formal
+trademark/legal clearance remains required before release.
 
 DefraStudio exposes, configures, dispatches, and visualizes the safe capability
 surface available through each audited client. DefraDB remains authoritative

@@ -3,8 +3,9 @@
 Status: R01 working contract. The Causal Aperture silhouette, its exact
 Spectral Aperture bridge colors, and the P11 Polar Aurora application palette
 are locked design decisions. This is not release approval: optical correction,
-rendered accessibility, export, provenance, trademark, and production
-implementation validation remain open.
+rendered accessibility, export, provenance, maintainer brand approval, and
+production implementation validation remain open. Formal trademark/legal
+clearance remains a release gate.
 
 Workshop interaction/state revision: `R01-SPECTRAL-06`. Immutable brand asset
 payload revision: `R01-SPECTRAL-03`.
@@ -248,8 +249,10 @@ unchanged:
 Keep the mark inside its documented clear space. Never close the right context,
 add an ecosystem letter monogram, recolor it from application state, or recolor
 it with semantic status colors. Optical, minimum-size, outlined-wordmark,
-export, rendered-accessibility, provenance, trademark, and release validation
-remain required even though the silhouette and pictured colors are locked.
+export, rendered-accessibility, provenance, maintainer brand approval, and
+release validation remain required even though the silhouette and pictured
+colors are locked. Formal trademark/legal clearance is required before release,
+not before R01 design closure.
 
 The accepted compact policy uses a simplified or monochrome mark at 16px and
 the full two-tone mark from 20px upward. `FOR DEFRADB` appears only on About and
