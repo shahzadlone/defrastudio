@@ -39,16 +39,20 @@ relational client:
 Read these files in order before changing product behavior:
 
 1. [STATE.md](docs/STATE.md) - current stage, decisions, blockers, next action.
-2. [STUDIO.md](STUDIO.md) - canonical product handbook and feature status.
-3. [PRODUCT_REQUIREMENTS.md](docs/PRODUCT_REQUIREMENTS.md) - normative product
+2. [SPEC.md](docs/SPEC.md) - concise scope map and canonical owner index.
+3. [DESIGN.md](DESIGN.md) - working visual contract, roles, motion, and bans.
+4. [STUDIO.md](STUDIO.md) - canonical product handbook and feature status.
+5. [PRODUCT_REQUIREMENTS.md](docs/PRODUCT_REQUIREMENTS.md) - normative product
    requirements and acceptance scenarios.
-4. [MASTER_PLAN.md](docs/planning/MASTER_PLAN.md) - delivery stages and
+6. [MASTER_PLAN.md](docs/planning/MASTER_PLAN.md) - delivery stages and
    cross-workspace workflows.
-5. [ARCHITECTURE.md](docs/planning/ARCHITECTURE.md) - package, adapter, state,
+7. [ARCHITECTURE.md](docs/planning/ARCHITECTURE.md) - package, adapter, state,
    routing, and delivery boundaries.
-6. [QUALITY_PLAN.md](docs/planning/QUALITY_PLAN.md) - testing, security,
+8. [QUALITY_PLAN.md](docs/planning/QUALITY_PLAN.md) - testing, security,
    performance, accessibility, CI, release, and audit gates.
-7. [UPSTREAM_COMPATIBILITY.md](docs/planning/UPSTREAM_COMPATIBILITY.md) -
+9. [TESTING_CHECKLIST.md](docs/TESTING_CHECKLIST.md) - living regression and
+   manual evidence ledger.
+10. [UPSTREAM_COMPATIBILITY.md](docs/planning/UPSTREAM_COMPATIBILITY.md) -
    ecosystem bump discovery, certification, regression and rollback policy.
 
 Read the relevant specialist contract before touching its area:
@@ -82,13 +86,17 @@ Read the relevant specialist contract before touching its area:
 - Repository license: MIT for DefraStudio-authored code/documentation.
 - Local Git repository: initialized on `main`.
 - Remote push: not required or authorized by the current task.
-- Design: historical R00 directions, the exported selection record, and a new
-  ten-palette/six-mark spectral refinement workshop exist in `design-lab`; no
-  final `DESIGN.md` or production logo exists.
+- Design: historical R00 directions, the exported selection record, and the
+  revision 03 live A/B refinement workshop exist in `design-lab`; it contains
+  eleven palettes, the Polar Aurora hybrid, the locked Causal Aperture working
+  asset matrix, and an explicit audition-to-decision boundary. `DESIGN.md`
+  records the working contract; production tokens and outlined lockups remain
+  open.
 - Architecture: proposed, not dependency-locked.
-- Current priority: obtain maintainer feedback on spectral palette, original
-  symbol, depth, type behavior, density scope, signature motion, draft privacy,
-  companion delivery, and source-audited runtime/authority boundaries.
+- Current priority: obtain maintainer feedback on Polar Aurora and the brighter
+  light treatments, then depth, type behavior, density scope, signature motion,
+  draft privacy, companion delivery, and source-audited runtime/authority
+  boundaries. The Causal Aperture silhouette is no longer an open choice.
 
 Do not claim a planned feature is implemented. Use the status vocabulary in
 `STUDIO.md`.
@@ -100,8 +108,11 @@ Keep each fact in its owning document:
 | Document | Owns |
 |---|---|
 | `README.md` | Public entry point, truthful current setup, contribution path, license |
+| `DESIGN.md` | Working visual system, functional color roles, mark use, responsive and motion rules |
 | `STUDIO.md` | Canonical product behavior, feature catalogue, modes, caveats, glossary |
 | `docs/STATE.md` | Stage checklist, decisions, blockers, immediate next action |
+| `docs/SPEC.md` | Scope map and links to canonical specification owners |
+| `docs/TESTING_CHECKLIST.md` | Automated, manual, reviewer, and evidence ledger |
 | `docs/PRODUCT_REQUIREMENTS.md` | Normative IDs, outcomes, users, acceptance scenarios, non-goals |
 | `docs/planning/MASTER_PLAN.md` | Delivery sequence, workflows, risks, budgets, stage acceptance |
 | `docs/planning/ARCHITECTURE.md` | Domain/application/adapter/infrastructure boundaries and ADR candidates |
@@ -166,15 +177,24 @@ production UI work:
    palette, depth, typography, and density on the same real fixture.
 5. Keep brand/action, ambient, data-series, semantic-status, and integration
    colors in separate namespaces.
-6. Use a newly authored DefraStudio symbol. Do not copy or disguise the
-   DefraDB cube/`D` or Source ribbons/`S`.
-7. Obtain maintainer selection from the R01 refinement workshop.
-8. Only then create production `DESIGN.md`, tokens, logo lockup, or application
-   styling.
+6. Use the locked, newly authored Causal Aperture symbol. Do not copy or
+   disguise the DefraDB cube/`D` or Source ribbons/`S`.
+7. Keep mixer audition state separate from saved decisions until the user
+   explicitly adopts the bounded visual axes from A or B. Theme, viewport, and
+   numeric density remain preview-only.
+8. Obtain maintainer selection from the R01 refinement workshop before locking
+   production colors, wordmark outlines, or application styling.
 
-Current provisional hypotheses are Spectral Instrument, Causal Aperture,
-layered opaque work panes, Funnel Display + Inter lineage, variance 7, motion
-5, and density 7. None is an approved production decision.
+At 880 CSS pixels and below, default the mixer to its readable 360 fixture lens.
+Keep the live canvas visible with the toggleable control tray; while that tray
+covers divider/replay controls, those controls must leave the focus order.
+Motion is finite: mixer signatures replay once on request, and the brand GIF is
+static by default with one bounded replay.
+
+Current working direction is Polar Aurora, layered opaque work panes, Funnel
+Display + Inter lineage, variance 7, motion 5, and density 7. Causal Aperture is
+the locked silhouette. Exact production colors, optical corrections, wordmark
+outlines, and component styling remain unapproved.
 
 The maintainer explicitly approved futuristic spectral exploration. Controlled
 violet/cyan/magenta/coral/amber ambient light is permitted behind opaque panes.

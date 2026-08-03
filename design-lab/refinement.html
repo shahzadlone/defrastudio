@@ -8,14 +8,24 @@
       name="description"
       content="A local R01 visual and architecture refinement workspace for DefraStudio."
     >
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#06101C">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#EEF8FC">
+    <meta property="og:title" content="DefraStudio spectral refinement">
+    <meta property="og:description" content="Compare DefraStudio visual directions live in one aligned workbench.">
+    <meta property="og:image" content="assets/brand/social/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
     <title>DefraStudio R01 spectral refinement</title>
+    <link rel="icon" href="assets/brand/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="assets/brand/favicon/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/brand/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="assets/brand/favicon/site.webmanifest">
     <link rel="stylesheet" href="refinement.css">
   </head>
   <body>
-    <a class="skip-link" href="#refinement-form">Skip to refinement choices</a>
+    <a class="skip-link" href="#primary-content">Skip to live comparison and refinement choices</a>
 
     <header class="topbar">
-      <a class="topbar-brand" href="#top" aria-label="DefraStudio R01 refinement home">
+      <a class="topbar-brand" href="#direction-mixer" aria-label="Return to the live direction mixer">
         <svg class="aperture-mark" viewBox="0 0 64 64" aria-hidden="true">
           <path d="M25 10H13v44h12M39 10l13 8v28l-13 8M24 32h16"></path>
           <circle cx="24" cy="32" r="3"></circle>
@@ -24,12 +34,128 @@
         <span><strong>DefraStudio</strong><small>R01 spectral workshop</small></span>
       </a>
       <nav class="topbar-actions" aria-label="Workshop resources">
-        <span class="local-status" id="storage-status"><i aria-hidden="true"></i><span>Local draft ready</span></span>
-        <a href="#workbench-stage" aria-label="Return to the live selection preview">Preview</a>
+        <span class="local-status" id="storage-status" role="status" aria-live="polite" aria-atomic="true"><i aria-hidden="true"></i><span>Local draft ready</span><b aria-hidden="true">Ready</b></span>
+        <a href="#direction-mixer" aria-label="Return to the live direction mixer">Mixer</a>
         <a href="review.html" aria-label="Open the R00 decision record">R00</a>
         <a href="../STUDIO.md" target="_blank" rel="noreferrer" aria-label="Open the DefraStudio product specification">Spec</a>
       </nav>
     </header>
+
+    <main id="primary-content" tabindex="-1">
+    <section class="direction-mixer" id="direction-mixer" data-viewport="wide" data-rack="open" data-view="wipe" aria-labelledby="mixer-title">
+      <header class="mixer-commandbar">
+        <div class="mixer-title-block">
+          <span class="mixer-kicker">LIVE DIRECTION MIXER / AUDITION ONLY</span>
+          <h1 id="mixer-title">Compare without relying on memory.</h1>
+        </div>
+        <label class="mixer-recipe" for="mixer-comparison-recipe">
+          <span>Comparison recipe</span>
+          <select id="mixer-comparison-recipe">
+            <option value="hybrid-parity">Polar Aurora / dark and light</option>
+            <option value="dark-origins">Polar Console vs Aurora Current / dark</option>
+            <option value="light-energy">Luminous light color study</option>
+            <option value="surface-depth">Layered vs flat surface</option>
+            <option value="type-strategy">Balanced vs instrument type</option>
+            <option value="motion-signature">Causal trace vs spectral reveal</option>
+            <option value="custom" disabled>Custom comparison</option>
+          </select>
+        </label>
+        <fieldset class="mixer-radio-group mixer-view-modes">
+          <legend>Preview view</legend>
+          <label><input type="radio" name="mixer_view" value="wipe" checked><span>Wipe</span></label>
+          <label><input type="radio" name="mixer_view" value="a"><span>A</span></label>
+          <label><input type="radio" name="mixer_view" value="b"><span>B</span></label>
+          <button class="mixer-rack-toggle" type="button" data-mixer-rack-toggle aria-controls="mixer-rack" aria-expanded="true">Hide controls</button>
+        </fieldset>
+      </header>
+
+      <div class="mixer-body">
+        <aside class="mixer-rack" id="mixer-rack" aria-label="Direction controls">
+          <div class="mixer-rack-head">
+            <div><span>EDIT TARGET</span><strong id="mixer-active-title">Direction A</strong></div>
+            <span class="audition-pill">Preview only</span>
+            <button class="mixer-rack-close" type="button" data-mixer-rack-close aria-controls="mixer-rack">Close controls</button>
+          </div>
+
+          <fieldset class="mixer-radio-group mixer-targets">
+            <legend>Edit target</legend>
+            <label><input type="radio" name="mixer_target" value="a" checked><span>A / left</span></label>
+            <label><input type="radio" name="mixer_target" value="b"><span>B / right</span></label>
+          </fieldset>
+
+          <fieldset class="mixer-radio-group mixer-edit-modes">
+            <legend>Change behavior <button type="button" class="help-mark" data-tip="Isolate copies the other direction before changing one option, so the wipe shows that exact difference. Compose keeps stacking changes in the active direction." aria-label="About mixer change behavior">?</button></legend>
+            <label><input type="radio" name="mixer_edit" value="isolate" checked><span>Isolate one change</span></label>
+            <label><input type="radio" name="mixer_edit" value="compose"><span>Compose a direction</span></label>
+          </fieldset>
+
+          <div class="mixer-fields">
+            <label for="mixer-palette"><span>Spectrum</span><select id="mixer-palette" data-mixer-field="palette"></select></label>
+            <label for="mixer-theme"><span>Theme</span><select id="mixer-theme" data-mixer-field="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+            <label for="mixer-depth"><span>Surface</span><select id="mixer-depth" data-mixer-field="depth"><option value="layered-instrument">Layered instrument</option><option value="flat-spectral">Flat spectral</option><option value="ambient-glass">Ambient framing</option></select></label>
+            <label for="mixer-typography"><span>Typography</span><select id="mixer-typography" data-mixer-field="typography"><option value="lineage-balanced">Lineage balanced</option><option value="display-restrained">Display restrained</option><option value="funnel-instrument">Funnel instrument</option></select></label>
+            <label for="mixer-motion"><span>Motion</span><select id="mixer-motion" data-mixer-field="motion"><option value="causal-trace">Causal trace</option><option value="context-fold">Context fold</option><option value="spectral-reveal">Spectral reveal</option><option value="minimal-state">Minimal state</option></select></label>
+            <label class="mixer-density" for="mixer-density"><span>Density <output id="mixer-density-output">7</output></span><input id="mixer-density" data-mixer-field="density" type="range" min="5" max="9" step="1" value="7"></label>
+          </div>
+
+          <div class="mixer-lock-row">
+            <span class="mixer-lock-mark" aria-hidden="true">
+              <svg class="aperture-mark" viewBox="0 0 64 64"><path d="M25 10H13v44h12M39 10l13 8v28l-13 8M24 32h16"></path><circle cx="24" cy="32" r="3"></circle><circle cx="40" cy="32" r="3"></circle></svg>
+            </span>
+            <span><small>Identity locked</small><strong>Causal Aperture</strong></span>
+            <a href="#symbol">Assets</a>
+          </div>
+
+          <div class="mixer-actions">
+            <div class="mixer-action-group" role="group" aria-labelledby="mixer-arrange-label">
+              <span id="mixer-arrange-label">Arrange previews</span>
+              <button type="button" data-mixer-copy="a-b">Copy A to B</button>
+              <button type="button" data-mixer-copy="b-a">Copy B to A</button>
+              <button type="button" data-mixer-swap>Swap A and B</button>
+              <button type="button" data-mixer-undo disabled>Undo mixer change</button>
+            </div>
+            <div class="mixer-action-group decision" role="group" aria-labelledby="mixer-decision-label">
+              <span id="mixer-decision-label">Decision boundary</span>
+              <button type="button" data-mixer-load-decision disabled>No saved visual decision</button>
+              <button class="mixer-adopt" type="button" data-mixer-adopt aria-describedby="mixer-adopt-scope">Adopt visual axes from A</button>
+              <small id="mixer-adopt-scope">Saves spectrum pair, surface, type, and motion. Theme, viewport, and numeric density stay preview-only.</small>
+            </div>
+          </div>
+        </aside>
+
+        <section class="comparison-deck" aria-label="A and B workbench comparison">
+          <div class="comparison-canvas" id="mixer-canvas" data-view="wipe" data-viewport="wide" style="--wipe: 50%; --preview-scale: 0.75;">
+            <div class="comparison-layer is-a" data-direction-layer="a" aria-hidden="true" inert><div class="direction-stage-host" id="direction-stage-a"></div></div>
+            <div class="comparison-layer is-b" data-direction-layer="b" aria-hidden="true" inert><div class="direction-stage-host" id="direction-stage-b"></div></div>
+            <span class="comparison-slot-label is-a" id="mixer-label-a">A / Polar Aurora / dark</span>
+            <span class="comparison-slot-label is-b" id="mixer-label-b">B / Polar Aurora / light</span>
+            <div class="causal-wipe" aria-hidden="true"><i></i><i></i></div>
+          </div>
+
+          <div class="mixer-delta" aria-labelledby="mixer-delta-title">
+            <header>
+              <div><span>Visible differences</span><strong id="mixer-delta-title">A compared with B</strong></div>
+              <div class="mixer-delta-actions">
+                <label class="wipe-control" for="mixer-wipe"><span>Comparison divider</span><input id="mixer-wipe" type="range" min="0" max="100" value="50" aria-valuetext="A 50 percent revealed; B 50 percent revealed"></label>
+                <button type="button" data-mixer-replay>Replay both motions</button>
+              </div>
+            </header>
+            <div class="mixer-diff-grid" id="mixer-diff-grid" role="list" tabindex="0" aria-label="Scrollable list of exact A and B differences"></div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="mixer-viewbar">
+        <fieldset class="mixer-radio-group mixer-viewports">
+          <legend>Shared fixture viewport</legend>
+          <label><input type="radio" name="mixer_viewport" value="wide" checked><span>Wide</span></label>
+          <label><input type="radio" name="mixer_viewport" value="phone"><span>360</span></label>
+        </fieldset>
+        <p><strong>A:</strong> <span id="mixer-a-summary-copy">Loading reference.</span></p>
+        <p><strong>B:</strong> <span id="mixer-b-summary-copy">Loading audition.</span></p>
+        <p class="mixer-status" id="mixer-status" role="status" aria-live="polite" aria-atomic="true">Mixer ready. Auditions do not change the R01 brief.</p>
+      </footer>
+    </section>
 
     <div class="page-shell" id="top">
       <aside class="decision-rail" aria-label="Refinement progress">
@@ -53,18 +179,18 @@
         </nav>
         <div class="rail-callout">
           <span>Not a final lock</span>
-          <p>This round refines color, identity, and capability boundaries. It does not approve production tokens or a logo.</p>
+          <p>Causal Aperture is locked. This round still refines color, optical details, typography, motion, and capability boundaries before production styling is approved.</p>
         </div>
         <button class="text-button" type="button" data-clear-draft>Clear this local draft</button>
       </aside>
 
-      <main class="content">
+      <div class="content">
         <section class="intro" aria-labelledby="page-title">
           <div class="intro-copy">
             <span class="eyebrow">Non-final refinement / 02 August 2026</span>
-            <h1 id="page-title">Tune the instrument, not just the mood.</h1>
+            <h2 id="page-title">Tune the instrument, not just the mood.</h2>
             <p>
-              The shell now keeps one stable A-dark/B-light workbench while you compare ten coherent spectra, six original marks, real typography, depth, motion, and the runtime decisions that shape what the interface may truthfully promise.
+              The shell now keeps one stable A/B workbench while you compare eleven coherent spectra, the locked Causal Aperture mark, real typography, depth, motion, and the runtime decisions that shape what the interface may truthfully promise.
             </p>
             <div class="intro-actions">
               <a class="button primary" href="#palette">Explore the spectra</a>
@@ -103,7 +229,7 @@
 
         <div class="truth-note" role="note">
           <span aria-hidden="true">i</span>
-          <p><strong>Everything that looks live is a fixture.</strong> No node is connected, no identity is loaded, and no product-looking control sends a request. Color, mark, type, and runtime choices remain provisional.</p>
+          <p><strong>Everything that looks live is a fixture.</strong> No node is connected, no identity is loaded, and no product-looking control sends a request. The Causal Aperture silhouette is locked; color, optical treatment, type, and runtime choices remain provisional.</p>
         </div>
 
         <form id="refinement-form" novalidate>
@@ -112,19 +238,11 @@
               <div>
                 <span class="section-number">01 / D-R01-1</span>
                 <h2>Choose a spectral operating range.</h2>
-                <p>These are ten complete light/dark pairs, not recolored hero cards. Every pair keeps the same workbench hierarchy and separates action, atmosphere, chart series, integrations, and semantic status.</p>
+                <p>These are eleven complete light/dark pairs, including a new Polar Console and Aurora Current hybrid. Every pair keeps the same workbench hierarchy and separates action, atmosphere, chart series, integrations, and semantic status.</p>
               </div>
-              <div class="preview-controls" aria-label="Large preview controls">
-                <span class="preview-selection-state" id="preview-selection-state">P01 preview default - not selected</span>
-                <div class="segmented" role="group" aria-label="Preview theme">
-                  <button type="button" data-theme-preview="light" aria-pressed="false">Light</button>
-                  <button class="is-active" type="button" data-theme-preview="dark" aria-pressed="true">Dark</button>
-                </div>
-                <div class="segmented" role="group" aria-label="Preview viewport">
-                  <button class="is-active" type="button" data-viewport-preview="wide" aria-pressed="true">Wide</button>
-                  <button type="button" data-viewport-preview="phone" aria-pressed="false">360</button>
-                </div>
-                <label class="density-control">Density <output id="density-output">7</output><input id="preview-density" type="range" min="5" max="9" step="1" value="7"></label>
+              <div class="longform-jump">
+                <span class="preview-selection-state" id="preview-selection-state">No palette adopted yet</span>
+                <a href="#direction-mixer">Return to the live mixer</a>
               </div>
             </header>
 
@@ -134,7 +252,7 @@
               <article class="studio-preview" id="studio-preview" data-theme="dark" data-viewport="wide" data-density="7" data-depth="layered-instrument" data-typography="lineage-balanced" data-motion="causal-trace" aria-hidden="true" inert>
                 <header class="studio-bar">
                   <div class="studio-brand">
-                    <span id="preview-symbol" aria-hidden="true"></span>
+                    <span id="preview-symbol" data-preview-symbol aria-hidden="true"></span>
                     <strong>DefraStudio</strong>
                   </div>
                   <nav aria-label="Fixture workspace breadcrumb"><span>Local lab</span><b>/</b><span>research-node</span><b>/</b><strong>Books</strong></nav>
@@ -341,16 +459,32 @@
 
           <section class="workshop-section" id="symbol" data-section="symbol">
             <header class="section-heading">
-              <span class="section-number">03 / D-R01-3</span>
-              <h2>Give DefraStudio its own silhouette.</h2>
-              <p>Every concept is newly drawn from open geometry. They borrow disciplined weight and 30-degree terminals from the ecosystem lineage without copying a closed hex, cube, D, S, or existing path.</p>
+              <span class="section-number">03 / D-R01-3 / LOCKED</span>
+              <h2>Causal Aperture is the DefraStudio silhouette.</h2>
+              <p>The selected mark keeps two open contexts around one evidence rail. It is newly drawn, remains distinct from the existing product-family marks, and now has a reusable static and motion asset set.</p>
             </header>
-            <fieldset>
-              <legend class="visually-hidden">DefraStudio symbol concept</legend>
-              <div class="symbol-grid" id="symbol-grid"></div>
-            </fieldset>
+            <input type="hidden" name="symbol" value="causal-aperture" data-label="Causal Aperture (M01)">
+            <div class="locked-mark-showcase" id="symbol-grid">
+              <article class="locked-mark-hero">
+                <picture>
+                  <img src="assets/brand/motion/causal-aperture-poster-dark.svg" data-brand-motion data-motion-poster="assets/brand/motion/causal-aperture-poster-dark.svg" data-motion-gif="assets/brand/motion/causal-aperture-motion-dark.gif" width="512" height="512" loading="lazy" decoding="async" alt="Causal Aperture mark with two open contexts joined by one evidence rail">
+                </picture>
+                <div><span>PRIMARY MOTION STUDY</span><h3>Causal Aperture</h3><p>Open contexts suggest current and historical state, query and evidence, and object and authority without closing into a cube.</p><button class="brand-motion-replay" type="button" data-brand-motion-replay aria-describedby="brand-motion-note">Play motion once</button><small id="brand-motion-note">A 1.34 second local preview; it returns to the static resolved mark.</small><span class="visually-hidden" id="brand-motion-status" role="status" aria-live="polite" aria-atomic="true"></span></div>
+              </article>
+              <article class="brand-asset-card light"><img src="assets/brand/logo/causal-aperture-lockup-dark.svg" width="520" height="128" loading="lazy" decoding="async" alt="Dark-ink DefraStudio Causal Aperture horizontal lockup"><span>Light surface lockup</span></article>
+              <article class="brand-asset-card dark"><img src="assets/brand/logo/causal-aperture-lockup-light.svg" width="520" height="128" loading="lazy" decoding="async" alt="Light-ink DefraStudio Causal Aperture horizontal lockup"><span>Dark surface lockup</span></article>
+              <article class="brand-asset-card construction"><img src="assets/brand/logo/causal-aperture-construction.svg" width="960" height="360" loading="lazy" decoding="async" alt="Causal Aperture geometric construction and clear-space guide"><span>Construction and clear space</span></article>
+              <nav class="brand-downloads" aria-label="Causal Aperture asset downloads">
+                <a href="assets/brand/logo/causal-aperture-mark.svg" download>SVG mark</a>
+                <a href="assets/brand/motion/causal-aperture-motion.svg" download>Animated SVG</a>
+                <a href="assets/brand/motion/causal-aperture-motion-dark.gif" download>Dark GIF</a>
+                <a href="assets/brand/motion/causal-aperture-motion-light.gif" download>Light GIF</a>
+                <a href="assets/brand/favicon/icon-512.png" download>512 PNG</a>
+                <a href="assets/brand/README.md" target="_blank" rel="noreferrer">Usage notes</a>
+              </nav>
+            </div>
             <fieldset class="selected-review symbol-review">
-              <legend>Stress-test the selected mark</legend>
+              <legend>Validate the locked mark assets</legend>
               <div class="check-grid">
                 <label><input type="checkbox" data-symbol-review="16px"><span>Readable at 16px</span></label>
                 <label><input type="checkbox" data-symbol-review="24px"><span>Clear at 24px</span></label>
@@ -358,7 +492,7 @@
                 <label><input type="checkbox" data-symbol-review="themes"><span>Works in both themes</span></label>
               </div>
             </fieldset>
-            <label class="notes-field"><span>Symbol notes</span><textarea name="symbol_notes" rows="3" placeholder="Which metaphor is right? What should be simpler, sharper, or more related to DefraDB?"></textarea></label>
+            <label class="notes-field"><span>Asset notes</span><textarea name="symbol_notes" rows="3" placeholder="Record optical corrections, clear-space issues, animation timing, or export needs for the locked mark."></textarea></label>
           </section>
 
           <section class="workshop-section" id="type-density" data-section="typography">
@@ -622,8 +756,9 @@
             <p class="export-privacy">Stored in this browser only. No analytics, fonts, images, choices, queries, or identifiers leave this local page.</p>
           </section>
         </form>
-      </main>
+      </div>
     </div>
+    </main>
 
     <div class="help-tooltip" id="help-tooltip" role="tooltip" hidden></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -1226,7 +1226,8 @@ Sovereign Instrument light discipline, density 7, motion 5, clean-room MIT,
 and browser/WASM/optional-companion tiers. Production lock still requires:
 
 - exact spectral light/dark palette and surface-depth treatment;
-- final symbol metaphor/construction and UI/body/code type roles;
+- Causal Aperture optical correction, minimum-size/wordmark validation, and
+  final UI/body/code type roles; its metaphor and silhouette are locked;
 - density override scope and signature motion behavior;
 - canonical workspace package manager/lockfile and companion platform release
   order while all major desktop platforms remain supported targets;

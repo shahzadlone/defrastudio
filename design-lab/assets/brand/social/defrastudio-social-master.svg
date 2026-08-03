@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <title>DefraStudio Polar Aurora social master</title>
+  <defs>
+    <radialGradient id="teal" cx="0" cy="0" r="1" gradientTransform="translate(230 100) rotate(35) scale(900 700)"><stop stop-color="#10B9C1" stop-opacity=".34"/><stop offset="1" stop-color="#10B9C1" stop-opacity="0"/></radialGradient>
+    <radialGradient id="violet" cx="0" cy="0" r="1" gradientTransform="translate(1450 850) rotate(-145) scale(900 700)"><stop stop-color="#6E66F4" stop-opacity=".3"/><stop offset="1" stop-color="#6E66F4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rose" cx="0" cy="0" r="1" gradientTransform="translate(1360 80) rotate(135) scale(600)"><stop stop-color="#D95DAE" stop-opacity=".16"/><stop offset="1" stop-color="#D95DAE" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#06101C"/><rect width="1600" height="900" fill="url(#teal)"/><rect width="1600" height="900" fill="url(#violet)"/><rect width="1600" height="900" fill="url(#rose)"/>
+  <g opacity=".14" stroke="#A4C0CB"><path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600"/><path d="M200 0V900M400 0V900M600 0V900M800 0V900M1000 0V900M1200 0V900M1400 0V900"/></g>
+  <g transform="translate(136 156) scale(5.5)">
+    <path d="M25 10H13v44h12" stroke="#47E0E5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M39 10l13 8v28l-13 8" stroke="#8FA7FF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24 32h16" stroke="#69D8E8" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="24" cy="32" r="3" fill="#47E0E5"/><circle cx="40" cy="32" r="3" fill="#8FA7FF"/>
+  </g>
+  <text x="566" y="362" fill="#F0FAFD" font-family="Funnel Display, Inter, sans-serif" font-size="122" font-weight="650" letter-spacing="-5">DefraStudio</text>
+  <text x="575" y="425" fill="#A4C0CB" font-family="Inter, sans-serif" font-size="28" font-weight="520">Inspect every state of your DefraDB node.</text>
+  <g transform="translate(575 496)">
+    <rect width="700" height="1" fill="#4D7183"/>
+    <circle cx="0" cy="0" r="9" fill="#47E0E5"/><circle cx="240" cy="0" r="9" fill="#8FA7FF"/><circle cx="475" cy="0" r="9" fill="#EE80C6"/><circle cx="700" cy="0" r="9" fill="#E7D85F"/>
+    <text y="55" fill="#A4C0CB" font-family="SFMono-Regular, Consolas, monospace" font-size="18" letter-spacing="1.8">QUERY / EVIDENCE / HISTORY / AUTHORITY</text>
+  </g>
+</svg>

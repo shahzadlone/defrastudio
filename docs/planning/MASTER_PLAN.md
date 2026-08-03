@@ -634,7 +634,8 @@ The current R01 hypotheses are:
 1. `DefraStudio` / `DefraStudio for DefraDB` with a new Causal Aperture symbol,
    not the DefraDB symbol and not `DefraDB-endorsed` product copy.
 2. One Causal Atlas evidence structure with Sovereign Instrument pane
-   discipline, Spectral Instrument palette, variance 7, motion 5, density 7.
+   discipline, the Polar Aurora light/dark hybrid candidate, variance 7,
+   motion 5, density 7, and user-selectable density from 5 through 9.
 3. Clean-room MIT implementation using the preservation manifest as a behavior
    contract, with direct reuse limited to separately reviewed MIT utilities
    that retain upstream notices and file-level provenance.
@@ -647,7 +648,9 @@ The current R01 hypotheses are:
    NAC is unavailable pending a bootstrap bridge, NAC wildcard admin is
    prohibited, and the companion is an allowlisted control plane.
 
-These remain hypotheses. The next slice is maintainer review of
+The Causal Aperture silhouette is locked; the palette, production optical
+treatment, and remaining architecture decisions remain hypotheses. The next
+slice is maintainer review of
 `design-lab/refinement.html`. After explicit R01 selection, production
 `DESIGN.md`, approved assets, semantic tokens, evidence primitives, and the
 component workbench can begin; R02 then establishes the tested scaffold.

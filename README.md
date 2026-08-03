@@ -1,5 +1,7 @@
 # DefraStudio
 
+![DefraStudio Causal Aperture - inspect every state](design-lab/assets/brand/social/repo-social-preview.png)
+
 DefraStudio is a local-first development and operations interface for DefraDB.
 It is designed to make logical data, causal history, schema interpretation,
 replica state, and authority legible without collapsing those states into a
@@ -35,18 +37,22 @@ includes:
 - three historical R00 light/dark directions in a no-dependency real-pixel
   [direction lab](design-lab/README.md), plus the original guided
   [visual decision folio](design-lab/review.html); and
-- an R01 [spectral refinement workshop](design-lab/refinement.html) with ten
-  light/dark palette systems, six original mark studies, real local font
-  specimens, guided DAC-policy and collection builders, node-owner/runtime
-  decisions, local persistence, and Markdown/JSON feedback export.
+- an R01 [spectral refinement workshop](design-lab/refinement.html) with an
+  aligned live A/B wipe, eleven light/dark palette systems, a Polar Console and
+  Aurora Current hybrid, the locked Causal Aperture working asset kit, real local
+  font specimens, a readable narrow-screen comparison tray, bounded on-demand
+  motion, guided DAC-policy and collection builders, node-owner/runtime decisions,
+  local persistence, and Markdown/JSON feedback export.
 
-The visual candidates are intentionally provisional. R00 feedback established
-an A-dark/B-light structural signal, density 7, motion 5, clean-room MIT, and
-the need for a distinct DefraStudio symbol. R01 now refines spectral color,
-mark, type, depth, behavior, privacy, and runtime boundaries before a
-production `DESIGN.md` or production styling is created. See the canonical
-[product handbook](STUDIO.md) for planned features, current engine support,
-product caveats, and implementation status.
+The remaining visual candidates are intentionally provisional. R00 feedback
+established an A-dark/B-light structural signal, density 7, motion 5,
+clean-room MIT, and the need for a distinct DefraStudio symbol; R01 has since
+locked the Causal Aperture silhouette. R01 now refines spectral color, optical
+treatment, type, depth, behavior, privacy, and runtime boundaries. The working
+[design system](DESIGN.md) records the current Causal Aperture and Polar Aurora
+contract while production color tokens and styling remain open. See the
+canonical [product handbook](STUDIO.md) for planned features, current engine
+support, product caveats, and implementation status.
 
 ## Getting started today
 
@@ -63,10 +69,22 @@ workspace intentionally has no configured remote yet.
 Then:
 
 1. Read the [product handbook](STUDIO.md).
-2. Read the [current state](docs/STATE.md) and its open decisions.
-3. Read the [product requirements](docs/PRODUCT_REQUIREMENTS.md).
-4. Choose the relevant specialist plan from the review order below.
-5. Agents and contributors should follow [AGENTS.md](AGENTS.md).
+2. Read the working [design system](DESIGN.md).
+3. Read the [current state](docs/STATE.md) and its open decisions.
+4. Use the [documentation map](docs/README.md) to find the canonical owner for
+   the area you are reviewing.
+5. Read the [product requirements](docs/PRODUCT_REQUIREMENTS.md).
+6. Choose the relevant specialist plan from the review order below.
+7. Agents and contributors should follow [AGENTS.md](AGENTS.md) and the living
+   [testing checklist](docs/TESTING_CHECKLIST.md).
+
+To open the current visual workshop without a blank-directory mismatch:
+
+```bash
+./design-lab/serve.sh
+```
+
+Then visit `http://127.0.0.1:4173/refinement.html`.
 
 Application install, development, test, build, and release commands will be
 added in R02 when the actual workspace and lockfile are committed. This README
@@ -120,9 +138,10 @@ implemented them. `STUDIO.md` records the status and caveats for each family.
 7. Review the [workbench synthesis](docs/planning/WORKBENCH_SYNTHESIS.md).
 8. Read the R00 record in
    [visual directions](docs/design/DIRECTION_CANDIDATES.md).
-9. Open the [R01 spectral refinement workshop](design-lab/refinement.html),
-   compare palette pairs and mark studies, exercise the guided builders, and
-   answer the runtime/authority follow-ups.
+9. Open the [R01 spectral refinement workshop](design-lab/refinement.html), use
+   the first-view A/B wipe to compare palette, theme, surface, type, density,
+   and motion, inspect the locked mark assets, exercise the guided builders,
+   and answer the runtime/authority follow-ups.
 10. Copy or download its draft brief and return it for another refinement
     round. The R00 [decision folio](design-lab/review.html) and standalone
     [direction lab](design-lab/index.html) remain available as evidence.

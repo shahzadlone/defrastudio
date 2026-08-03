@@ -10,15 +10,20 @@ production design lock.
 
 The R01 workshop includes:
 
-- ten coherent palettes staged into four comparison families, each with a real
-  light/dark workbench rendering;
+- a first-view Live Direction Mixer with an aligned A/B wipe, exact difference
+  labels, isolated or composed auditions, copy/swap/undo, and explicit adoption;
+- eleven coherent palettes staged into four comparison families, including the
+  Polar Console and Aurora Current hybrid, each with a real light/dark workbench;
 - one stable four-zone composition rather than theme-specific navigation;
 - a selected-pair stress panel for action, focus, semantic, integration,
   syntax, and five-series collisions;
 - a discrete causal-DAG fixture and scroll-complete Query, Evidence, Objects,
   and Operations mobile review;
-- six original DefraStudio SVG mark studies at multiple sizes;
-- locally bundled OFL Funnel Display and Inter specimens;
+- the locked Causal Aperture silhouette with static, favicon, app-icon, social,
+  data-viz, animated SVG, and dark/light GIF working assets; the other five mark
+  studies remain archived design history;
+- locally bundled OFL Funnel Display and Inter specimens, with compact
+  Latin/Latin-1 runtime subsets and retained audited masters;
 - layered, flat, and limited ambient-glass depth choices;
 - configurable density scope and four purposeful motion signatures;
 - linked interactive DAC policy and collection/schema builders with live
@@ -29,8 +34,10 @@ The R01 workshop includes:
   identity persistence, privacy, package-manager, and companion-order choices;
 - versioned local draft persistence and Markdown/JSON export.
 
-Nothing in the workshop connects to a node or sends a request. The marks,
-tokens, generated builder examples, and visual treatments remain provisional.
+Nothing in the workshop connects to a node or sends a request. The Causal
+Aperture silhouette is locked; its optical corrections and exact production
+colors, generated builder examples, and other visual treatments remain working
+inputs rather than release approval.
 Run its static/model/contrast checks with:
 
 ```bash
@@ -83,8 +90,12 @@ Open [`index.html`](index.html) directly in a browser, or serve it from the
 repository root when local browser policy prefers an HTTP origin:
 
 ```bash
-python3 -m http.server 4173 --directory design-lab
+./design-lab/serve.sh
 ```
+
+Pass a different port as the first argument when `4173` is occupied. The script
+serves this exact `design-lab` directory, so an unrelated working directory
+cannot silently produce a blank review page.
 
 Then open `http://127.0.0.1:4173/refinement.html` for R01 or
 `http://127.0.0.1:4173/` for the historical R00 direction lab.
@@ -97,8 +108,10 @@ The URL hash is safe and shareable inside a local review:
 
 No external font, image, analytics, or runtime request is made. The R00
 prototype uses system fallbacks. R01 uses local audited OFL font specimens and
-original provisional mark studies; production type and identity remain behind
-the maintainer selection gate.
+runtime subsets documented in [`assets/fonts/README.md`](assets/fonts/README.md),
+the locked original Causal Aperture silhouette, and archived alternate mark
+studies. Production type, optical corrections, and styling remain behind the
+maintainer selection gate.
 
 ## Interaction
 
@@ -128,7 +141,7 @@ boundary. It does not render the pages, measure layout, evaluate every
 composited contrast case, exercise focus order, or prove browser behavior.
 Those remain manual review items in this environment.
 
-## Selection questions
+## Historical R00 selection questions
 
 Review every direction in both themes at 1440px and 360px, then decide:
 
@@ -144,5 +157,7 @@ Review every direction in both themes at 1440px and 360px, then decide:
 7. Node lifecycle: approve the browser/WASM/local-companion three-tier model,
    or name a different security boundary?
 
-Only after those decisions will R01 create production `DESIGN.md`, copy and
-register approved assets/fonts, lock tokens, or style application code.
+The working `DESIGN.md` and Causal Aperture source/export kit now capture the
+maintainer's explicit identity lock. R01 still requires approval before exact
+production tokens, outlined wordmarks, additional fonts, or application styling
+are promoted to release status.

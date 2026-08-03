@@ -1325,12 +1325,21 @@ The historical R00 package remains in
 [DIRECTION_CANDIDATES.md](docs/design/DIRECTION_CANDIDATES.md) and the
 [Makeover direction lab](design-lab/README.md). The current non-final contract
 is [R01_SPECTRAL_REFINEMENT.md](docs/design/R01_SPECTRAL_REFINEMENT.md), with
-ten theme pairs, six original mark studies, real local type specimens, guided
-builder fixtures, and runtime decisions in the
-[spectral refinement workshop](design-lab/refinement.html). It stores choices
-locally and exports Markdown/JSON without sending data. Production tokens,
-logo, and `DESIGN.md` wait for explicit selection plus rendered accessibility,
-responsive, provenance, and product-truth review.
+eleven theme pairs, the requested Polar Aurora hybrid, real local type
+specimens, guided builder fixtures, and runtime decisions in the
+[spectral refinement workshop](design-lab/refinement.html). Its first-view A/B
+wipe keeps comparisons aligned and names every differing visual dimension.
+Auditions stay separate from the local Markdown/JSON decision state until the
+user explicitly adopts the bounded visual axes from A or B. Narrow screens
+default to the readable 360 fixture lens and use a toggleable control tray;
+covered comparison controls leave the focus order until the tray closes.
+
+Causal Aperture is the locked DefraStudio silhouette. The working
+[design system](DESIGN.md) and asset matrix record its current geometry,
+light/dark use, favicon/app exports, motion, and clear space. Production color
+tokens, optical corrections, outlined wordmarks, application styling, and
+release approval still require rendered accessibility, responsive, provenance,
+and product-truth review.
 
 ## 28. Accessibility, responsive behavior and motion
 
@@ -1346,6 +1355,8 @@ responsive, provenance, and product-truth review.
 - Reduced motion removes spatial transitions while preserving state changes.
 - Motion explains selection, context change or progress; there is no ambient
   pulse, parallax or decorative overshoot.
+- Brand motion is static by default, plays one bounded cycle only on request,
+  and returns to the resolved poster.
 
 On narrow screens, split workbenches become ordered modes/routes rather than
 compressed columns. Node/actor context and Run/review controls remain sticky.
@@ -1434,8 +1445,10 @@ architecture, safety boundaries, visual directions and maintainer decisions.
 
 ### R01 - design foundation
 
-Approve brand relationship, direction, typography, density and motion. Create
-`DESIGN.md`, tokens, light/dark/high-contrast behavior and authorized assets.
+Lock the brand silhouette; compare and approve production color, typography,
+density, motion, light/dark/high-contrast behavior, and authorized assets.
+Maintain `DESIGN.md` as the working visual contract while approval evidence is
+collected.
 
 ### R02 - engineering foundation
 

@@ -1,8 +1,9 @@
-# Provisional DefraStudio mark studies
+# Archived DefraStudio mark studies
 
 These six SVGs are clean-room R01 studies authored for DefraStudio under the
-repository MIT license. They are not an approved logo, trademark lockup, or
-production asset.
+repository MIT license. Causal Aperture was selected and locked for continued
+development on 02 August 2026. The other five files remain design-history inputs,
+not active identity alternatives.
 
 - `causal-aperture.svg`: two open contexts around one evidence rail;
 - `trace-rail.svg`: a selected node on a stepped causal trace;
@@ -13,4 +14,5 @@ production asset.
 
 The studies intentionally avoid the existing DefraDB closed cube/hex and
 inner `D`, Source interlocking ribbons/`S`, and copied ecosystem path geometry.
-The cyan is provisional and can be replaced by the selected R01 signal token.
+Production-ready Causal Aperture assets now live under `../brand/`; its exact
+color tokens remain subject to the R01 palette review.

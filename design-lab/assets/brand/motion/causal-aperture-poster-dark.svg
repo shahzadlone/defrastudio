@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <title>Causal Aperture dark motion poster</title>
+  <defs>
+    <radialGradient id="teal" cx="0" cy="0" r="1" gradientTransform="translate(96 84) rotate(45) scale(360)"><stop stop-color="#10B9C1" stop-opacity=".32"/><stop offset="1" stop-color="#10B9C1" stop-opacity="0"/></radialGradient>
+    <radialGradient id="violet" cx="0" cy="0" r="1" gradientTransform="translate(430 430) rotate(-135) scale(350)"><stop stop-color="#6E66F4" stop-opacity=".26"/><stop offset="1" stop-color="#6E66F4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="72" fill="#06101C"/>
+  <rect width="512" height="512" rx="72" fill="url(#teal)"/><rect width="512" height="512" rx="72" fill="url(#violet)"/>
+  <g opacity=".18" stroke="#A4C0CB"><path d="M64 128H448M64 192H448M64 256H448M64 320H448M64 384H448"/><path d="M128 64V448M192 64V448M256 64V448M320 64V448M384 64V448"/></g>
+  <path d="M200 80H104v352h96" stroke="#47E0E5" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M312 80l104 64v224l-104 64" stroke="#8FA7FF" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M192 256h128" stroke="#69D8E8" stroke-width="44" stroke-linecap="round"/>
+  <circle cx="192" cy="256" r="24" fill="#47E0E5"/><circle cx="320" cy="256" r="24" fill="#8FA7FF"/>
+</svg>

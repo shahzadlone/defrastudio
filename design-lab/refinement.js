@@ -7,17 +7,72 @@
   const STORAGE_KEY = "defrastudio.r01.spectral.v2";
   const form = document.getElementById("refinement-form");
   const paletteGrid = document.getElementById("palette-grid");
-  const symbolGrid = document.getElementById("symbol-grid");
-  const studioPreview = document.getElementById("studio-preview");
   const workbenchStage = document.getElementById("workbench-stage");
-  const previewSymbol = document.getElementById("preview-symbol");
   const briefOutput = document.getElementById("brief-output");
   const paletteStress = document.getElementById("palette-stress");
   const helpTooltip = document.getElementById("help-tooltip");
   const toast = document.getElementById("toast");
-  let previewTheme = "dark";
-  let previewViewport = "wide";
+  const mixer = document.getElementById("direction-mixer");
+  const mixerCanvas = document.getElementById("mixer-canvas");
+  const mixerStatus = document.getElementById("mixer-status");
+  const mixerRack = document.getElementById("mixer-rack");
+  const mixerRackToggle = document.querySelector("[data-mixer-rack-toggle]");
+  const mixerRackClose = document.querySelector("[data-mixer-rack-close]");
+  const comparisonDeck = mixer.querySelector(".comparison-deck");
+  const narrowMixerQuery = window.matchMedia("(max-width: 880px)");
+  const lockedSymbolId = "causal-aperture";
+  const visualDefault = Object.freeze({
+    palette: "polar-aurora",
+    theme: "dark",
+    depth: "layered-instrument",
+    typography: "lineage-balanced",
+    motion: "causal-trace",
+    density: "7",
+    symbol: lockedSymbolId,
+  });
+  const pairRecipes = {
+    "hybrid-parity": {
+      a: { palette: "polar-aurora", theme: "dark" },
+      b: { palette: "polar-aurora", theme: "light" },
+    },
+    "dark-origins": {
+      a: { palette: "polar-console", theme: "dark" },
+      b: { palette: "aurora-current", theme: "dark" },
+    },
+    "light-energy": {
+      a: { palette: "polar-console", theme: "light" },
+      b: { palette: "aurora-current", theme: "light" },
+    },
+    "surface-depth": {
+      a: { palette: "polar-aurora", theme: "dark", depth: "layered-instrument" },
+      b: { palette: "polar-aurora", theme: "dark", depth: "flat-spectral" },
+    },
+    "type-strategy": {
+      a: { palette: "polar-aurora", theme: "dark", typography: "lineage-balanced" },
+      b: { palette: "polar-aurora", theme: "dark", typography: "funnel-instrument" },
+    },
+    "motion-signature": {
+      a: { palette: "polar-aurora", theme: "dark", motion: "causal-trace" },
+      b: { palette: "polar-aurora", theme: "dark", motion: "spectral-reveal" },
+    },
+  };
+  let mixerState = {
+    active: "a",
+    editMode: "isolate",
+    view: "wipe",
+    viewport: narrowMixerQuery.matches ? "phone" : "wide",
+    wipe: 50,
+    recipe: "hybrid-parity",
+    slots: {
+      a: { ...visualDefault },
+      b: { ...visualDefault, theme: "light" },
+    },
+  };
+  let mixerViewportExplicit = false;
+  let mixerHistory = null;
+  let mixerStages = {};
   let state = loadState();
+  state.fields.symbol = lockedSymbolId;
 
   function loadState() {
     try {
@@ -40,7 +95,17 @@
   function setStorageStatus(message, healthy) {
     const target = document.getElementById("storage-status");
     target.classList.toggle("is-error", !healthy);
-    target.querySelector("span").textContent = message;
+    window.clearTimeout(setStorageStatus.timer);
+    if (!healthy) {
+      target.querySelector("span").textContent = message;
+      target.querySelector("b").textContent = "Error";
+      return;
+    }
+    target.querySelector("b").textContent = "Saving";
+    setStorageStatus.timer = window.setTimeout(() => {
+      target.querySelector("span").textContent = message;
+      target.querySelector("b").textContent = "Saved";
+    }, 650);
   }
 
   function escapeHtml(value) {
@@ -52,28 +117,11 @@
       .replaceAll("'", "&#039;");
   }
 
-  function symbolSvg(id, className = "") {
-    const paths = {
-      "causal-aperture": `
-        <path d="M25 10H13v44h12M39 10l13 8v28l-13 8M24 32h16"></path>
-        <circle cx="24" cy="32" r="3"></circle><circle cx="40" cy="32" r="3"></circle>`,
-      "trace-rail": `
-        <path d="M10 49h14V36h16V20h14M14 14h11M14 14v11"></path>
-        <circle cx="24" cy="49" r="4"></circle><circle cx="40" cy="36" r="4"></circle><circle cx="54" cy="20" r="4"></circle>`,
-      "studio-planes": `
-        <path d="M10 16h17l7-6h18M10 32h15M39 32h15M10 48h17l7 6h18M27 16v10M27 38v10M39 16v10M39 38v10"></path>
-        <circle cx="27" cy="32" r="3"></circle><circle cx="39" cy="32" r="3"></circle>`,
-      "branch-lens": `
-        <path d="M12 17v30h11M52 17v30H41M21 32h11M32 32l11-10M32 32l11 10"></path>
-        <circle cx="21" cy="32" r="3"></circle><circle cx="43" cy="22" r="3"></circle><circle cx="43" cy="42" r="3"></circle>`,
-      "signal-fold": `
-        <path d="M12 15l15 9v25L12 40M52 15l-15 9v25l15-9M32 12v40"></path>
-        <circle cx="32" cy="20" r="3"></circle><circle cx="32" cy="44" r="3"></circle>`,
-      "atlas-raster": `
-        <path d="M12 12h7v7h-7zM28.5 12h7v7h-7zM45 12h7v7h-7zM12 28.5h7v7h-7zM45 28.5h7v7h-7zM12 45h7v7h-7zM28.5 45h7v7h-7zM45 45h7v7h-7z"></path>
-        <circle cx="32" cy="32" r="5"></circle>`,
-    };
-    return `<svg class="${escapeHtml(className)}" viewBox="0 0 64 64" aria-hidden="true">${paths[id] || paths["causal-aperture"]}</svg>`;
+  function causalApertureSvg(className = "") {
+    return `<svg class="${escapeHtml(className)}" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M25 10H13v44h12M39 10l13 8v28l-13 8M24 32h16"></path>
+      <circle cx="24" cy="32" r="3"></circle><circle cx="40" cy="32" r="3"></circle>
+    </svg>`;
   }
 
   function cssVariables(tokens) {
@@ -109,6 +157,482 @@
     Object.entries(semanticTokens).forEach(([key, value]) => {
       element.style.setProperty(`--semantic-${key}`, value);
     });
+  }
+
+  function resolveDirection(candidate = {}) {
+    const merged = { ...visualDefault, ...candidate, symbol: lockedSymbolId };
+    const paletteExists = model.palettes.some((palette) => palette.id === merged.palette);
+    const allowed = {
+      theme: new Set(["light", "dark"]),
+      depth: new Set(["layered-instrument", "flat-spectral", "ambient-glass"]),
+      typography: new Set(["lineage-balanced", "display-restrained", "funnel-instrument"]),
+      motion: new Set(["causal-trace", "context-fold", "spectral-reveal", "minimal-state"]),
+      density: new Set(["5", "6", "7", "8", "9"]),
+    };
+    return {
+      ...merged,
+      palette: paletteExists ? merged.palette : visualDefault.palette,
+      theme: allowed.theme.has(merged.theme) ? merged.theme : visualDefault.theme,
+      depth: allowed.depth.has(merged.depth) ? merged.depth : visualDefault.depth,
+      typography: allowed.typography.has(merged.typography) ? merged.typography : visualDefault.typography,
+      motion: allowed.motion.has(merged.motion) ? merged.motion : visualDefault.motion,
+      density: allowed.density.has(String(merged.density)) ? String(merged.density) : visualDefault.density,
+      symbol: lockedSymbolId,
+    };
+  }
+
+  function mixerSnapshot() {
+    return {
+      recipe: mixerState.recipe,
+      slots: {
+        a: { ...mixerState.slots.a },
+        b: { ...mixerState.slots.b },
+      },
+    };
+  }
+
+  function rememberMixerState() {
+    mixerHistory = mixerSnapshot();
+  }
+
+  function selectMixerTarget(target) {
+    mixerState.active = target;
+    if (mixerState.view !== "wipe") mixerState.view = target;
+  }
+
+  function namespaceCloneIds(root, suffix) {
+    const mapping = new Map();
+    const withIds = [root, ...root.querySelectorAll("[id]")].filter((element) => element.id);
+    withIds.forEach((element) => {
+      const next = `mixer-${suffix}-${element.id}`;
+      mapping.set(element.id, next);
+      element.id = next;
+    });
+    const idReferenceAttributes = ["aria-labelledby", "aria-describedby", "aria-controls", "for"];
+    [root, ...root.querySelectorAll("*")].forEach((element) => {
+      idReferenceAttributes.forEach((attribute) => {
+        const value = element.getAttribute(attribute);
+        if (!value) return;
+        element.setAttribute(attribute, value.split(/\s+/).map((token) => mapping.get(token) || token).join(" "));
+      });
+      const href = element.getAttribute("href");
+      if (href && href.startsWith("#") && mapping.has(href.slice(1))) {
+        element.setAttribute("href", `#${mapping.get(href.slice(1))}`);
+      }
+    });
+  }
+
+  function setupDirectionStages() {
+    const referenceStage = workbenchStage.cloneNode(true);
+    namespaceCloneIds(referenceStage, "a");
+    referenceStage.dataset.directionStage = "a";
+    referenceStage.setAttribute("aria-hidden", "true");
+    referenceStage.setAttribute("inert", "");
+    workbenchStage.dataset.directionStage = "b";
+    workbenchStage.setAttribute("aria-hidden", "true");
+    workbenchStage.setAttribute("inert", "");
+    document.getElementById("direction-stage-a").appendChild(referenceStage);
+    document.getElementById("direction-stage-b").appendChild(workbenchStage);
+    mixerStages = { a: referenceStage, b: workbenchStage };
+
+    const fit = () => {
+      window.cancelAnimationFrame(fitDirectionStages.frame);
+      fitDirectionStages.frame = window.requestAnimationFrame(fitDirectionStages);
+    };
+    if ("ResizeObserver" in window) {
+      const observer = new window.ResizeObserver(fit);
+      observer.observe(mixerCanvas);
+    }
+    window.addEventListener("resize", fit);
+  }
+
+  function fitDirectionStages() {
+    const width = mixerCanvas.clientWidth;
+    const height = mixerCanvas.clientHeight;
+    if (!width || !height) return;
+    const baseWidth = mixerState.viewport === "phone" ? 400 : 1440;
+    const baseHeight = 740;
+    const scale = Math.max(0.18, Math.min(1, (width - 16) / baseWidth, (height - 16) / baseHeight));
+    mixerCanvas.style.setProperty("--preview-scale", scale.toFixed(4));
+  }
+
+  function paletteForDirection(direction) {
+    return model.palettes.find((palette) => palette.id === direction.palette)
+      || model.palettes.find((palette) => palette.id === visualDefault.palette)
+      || model.palettes[0];
+  }
+
+  function renderDirectionStage(stage, direction) {
+    if (!stage) return;
+    const palette = paletteForDirection(direction);
+    const tokens = palette[direction.theme];
+    const preview = stage.querySelector(".studio-preview");
+    applyTokens(stage, tokens, direction.theme);
+    applyTokens(preview, tokens, direction.theme);
+    stage.dataset.theme = direction.theme;
+    stage.dataset.viewport = mixerState.viewport;
+    preview.dataset.theme = direction.theme;
+    preview.dataset.viewport = mixerState.viewport;
+    preview.dataset.density = direction.density;
+    preview.dataset.depth = direction.depth;
+    preview.dataset.typography = direction.typography;
+    preview.dataset.motion = direction.motion;
+    const mark = stage.querySelector("[data-preview-symbol]");
+    if (mark) mark.innerHTML = causalApertureSvg("preview-mark-svg");
+  }
+
+  function directionValueLabel(field, value) {
+    const labels = {
+      theme: { dark: "Dark", light: "Light" },
+      depth: { "layered-instrument": "Layered", "flat-spectral": "Flat", "ambient-glass": "Ambient" },
+      typography: { "lineage-balanced": "Balanced", "display-restrained": "Restrained", "funnel-instrument": "Instrument" },
+      motion: { "causal-trace": "Causal trace", "context-fold": "Context fold", "spectral-reveal": "Spectral reveal", "minimal-state": "Minimal state" },
+    };
+    if (field === "palette") {
+      const palette = model.palettes.find((item) => item.id === value);
+      return palette ? `${palette.index} ${palette.name}` : value;
+    }
+    if (field === "density") return `D${value}`;
+    return labels[field] && labels[field][value] ? labels[field][value] : value;
+  }
+
+  function directionSummary(direction) {
+    return ["palette", "theme", "depth", "typography", "density", "motion"]
+      .map((field) => directionValueLabel(field, direction[field]))
+      .join(" / ");
+  }
+
+  function renderMixerDiff() {
+    const dimensions = [
+      ["palette", "Spectrum"],
+      ["theme", "Theme"],
+      ["depth", "Surface"],
+      ["typography", "Type"],
+      ["density", "Density"],
+      ["motion", "Motion"],
+    ];
+    const a = mixerState.slots.a;
+    const b = mixerState.slots.b;
+    document.getElementById("mixer-diff-grid").innerHTML = dimensions.map(([field, label]) => {
+      const different = a[field] !== b[field];
+      return `<span class="${different ? "is-different" : "is-same"}" role="listitem"><small>${label}${different ? " / changed" : " / matched"}</small><b>A ${escapeHtml(directionValueLabel(field, a[field]))}</b><b>B ${escapeHtml(directionValueLabel(field, b[field]))}</b></span>`;
+    }).join("");
+  }
+
+  function renderMixerControls() {
+    const active = mixerState.slots[mixerState.active];
+    document.querySelectorAll("[data-mixer-field]").forEach((control) => {
+      const field = control.dataset.mixerField;
+      control.value = active[field];
+    });
+    document.getElementById("mixer-density-output").value = active.density;
+    document.getElementById("mixer-wipe").value = String(mixerState.wipe);
+    document.getElementById("mixer-wipe").setAttribute("aria-valuetext", `A ${mixerState.wipe} percent revealed; B ${100 - mixerState.wipe} percent revealed`);
+    document.getElementById("mixer-active-title").textContent = `Direction ${mixerState.active.toUpperCase()}`;
+    document.querySelector("[data-mixer-adopt]").textContent = `Adopt visual axes from ${mixerState.active.toUpperCase()}`;
+    document.querySelector("[data-mixer-undo]").disabled = !mixerHistory;
+    const loadDecision = document.querySelector("[data-mixer-load-decision]");
+    const savedVisualCount = ["palette", "depth", "typography", "motion_signature"]
+      .filter((field) => Boolean(state.fields[field])).length;
+    loadDecision.disabled = savedVisualCount === 0;
+    loadDecision.textContent = savedVisualCount
+      ? `Load saved decision into ${mixerState.active.toUpperCase()}`
+      : "No saved visual decision";
+    document.getElementById("mixer-comparison-recipe").value = mixerState.recipe;
+    document.querySelectorAll('input[name="mixer_view"]').forEach((input) => { input.checked = input.value === mixerState.view; });
+    document.querySelectorAll('input[name="mixer_target"]').forEach((input) => { input.checked = input.value === mixerState.active; });
+    document.querySelectorAll('input[name="mixer_edit"]').forEach((input) => { input.checked = input.value === mixerState.editMode; });
+    document.querySelectorAll('input[name="mixer_viewport"]').forEach((input) => { input.checked = input.value === mixerState.viewport; });
+  }
+
+  function updateDirectionMixer() {
+    mixerState.slots.a = resolveDirection(mixerState.slots.a);
+    mixerState.slots.b = resolveDirection(mixerState.slots.b);
+    renderDirectionStage(mixerStages.a, mixerState.slots.a);
+    renderDirectionStage(mixerStages.b, mixerState.slots.b);
+    renderMixerControls();
+    renderMixerDiff();
+    mixerCanvas.dataset.view = mixerState.view;
+    mixerCanvas.dataset.active = mixerState.active;
+    mixerCanvas.dataset.viewport = mixerState.viewport;
+    mixer.dataset.viewport = mixerState.viewport;
+    mixer.dataset.view = mixerState.view;
+    mixerCanvas.style.setProperty("--wipe", `${mixerState.wipe}%`);
+    document.getElementById("mixer-label-a").textContent = `A / ${directionValueLabel("palette", mixerState.slots.a.palette)} / ${directionValueLabel("theme", mixerState.slots.a.theme)}`;
+    document.getElementById("mixer-label-b").textContent = `B / ${directionValueLabel("palette", mixerState.slots.b.palette)} / ${directionValueLabel("theme", mixerState.slots.b.theme)}`;
+    document.getElementById("mixer-a-summary-copy").textContent = directionSummary(mixerState.slots.a);
+    document.getElementById("mixer-b-summary-copy").textContent = directionSummary(mixerState.slots.b);
+    updatePaletteStress();
+    window.requestAnimationFrame(fitDirectionStages);
+  }
+
+  function announceMixer(message) {
+    window.clearTimeout(announceMixer.timer);
+    announceMixer.timer = window.setTimeout(() => { mixerStatus.textContent = message; }, 90);
+  }
+
+  function syncMixerRackAccessibility() {
+    const closed = narrowMixerQuery.matches && mixer.dataset.rack === "closed";
+    const obscuresDeckControls = narrowMixerQuery.matches && !closed;
+    mixerRackToggle.setAttribute("aria-expanded", String(!closed));
+    mixerRackToggle.textContent = closed ? "Show controls" : "Hide controls";
+    if (closed) {
+      mixerRack.setAttribute("aria-hidden", "true");
+      mixerRack.setAttribute("inert", "");
+    } else {
+      mixerRack.removeAttribute("aria-hidden");
+      mixerRack.removeAttribute("inert");
+    }
+    if (obscuresDeckControls) comparisonDeck.setAttribute("inert", "");
+    else comparisonDeck.removeAttribute("inert");
+  }
+
+  function closeMixerRack() {
+    if (!narrowMixerQuery.matches || mixer.dataset.rack === "closed") return;
+    mixer.dataset.rack = "closed";
+    syncMixerRackAccessibility();
+    window.requestAnimationFrame(() => mixerRackToggle.focus());
+    announceMixer("Direction controls hidden. Divider and replay controls are now available.");
+  }
+
+  function applyPairRecipe(recipeId, options = {}) {
+    const recipe = pairRecipes[recipeId] || pairRecipes["hybrid-parity"];
+    if (options.remember !== false) rememberMixerState();
+    mixerState.slots.a = resolveDirection({ ...visualDefault, ...recipe.a });
+    mixerState.slots.b = resolveDirection({ ...visualDefault, ...recipe.b });
+    mixerState.recipe = recipeId;
+    updateDirectionMixer();
+    if (options.announce !== false) announceMixer(`Loaded ${document.getElementById("mixer-comparison-recipe").selectedOptions[0].textContent}. Audition only.`);
+  }
+
+  function applyMixerField(field, value, options = {}) {
+    if (options.remember !== false) rememberMixerState();
+    const active = mixerState.active;
+    const other = active === "a" ? "b" : "a";
+    if (mixerState.editMode === "isolate" && options.isolate !== false) {
+      mixerState.slots[active] = { ...mixerState.slots[other] };
+    }
+    mixerState.slots[active] = resolveDirection({ ...mixerState.slots[active], [field]: String(value) });
+    mixerState.recipe = "custom";
+    updateDirectionMixer();
+    if (options.announce !== false) {
+      announceMixer(`Preview ${active.toUpperCase()} changed: ${directionValueLabel(field, String(value))}. Audition only.`);
+    }
+  }
+
+  function adoptMixerDirection() {
+    const active = mixerState.active;
+    const direction = mixerState.slots[active];
+    state.fields.palette = direction.palette;
+    state.fields.depth = direction.depth;
+    state.fields.typography = direction.typography;
+    state.fields.motion_signature = direction.motion;
+    state.fields.symbol = lockedSymbolId;
+    applyStateToForm();
+    updateAll({ save: true });
+    announceMixer(`Preview ${active.toUpperCase()} saved as the current R01 visual decision. Theme, viewport, and numeric density remain preview settings.`);
+    showToast(`Direction ${active.toUpperCase()} adopted into the R01 brief.`);
+  }
+
+  function loadSavedDecisionIntoMixer() {
+    const active = mixerState.active;
+    const savedFields = ["palette", "depth", "typography", "motion_signature"]
+      .filter((field) => Boolean(state.fields[field]));
+    if (!savedFields.length) {
+      announceMixer("No saved R01 visual decision is available yet.");
+      return;
+    }
+    rememberMixerState();
+    mixerState.slots[active] = resolveDirection({
+      ...mixerState.slots[active],
+      ...(state.fields.palette ? { palette: state.fields.palette } : {}),
+      ...(state.fields.depth ? { depth: state.fields.depth } : {}),
+      ...(state.fields.typography ? { typography: state.fields.typography } : {}),
+      ...(state.fields.motion_signature ? { motion: state.fields.motion_signature } : {}),
+    });
+    mixerState.recipe = "custom";
+    updateDirectionMixer();
+    announceMixer(`Loaded ${savedFields.length} saved visual ${savedFields.length === 1 ? "choice" : "choices"} into preview ${active.toUpperCase()}. Theme, viewport, and numeric density stayed preview-only.`);
+  }
+
+  function replayMixerMotion() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      announceMixer("Reduced motion is active. Both previews remain on their static end state.");
+      return;
+    }
+    const animationTargets = mixer.querySelectorAll([
+      '.studio-preview[data-motion="causal-trace"] .dag-edges path:first-child',
+      '.studio-preview[data-motion="context-fold"] .evidence-pane',
+      '.studio-preview[data-motion="spectral-reveal"] .dag-nodes circle.selected',
+    ].join(","));
+    mixer.classList.remove("is-replaying");
+    animationTargets.forEach((target) => { target.style.animationName = "none"; });
+    void mixer.offsetWidth;
+    mixer.classList.add("is-replaying");
+    animationTargets.forEach((target) => { target.style.removeProperty("animation-name"); });
+    window.clearTimeout(replayMixerMotion.timer);
+    replayMixerMotion.timer = window.setTimeout(() => mixer.classList.remove("is-replaying"), 3100);
+    announceMixer("Replaying both motion signatures once, in sync.");
+  }
+
+  function setupBrandMotion() {
+    const image = document.querySelector("[data-brand-motion]");
+    const button = document.querySelector("[data-brand-motion-replay]");
+    const status = document.getElementById("brand-motion-status");
+    if (!image || !button || !status) return;
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-disabled") === "true") return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        status.textContent = "Reduced motion is active. The resolved Causal Aperture mark remains static.";
+        return;
+      }
+      window.clearTimeout(setupBrandMotion.timer);
+      image.src = image.dataset.motionPoster;
+      void image.offsetWidth;
+      image.src = `${image.dataset.motionGif}?replay=${Date.now()}`;
+      button.setAttribute("aria-disabled", "true");
+      button.textContent = "Playing once...";
+      status.textContent = "Causal Aperture motion is playing once.";
+      setupBrandMotion.timer = window.setTimeout(() => {
+        image.src = image.dataset.motionPoster;
+        button.removeAttribute("aria-disabled");
+        button.textContent = "Play motion once";
+        status.textContent = "Causal Aperture motion finished. The resolved mark is static.";
+      }, 1420);
+    });
+  }
+
+  function setupMixerControls() {
+    const paletteSelect = document.getElementById("mixer-palette");
+    paletteSelect.innerHTML = model.palettes.map((palette) => `<option value="${palette.id}">${palette.index} ${escapeHtml(palette.name)}</option>`).join("");
+
+    document.getElementById("mixer-comparison-recipe").addEventListener("change", (event) => applyPairRecipe(event.target.value));
+    document.querySelectorAll('input[name="mixer_view"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        mixerState.view = input.value;
+        if (input.value === "a" || input.value === "b") selectMixerTarget(input.value);
+        updateDirectionMixer();
+        announceMixer(`${input.value === "wipe" ? "Wipe comparison" : `Preview ${input.value.toUpperCase()}`} enabled.`);
+      });
+    });
+    document.querySelectorAll('input[name="mixer_target"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        selectMixerTarget(input.value);
+        updateDirectionMixer();
+        announceMixer(`Preview ${input.value.toUpperCase()} is now the edit target.`);
+      });
+    });
+    document.querySelectorAll('input[name="mixer_edit"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        mixerState.editMode = input.value;
+        updateDirectionMixer();
+        announceMixer(input.value === "isolate" ? "Isolate mode enabled. The next option will be the only A/B difference." : "Compose mode enabled. Changes will accumulate in the active direction.");
+      });
+    });
+    document.querySelectorAll('input[name="mixer_viewport"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        mixerViewportExplicit = true;
+        mixerState.viewport = input.value;
+        updateDirectionMixer();
+        announceMixer(`Both fixtures now use the ${input.value === "phone" ? "360 pixel" : "wide"} viewport.`);
+      });
+    });
+    document.querySelectorAll("select[data-mixer-field]").forEach((select) => {
+      select.addEventListener("change", () => applyMixerField(select.dataset.mixerField, select.value));
+    });
+
+    const density = document.getElementById("mixer-density");
+    let densityChanging = false;
+    density.addEventListener("input", () => {
+      if (!densityChanging) {
+        rememberMixerState();
+        densityChanging = true;
+        if (mixerState.editMode === "isolate") {
+          const other = mixerState.active === "a" ? "b" : "a";
+          mixerState.slots[mixerState.active] = { ...mixerState.slots[other] };
+        }
+      }
+      mixerState.slots[mixerState.active].density = density.value;
+      mixerState.recipe = "custom";
+      updateDirectionMixer();
+    });
+    density.addEventListener("change", () => {
+      densityChanging = false;
+      announceMixer(`Preview ${mixerState.active.toUpperCase()} density changed to ${density.value}. Audition only.`);
+    });
+
+    const wipe = document.getElementById("mixer-wipe");
+    wipe.addEventListener("input", () => {
+      mixerState.wipe = Number(wipe.value);
+      mixerCanvas.style.setProperty("--wipe", `${mixerState.wipe}%`);
+      wipe.setAttribute("aria-valuetext", `A ${mixerState.wipe} percent revealed; B ${100 - mixerState.wipe} percent revealed`);
+    });
+    wipe.addEventListener("change", () => announceMixer(`Comparison divider at ${mixerState.wipe} percent.`));
+
+    document.querySelectorAll("[data-mixer-copy]").forEach((button) => {
+      button.addEventListener("click", () => {
+        rememberMixerState();
+        const [from, to] = button.dataset.mixerCopy.split("-");
+        mixerState.slots[to] = { ...mixerState.slots[from] };
+        mixerState.recipe = "custom";
+        updateDirectionMixer();
+        announceMixer(`Copied ${from.toUpperCase()} to ${to.toUpperCase()}. The two previews now match.`);
+      });
+    });
+    document.querySelector("[data-mixer-swap]").addEventListener("click", () => {
+      rememberMixerState();
+      const a = mixerState.slots.a;
+      mixerState.slots.a = mixerState.slots.b;
+      mixerState.slots.b = a;
+      mixerState.recipe = "custom";
+      updateDirectionMixer();
+      announceMixer("Swapped A and B. The physical edit target stayed in place.");
+    });
+    document.querySelector("[data-mixer-undo]").addEventListener("click", () => {
+      if (!mixerHistory) return;
+      const previous = mixerHistory;
+      mixerHistory = null;
+      mixerState.recipe = previous.recipe;
+      mixerState.slots = {
+        a: { ...previous.slots.a },
+        b: { ...previous.slots.b },
+      };
+      updateDirectionMixer();
+      announceMixer("Restored the previous mixer configuration.");
+    });
+    document.querySelector("[data-mixer-adopt]").addEventListener("click", adoptMixerDirection);
+    document.querySelector("[data-mixer-load-decision]").addEventListener("click", loadSavedDecisionIntoMixer);
+    document.querySelector("[data-mixer-replay]").addEventListener("click", replayMixerMotion);
+    mixerRackToggle.addEventListener("click", () => {
+      const closing = mixer.dataset.rack !== "closed";
+      if (closing) {
+        closeMixerRack();
+        return;
+      }
+      mixer.dataset.rack = "open";
+      syncMixerRackAccessibility();
+      announceMixer("Direction controls shown. Close the tray to use the divider and replay controls.");
+    });
+    mixerRackClose.addEventListener("click", closeMixerRack);
+    mixerRack.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !narrowMixerQuery.matches || mixer.dataset.rack === "closed") return;
+      event.preventDefault();
+      closeMixerRack();
+    });
+    const syncNarrowMixer = (event) => {
+      if (!mixerViewportExplicit) {
+        mixerState.viewport = event.matches ? "phone" : "wide";
+        updateDirectionMixer();
+      }
+      syncMixerRackAccessibility();
+    };
+    if ("addEventListener" in narrowMixerQuery) {
+      narrowMixerQuery.addEventListener("change", syncNarrowMixer);
+    } else {
+      narrowMixerQuery.addListener(syncNarrowMixer);
+    }
+    syncMixerRackAccessibility();
+    updateDirectionMixer();
   }
 
   function paletteMiniature(palette, theme) {
@@ -148,23 +672,6 @@
       <div class="palette-family-head" role="heading" aria-level="3"><span>${escapeHtml(family.name)}</span><p>${escapeHtml(family.note)}</p></div>
       ${model.palettes.filter((palette) => palette.family === family.id).map(card).join("")}
     `).join("");
-  }
-
-  function renderSymbols() {
-    symbolGrid.innerHTML = model.symbols.map((symbol) => `
-      <label class="symbol-card${symbol.recommended ? " recommended-choice" : ""}" data-symbol-card="${symbol.id}">
-        <input type="radio" name="symbol" value="${symbol.id}" data-label="${escapeHtml(symbol.name)} (${symbol.index})">
-        <span class="radio-mark" aria-hidden="true"></span>
-        ${symbol.recommended ? '<span class="recommendation">Suggested starting point</span>' : ""}
-        <header><span>${symbol.index}</span><strong>${escapeHtml(symbol.name)}</strong></header>
-        <div class="symbol-stage">
-          <span class="symbol-large">${symbolSvg(symbol.id)}</span>
-          <span class="symbol-lockup">${symbolSvg(symbol.id)}<b>DefraStudio</b><small>for DefraDB</small></span>
-          <span class="symbol-sizes"><i>${symbolSvg(symbol.id)}</i><i>${symbolSvg(symbol.id)}</i><i>${symbolSvg(symbol.id)}</i></span>
-        </div>
-        <p>${escapeHtml(symbol.summary)}</p>
-        <dl><div><dt>Meaning</dt><dd>${escapeHtml(symbol.meaning)}</dd></div><div><dt>Watch</dt><dd>${escapeHtml(symbol.risk)}</dd></div></dl>
-      </label>`).join("");
   }
 
   function wireHelpTooltips() {
@@ -215,6 +722,7 @@
     }
 
     document.querySelectorAll(".help-mark[data-tip]").forEach((button) => {
+      if (button.closest(".comparison-layer")) return;
       button.setAttribute("aria-description", button.dataset.tip);
       button.setAttribute("aria-expanded", "false");
       button.addEventListener("mouseenter", () => showHelp(button));
@@ -271,40 +779,25 @@
   }
 
   function selectedPalette() {
-    return model.palettes.find((palette) => palette.id === state.fields.palette) || model.palettes[0];
+    return model.palettes.find((palette) => palette.id === state.fields.palette)
+      || model.palettes.find((palette) => palette.id === visualDefault.palette)
+      || model.palettes[0];
   }
 
-  function selectedSymbol() {
-    return model.symbols.find((symbol) => symbol.id === state.fields.symbol) || model.symbols[0];
+  function updatePaletteStress() {
+    const palette = selectedPalette();
+    const stressTheme = mixerState.slots[mixerState.active].theme;
+    const tokens = palette[stressTheme];
+    applyTokens(paletteStress, tokens, stressTheme);
+    paletteStress.dataset.theme = stressTheme;
+    document.getElementById("palette-stress-title").textContent = `${palette.index} ${palette.name}`;
+    document.getElementById("preview-selection-state").textContent = state.fields.palette
+      ? `${palette.index} ${palette.name} - current R01 palette`
+      : "No palette adopted yet - mixer changes are auditions";
   }
 
   function updatePreview() {
-    const palette = selectedPalette();
-    const tokens = palette[previewTheme];
-    applyTokens(workbenchStage, tokens, previewTheme);
-    applyTokens(studioPreview, tokens, previewTheme);
-    applyTokens(paletteStress, tokens, previewTheme);
-    studioPreview.dataset.theme = previewTheme;
-    studioPreview.dataset.viewport = previewViewport;
-    studioPreview.dataset.depth = state.fields.depth || "layered-instrument";
-    studioPreview.dataset.typography = state.fields.typography || "lineage-balanced";
-    studioPreview.dataset.motion = state.fields.motion_signature || "causal-trace";
-    paletteStress.dataset.theme = previewTheme;
-    previewSymbol.innerHTML = symbolSvg(selectedSymbol().id, "preview-mark-svg");
-    document.getElementById("palette-stress-title").textContent = `${palette.index} ${palette.name}`;
-    document.getElementById("preview-selection-state").textContent = state.fields.palette
-      ? `${palette.index} ${palette.name} - selected / ${previewTheme}`
-      : `${palette.index} preview default - not selected / ${previewTheme}`;
-    document.querySelectorAll("[data-theme-preview]").forEach((button) => {
-      const active = button.dataset.themePreview === previewTheme;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
-    document.querySelectorAll("[data-viewport-preview]").forEach((button) => {
-      const active = button.dataset.viewportPreview === previewViewport;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
+    updateDirectionMixer();
   }
 
   function applyStateToForm() {
@@ -558,7 +1051,9 @@
   }
 
   renderPalettes();
-  renderSymbols();
+  setupDirectionStages();
+  setupMixerControls();
+  setupBrandMotion();
   wireHelpTooltips();
   addClearChoiceButtons();
   applyStateToForm();
@@ -569,6 +1064,12 @@
     const target = event.target;
     if (target.matches("input[type=radio][name]")) {
       state.fields[target.name] = target.value;
+      const mixerField = target.name === "motion_signature" ? "motion" : target.name;
+      if (["palette", "depth", "typography", "motion"].includes(mixerField)) {
+        mixerState.slots.b = resolveDirection({ ...mixerState.slots.b, [mixerField]: target.value });
+        selectMixerTarget("b");
+        mixerState.recipe = "custom";
+      }
       updateAll({ save: true });
       return;
     }
@@ -599,25 +1100,6 @@
       updateBrief();
     }
     if (target.closest(".builder-section")) updateBuilders({ announce: true });
-  });
-
-  document.querySelectorAll("[data-theme-preview]").forEach((button) => {
-    button.addEventListener("click", () => {
-      previewTheme = button.dataset.themePreview;
-      updatePreview();
-    });
-  });
-
-  document.querySelectorAll("[data-viewport-preview]").forEach((button) => {
-    button.addEventListener("click", () => {
-      previewViewport = button.dataset.viewportPreview;
-      updatePreview();
-    });
-  });
-
-  document.getElementById("preview-density").addEventListener("input", (event) => {
-    studioPreview.dataset.density = event.target.value;
-    document.getElementById("density-output").value = event.target.value;
   });
 
   document.querySelectorAll("[data-clear-field]").forEach((button) => {
@@ -669,15 +1151,32 @@
 
   document.querySelectorAll("[data-clear-draft]").forEach((button) => {
     button.addEventListener("click", () => {
-      if (!window.confirm("Clear every R01 choice, note, and review check stored by this page?")) return;
+      if (!window.confirm("Clear every open R01 choice, note, and review check stored by this page? The locked Causal Aperture silhouette will remain.")) return;
       state = model.blankState();
+      state.fields.symbol = lockedSymbolId;
+      mixerState = {
+        active: "a",
+        editMode: "isolate",
+        view: "wipe",
+        viewport: narrowMixerQuery.matches ? "phone" : "wide",
+        wipe: 50,
+        recipe: "hybrid-parity",
+        slots: {
+          a: { ...visualDefault },
+          b: { ...visualDefault, theme: "light" },
+        },
+      };
+      mixerHistory = null;
+      mixerViewportExplicit = false;
+      mixer.dataset.rack = "open";
+      syncMixerRackAccessibility();
       form.reset();
       window.localStorage.removeItem(STORAGE_KEY);
       window.localStorage.removeItem("defrastudio.r01.spectral.v1");
       updateBuilders();
       updateAll();
       setStorageStatus("Local draft cleared", true);
-      showToast("R01 local draft cleared.");
+      showToast("R01 local draft cleared; Causal Aperture remains locked.");
     });
   });
 })();

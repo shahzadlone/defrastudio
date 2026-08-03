@@ -17,11 +17,15 @@ DefraStudio and are not distributed by this project.
 - Upstream project identified by the notice:
   `https://github.com/Dicotype/Funnel`.
 - Local files:
-  `design-lab/assets/fonts/FunnelDisplay-VariableFont_wght.ttf` and
+  `design-lab/assets/fonts/FunnelDisplay-VariableFont_wght.ttf`,
+  `design-lab/assets/fonts/FunnelDisplay-Latin.ttf`, and
   `design-lab/assets/fonts/Funnel-OFL.txt`.
-- Use: unmodified local R01 typography specimen.
-- SHA-256:
+- Use: retained unmodified R01 master and a FontTools-generated Latin/Latin-1
+  variable runtime subset.
+- Master SHA-256:
   `fc66ad2d7950e93ab691382cc7ae189a9c36a976f3baac51d3a02590239590dd`.
+- Runtime-subset SHA-256:
+  `a2303bb64ba3ebf9e51bc338e0d956b1b0b657da5bf7a1098dde238c51e2306d`.
 
 ## Inter
 
@@ -33,13 +37,18 @@ DefraStudio and are not distributed by this project.
 - Upstream project identified by the notice:
   `https://github.com/rsms/inter`.
 - Local files:
-  `design-lab/assets/fonts/Inter-VariableFont_opsz,wght.ttf` and
+  `design-lab/assets/fonts/Inter-VariableFont_opsz,wght.ttf`,
+  `design-lab/assets/fonts/Inter-Latin.ttf`, and
   `design-lab/assets/fonts/Inter-OFL.txt`.
-- Use: unmodified local R01 typography specimen.
-- SHA-256:
+- Use: retained unmodified R01 master and a FontTools-generated Latin/Latin-1
+  variable runtime subset.
+- Master SHA-256:
   `0be2399ea925f1f83ff974764761da9860ec50742ed29a5d4c1ffd0c5c7ac3a8`.
+- Runtime-subset SHA-256:
+  `7c57f909766d74fc07769d7d2db75072b70cd0901d08aac7833f291b2f2de8b3`.
 
-The provisional SVG mark studies under `design-lab/assets/marks` are original
+The archived SVG mark studies under `design-lab/assets/marks` and the active
+Causal Aperture asset system under `design-lab/assets/brand` are original
 DefraStudio-authored MIT assets, not copied Source or DefraDB marks.
 
 Before third-party code, fonts, icons, fixtures, media, or brand assets enter a

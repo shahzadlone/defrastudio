@@ -1,10 +1,11 @@
 # R01 spectral refinement brief
 
 Status: non-final maintainer review input. This file documents the second
-visual-selection round; it does not approve a production `DESIGN.md`, logo,
-token package, font stack, or component implementation.
+visual-selection round. Causal Aperture is now the locked silhouette and
+`DESIGN.md` records the working visual contract. Production color tokens,
+wordmark outlines, font stack, and component implementation remain unapproved.
 
-Workshop revision: `R01-SPECTRAL-02`.
+Workshop revision: `R01-SPECTRAL-03`.
 
 ## 1. Carried R00 signal
 
@@ -66,7 +67,7 @@ confirmations remain opaque.
 ## 4. R01 palette families
 
 The interactive workshop renders exact light/dark tokens and selected
-contrast evidence for ten palettes, staged as four comparison families:
+contrast evidence for eleven palettes, staged as four comparison families:
 
 | ID | Family | Character |
 |---|---|---|
@@ -80,6 +81,14 @@ contrast evidence for ten palettes, staged as four comparison families:
 | P08 | Lumen Cloud | Light-first indigo and translucent air |
 | P09 | Infrared Tide | Blue-black field with a coral pulse |
 | P10 | Ultraviolet Mint | Violet command with fresh aqua evidence |
+| P11 | Polar Aurora | Polar navy structure with aurora evidence color |
+
+P11 is the requested hybrid of P02 Polar Console and P05 Aurora Current. Its
+dark theme keeps Polar Console's navy structure while borrowing Aurora
+Current's teal atmosphere, periwinkle evidence, rose, and pale gold. P02, P05,
+and P11 light themes use more visible aqua, periwinkle, and rose washes; their
+series colors remain saturated mid-tones instead of becoming muddy near-black
+substitutions.
 
 Every pair targets at least 7:1 primary text/panel contrast, 4.5:1 muted text/
 panel and action-label contrast, and 3:1 strong UI boundaries in the static
@@ -103,7 +112,7 @@ shape.
 
 Layered instrument is the current starting hypothesis, not a locked choice.
 
-## 6. Original mark studies
+## 6. Locked mark and archived studies
 
 All R01 marks are clean-room geometry under the repository MIT license:
 
@@ -116,11 +125,17 @@ All R01 marks are clean-room geometry under the repository MIT license:
 | M05 | Signal Fold | Two adapter/transform folds around one signal |
 | M06 | Atlas Raster | A secondary node field around one selected cell |
 
-The construction may borrow disciplined stroke weight, 30-degree terminals,
-and a single cyan lineage signal. It must not reproduce a closed product cube/
-hex, the DefraDB inner `D`, Source interlocking ribbons/`S`, or copied path
-proportions. M01 is the current starting hypothesis. Every candidate must work
-at 16, 24, and 64 pixels, in one color, in both themes, and without glow.
+M01 Causal Aperture is locked as the DefraStudio silhouette. The other studies
+remain archived design evidence and are no longer selectable. The construction
+uses disciplined stroke weight and open context geometry without reproducing a
+closed product cube/hex, the DefraDB inner `D`, Source interlocking ribbons/`S`,
+or copied path proportions.
+
+The working asset matrix lives under `design-lab/assets/brand/` and includes
+full-color and monochrome marks, horizontal and stacked lockups, construction
+geometry, @1x/@2x/@3x raster exports, adaptive favicon/app icons, dark/light
+animated SVG/GIF studies, social/OG masters, and the ordered Polar Aurora data
+series. It remains subject to optical, rendered, and trademark review.
 
 ## 7. Typography
 
@@ -129,6 +144,12 @@ The verified local specimens are:
 - Funnel Display variable, weights 300-800, for brand and 32px+ display use;
 - Inter roman variable, optical size and weights 100-900, for operational UI
   and reading.
+
+The decision lab loads Latin/Latin-1 variable TTF subsets to reduce its local
+font transfer from about 928 KB to about 240 KB. Full audited masters and OFL
+notices remain beside them, and the declared Unicode range makes other scripts
+fall through to system fonts. These subsets are a prototype optimization, not
+a global production coverage decision.
 
 The audited Source brand assets contain these two families and no additional
 font lineage. R01 therefore compares their division of labor, optical sizing,
@@ -192,7 +213,8 @@ Visual:
 
 - palette family or named hybrid;
 - surface depth treatment;
-- mark metaphor and construction;
+- Causal Aperture optical corrections and asset validation; the metaphor and
+  silhouette are resolved;
 - typography division of labor;
 - density override scope;
 - signature motion.
@@ -217,13 +239,67 @@ Selections remain draft feedback until the maintainer explicitly asks to lock
 R01 and the selected pair passes rendered browser, responsive, accessibility,
 brand, provenance, and product-truth review.
 
-## 11. Static review record
+## 11. Same-view comparison contract
+
+Revision 03 places the Live Direction Mixer before the long-form review. It
+uses one aligned A/B fixture and a keyboard-operable wipe so the preview remains
+readable instead of shrinking two full workbenches. A difference rail names
+palette, theme, surface, type, density, and motion changes explicitly.
+
+Mixer state is an audition layer. Isolate mode copies the other direction before
+changing one axis so the wipe shows an exact difference. Compose mode accumulates
+changes. Pair recipes cover Polar Aurora dark/light parity, the P02/P05 dark
+origins, the brighter light study, depth, type, and motion. Copy, swap, and one-
+level undo do not alter the saved R01 brief. Either slot can load the current
+saved visual fields back into the comparison without importing preview-only
+state. Only `Adopt visual axes from A/B` commits compatible visual fields; preview
+theme, viewport, and numeric density stay preview-only.
+
+At 880 CSS pixels and below the comparison defaults to its readable 360 fixture
+lens. The rack becomes a toggleable, internally scrolling control tray while
+the live canvas stays visible. Covered divider/replay controls leave the focus
+order until the tray closes. Solo A/B view and edit target follow one another,
+and the horizontally scrolling exact-difference rail is keyboard reachable.
+The sticky tray header has an in-context Close action; Escape closes the tray
+and restores focus to its command-bar toggle. Compact toggle and range-input
+hit areas meet the 44 CSS pixel touch contract.
+
+Both fixture copies remain inert and hidden from assistive technology. Runtime
+cloning namespaces every ID and rewrites its ID references. A concise live
+status and textual A/B summaries expose deliberate changes without announcing
+visual motion frames. Motion is paused until one synchronized replay and stays
+static under reduced motion. The brand-motion showcase is a static poster by
+default; an explicit button plays the local GIF for one bounded cycle and then
+restores the poster. Reduced-motion users retain the static state.
+
+## 12. Static review record
 
 Independent source-level visual, accessibility, and DefraDB product-truth
-re-audits found no remaining P0/P1/P2 issues in revision 02. Automated checks
+re-audits found no remaining P0/P1/P2 issues before revision 03. Automated checks
 cover structure, interaction hooks, exact review export, token contrast,
 builder dependency/validation behavior, local assets, runtime safety copy, and
-responsive/reduced-motion/forced-color declarations. The managed environment
-cannot launch Chromium or bind the local preview socket, so rendered browser,
-screen-reader, zoom, and device testing remain maintainer review gates rather
-than claimed evidence.
+responsive/reduced-motion/forced-color declarations. Revision 03 additionally
+checks the 11-palette model, hybrid recipe, aligned A/B wipe, isolated audition
+boundary, explicit adoption, runtime ID namespacing, locked mark, and core asset
+matrix. Below-fold sections use intrinsic-size rendering deferral, brand imagery
+is dimensioned and lazy-loaded, and the runtime font subsets retain their
+audited masters and integrity hashes.
+
+The source-only technical audit currently scores 18/20: accessibility 4,
+performance 3, theming 4, responsive design 4, and anti-pattern resistance 3.
+There are no known P0 or P1 findings. The two P2 verification gaps are rendered
+composition/overflow at the declared viewports and real keyboard/screen-reader/
+200-percent-zoom behavior. The anti-pattern verdict passes with caution: the
+spectral fields are distinctive only because they stay behind opaque instrument
+panes and never become gradient text, neon controls, glass data surfaces, or
+invented metrics. The comparison critique reports moderate cognitive load (two
+of eight checklist failures) because six design axes remain visible; recipes,
+isolate mode, spatial A/B labels, grouped preview actions, textual differences,
+and the explicit decision boundary prevent that expert complexity from becoming
+a memory task.
+
+The managed environment has not produced a live browser verification pass.
+Chrome 136 is installed, but both wrapper and direct-binary headless launches
+exit when Crashpad attempts a sandbox-disallowed socket, even with crash
+reporting disabled. Rendered browser, screen-reader, zoom, and device testing
+therefore remain maintainer review gates rather than claimed evidence.

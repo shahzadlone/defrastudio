@@ -1,0 +1,202 @@
+# DefraStudio Design System
+
+Status: R01 working contract. Causal Aperture is locked. Polar Aurora is the
+current hybrid candidate, not a production color-token lock.
+
+Design read: a dense technical decision and operations instrument for DefraDB
+maintainers and node operators, with polar clarity, aurora evidence color, and
+an inspectable causal spine.
+
+- DESIGN_VARIANCE: 7/10
+- MOTION_INTENSITY: 5/10
+- VISUAL_DENSITY: 7/10 by default, configurable from 5 through 9
+
+## 1. Visual theme and atmosphere
+
+The visual direction is called Polar Aurora Instrument. Polar Console supplies
+the disciplined navy shell, hard pane boundaries, and long-session calm. Aurora
+Current supplies teal atmosphere, periwinkle evidence, and a restrained rose and
+gold data spectrum. The interface should feel like a precise engineering tool
+with a live causal field behind it, not a generic neon dashboard.
+
+The memorable signature is Causal Aperture: two open contexts joined by one
+evidence rail. In product screens, the mark geometry reappears as comparison
+dividers, timeline nodes, pane openings, and selection traces without turning
+every surface into brand decoration.
+
+Brand personality: precise, sovereign, illuminating.
+
+Emotional promise: every action, state, authority boundary, and unknown can be
+inspected without losing its context.
+
+Avoid: closed product-family cubes, generic AI purple glows, glass on every pane,
+rainbow control states, terminal cosplay, and tiny unreadable dashboard chrome.
+
+## 2. Color palette and roles
+
+Only polar cyan is an interaction accent. Periwinkle, rose, coral, and gold are
+data or atmosphere roles and never substitute for success, warning, or danger.
+
+### Dark - Polar Aurora
+
+- Polar Night `#06101C`, `oklch(17.0% 0.030 252.6)`: application canvas.
+- Deep Current `#0A1A26`, `oklch(21.0% 0.032 242.8)`: primary work surface.
+- Current Pane `#10283A`, `oklch(26.7% 0.045 243.3)`: controls and secondary panes.
+- Raised Evidence `#19364A`, `oklch(32.0% 0.050 240.9)`: selected and raised surfaces.
+- Frost Ink `#F0FAFD`, `oklch(97.8% 0.011 217.5)`: primary text.
+- Tide Text `#A4C0CB`, `oklch(79.0% 0.034 223.5)`: secondary text.
+- Quiet Boundary `#294758`, `oklch(38.2% 0.046 234.6)`: dividers.
+- Strong Boundary `#4D7183`, `oklch(52.8% 0.050 230.6)`: focusable control edges.
+- Polar Action `#47E0E5`, `oklch(83.1% 0.125 198.2)`: primary action and focus.
+- Aurora Evidence `#8FA7FF`, `oklch(74.6% 0.130 271.4)`: selected evidence only.
+- Ambient field: Current `#10B9C1`, Orbit `#6E66F4`, Rose `#D95DAE`.
+
+Dark ordered chart series: `#58DEE1`, `#8EA6FF`, `#EE80C6`, `#FF967B`,
+`#E7D85F`. The order is stable across charts.
+
+### Light - Luminous Frost
+
+- Luminous Frost `#EEF8FC`, `oklch(97.3% 0.012 223.5)`: application canvas.
+- Clear Surface `#FCFEFF`, `oklch(99.6% 0.003 228.8)`: primary work surface.
+- Aqua Wash `#E1F3F5`, `oklch(95.1% 0.019 204.8)`: secondary panes.
+- Violet Wash `#E9E7FA`, `oklch(93.5% 0.026 290.7)`: selected and raised surfaces.
+- Polar Ink `#102033`, `oklch(24.0% 0.043 253.7)`: primary text.
+- Harbor Text `#506476`, `oklch(49.4% 0.038 245.8)`: secondary text.
+- Mist Boundary `#BCD4DF`, `oklch(85.6% 0.030 227.1)`: dividers.
+- Strong Harbor `#6D8A9B`, `oklch(61.7% 0.042 234.1)`: control edges.
+- Deep Polar Action `#006E83`, `oklch(49.6% 0.089 217.1)`: accessible primary action.
+- Violet Evidence `#665FE8`, `oklch(56.9% 0.201 280.2)`: selected evidence only.
+- Ambient field: Aqua `#BFEFF1`, Periwinkle `#D9D2FF`, Rose `#FFD7E7`.
+
+Light ordered chart series: `#007A91`, `#4E5FD1`, `#A33C94`, `#C34B48`,
+`#826800`. Bright dark-theme colors become saturated mid-tones in light mode,
+not muddy near-black substitutions.
+
+Semantic colors remain separate in both themes: success green, warning amber,
+danger rose-red, and unknown violet. Every semantic state also has an icon,
+label, or line pattern, so color is never the only carrier.
+
+## 3. Typography rules
+
+- Display: Funnel Display, 500 through 700. Use for the DefraStudio wordmark,
+  page titles, major workspace titles, and high-level empty states.
+- Operational: Inter variable, 450 through 700. This is an explicit ecosystem
+  lineage choice, not a generic default. It owns controls, reading text, tables,
+  and inspectors.
+- Monospace: production family remains pending a verified local font and license.
+  Until then use the documented system mono stack for code and identifiers.
+- Display scale: `clamp(2rem, 4.5vw, 4.5rem)` with `0.94` to `1.05` line height.
+- Workspace scale: 10 px metadata, 12 to 14 px controls, 14 to 16 px reading.
+- Use tabular figures for timings, counts, heights, ports, and receipt indexes.
+- Body measures stay between 45 and 70 characters. Use sentence case for labels
+  unless a short instrument code needs uppercase and tracking.
+
+## 4. Component styling
+
+- Instrument shell: hard 1 px boundaries, opaque navy chrome, 3 to 6 px inner
+  radii, and one 12 to 20 px outer radius only where the shell itself is raised.
+- Work panes: rely on boundaries and substrate steps, not card shadows.
+- Buttons: cyan only for the primary action. Secondary actions use a strong
+  boundary and tinted substrate. Press feedback is a 1 px Y translation.
+- Fields: label above, helper or error below, 38 px desktop and 44 px touch
+  minimum height. Focus uses a 2 px polar-cyan ring with a 2 px offset.
+- Context help: a visible `?` target must work on hover, focus, click, touch, and
+  Escape dismissal. Its accessible description is never hidden from assistive
+  technology.
+- Status: label plus icon or pattern. Do not use color alone.
+- Data charts: discrete reported points and edges. Never imply interpolated time,
+  unknown ancestry, delivery, authorization, or server metrics.
+- Series colors: always pair color with a direct label plus a marker, dash, or
+  line shape. Coral and gold series must never appear as unlabeled dots because
+  those hues can sit near danger and warning semantics.
+- Comparison: one aligned A/B wipe at readable scale, exact textual deltas, and
+  explicit adoption. Audition state never silently changes the saved decision.
+
+## 5. Layout principles
+
+- Grid-first application architecture with one stable information hierarchy in
+  light and dark.
+- The live comparison instrument gets the initial viewport. Detailed rationale,
+  checks, builders, and export remain below it.
+- Dense panes use dividers and negative space instead of nested cards.
+- Max application width is 1920 px; long-form content is contained at 1720 px.
+- Density 7 is balanced. Density 5 increases row and control breathing room;
+  density 9 increases information throughput without removing evidence.
+- Spacing follows a 4 px base: 4, 8, 12, 16, 24, 32, 48, 64.
+
+## 6. Responsive behavior
+
+- At 881 px and wider, the mixer uses a left control rack and a full-size
+  aligned wipe canvas.
+- At 880 px and below, the compact control rack becomes a toggleable,
+  internally scrollable tray over the lower comparison area. While open, the
+  covered divider/replay controls leave the focus order; closing the tray
+  restores them. The sticky tray header provides Close, and Escape closes it
+  with focus restored to the command-bar toggle. The live canvas remains
+  visible above the tray.
+- Narrow screens default to the 360 px fixture lens so operational labels stay
+  legible. Wide remains an explicit stress lens, not an unreadable default.
+- At 640 px and below, controls use 44 px targets, selects use a 16 px text
+  size, and the exact-difference strip is keyboard-scrollable.
+- Wide fixture and 360 px fixture are shared comparison lenses so A/B geometry
+  remains honest.
+- Touch targets, including range-input hit areas, are at least 44 by 44 px. No
+  core capability depends on hover, swipe, or a desktop-only shortcut.
+- At 200 percent zoom or short viewport heights, the mixer may scroll as a normal
+  section and must never cover the focused control.
+
+## 7. Motion and interaction
+
+- Fast feedback: 100 to 150 ms.
+- State changes: 180 to 260 ms.
+- Larger spatial transitions: 320 to 480 ms.
+- Primary easing: `cubic-bezier(0.22, 1, 0.36, 1)`.
+- No bounce or elastic easing.
+- Signature motion: two causal contexts trace inward, the evidence rail resolves,
+  then the selected nodes appear.
+- A/B motion is paused by default and replays once in sync on request.
+- Animate transform and opacity. Do not animate width, height, top, or left.
+- Under `prefers-reduced-motion`, use the static resolved end state.
+- Brand motion is static by default and plays one bounded 1.34 second preview
+  only after an explicit action; it then returns to the resolved poster.
+
+## 8. Imagery, iconography, and assets
+
+Causal Aperture is the primary mark. Use custom open geometry with round caps and
+one consistent stroke family. Product icons should describe objects and actions,
+not generic rockets, shields, sparkles, or mascots.
+
+The working asset system lives in `design-lab/assets/brand/`:
+
+- `logo/`: master, mono, horizontal, stacked, raster exports, construction.
+- `favicon/`: adaptive favicon, app icons, mask, manifest, platform metadata.
+- `motion/`: animated SVG, dark/light GIFs, and static posters.
+- `social/`: social master, OG, repository preview, square and round profiles.
+- `data-viz/`: ordered Polar Aurora series reference.
+
+Keep the mark inside its documented clear space. Never close the right context,
+add an ecosystem letter monogram, or recolor it with semantic status colors.
+
+## 9. Voice, do, and never do
+
+Do:
+
+- State what is observed, configured, inferred, unknown, or unavailable.
+- Keep every control keyboard-operable and every product fixture explicitly inert.
+- Show authority, identity, node, actor, and storage boundaries at the decision.
+- Preserve feature parity across theme, density, viewport, and input method.
+- Prefer precise nouns and verbs: inspect, compare, explain, bind, dispatch, stop.
+
+Never do:
+
+- Never say DefraDB-endorsed.
+- Never claim a node request, authorization, metric, delivery, or persistence that
+  the active runtime did not prove.
+- Never use generic AI gradient backgrounds, neon outer glows, or rainbow controls.
+- Never use pure black or pure white for large surfaces.
+- Never use three equal marketing cards as a default composition.
+- Never shrink two complete workbenches into illegible side-by-side thumbnails.
+- Never make audition controls silently alter the saved decision.
+- Never hide required evidence at compact density or on mobile.
+- Never use fake round metrics, generic names, filler copy, emojis, or decorative
+  animation with no state meaning.

@@ -117,6 +117,10 @@ for (const [source, surface] of [[html, "direction lab"], [reviewHtml, "review f
     check(existsSync(join(here, relativePath)), `${surface} missing local reference: ${reference}`);
   }
 }
+check(
+  html.includes('href="refinement.html"') && reviewHtml.includes('href="refinement.html"'),
+  "historical design pages must link to the current R01 workshop"
+);
 check(balancedHtml(html), "HTML element nesting is unbalanced");
 for (const button of html.matchAll(/<button\b([^>]*)>/g)) {
   check(/\btype="button"/.test(button[1]), "every prototype button needs an explicit type");

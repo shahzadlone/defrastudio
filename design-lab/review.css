@@ -2046,7 +2046,7 @@ body:not([data-show-baseline="true"]) .baseline-button {
   }
 
   .folio-mark small,
-  .mast-actions a:last-child {
+  .mast-actions a:nth-of-type(n + 2) {
     display: none;
   }
 

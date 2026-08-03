@@ -1,0 +1,25 @@
+# DefraStudio project workspace
+
+This directory holds the planning, state, quality, security, and contribution
+records for the resource-contained DefraStudio project. Start with
+[STATE.md](STATE.md).
+
+- [SPEC.md](SPEC.md) maps product scope to its canonical owners. The complete
+  product behavior remains in [STUDIO.md](../STUDIO.md), as requested by the
+  maintainer.
+- [PRODUCT_REQUIREMENTS.md](PRODUCT_REQUIREMENTS.md) contains the normative
+  requirement IDs and acceptance cases.
+- [TESTING_CHECKLIST.md](TESTING_CHECKLIST.md) is the living manual regression
+  and evidence ledger.
+- [ASSUMPTIONS.md](ASSUMPTIONS.md) records assumptions and their validation.
+- [DESCOPED.md](DESCOPED.md) records only maintainer-approved cuts.
+- [CHANGELOG.md](CHANGELOG.md) summarizes notable project changes.
+- [SECURITY.md](SECURITY.md) records security posture, threat models, and
+  vulnerability-reporting guidance.
+- [CONTRIBUTING.md](CONTRIBUTING.md) explains the local workflow and gates.
+- [planning/](planning/) contains the delivery plan, specialist contracts,
+  production-readiness map, compatibility policy, and decision records.
+- [design/](design/) contains the visual direction and UI-library contracts.
+
+Tool-facing root files remain at the repository root: `README.md`, `AGENTS.md`,
+`CLAUDE.md`, `LICENSE`, and `DESIGN.md`.

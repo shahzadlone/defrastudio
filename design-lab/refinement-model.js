@@ -8,7 +8,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const REVISION = "R01-SPECTRAL-02";
+  const REVISION = "R01-SPECTRAL-03";
   const VERSION = 2;
 
   const semantics = {
@@ -36,7 +36,6 @@
       summary: "Deep indigo panes, clear cyan action, and violet-to-amber energy reserved for data and atmosphere.",
       bestFor: "The closest translation of the supplied references into a durable daily workbench.",
       risk: "Needs strict role separation so the full spectrum never becomes status noise.",
-      recommended: true,
       light: {
         canvas: "#F4F7FF", panel: "#FBFCFF", panel2: "#EDF1FC", panel3: "#E3E8F7",
         ink: "#171A2D", muted: "#566078", line: "#CDD4E8", strongLine: "#8791AE",
@@ -62,11 +61,11 @@
       bestFor: "Long operational sessions and the strongest bridge from the earlier B light direction.",
       risk: "Can feel conservative unless the causal rail and type scale carry enough character.",
       light: {
-        canvas: "#F2F7FC", panel: "#FBFDFF", panel2: "#E7F0F8", panel3: "#DDE9F3",
-        ink: "#101B2A", muted: "#536579", line: "#C6D4E1", strongLine: "#7F94A8",
-        action: "#007694", actionText: "#FFFFFF", signal: "#10CBFF",
-        ambient: ["#D5F2FA", "#E7E4FF", "#DBEEF7"],
-        series: ["#007A9D", "#4E61B9", "#7C56A8", "#A64F68", "#6B7400"],
+        canvas: "#EDF8FC", panel: "#FBFEFF", panel2: "#DFF1F7", panel3: "#E9E5FA",
+        ink: "#101B2A", muted: "#506478", line: "#BFD5E0", strongLine: "#718B9D",
+        action: "#006E87", actionText: "#FFFFFF", signal: "#5F6EEA",
+        ambient: ["#BEEFF5", "#D9D2FF", "#F7D8E8"],
+        series: ["#007C98", "#4B5FD1", "#913FA4", "#BF4C55", "#7F6800"],
       },
       dark: {
         canvas: "#06101D", panel: "#0C1928", panel2: "#132338", panel3: "#1C2E45",
@@ -134,11 +133,11 @@
       bestFor: "A calm future-facing interface where live network and replication state are prominent.",
       risk: "Teal action colors must stay distinct from SourceHub integration identity.",
       light: {
-        canvas: "#F2FAFC", panel: "#FFFFFF", panel2: "#E5F4F7", panel3: "#DCEAF1",
-        ink: "#10242D", muted: "#536B74", line: "#C5DCE2", strongLine: "#70959F",
-        action: "#087B8C", actionText: "#FFFFFF", signal: "#0FBED0",
-        ambient: ["#D9F7F5", "#E4E6FF", "#F9E1F0"],
-        series: ["#087B8C", "#4D5EB9", "#9B438C", "#A8543B", "#776A00"],
+        canvas: "#EEFBFB", panel: "#FCFFFF", panel2: "#DDF4F1", panel3: "#E7E5F9",
+        ink: "#10242D", muted: "#506970", line: "#BBDCD9", strongLine: "#678F93",
+        action: "#057281", actionText: "#FFFFFF", signal: "#596FE8",
+        ambient: ["#BFF3E8", "#D5D8FF", "#F8D2E8"],
+        series: ["#087B8C", "#4E60CF", "#A13D91", "#BF5148", "#806900"],
       },
       dark: {
         canvas: "#061419", panel: "#0A2028", panel2: "#0F2B35", panel3: "#173946",
@@ -266,6 +265,31 @@
         action: "#A381FF", actionText: "#130C21", signal: "#5ED7C6",
         ambient: ["#7C58E9", "#2EA998", "#CF4A9E"],
         series: ["#AA93FF", "#66D9C9", "#ED82CE", "#FF967A", "#EFCB61"],
+      },
+    },
+    {
+      id: "polar-aurora",
+      family: "luminous",
+      index: "P11",
+      name: "Polar Aurora",
+      mood: "Polar structure / aurora evidence",
+      summary: "Polar Console's navy precision carries Aurora Current's teal, periwinkle, rose, and gold evidence spectrum.",
+      bestFor: "The requested hybrid: calm enough for daily operations, colorful enough to make causal and network state feel alive.",
+      risk: "Keep cyan as the only interaction accent; periwinkle, rose, coral, and gold belong to data and atmosphere.",
+      recommended: true,
+      light: {
+        canvas: "#EEF8FC", panel: "#FCFEFF", panel2: "#E1F3F5", panel3: "#E9E7FA",
+        ink: "#102033", muted: "#506476", line: "#BCD4DF", strongLine: "#6D8A9B",
+        action: "#006E83", actionText: "#FFFFFF", signal: "#665FE8",
+        ambient: ["#BFEFF1", "#D9D2FF", "#FFD7E7"],
+        series: ["#007A91", "#4E5FD1", "#A33C94", "#C34B48", "#826800"],
+      },
+      dark: {
+        canvas: "#06101C", panel: "#0A1A26", panel2: "#10283A", panel3: "#19364A",
+        ink: "#F0FAFD", muted: "#A4C0CB", line: "#294758", strongLine: "#4D7183",
+        action: "#47E0E5", actionText: "#031315", signal: "#8FA7FF",
+        ambient: ["#10B9C1", "#6E66F4", "#D95DAE"],
+        series: ["#58DEE1", "#8EA6FF", "#EE80C6", "#FF967B", "#E7D85F"],
       },
     },
   ];

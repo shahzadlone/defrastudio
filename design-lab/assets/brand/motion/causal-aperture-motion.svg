@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <title>Animated DefraStudio Causal Aperture mark</title>
+  <desc>The two contexts trace inward, then the evidence rail resolves between two nodes.</desc>
+  <style>
+    .context,.rail{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:44;stroke-dasharray:700;animation:trace 3s cubic-bezier(.22,1,.36,1) infinite}
+    .left{stroke:#47E0E5;animation-delay:0s}.right{stroke:#8FA7FF;animation-delay:.18s}.rail{stroke:#69D8E8;animation-delay:.42s}
+    .node{animation:resolve 3s cubic-bezier(.22,1,.36,1) infinite;transform-box:fill-box;transform-origin:center}.node.left{fill:#47E0E5}.node.right{fill:#8FA7FF;animation-delay:.12s}
+    @keyframes trace{0%,12%{stroke-dashoffset:700;opacity:.18}52%,82%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.78}}
+    @keyframes resolve{0%,34%{opacity:0;transform:scale(.5)}58%,84%{opacity:1;transform:scale(1)}100%{opacity:.82;transform:scale(.92)}}
+    @media (prefers-reduced-motion:reduce){.context,.rail,.node{animation:none;stroke-dashoffset:0;opacity:1;transform:none}}
+  </style>
+  <path class="context left" d="M200 80H104v352h96"/>
+  <path class="context right" d="M312 80l104 64v224l-104 64"/>
+  <path class="rail" d="M192 256h128"/>
+  <circle class="node left" cx="192" cy="256" r="24"/>
+  <circle class="node right" cx="320" cy="256" r="24"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="128" viewBox="0 0 520 128" fill="none">
+  <title>DefraStudio Causal Aperture light-ink horizontal lockup</title>
+  <g transform="translate(22 26)">
+    <path d="M30 0H12v76h18" stroke="#47E0E5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50 0l20 13v50L50 76" stroke="#8FA7FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M29 38h22" stroke="#69D8E8" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="29" cy="38" r="4.4" fill="#47E0E5"/><circle cx="51" cy="38" r="4.4" fill="#8FA7FF"/>
+  </g>
+  <text x="118" y="67" fill="#F0FAFD" font-family="Funnel Display, Inter, sans-serif" font-size="42" font-weight="650" letter-spacing="-1.4">DefraStudio</text>
+  <text x="120" y="91" fill="#A4C0CB" font-family="SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="1.2">FOR DEFRADB</text>
+</svg>

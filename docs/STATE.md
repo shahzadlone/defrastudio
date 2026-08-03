@@ -12,7 +12,7 @@
   refinement.
 - Current stage: R01 refinement - R00 feedback received; spectral, identity,
   privacy, delivery, and runtime/authority decisions remain.
-- Current workshop revision: `R01-SPECTRAL-02`.
+- Current workshop revision: `R01-SPECTRAL-03`.
 - Last updated: 2026-08-02.
 - Write boundary: this directory only.
 - Production code status: not started.
@@ -21,22 +21,29 @@
   history/time-travel, schema/Lens, ACP, node-control, architecture, quality,
   preservation, upstream-compatibility, design-direction contracts, the
   no-dependency A/B/C light/dark Makeover lab, the historical R00 decision
-  folio, and the local R01 spectral refinement workshop with ten light/dark
-  palettes staged into four families, six original marks, selected-role stress
-  testing, a discrete causal-DAG fixture, scroll-complete mobile representations
-  of Query/Evidence/Objects/Operations, live guided-policy/schema builders,
-  source-audited runtime questions, and exact Markdown/JSON feedback export.
-- Next action: maintainer uses `design-lab/refinement.html` to review spectral
-  theme pairs, marks, depth/type/density/motion, guided builders, node-owner
-  ceremony, and runtime/privacy/delivery choices, then returns the draft brief.
+  folio, and the local R01 spectral refinement workshop with an aligned live A/B
+  wipe, eleven light/dark palettes staged into four families, the Polar Aurora
+  hybrid, a locked Causal Aperture mark and working brand-asset matrix,
+  compact audited runtime-font subsets,
+  selected-role stress testing, a discrete causal-DAG fixture, scroll-complete
+  mobile representations of Query/Evidence/Objects/Operations, live guided-
+  policy/schema builders, source-audited runtime questions, and exact Markdown/
+  JSON feedback export. `DESIGN.md` records the working visual contract;
+  `docs/SPEC.md` maps canonical scope owners and `docs/TESTING_CHECKLIST.md`
+  records automated, reviewer, and still-pending rendered evidence.
+- Next action: maintainer uses the first-view Live Direction Mixer in
+  `design-lab/refinement.html` to compare Polar Aurora parity, P02/P05 dark
+  origins, brighter light treatments, depth/type/density/motion, and then
+  explicitly adopts a visual direction before finishing runtime/privacy choices.
 
 ## Stage plan
 
 - [x] R00 - Source/reference/capability/CLI/workbench audit, product contract,
   and first real-pixel candidates complete; draft maintainer feedback received.
 - [>] R01 - Refine spectral design/identity and runtime boundaries; lock
-  `DESIGN.md`, selected asset provenance, tokens, and UI-library contract only
-  after explicit maintainer approval.
+  production tokens, outlined lockups, selected asset provenance, and the final
+  UI-library contract only after explicit maintainer approval. The working
+  `DESIGN.md` and Causal Aperture source assets are now present.
 - [ ] R02 - Establish the React/TypeScript/Vite workspace and quality harness.
 - [ ] R03 - Build the framework-independent evidence and context kernel.
 - [ ] R04 - Build the fixture-first shell, routing, context bar, and inspector.
@@ -72,8 +79,9 @@
 - [x] DefraDB/Lens/ACP/SourceHub bumps have an exact-revision discovery,
   contract-diff, semantic-regression, migration, quarantine and rollback
   policy.
-- [x] No production `DESIGN.md`, dependency choice, logo lockup, or application
-  styling is silently locked.
+- [x] No dependency choice, production color-token lock, outlined wordmark, or
+  application styling is silently locked. The maintainer explicitly locked the
+  Causal Aperture silhouette; the working `DESIGN.md` and exports record it.
 - [x] No reference repository is modified.
 
 ## Decisions needed from the maintainer
@@ -96,7 +104,8 @@ R01 now asks for seventeen explicit choices:
 
 1. spectral palette family or named hybrid;
 2. layered, flat, or limited ambient-glass surface depth;
-3. one of six original symbol metaphors or requested revision;
+3. Causal Aperture is locked; remaining review covers optical corrections,
+   minimum sizes, clear space, and export behavior;
 4. Funnel/Inter division of labor plus a later licensed monospace;
 5. global/workspace/pane density override scope;
 6. causal-trace, context-fold, spectral-reveal, or discrete signature motion;
@@ -126,8 +135,8 @@ unavailable instead of ignoring it.
 ## Blocking gates
 
 - Maintainer feedback on the seventeen R01 refinement choices.
-- Explicit maintainer request before converting the chosen mark study into a
-  production logo/lockup or creating final `DESIGN.md`.
+- Explicit maintainer approval before locking Polar Aurora production tokens,
+  outlining the wordmark, or promoting the working asset set to release status.
 - License/provenance decision for any historical-reference code or fixture
   copied into DefraStudio.
 - Dependency selection remains provisional until the architecture decision.
@@ -148,9 +157,11 @@ unavailable instead of ignoring it.
 ## Not in flight
 
 - No historical application history merge.
-- No production logo generation.
-- No production ecosystem mark/illustration copy. Two OFL variable-font files
-  and their notices are bundled only as R01 local specimens.
+- No claim that the working Causal Aperture exports are trademark-reviewed or
+  production-final.
+- No production ecosystem mark/illustration copy. Two OFL variable-font masters,
+  their two Latin/Latin-1 runtime subsets, and their notices are bundled only as
+  R01 local specimens.
 - No dependency installation.
 - No DefraDB source modification.
 - No SourceHub transaction or key management.
@@ -172,14 +183,25 @@ unavailable instead of ignoring it.
   and visual-review invalidation when the lab revision changes.
 - Node syntax checks pass for the lab JavaScript and check script.
 - `node design-lab/refinement-checks.mjs` passes R01 HTML/CSS/model structure,
-  ten-palette/two-theme coverage, six original mark assets, seventeen choices,
-  all selected token contrast thresholds, local asset/font hashes and OFL
+  eleven-palette/two-theme coverage, the Polar Aurora hybrid, six archived mark
+  studies, the locked Causal Aperture asset matrix, seventeen choices,
+  all selected palette and mixer-shell contrast thresholds, local asset/font
+  subset/master hashes and OFL
   notices, four palette families, semantic/integration stress roles, local
   persistence and exact review export, guided builder dependencies and field
   validation, node-owner/NAC/P2P safety copy, real tooltip/touch/accessibility
-  hooks, product-reference rule, and revision-bound review invalidation.
-- Independent static visual, accessibility, and product-truth re-audits report
-  no remaining P0, P1, or P2 findings for revision 02.
-- This managed session blocks loopback sockets and Chromium/Electron startup,
-  so automated pixel captures could not be produced here. Maintainer browser
-  rendering and visual comparison remain required before selection.
+  hooks, narrow-screen phone-lens default, tray focus boundaries, synchronized
+  solo/edit targets, finite motion, keyboard-scrollable differences,
+  product-reference rule, and revision-bound review invalidation.
+- Independent static visual, accessibility, architecture/state, and product-
+  truth re-audits reported no remaining P0, P1, or P2 source findings after
+  their corrections were rechecked. This is a source-level result only; live
+  viewport composition/overflow, keyboard, screen-reader, 200-percent zoom,
+  reduced-motion, and forced-colors behavior remain explicit manual evidence
+  gaps in `docs/TESTING_CHECKLIST.md`.
+- Chrome 136 exists locally, but wrapper and direct-binary headless launches
+  exit when Crashpad attempts a sandbox-disallowed socket even with crash
+  reporting disabled. The local Python preview server also cannot create a
+  loopback socket in this managed environment. Automated reachability and pixel
+  captures could not be produced here; maintainer browser rendering and visual
+  comparison remain required before selection.

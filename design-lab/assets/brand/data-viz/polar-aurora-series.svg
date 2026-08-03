@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" fill="none">
+  <title>Polar Aurora ordered data visualization series</title>
+  <rect width="960" height="180" fill="#06101C"/><rect y="180" width="960" height="180" fill="#EEF8FC"/>
+  <g font-family="SFMono-Regular, Consolas, monospace" font-size="12" font-weight="600">
+    <text x="40" y="42" fill="#A4C0CB">DARK SERIES</text><text x="40" y="222" fill="#506476">LIGHT SERIES</text>
+    <g transform="translate(40 70)"><rect width="160" height="70" fill="#58DEE1"/><rect x="170" width="160" height="70" fill="#8EA6FF"/><rect x="340" width="160" height="70" fill="#EE80C6"/><rect x="510" width="160" height="70" fill="#FF967B"/><rect x="680" width="160" height="70" fill="#E7D85F"/></g>
+    <g transform="translate(40 250)"><rect width="160" height="70" fill="#007A91"/><rect x="170" width="160" height="70" fill="#4E5FD1"/><rect x="340" width="160" height="70" fill="#A33C94"/><rect x="510" width="160" height="70" fill="#C34B48"/><rect x="680" width="160" height="70" fill="#826800"/></g>
+  </g>
+</svg>

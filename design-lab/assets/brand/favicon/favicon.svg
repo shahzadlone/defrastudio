@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>.left,.rail{stroke:#007A91}.right{stroke:#4E5FD1}.left-node{fill:#007A91}.right-node{fill:#4E5FD1}@media(prefers-color-scheme:dark){.left,.rail{stroke:#47E0E5}.right{stroke:#8FA7FF}.left-node{fill:#47E0E5}.right-node{fill:#8FA7FF}}</style>
+  <path class="left" d="M25 10H13v44h12" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="right" d="M39 10l13 8v28l-13 8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="rail" d="M24 32h16" stroke-width="5.5" stroke-linecap="round"/>
+  <circle class="left-node" cx="24" cy="32" r="3"/><circle class="right-node" cx="40" cy="32" r="3"/>
+</svg>

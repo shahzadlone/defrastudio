@@ -1,0 +1,34 @@
+{
+  "brand": "DefraStudio",
+  "revision": "R01-SPECTRAL-03",
+  "status": {
+    "silhouette": "locked",
+    "colors": "working-candidate",
+    "wordmarkOutlines": "pending",
+    "trademarkReview": "pending"
+  },
+  "mark": {
+    "name": "Causal Aperture",
+    "id": "M01",
+    "source": "DefraStudio-authored clean-room geometry",
+    "license": "MIT",
+    "clearSpaceUnits": 10,
+    "minimumUiPixels": 16,
+    "preferredUiPixels": 20
+  },
+  "palette": {
+    "name": "Polar Aurora",
+    "id": "P11",
+    "interactionAccentDark": "#47E0E5",
+    "interactionAccentLight": "#006E83",
+    "darkCanvas": "#06101C",
+    "lightCanvas": "#EEF8FC"
+  },
+  "directories": {
+    "logo": "logo",
+    "favicon": "favicon",
+    "motion": "motion",
+    "social": "social",
+    "dataVisualization": "data-viz"
+  }
+}

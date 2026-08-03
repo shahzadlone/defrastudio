@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" fill="none">
+  <title>Causal Aperture construction and clear-space guide</title>
+  <rect width="960" height="360" fill="#0D1E2B"/>
+  <g stroke="#365466" stroke-width="1" opacity="0.65">
+    <path d="M40 40H920M40 80H920M40 120H920M40 160H920M40 200H920M40 240H920M40 280H920M40 320H920"/>
+    <path d="M40 40V320M80 40V320M120 40V320M160 40V320M200 40V320M240 40V320M280 40V320M320 40V320M360 40V320M400 40V320M440 40V320M480 40V320M520 40V320M560 40V320M600 40V320M640 40V320M680 40V320M720 40V320M760 40V320M800 40V320M840 40V320M880 40V320M920 40V320"/>
+  </g>
+  <rect x="70" y="70" width="220" height="220" stroke="#6A8B9C" stroke-dasharray="6 6"/>
+  <rect x="110" y="110" width="140" height="140" stroke="#8FA7FF" stroke-width="1.5"/>
+  <g transform="translate(68 68) scale(3.5)">
+    <path d="M25 10H13v44h12" stroke="#47E0E5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M39 10l13 8v28l-13 8" stroke="#8FA7FF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24 32h16" stroke="#69D8E8" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="24" cy="32" r="3" fill="#47E0E5"/><circle cx="40" cy="32" r="3" fill="#8FA7FF"/>
+  </g>
+  <g fill="#A4C0CB" font-family="SFMono-Regular, Consolas, monospace" font-size="13">
+    <text x="350" y="93">CAUSAL APERTURE / M01</text>
+    <text x="350" y="132">Geometry: two open contexts + one evidence rail</text>
+    <text x="350" y="162">Master grid: 64 x 64</text>
+    <text x="350" y="192">Primary stroke: 5.5 units / round cap / round join</text>
+    <text x="350" y="222">Minimum clear space: 10 units on every side</text>
+    <text x="350" y="252">Minimum UI size: 16 px after optical review</text>
+    <text x="350" y="282">Do not close the right context or add a D monogram</text>
+  </g>
+</svg>

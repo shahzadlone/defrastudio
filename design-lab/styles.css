@@ -160,6 +160,26 @@ kbd {
   text-transform: uppercase;
 }
 
+.current-workshop-link {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 3px;
+  padding: 0 10px;
+  color: var(--lab-text);
+  border: 1px solid var(--lab-border);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.current-workshop-link:hover,
+.current-workshop-link:focus-visible {
+  border-color: var(--lab-focus);
+}
+
 .fixture-label {
   display: inline-flex;
   align-items: center;
@@ -3232,6 +3252,11 @@ kbd {
 
   .lab-identity {
     width: 100%;
+  }
+
+  .current-workshop-link {
+    min-height: 44px;
+    margin-left: auto;
   }
 
   .lab-subtitle,

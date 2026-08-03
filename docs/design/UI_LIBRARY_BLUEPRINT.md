@@ -171,6 +171,8 @@ Production components consume semantic tokens only.
 
 - `ambient-1..n` - low-alpha, non-semantic background fields only;
 - `series-1..n` - directly labeled chart colors with marker/line redundancy;
+  coral and gold series never appear as unlabeled dots because they can sit
+  near danger and warning hues;
 - `series-selection` and `series-comparison` - chart context, not application
   selection or semantic status.
 
@@ -428,9 +430,12 @@ the list representation.
 - About/build manifest treatment;
 - print-safe monochrome variant when needed.
 
-The R01 mark studies are provisional clean-room assets, not production
-lockups. No product lockup is finalized until explicit R01 symbol approval and
-small-size/monochrome/theme/trademark review.
+Causal Aperture is the locked clean-room DefraStudio silhouette. Its working
+light/dark, horizontal, stacked, monochrome, favicon, motion, social, and
+construction exports live in `design-lab/assets/brand/`; the five alternate
+R01 studies are archived decision evidence. Production release still requires
+optical correction, minimum-size, outlined-wordmark, theme, and trademark
+review. The current visual contract is in `DESIGN.md`.
 
 ### Integration identity
 
@@ -446,6 +451,23 @@ small-size/monochrome/theme/trademark review.
 - causal, topology, version, and authority diagrams built from product data;
 - optional release/OG images derived from the chosen direction;
 - no decorative operational charts or unverified marketing claims.
+
+### Visual-decision comparison
+
+- compare two directions in one aligned fixture, never as illegible thumbnails;
+- keep one shared viewport and geometry while a keyboard-operable wipe changes
+  only visibility;
+- expose exact A/B token and behavior differences as text;
+- provide A-only and B-only views for narrow screens and focused inspection;
+- keep audition state separate from the saved decision until an explicit
+  adoption action;
+- let either slot load the current saved visual decision, copy, swap, and undo;
+- keep fixture controls inert and namespace cloned IDs and ARIA references;
+- pause signature motion by default and replay both sides once in sync;
+- default narrow screens to the readable 360 fixture lens, keep the live canvas
+  visible with a toggleable control tray, and remove controls covered by that
+  tray from the focus order;
+- keep brand motion static until a bounded one-cycle replay is requested.
 
 ### Provenance record
 
