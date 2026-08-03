@@ -27,9 +27,8 @@
 - Current artifact status: canonical handbook, normative requirements, complete
   67-command parity matrix, full capability map, and specialist DQL, Explain,
   history/time-travel, schema/Lens, ACP, node-control, architecture, quality,
-  preservation, upstream-compatibility, design-direction contracts, the
-  no-dependency A/B/C light/dark Makeover lab, the historical R00 decision
-  folio, and the local R01 spectral refinement workshop with a primary guided
+  preservation, upstream-compatibility, a concise R00 design-direction record,
+  and the local R01 spectral refinement workshop with a primary guided
   Decision Theater, eighteen explicitly lockable decisions, a secondary aligned
   A/B workbench, eleven light/dark palettes staged into four families, the
   locked P11 Polar Aurora application palette, a locked Causal Aperture mark, its exact
@@ -57,10 +56,11 @@
   draft refinement baseline are recorded, and the unchanged
   `R01-SPECTRAL-03` asset payload has a checksum/provenance record. All eight
   selected visual checks, outlined lockups, optical/export validation, rendered
-  accessibility, production
-  implementation, and the final UI-library release contract still require
-  explicit approval and evidence.
-- [ ] R02 - Establish the React/TypeScript/Vite workspace and quality harness.
+  accessibility, production-ready assets, the production-target token
+  specification/static contrast evidence, and the final UI-library release
+  contract still require explicit approval and evidence.
+- [ ] R02 - Establish the selected web workspace and quality harness;
+  React/strict TypeScript/Vite remains the recommended stack pending its ADR.
 - [ ] R03 - Build the framework-independent evidence and context kernel.
 - [ ] R04 - Build the fixture-first shell, routing, context bar, and inspector.
 - [ ] R05 - Restore historical data-workflow parity behind normalized adapters.
@@ -186,10 +186,11 @@ ignoring it.
 - Rendered browser/accessibility and optical/export evidence before promoting
   the locked Spectral Aperture/P11 selections, outlined wordmark, or working
   asset set to production release status.
-- License/provenance decision for any historical-reference code or fixture
-  copied into DefraStudio.
+- License/provenance review if historical-reference code or fixtures are later
+  proposed for direct reuse; the current path remains clean-room.
 - Framework and dependency selection remains provisional until the architecture
-  decision; npm is already selected as the future canonical repository manager.
+  ADR; React/strict TypeScript/Vite is the current recommendation and npm is
+  already selected as the future canonical repository manager.
 
 ## Confirmed constraints
 
@@ -219,28 +220,18 @@ ignoring it.
 - No dependency installation.
 - No DefraDB source modification.
 - No SourceHub transaction or key management.
-- No production UI or command execution before R01 validation. The R00 lab and
-  R01 refinement workshop are decision artifacts only.
+- No production UI or command execution before R01 validation. The R01
+  refinement workshop is a decision artifact only; the superseded interactive
+  R00 prototypes are retained in Git history.
 
 ## Current verification evidence
 
-- The most recent complete aggregate is the predecessor R05 hygiene pass. It
-  covers 43 Markdown documents and 159 local
-  targets, all design-lab JavaScript/MJS syntax, JSON, SVG XML, `serve.sh`, 39
-  brand checksums, raster recognition, both source suites, and
-  `git diff --check`. It passed; the R06 selection-state rerun must be recorded
-  before this evidence is treated as current. A-003 in
-  `docs/TESTING_CHECKLIST.md` records the exact source/hygiene boundary.
-- `node design-lab/checks.mjs` passes static source-presence checks for three
-  candidates, two themes, the seven-choice decision folio, local persistence
-  and export wiring, local-only resources, contextual-help wiring, unique IDs,
-  selected semantic-token contrast pairs, declared phone/reduced-motion/
-  forced-color hooks, safety copy, and the product-reference rule. It does not
-  validate rendered layout or interaction. Pure model checks additionally
-  prove conditional hybrid/runtime completeness, 7/7 plus 12/12 finalization,
-  and visual-review invalidation when the lab revision changes.
-- Node syntax checks pass for the lab JavaScript and check script.
-- At 2026-08-03T13:03:16Z, `node design-lab/refinement-checks.mjs` passed the
+- At 2026-08-03T13:26:24Z, the post-cleanup source/hygiene aggregate passed:
+  `node design-lab/refinement-checks.mjs`, all remaining design-lab
+  JavaScript/MJS syntax, 44 Markdown documents with 165 local links plus one
+  local image, JSON and SVG/XML parsing, `serve.sh` syntax, all 39 immutable
+  brand checksums, raster recognition, and `git diff --check`.
+- The refinement suite passed the
   `R01-SPECTRAL-06` automated source/model/catalog assertions. Its scope covers
   HTML/CSS/model/catalog structure, eleven-palette/two-theme coverage, the Polar
   Aurora hybrid, archived mark studies, the locked Causal Aperture asset matrix,
@@ -252,19 +243,19 @@ ignoring it.
   and validation, node-owner/NAC/P2P safety copy, tooltip/touch/accessibility
   hooks, narrow-screen declarations, finite motion, product-reference rules,
   revision-bound invalidation, immutable brand/application namespaces, exact
-  inline mark roles, and draft migration.
-- At the same timestamp, the complete R06 source/hygiene aggregate passed: all
-  design-lab JavaScript/MJS syntax, 44 Markdown documents with 169 local
-  targets, JSON and SVG/XML parsing, shell syntax, all 39 immutable brand
-  checksums, raster recognition, both source suites, and `git diff --check`.
-- At 2026-08-03T13:03:29Z, an independent R06 source audit found no remaining
-  source-level blockers and independently reran both source suites, JavaScript
-  syntax, all 39 asset hashes, and `git diff --check`.
-- The R06 result is source/model evidence only. Behavioral DOM assertions remain
-  open. The prior focused R05 source audit found no remaining P0-P1 defects
-  after fixes; earlier visual-token/asset,
-  architecture/state, and lock/migration audits are retained as historical
-  evidence. Live
+  inline mark roles, draft migration, and the root handoff to the current
+  workshop.
+- The retired R00 source suite and live prototypes are no longer part of the
+  current regression surface. Their final passing state and full source remain
+  recoverable from Git history.
+- At 2026-08-03T13:31:40Z, independent post-cleanup audits reran the current
+  R01 suite, all four remaining JavaScript/MJS syntax checks, all 39 immutable
+  asset hashes, Markdown target validation, JSON and SVG/XML parsing, shell
+  syntax, raster recognition, the obsolete-reference scan, and
+  `git diff --check`; all passed.
+- The post-cleanup result is source/model evidence only. Behavioral DOM
+  assertions remain open; earlier visual-token/asset, architecture/state, and
+  lock/migration audits are retained as historical evidence. Live
   viewport composition/overflow, keyboard, screen-reader, 200-percent zoom,
   reduced-motion, and forced-colors behavior remain explicit manual evidence
   gaps in `docs/TESTING_CHECKLIST.md`.

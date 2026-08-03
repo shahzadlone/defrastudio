@@ -2,7 +2,7 @@
 
 ## Document control
 
-- Status: working product contract for R00.
+- Status: working product contract for the current specification stage.
 - Product: DefraStudio.
 - Evidence date: 2026-08-02.
 - DefraDB evidence revision: `30498038191bd9c4a46e44cfd6a5f25f6ba92c51`.

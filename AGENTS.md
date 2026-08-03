@@ -71,11 +71,12 @@ Read the relevant specialist contract before touching its area:
 - DAC/NAC/policies/identity: [ACCESS_CONTROL_STUDIO.md](docs/planning/ACCESS_CONTROL_STUDIO.md)
 - Local node/process/keyring work: [NODE_CONTROL_PLANE.md](docs/planning/NODE_CONTROL_PLANE.md)
 - DefraDB/Lens/ACP/SourceHub bumps: [UPSTREAM_COMPATIBILITY.md](docs/planning/UPSTREAM_COMPATIBILITY.md)
-- Real-pixel direction lab and guided selection folio:
+- Current R01 visual workshop and validation instructions:
   [design-lab/README.md](design-lab/README.md)
 - Historical behavior parity: [FEATURE_PRESERVATION.md](docs/planning/FEATURE_PRESERVATION.md)
 - Workbench interaction model: [WORKBENCH_SYNTHESIS.md](docs/planning/WORKBENCH_SYNTHESIS.md)
-- Design candidates: [DIRECTION_CANDIDATES.md](docs/design/DIRECTION_CANDIDATES.md)
+- Historical R00 design signal:
+  [DIRECTION_CANDIDATES.md](docs/design/DIRECTION_CANDIDATES.md)
 - Current non-final design brief:
   [R01_SPECTRAL_REFINEMENT.md](docs/design/R01_SPECTRAL_REFINEMENT.md)
 - Accepted R01 draft inputs:
@@ -93,8 +94,9 @@ Read the relevant specialist contract before touching its area:
 - Repository license: MIT for DefraStudio-authored code/documentation.
 - Local Git repository: initialized on `main`.
 - Remote push: not required or authorized by the current task.
-- Design: historical R00 directions, the exported selection record, and the
-  revision 06 guided refinement workshop exist in `design-lab`; it contains a
+- Design: the superseded interactive R00 prototypes are retained in Git history
+  and summarized in the visual-direction record. The revision 06 guided
+  refinement workshop in `design-lab` contains a
   primary eighteen-question Decision Theater, a secondary single-axis A/B
   workbench, eleven archived palette auditions, the locked P11 Polar Aurora
   application palette, the locked Causal Aperture/Spectral Aperture working

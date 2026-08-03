@@ -31,6 +31,11 @@ project has not produced a production release.
 
 ### Changed
 
+- Retired the superseded live R00 direction-lab and decision-folio code after
+  carrying its accepted signal into R01. The prototypes originated at
+  `530c211` and `2a5ff36`, and their final pre-cleanup tree is `1555221`;
+  the current root lab entry now opens R01 and the R00 record is concise
+  documentation.
 - Color, symbol, and all 18 R01 refinement choices are now recorded as the
   canonical draft baseline. The visual selections are ambient framing glass,
   Funnel/Inter/approved-mono roles, global/workspace/pane density inheritance,

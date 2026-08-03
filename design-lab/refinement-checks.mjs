@@ -9,7 +9,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 const model = require(join(here, "refinement-model.js"));
 const decisionCatalog = require(join(here, "decision-catalog.js"));
-const [html, css, js, modelSource, decisionCatalogSource, brandManifestSource] = await Promise.all([
+const [indexHtml, html, css, js, modelSource, decisionCatalogSource, brandManifestSource] = await Promise.all([
+  readFile(join(here, "index.html"), "utf8"),
   readFile(join(here, "refinement.html"), "utf8"),
   readFile(join(here, "refinement.css"), "utf8"),
   readFile(join(here, "refinement.js"), "utf8"),
@@ -95,13 +96,23 @@ function radioOptionsByName(source) {
   return options;
 }
 
+check(balancedHtml(indexHtml), "design-lab entry HTML element nesting is unbalanced");
 check(balancedHtml(html), "refinement HTML element nesting is unbalanced");
 check(
   (css.match(/{/g) || []).length === (css.match(/}/g) || []).length,
   "refinement CSS block braces are unbalanced"
 );
-check(!/[^\x09\x0a\x0d\x20-\x7e]/.test(`${html}${css}${js}${modelSource}${decisionCatalogSource}`), "refinement source must remain ASCII");
+check(!/[^\x09\x0a\x0d\x20-\x7e]/.test(`${indexHtml}${html}${css}${js}${modelSource}${decisionCatalogSource}`), "refinement source must remain ASCII");
+check(indexHtml.includes('content="0; url=refinement.html"'), "the design-lab root must forward to the current R01 workshop");
+check(indexHtml.includes('href="refinement.html"'), "the design-lab root needs a non-refresh workshop link");
+check(!/<(?:script|link|img)[^>]+(?:src|href)="https?:/i.test(indexHtml), "design-lab entry must not load external assets");
 check(!/<(?:script|link|img)[^>]+(?:src|href)="https?:/i.test(html), "refinement page must not load external assets");
+for (const match of indexHtml.matchAll(/\b(src|href)="([^"]+)"/g)) {
+  const reference = match[2];
+  if (reference.startsWith("#")) continue;
+  const path = decodeURIComponent(reference.split("#")[0]);
+  check(existsSync(join(here, path)), `design-lab entry has a missing local reference: ${reference}`);
+}
 for (const match of html.matchAll(/\b(src|href|srcset)="([^"]+)"/g)) {
   const references = match[1] === "srcset"
     ? match[2].split(",").map((candidate) => candidate.trim().split(/\s+/)[0])

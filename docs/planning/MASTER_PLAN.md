@@ -383,21 +383,22 @@ Deliverables:
 - non-final spectral refinement workshop with same-fixture theme pairs,
   original mark studies, real font specimens, guided builders, and detailed
   runtime/privacy/delivery decisions;
-- production `DESIGN.md`;
-- semantic OKLCH token package for light/dark plus high contrast;
+- production-target working `DESIGN.md`;
+- semantic OKLCH token specification for light/dark plus high contrast, with
+  static contrast evidence;
 - typography, spacing, geometry, elevation, motion, density, syntax, graph,
   data-viz, focus, status, and content rules;
 - approved DefraStudio lockup and asset provenance registry;
 - selected WOFF2 fonts and OFL/license files;
-- component-workbench skeleton and screenshot baseline.
+- rendered design-lab screenshot baseline and verdict records.
 
 Entry: R00 draft feedback and all eighteen R01 refinement choices received.
 `R01_SELECTION_RECORD.md` is the canonical decision input.
 
 Exit: all eight selected-palette/mark visual checks, rendered theme/viewport,
 accessibility, optical, qualifier-free/compact/motion asset, provenance, and
-token contrast gates pass; asset authorization is recorded; final styling is
-still isolated from product behavior.
+static token-contrast gates pass; asset authorization is recorded; final
+styling is still isolated from product behavior.
 
 ### R02 - Toolchain and quality harness
 
@@ -408,6 +409,8 @@ Deliverables:
 - strict TypeScript with `noUncheckedIndexedAccess` and explicit module rules;
 - static React/Vite build or accepted alternative;
 - package boundaries and dependency rules;
+- generated semantic-token package and a production component-workbench
+  skeleton with deterministic screenshot baselines;
 - unit, component, integration, property/golden, and browser harnesses;
 - lint, format, typecheck, build, bundle, accessibility, secret, SCA, license,
   and asset-provenance checks;
@@ -630,7 +633,7 @@ These are existing project gates, not product claims:
 
 Any budget change requires an ADR and before/after evidence.
 
-## 13. Accepted R01 inputs and next build slice
+## 13. Accepted R01 inputs and proposed next build slice
 
 The current accepted R01 inputs are:
 
@@ -645,7 +648,8 @@ The current accepted R01 inputs are:
 3. Clean-room MIT implementation using the preservation manifest as a behavior
    contract, with direct reuse limited to separately reviewed MIT utilities
    that retain upstream notices and file-level provenance.
-4. React + strict TypeScript + Vite static output, organized as a workspace of
+4. Proposed build stack, pending an ADR and maintainer confirmation: React +
+   strict TypeScript + Vite static output, organized as a workspace of
    framework-independent domain/application packages and UI packages.
 5. npm owns the repository lockfile and CI truth; consumer documentation may
    still cover npm, pnpm, Yarn, and Bun.
@@ -660,9 +664,12 @@ The current accepted R01 inputs are:
    arbitrary shell/path/environment execution and gates Linux, then macOS,
    then Windows.
 
-The exact values are recorded in `docs/design/R01_SELECTION_RECORD.md`.
-Selection is complete; implementation and validation are not. The next slice
-is the eight rendered visual checks plus browser/accessibility/optical and
-asset-gap evidence in `design-lab/refinement.html`. Once those R01 gates pass,
-validated assets, semantic tokens, evidence primitives, and the component
-workbench can begin; R02 then establishes the npm-based tested scaffold.
+The exact design, runtime, authority, privacy, and delivery values are recorded
+in `docs/design/R01_SELECTION_RECORD.md`. The framework recommendation is not
+one of those selections and remains provisional until its ADR is accepted.
+Selection is complete; implementation and validation are not. Under the
+current stage gate, the next slice is the eight rendered visual checks plus
+browser/accessibility/optical and asset-gap evidence in
+`design-lab/refinement.html`. Once those R01 gates pass, R02 establishes the
+npm-based tested scaffold before production semantic tokens, evidence
+primitives, and the component workbench are added.

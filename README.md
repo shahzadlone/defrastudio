@@ -33,10 +33,9 @@ includes:
 - a proposed application and package architecture;
 - a full UI-library blueprint for light, dark, high-contrast, and reduced
   motion behavior;
-- an exact-revision ecosystem bump/certification policy; and
-- three historical R00 light/dark directions in a no-dependency real-pixel
-  [direction lab](design-lab/README.md), plus the original guided
-  [visual decision folio](design-lab/review.html); and
+- an exact-revision ecosystem bump/certification policy;
+- a concise R00 [visual-direction record](docs/design/DIRECTION_CANDIDATES.md),
+  with the retired prototypes retained in Git history; and
 - an R01 [spectral refinement workshop](design-lab/refinement.html) with an
   eighteen-question guided Decision Theater, same-view alternatives, staged
   auditions and explicit locks, live light/dark specimens, truthful
@@ -122,8 +121,9 @@ will never direct users to placeholder commands that have not been verified.
 - Work in light, dark, high contrast, reduced motion, keyboard, touch, and
   narrow-screen environments.
 
-These are product commitments, not claims that the current R00 repository has
-implemented them. `STUDIO.md` records the status and caveats for each family.
+These are product commitments, not claims that the current planning repository
+has implemented them. `STUDIO.md` records the status and caveats for each
+family.
 
 ## Review order
 
@@ -145,17 +145,17 @@ implemented them. `STUDIO.md` records the status and caveats for each family.
    [access control](docs/planning/ACCESS_CONTROL_STUDIO.md), and
    [node control](docs/planning/NODE_CONTROL_PLANE.md).
 7. Review the [workbench synthesis](docs/planning/WORKBENCH_SYNTHESIS.md).
-8. Read the R00 record in
-   [visual directions](docs/design/DIRECTION_CANDIDATES.md).
+8. Read the concise R00
+   [visual-direction record](docs/design/DIRECTION_CANDIDATES.md) for the
+   composition signal carried into R01.
 9. Open the [R01 spectral refinement workshop](design-lab/refinement.html) to
    review the checked-in eighteen-choice draft baseline and inspect the locked
    mark assets. The Decision Theater still exposes every alternative in one
    view, and the secondary A/B workbench supports isolated depth/type/motion
    auditions without silently revising the accepted baseline.
 10. Complete the eight selected visual checks, then copy or download a revised
-    brief only when feedback changes a selection. The R00
-    [decision folio](design-lab/review.html) and standalone
-    [direction lab](design-lab/index.html) remain available as evidence.
+    brief only when feedback changes a selection. The retired R00 prototypes
+    remain recoverable from the commits named in the visual-direction record.
 
 ## Non-negotiable product rules
 

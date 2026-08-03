@@ -2,7 +2,8 @@
 
 ## 1. Purpose and evidence
 
-- Status: working source-backed inventory for R00.
+- Status: source-backed inventory produced in R00 and retained as the current
+  capability baseline.
 - Evidence date: 2026-08-02.
 - DefraDB evidence revision:
   `30498038191bd9c4a46e44cfd6a5f25f6ba92c51`.

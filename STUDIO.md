@@ -22,7 +22,8 @@ inventory lives in
 [DEFRADB_CAPABILITY_MAP.md](docs/planning/DEFRADB_CAPABILITY_MAP.md).
 
 No feature in this handbook should be read as already implemented unless it is
-explicitly marked **Implemented**. At R00, none are.
+explicitly marked **Implemented**. The current specification-stage repository
+contains no production feature implementation.
 
 ## 1. Product definition
 
@@ -1371,10 +1372,11 @@ tables, editors, evidence, confirmations, and safety reviews remain opaque.
 Light, dark and system are semantic peers. High contrast and forced colors are
 release requirements. Theme changes never alter evidence meaning.
 
-The historical R00 package remains in
-[DIRECTION_CANDIDATES.md](docs/design/DIRECTION_CANDIDATES.md) and the
-[Makeover direction lab](design-lab/README.md). The current non-final contract
-is [R01_SPECTRAL_REFINEMENT.md](docs/design/R01_SPECTRAL_REFINEMENT.md), with
+The historical R00 composition signal is summarized in
+[DIRECTION_CANDIDATES.md](docs/design/DIRECTION_CANDIDATES.md); its superseded
+interactive prototypes remain recoverable from the commits named there. The
+current non-final contract is
+[R01_SPECTRAL_REFINEMENT.md](docs/design/R01_SPECTRAL_REFINEMENT.md), with
 eleven archived theme-pair auditions, the selected P11 Polar Aurora application
 system, the selected Spectral Aperture brand bridge, real local type
 specimens, guided builder fixtures, and runtime decisions in the
@@ -1866,11 +1868,11 @@ The product does not invent savepoints or isolation modes.
   [QUALITY_PLAN.md](docs/planning/QUALITY_PLAN.md)
 - Upstream bump/certification policy:
   [UPSTREAM_COMPATIBILITY.md](docs/planning/UPSTREAM_COMPATIBILITY.md)
-- Design directions:
+- Historical R00 design signal:
   [DIRECTION_CANDIDATES.md](docs/design/DIRECTION_CANDIDATES.md)
 - UI library:
   [UI_LIBRARY_BLUEPRINT.md](docs/design/UI_LIBRARY_BLUEPRINT.md)
-- Real-pixel direction lab:
+- Current R01 visual workshop:
   [design-lab/README.md](design-lab/README.md)
 - Assumptions/descopes: [ASSUMPTIONS.md](docs/ASSUMPTIONS.md) and
   [DESCOPED.md](docs/DESCOPED.md)

@@ -7,7 +7,7 @@
 
 ## Last automated aggregate re-run
 
-- 2026-08-03T13:03:16Z - PASS for the complete R06 source, syntax, document,
+- 2026-08-03T13:26:24Z - PASS for the post-cleanup R06 source, syntax, document,
   and immutable-asset aggregate. The managed environment still cannot bind the
   local preview socket or launch Chrome past its Crashpad socket initialization,
   so R01 remains in progress pending rendered and assistive-technology evidence.
@@ -40,23 +40,24 @@
   validation, identity/NAC/P2P safety copy, unchanged asset matrix, and declared
   accessibility hooks. It does not exercise the complete browser DOM state
   machine.
-- Last run (builder): 2026-08-03T13:03:16Z - PASS for
+- Last run (builder): 2026-08-03T13:26:24Z - PASS for
   `R01-SPECTRAL-06` automated source/model/catalog assertions.
-- Verified (reviewer): 2026-08-03T13:03:29Z - PASS for the R06 source contract
-  after an independent focused audit; behavioral DOM and rendered verification
-  remain pending below.
+- Verified (reviewer): 2026-08-03T13:31:40Z - PASS for the post-cleanup R06
+  source contract after independent focused audits; behavioral DOM and
+  rendered verification remain pending below.
 - Status: PASS for current automated/source assertions; behavioral DOM and
   rendered checks remain V-001 through V-005 regardless of this result.
 
-### A-002 - Historical direction-lab and decision-folio source checks
+### A-002 - Archived R00 direction-lab evidence
 
-- What: runs `node design-lab/checks.mjs`.
-- Why: protects the R00 evidence artifacts, local-only resource rule, review
-  invalidation, selected contrast pairs, and reference boundary.
-- Last run (builder): 2026-08-03T13:03:16Z - PASS.
-- Verified (reviewer): 2026-08-03T02:58:53Z - PASS; independent source
-  reviewer reran the suite.
-- Status: PASS
+- What: records the retired R00 direction-lab and decision-folio boundary.
+- Why: preserves decision provenance without maintaining superseded executable
+  review code as a second regression surface.
+- Last executable run (builder): 2026-08-03T13:03:16Z - PASS before retirement.
+- Recovery: the originating commits are `530c211` and `2a5ff36`; the final
+  pre-cleanup tree is `1555221`. The accepted signal is summarized in
+  [`DIRECTION_CANDIDATES.md`](design/DIRECTION_CANDIDATES.md).
+- Status: PASS - archived evidence; no current executable gate.
 
 ### A-003 - Syntax, document links, assets, and repository hygiene
 
@@ -65,15 +66,18 @@
   `git diff --check`, and exact CLI/preservation/requirement counts.
 - Why: catches broken local delivery, missing assets, malformed metadata,
   accidental contract loss, and whitespace corruption.
-- Last run (builder): 2026-08-03T13:03:16Z - PASS for the
-  `R01-SPECTRAL-06` aggregate: 44 Markdown documents and 169 local targets,
-  all design-lab JavaScript/MJS syntax, JSON parsing, SVG/XML parsing,
-  `serve.sh` syntax, 39 brand checksums, raster recognition, both source suites,
+- Last run (builder): 2026-08-03T13:26:24Z - PASS for the post-cleanup
+  `R01-SPECTRAL-06` aggregate: 44 Markdown documents with 165 local links plus
+  one local image, all design-lab JavaScript/MJS syntax, JSON parsing, SVG/XML
+  parsing,
+  `serve.sh` syntax, 39 brand checksums, raster recognition, the current R01
+  source suite,
   and `git diff --check`.
-- Verified (reviewer): 2026-08-03T13:03:29Z - PASS for both source suites,
-  JavaScript syntax, all 39 immutable asset hashes, and `git diff --check`.
-  The complete document/JSON/XML aggregate remains builder evidence; rendered
-  browser/assistive-technology evidence is intentionally outside A-003.
+- Verified (reviewer): 2026-08-03T13:31:40Z - PASS for the current R01 suite,
+  four JavaScript/MJS files, all 39 immutable asset hashes, all Markdown local
+  targets, two JSON and 22 SVG files, shell syntax, 21 raster files, the
+  obsolete-reference scan, and `git diff --check`. Rendered browser/
+  assistive-technology evidence is intentionally outside A-003.
 - Status: PASS for the builder aggregate and independently reviewed source/
   asset subset; rendered evidence remains tracked separately.
 
@@ -86,9 +90,9 @@
   schema and canonical eighteen-choice draft baseline, the required-choice
   count is eighteen, and the immutable asset manifest remains
   `R01-SPECTRAL-03`.
-- Last run (builder): 2026-08-03T13:03:16Z - PASS for the R06 source/model/
+- Last run (builder): 2026-08-03T13:26:24Z - PASS for the R06 source/model/
   manifest contract and unchanged `R01-SPECTRAL-03` asset snapshot.
-- Verified (reviewer): 2026-08-03T13:03:29Z - PASS for the R06 static brand/
+- Verified (reviewer): 2026-08-03T13:31:40Z - PASS for the R06 static brand/
   interaction contract and unchanged 39-file asset payload. Rendered validation
   is still pending.
 - Status: PASS for R06 automated/static assertions; rendered optical validation

@@ -26,7 +26,6 @@ argument if 4173 is occupied.
 
 ```bash
 node design-lab/refinement-checks.mjs
-node design-lab/checks.mjs
 node --check design-lab/refinement.js
 node --check design-lab/refinement-model.js
 sh -n design-lab/serve.sh
