@@ -3,8 +3,8 @@
 ## Document status
 
 - Product: DefraStudio.
-- Handbook status: working specification with the R03.2 application
-  coordination slice complete.
+- Handbook status: working specification with R03.3 parameter/build-identity
+  implementation complete and R03.4 redaction/diagnostics next.
 - Last updated: 2026-08-04.
 - DefraDB evidence revision:
   `30498038191bd9c4a46e44cfd6a5f25f6ba92c51`.
@@ -14,8 +14,11 @@
   complete private framework/platform-neutral request/stream coordination
   kernel with 65 focused application tests, a final 145-test A-008 aggregate,
   and clean independent code/integration audits after correction and replay.
-  No DefraDB product
-  UI, adapter, transport/network behavior, node request, command execution,
+  R03.3 deterministic parameter preparation and Studio build identity is
+  complete in this focused changeset: 111 focused tests, the final 190-test
+  aggregate, A-009, and independent API, contract, and security audits pass
+  after correction and replay. No DefraDB product UI, adapter,
+  transport/network behavior, node request, command execution,
   persistence, or production styling is implemented.
 - License: DefraStudio-authored material is MIT.
 
@@ -31,8 +34,9 @@ inventory lives in
 
 No feature in this handbook should be read as already implemented unless it is
 explicitly marked **Implemented**. The current repository has completed the
-R03.1 domain behavior slice and source-only R03.2 coordination slice; neither
-implements a user-facing DefraDB workflow.
+R03.1 domain behavior, source-only R03.2 coordination, and source-only R03.3
+parameter/build-identity slices; none implements a user-facing DefraDB
+workflow.
 
 ## 1. Product definition
 
@@ -1588,12 +1592,16 @@ pass.
 R03.1, complete in commit `d239667`, implements dependency-free typed evidence/
 provenance, branded parser boundaries, separate node/actor/credential/DAC/NAC/
 transaction/schema/temporal context, memory-only quarantine for incomplete
-proof, and structural query identity. R03.2 request settlement and stream
+proof, and structural context/cache identity. R03.2 request settlement and stream
 ownership are **Implemented** as a source-only coordination kernel: 65 focused
 application tests, the final 145-test A-008 aggregate, and independent clean
-audits pass. It still opens no request or stream and executes no effect.
-Later R03 slices add hashing, redaction/diagnostics, and the
-command gateway. R04 then builds profiles, adapters, capability handshake,
+audits pass. It still opens no request or stream and executes no effect. R03.3
+is **Implemented** as a source-only parameter/build-identity slice with
+deterministic parameter preparation, application-owned query-key version 2,
+and Studio build identity. Its A-009 ledger, 111 focused tests, 190-test
+aggregate, and independent clean audits pass. R03.4
+separately adds redaction/diagnostics, and R03.5 adds the command gateway. R04
+then builds profiles, adapters, capability handshake,
 shell, navigator, inspector, and fixture-first states; none of those surfaces
 is implemented yet.
 
@@ -1930,6 +1938,8 @@ The product does not invent savepoints or isolation modes.
   [ARCHITECTURE.md](docs/planning/ARCHITECTURE.md)
 - R03.2 request/stream coordination:
   [R03_REQUEST_STREAM_KERNEL.md](docs/planning/R03_REQUEST_STREAM_KERNEL.md)
+- R03.3 parameter preparation and Studio build identity:
+  [R03_HASHING_BUILD_IDENTITY.md](docs/planning/R03_HASHING_BUILD_IDENTITY.md)
 - Delivery:
   [MASTER_PLAN.md](docs/planning/MASTER_PLAN.md)
 - Quality:

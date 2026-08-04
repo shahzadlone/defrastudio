@@ -12,8 +12,10 @@ proof in a public issue.
 DefraStudio is in non-production R03 development with open R01 rendered
 validation and R02 registry-backed certification. R03.1 is complete in commit
 `d239667`; R03.2's aggregate, A-008 automated evidence, and independent clean
-audits pass after correction and replay. No release is supported yet. Security
-defects in the planning and decision
+audits pass after correction and replay. R03.3 parameter/build identity now
+passes A-009, its 190-test aggregate, and independent API, contract, and
+security audits after correction and replay. No release is supported yet.
+Security defects in the planning and decision
 artifacts, isolated component workbench, domain/application packages, npm
 workspace, neutral sentinel, lockfile, build/quality tools, or CI definition
 should still be reported and corrected before production promotion.
@@ -64,6 +66,14 @@ should still be reported and corrected before production promotion.
   plus transaction fingerprint across endpoint aliases. Receipt evidence is a
   canonical SHA-256 correlation digest, never an echoed URL, header, bearer
   value, body, or error string.
+- R03.3 treats `parseParamsHash` as representation validation only. The completed
+  contract requires a conformance-gated SHA-256 port and an opaque, context-
+  bound identity over a bounded immutable canonical snapshot before request,
+  stream, or query-key admission. Plain parameter hashes remain linkable and
+  non-export-safe. Studio source/build identity remains separate from node
+  build evidence, compatibility certification, artifact checksums, signatures,
+  and external attestations. No production crypto provider or metadata injector
+  is authorized by the source-only slice.
 - The R01 component workbench builds separately into
   `dist/component-workbench`, is visibly candidate-only and no-indexed, uses a
   local-only CSP and illustrative fixtures, and contains no adapter, request,
@@ -85,6 +95,8 @@ Assets:
 - integrity of candidate assets and their provenance;
 - integrity and isolation of both static build outputs;
 - integrity of the npm lockfile and quality evidence;
+- confidentiality and lifecycle of captured canonical parameter snapshots;
+- integrity of parameter identities and self-reported Studio build metadata;
 - raw endpoints, identities, credentials, transaction/schema/temporal IDs, and
   protected results at future context/cache boundaries.
 
@@ -100,7 +112,11 @@ Trust boundaries:
 - context identity entering future query caches through the R03 structural key;
 - future normalized request/stream observations entering opaque R03.2 ingress
   boundaries; and
-- future adapter cleanup receipts releasing a quarantined stream owner.
+- future adapter cleanup receipts releasing a quarantined stream owner;
+- inert normalized values entering the bounded canonicalizer;
+- disposable protected parameter bytes entering a future asynchronous SHA-256
+  provider; and
+- compile-time/generated metadata entering the Studio build resolver.
 
 `attestSafeMessage` is deliberately not a redactor. It validates the shape of a
 message only after a future adapter/diagnostic boundary has removed credentials
@@ -121,7 +137,12 @@ Abuse and failure cases:
 - local detach or client abort being misreported as server cancellation or
   rollback; and
 - abandoned, overflowing, or unsuccessfully closed streams leaking protected
-  payloads or freeing an owner before cleanup proof.
+  payloads or freeing an owner before cleanup proof;
+- accessors/proxies or depth/width/byte bombs abusing parameter reflection;
+- a hash provider mutating, retaining, hanging on, or failing protected bytes;
+- forged, copied, released, cross-authority, or wrong-context parameter
+  identities entering request/stream/query-key ownership; and
+- forged or incomplete self-reported build metadata appearing authoritative.
 
 Mitigations:
 
@@ -137,7 +158,13 @@ Mitigations:
 - opaque coordinator-minted capabilities, synchronous context/owner revocation,
   closed immutable effects, first-terminal settlement, no side-effect replay,
   bounded payload-free capacity accounting, drop/gap records, and cleanup
-  quarantine; and
+  quarantine;
+- inert-value grammar, incremental hard budgets, synchronous in-flight capacity
+  reservations, disposable provider copies, post-await mutation checks, and
+  generation/revocation guards around parameter preparation;
+- opaque authority-bound parameter capabilities instead of caller digests;
+- exact closed build metadata with explicit dirty/unavailable/toolchain gaps and
+  a structural completeness result that never authorizes release; and
 - explicit unavailable states where the audited runtime cannot prove stream
   close/drain ownership.
 
@@ -151,6 +178,43 @@ Residual risk:
   live advisory audit. Cached or source-only results are not release security
   evidence; the exact pending commands are recorded in
   `planning/DEPENDENCY_REGISTER.md`.
+- A future hashing provider can retain or indefinitely hold the disposable bytes
+  it receives. R03.3 bounds authority state and prevents late minting, but
+  provider timeout/isolation and non-retention proof belong to its infrastructure
+  implementation gate.
+- Canonical parameter snapshots remain in authority-owned memory until explicit
+  identity/context release or authority disposal. A context-revoked preparation
+  remains capacity-charged until its non-cancellable digest settles; disposal
+  clears local accounting but cannot erase bytes retained by an asynchronous
+  continuation or provider.
+- R03.3 request/stream admission retains only a verified correlation hash. A
+  post-admission identity release does not alter the immutable coordination
+  record, but the hash cannot authorize or reconstruct a dispatch. R03.5 must
+  reject dispatch unless it can atomically consume a still-live one-shot
+  authority snapshot lease; stream reconnect is not parameter re-dispatch.
+- A hostile JavaScript `Proxy` can run or never return from a reflection trap.
+  The source-only canonicalizer, request/stream capture, and build-metadata
+  parser catch completed reflection failures, but no synchronous library can
+  preempt a non-terminating trap. Future adapters must decode bounded bytes into
+  inert data before invoking these boundaries, and a worker/isolation budget is
+  required before hostile live objects are admitted.
+- Source and compatibility discriminators are captured separately from their
+  final exact build-metadata records. A hostile `Proxy` can therefore present
+  non-atomic self-reported observations even though outputs remain sanitized and
+  release authorization never follows from this metadata. The production
+  metadata adapter must capture one inert record once before validation.
+- Later request/stream lifecycle methods consume typed, Studio-issued current
+  contexts and can throw a fixed `TypeError` for a runtime-forged object. Future
+  adapter boundaries must normalize current context once and R03.4 diagnostics
+  must map any rejected runtime shape without echoing caller content.
+- Any failed, malformed, mutating, or aliased digest response permanently
+  invalidates that SHA-256 service instance. Recovery is explicit construction
+  and conformance of a new provider-backed service; no failed service is silently
+  retried or downgraded.
+- A build-metadata provider may also fail to settle. The source-only resolver
+  deliberately owns no clock or cancellation primitive; production metadata
+  injection requires an infrastructure timeout/isolation gate before it is
+  trusted as observed build evidence.
 
 ## Future production requirements
 

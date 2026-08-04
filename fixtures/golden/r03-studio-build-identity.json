@@ -1,0 +1,31 @@
+{
+  "contractRevision": "defrastudio-studio-build-v1",
+  "descriptor": {
+    "artifact": "studio",
+    "channel": "release",
+    "compatibility": {
+      "audit": "audited",
+      "manifestFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "state": "known"
+    },
+    "contractRevision": "defrastudio-studio-build-v1",
+    "packageLockFingerprint": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "product": "defrastudio",
+    "productVersion": "0.0.0",
+    "source": {
+      "cleanliness": "clean",
+      "inventoryFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "1111111111111111111111111111111111111111",
+      "state": "known"
+    },
+    "toolchain": {
+      "node": "24.13.1",
+      "npm": "11.17.0",
+      "typescript": "6.0.3",
+      "vite": "8.0.16"
+    }
+  },
+  "fingerprint": "sha256:28f752d5201f3a3c2ba1241d297395249f549eab5d74f229b11a2c0baa94920b",
+  "releaseEvidenceComplete": true,
+  "releaseEvidenceGaps": []
+}

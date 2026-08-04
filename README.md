@@ -20,12 +20,16 @@ onboarding, help, examples, marketing, and screenshots.
 ## Current status
 
 DefraStudio is currently implementing the framework- and platform-independent
-R03 application coordination foundation while R01 rendered validation and R02
+R03 truth, identity, and safety foundation while R01 rendered validation and R02
 registry-backed certification remain open evidence workstreams. R03.1 is
 complete in commit `d239667`; the R03.2 request/stream kernel is complete in
-this focused changeset with 65 focused application tests and a final 145-test
+commit `79df778` with 65 focused application tests and a final 145-test
 A-008 aggregate. Independent code and integration audits are clean after their
-findings were corrected and replayed. A runnable but intentionally unstyled
+findings were corrected and replayed. R03.3 deterministic parameter preparation
+and Studio build identity is complete in this focused changeset with 111 focused
+tests, a clean 190-test aggregate, and clean independent API, contract, and
+security audits. R03.4 centralized redaction and structured diagnostics is the
+next separately gated slice. A runnable but intentionally unstyled
 engineering sentinel exercises the selected React, strict TypeScript, Vite, and
 npm source/build path. A separately built R01 component workbench exercises the
 accepted visual foundation with illustrative fixtures only. Neither surface is
@@ -48,12 +52,14 @@ browser evidence. The current baseline includes:
   dependency-boundary, license, CSP/bundle, and deterministic-output gates;
 - a dependency-free `@defrastudio/domain` package with exhaustive evidence and
   provenance, branded parser boundaries, typed context isolation, memory-only
-  quarantine for incomplete proof, and versioned structural query keys;
+  quarantine for incomplete proof, and structural context/cache identities;
 - a private `@defrastudio/application` package with source-only request
   settlement and stream-ownership coordination: structural context checks,
   truthful stop/outcome-unknown semantics, single-owner stream epochs, bounded
-  admission, and cleanup quarantine, with no adapter, network, storage, clock,
-  runtime, or UI implementation;
+  admission, cleanup quarantine, authority-proven canonical parameters, an
+  application-owned query-key-v2 assembler, and deterministic Studio build
+  identity, with no adapter, network, storage, clock, runtime, or UI
+  implementation;
 - a concise R00 [visual-direction record](docs/design/DIRECTION_CANDIDATES.md),
   with the retired prototypes retained in Git history; and
 - an R01 [spectral refinement workshop](design-lab/refinement.html) with an
@@ -247,18 +253,20 @@ each family.
 
 ## Status
 
-R03.2 is complete in this focused changeset; R03.1 is committed as `d239667`,
+R03.2 is complete in commit `79df778`; R03.1 is committed as `d239667`,
 and R01 rendered validation and R02 registry-backed certification remain open
-evidence workstreams. The next product-behavior step is a separately gated
-R03.3 contract for redaction/diagnostics and hashing/build identity.
+evidence workstreams. R03.3 deterministic parameter preparation and Studio
+build identity is complete in this focused changeset. R03.4 will separately own
+centralized redaction/diagnostics; R03.5 will own the command gateway.
 DefraDB capability discovery, complete CLI parity, node lifecycle/control-plane
 design, workbench synthesis, upstream bump policy, R00 direction package, and
 the non-final spectral/identity review artifacts are complete. All eighteen R01
 choices and 8/8 maintainer visual acceptance are recorded. The neutral workspace
 and isolated candidate workbench build and have cheap local quality gates. The
-pure domain package implements evidence/context contracts, and the private
-application package contains the completed source-only coordination kernel. No surface
-implements a DefraDB workflow, adapter, transport, node request, or promoted
+pure domain package implements evidence/context and build-descriptor contracts,
+and the private application package contains the completed source-only
+coordination and parameter/build-identity slices. No surface implements a
+DefraDB workflow, adapter, transport, node request, or promoted
 production styling. Saved rendered/
 DOM evidence plus browser, keyboard, assistive-technology, responsive, optical,
 provenance, release, and reduced-motion validation remain before production

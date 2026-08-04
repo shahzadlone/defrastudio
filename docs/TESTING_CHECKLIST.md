@@ -7,6 +7,16 @@
 
 ## Last automated aggregate re-run
 
+- 2026-08-04T12:16:58Z - PASS for the final R03.3 source/build-probe
+  aggregate: Node 24.13.1, npm 11.17.0, and locked Vite 8.0.16 source contract;
+  formatting; 173-text-file/214-link content hygiene; typed lint; strict
+  TypeScript; 190/190 native tests including 111 focused R03.3/regression tests;
+  R01 regression; 30 source files across three registered workspaces; both
+  static builds and distribution gates; deterministic 15-file output across two
+  targets; and the five-manifest/138-package dependency/license/runtime policy.
+  A-009 and fresh API, contract, and security audits are CLEAN with no remaining
+  P0/P1 finding after correction and replay. The cached Vite 8.0.3 build probe
+  does not close the registry-backed R02 exact-install/tree/audit/CI gate.
 - 2026-08-04T10:25:42Z - PASS for the final R03.2 source/build-probe aggregate:
   Node 24.13.1, npm 11.17.0, and locked Vite 8.0.16 source contract; formatting;
   161-text-file/205-link content hygiene; typed lint; strict TypeScript; 145/145
@@ -91,6 +101,10 @@
   final aggregate, and independent clean audits pass. R01 rendered evidence and
   R02 exact-install/tree/audit/CI remain separate warnings; neither is claimed
   by R03.2.
+- A-009 R03.3 is PASS. Deterministic parameter preparation, opaque parameter
+  provenance, query-key version 2, and Studio build identity pass 111 focused
+  tests, the final 190-test aggregate, source/boundary review, and independent
+  API, contract, and security audits after correction and replay.
 
 ## Automated and source-level regression
 
@@ -217,8 +231,12 @@
 - What: validates the dependency-free `@defrastudio/domain` workspace,
   exhaustive evidence/provenance states, bounded branded parser contracts,
   monotonic context revisions, node/actor/credential and DAC/NAC type
-  separation, context-complete structural query keys, memory-only isolation for
-  incomplete proof, and the checked-in golden key fixture.
+  separation, context-complete legacy version-1 structural query keys, memory-
+  only isolation for incomplete proof, and the preserved checked-in
+  `r03-query-key-v1.json` fixture. R03.3 supersedes the public assembler without
+  rewriting this historical evidence. Its v1 parameter slot proves structural
+  separation of a supplied branded digest representation, not derivation from
+  the value; A-009 owns that later authority proof.
 - Why: prevents unknown-to-success promotion, raw context leakage, and
   protected cache reuse across node, actor, token, transaction, authority,
   schema, temporal, runtime, contract, operation, or parameter changes before
@@ -290,6 +308,56 @@
   R02 exact-install gates remain separate and open.
 - Status: PASS - the source-only R03.2 exit gates are complete. This does not
   close the separate R01 rendered or R02 exact-install certification gates.
+
+### A-009 - R03.3 parameter preparation and Studio build identity
+
+- What: validates `defrastudio-json-v1` bounded canonical JSON, the application-
+  owned SHA-256 port conformance gate, opaque context-bound prepared-parameter
+  identities, request/stream/query-key rejection of bare digests, query-key
+  version 2, and `defrastudio-studio-build-v1` deterministic build identity.
+- Why: prevents a shape-valid caller digest from forcing same-context
+  parameter collisions, prevents mutable hash/dispatch aliases, and prevents
+  Studio source, artifact, node-build, compatibility, and attestation evidence
+  from collapsing into one misleading build string.
+- Required unit/golden coverage: every accepted primitive/container; object-key
+  permutations; array ordering; number and Unicode edges; exact canonical bytes
+  and digests; hash-domain separation; build descriptor field/state matrix; and
+  checked-in public synthetic fixtures.
+- Required negative/property coverage: undefined/non-finite/bigint/function/
+  symbol; sparse/cyclic/accessor/symbol/non-enumerable/non-plain values; malformed
+  Unicode; exact depth/node/container/key/string/byte ceilings; throwing or
+  malformed/mutating hash ports; forged/released/cross-authority/wrong-context
+  parameter identities; original-input mutation; raw-value non-serialization;
+  version-1/version-2 key separation; dirty/unavailable release ineligibility;
+  and a bounded insertion-order/idempotence/mutation corpus.
+- Privacy posture: a plain parameter hash is linkable internal integrity/
+  correlation metadata, not redaction, anonymity, or export approval. Canonical
+  content remains private transient authority state and is released explicitly.
+- Applicability: no browser, screenshot, keyboard, screen-reader, responsive,
+  or visual check applies. R01 rendered and R02 exact-install gates remain
+  separate. No production crypto provider, adapter, persistence, diagnostics,
+  redaction, command, node call, or UI is authorized.
+- Focused run: PASS - 111/111 tests across parameter preparation, request and
+  stream admission/lifetime, application build resolution, and domain build-
+  descriptor parsing. The run includes exact goldens, boundary ceilings,
+  hostile accessors/proxies/providers, export quarantine, retained-snapshot
+  release/disposal, post-admission release/reconnect, and build-union coverage.
+- Aggregate run: PASS - verification started at `2026-08-04T12:16:58Z`;
+  `npm run check` completes 190/190 tests, formatting,
+  173-file/214-link content validation, lint, type-checking, R01 static checks,
+  30 source files across three workspace boundaries, both distribution builds
+  and budgets, 15 deterministic files across two targets, and 5-manifest/
+  138-package license/dependency checks. The locked contract is Node 24.13.1,
+  npm 11.17.0, and Vite 8.0.16; the cached non-server build probe still reports
+  Vite 8.0.3 and does not close R02 registry certification.
+- Required independent audit: PASS - fresh API, contract, and security reviews
+  are CLEAN after correction and replay with no unresolved P0 or P1 findings.
+  The security review's non-blocking P2 follow-ups remain explicitly assigned
+  to R03.5 one-shot snapshot consumption and future adapter/infrastructure
+  capture and controlled-rejection boundaries.
+- Status: PASS - source-only R03.3 is complete. This does not close R01 rendered
+  evidence, R02 registry-backed certification, or authorize R03.4 diagnostics,
+  R03.5 dispatch, adapters, persistence, node calls, or production UI.
 
 ## Visual UI and interaction - live browser required
 

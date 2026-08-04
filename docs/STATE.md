@@ -8,10 +8,14 @@
 
 - Product: DefraStudio, a local-first development and operations interface for
   DefraDB.
-- Phase: pre-production application coordination with open R01/R02 external
-  evidence.
-- Completed product-behavior stage: R03.2 request settlement and stream
-  ownership under
+- Phase: pre-production evidence and coordination foundation with open R01/R02
+  external evidence; R03.4 redaction/diagnostics is next.
+- Latest completed product-behavior stage: R03.3 deterministic parameter
+  preparation and Studio build identity, completed in this focused changeset
+  under
+  [ADR-0005](planning/decisions/0005-add-deterministic-parameter-and-build-identity.md).
+  R03.2 request settlement and stream ownership completed in commit `79df778`
+  under
   [ADR-0004](planning/decisions/0004-add-application-coordination-kernel.md).
   R03.1 completed and was committed as `d239667` under
   [ADR-0003](planning/decisions/0003-begin-domain-kernel-before-external-validation.md).
@@ -39,8 +43,12 @@
   `@defrastudio/application` package now contains the R03.2 request-settlement
   and stream-ownership source. Its 65 focused application tests, final 145-test
   A-008 aggregate, and independent clean code/integration audits pass after
-  correction and replay. A
-  separately built, validation-only R01 component workbench
+  correction and replay. R03.3 now completes bounded canonical parameter
+  preparation, computed opaque parameter identity, query-key version 2, and
+  deterministic Studio build identity. Its 111 focused tests, final 190-test
+  aggregate, A-009 ledger, and independent API, contract, and security audits
+  pass after correction and replay.
+  A separately built, validation-only R01 component workbench
   exercises candidate tokens, responsive fixtures, causal-trace motion, and
   mark treatments without node calls or production imports. There is no
   adapter, network, transport, node request, command execution, persistence,
@@ -69,10 +77,11 @@
   boundary coverage. The normative R03.2 contract adds truthful first-terminal
   request settlement, structural-context admission, one-owner/one-ingress
   stream epochs, bounded capacity accounting, and cleanup quarantine without
-  executing any returned effect.
-- Next action: preserve R03.2 in its focused commit, then define the bounded
-  R03.3 redaction/diagnostics and hashing/build-identity contract, test matrix,
-  and ADR boundary before implementation. In a browser/registry-capable
+  executing any returned effect. The normative R03.3 contract separates
+  parameter/build identity from later redaction/diagnostics and command work.
+- Next action: frame the R03.4 centralized redaction and structured-diagnostics
+  contract, ADR, threat model, and A-010 acceptance ledger before its source
+  implementation begins. In a browser/registry-capable
   environment, separately close the still-required R01 rendered evidence and
   R02 exact-install/audit/CI gates.
 
@@ -96,11 +105,13 @@
 - [>] R03 - R03.1 implements the framework-independent evidence/provenance,
   branded-value, context-snapshot, cache-quarantine, and structural-query-key
   foundation and is committed as `d239667`. R03.2 request settlement and stream
-  ownership are complete in this focused changeset: 65 focused application
+  ownership are complete in commit `79df778`: 65 focused application
   tests, the final 145-test aggregate, A-008 automated evidence, and independent
   clean code/integration audits pass after correction and replay.
-  Redaction/diagnostics, hashing/build identity, and the command gateway remain
-  later slices.
+  R03.3 parameter preparation/build identity is complete in this focused
+  changeset: 111 focused tests, the 190-test aggregate, A-009, and independent
+  clean audits pass after correction and replay. R03.4 redaction/diagnostics
+  and R03.5 the command gateway remain later slices.
 - [ ] R04 - Build the fixture-first shell, routing, context bar, and inspector.
 - [ ] R05 - Restore historical data-workflow parity behind normalized adapters.
 - [ ] R06 - Integrate the DQL workbench and safe OpenAPI reference workflows.
@@ -275,9 +286,10 @@ ignoring it.
 - ADR-0002 permits the neutral R02 engineering scaffold and a separately built,
   fixture-only R01 candidate workbench. ADR-0003 permits the pure R03 domain
   kernel and ADR-0004 permits the source-only application coordination kernel
-  while R01/R02 external evidence remains open; production UI, adapters,
-  transports, commands, persistence, network/runtime behavior, and node
-  behavior remain gated.
+  while ADR-0005 permits the completed parameter/build-identity slice. R01/R02
+  external evidence remains open; production UI, adapters, transports,
+  commands, persistence, network/runtime behavior, and node behavior remain
+  gated.
 - No remote push is required for local progress.
 - DefraStudio visualizes observed state, configures supported inputs, and
   dispatches reviewed requests; DefraDB remains authoritative for engine
@@ -304,6 +316,17 @@ ignoring it.
 
 ## Current verification evidence
 
+- The final R03.3 aggregate begun at 2026-08-04T12:16:58Z passes the exact Node
+  24.13.1/npm 11.17.0/locked Vite 8.0.16 source contract, formatting, 173-text-
+  file/214-link content hygiene, typed lint, strict TypeScript, 190/190 native
+  tests including 111 focused R03.3/regression tests, R01 regression, 30-source-
+  file boundaries across three workspaces, both static builds and distribution
+  gates, deterministic 15-file output across two targets, and the five-
+  manifest/138-package dependency/license/runtime policy. A-009 is PASS. Fresh
+  API, contract, and security audits are CLEAN with no unresolved P0/P1 finding
+  after correction and replay; non-blocking security follow-ups are assigned to
+  R03.5 and future adapter/infrastructure gates. The cached Vite 8.0.3 build
+  probe still does not substitute for exact registry-backed R02 evidence.
 - The final R03.2 aggregate begun at 2026-08-04T10:25:42Z passes the exact Node
   24.13.1/npm 11.17.0/locked Vite 8.0.16 source contract, formatting, 161-text-
   file/205-link content hygiene, typed lint, strict TypeScript, 145/145 native

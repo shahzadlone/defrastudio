@@ -21,6 +21,15 @@ pass after correction and replay. It does not
 authorize an adapter, transport, network call, storage, clock/timer,
 cancellation execution, node behavior, or UI.
 
+R03.3 is complete in this focused changeset under
+[ADR-0005](decisions/0005-add-deterministic-parameter-and-build-identity.md).
+It adds bounded canonical parameter preparation, an application-owned SHA-256
+port, opaque context-bound parameter identities, query-key version 2, and a
+deterministic Studio build descriptor. Its A-009 ledger, 111 focused tests,
+190-test aggregate, and independent clean audits pass. It adds no production
+crypto provider, adapter, cache, build-plugin injection, environment/Git
+lookup, diagnostics, redaction, persistence, node behavior, or UI.
+
 ## Runtime modes
 
 ### Embedded same-origin - primary
@@ -116,8 +125,11 @@ apps/
 
 packages/
   domain/
-    evidence/
-    identifiers/
+    src/evidence.ts
+    src/values.ts
+    src/context.ts
+    src/build-identity.ts
+    # Later domain families:
     node/
     identity/
     collections/
@@ -132,8 +144,12 @@ packages/
     access/
     operations/
   application/
-    request-settlement/
-    stream-ownership/
+    src/request-settlement.ts
+    src/stream-ownership.ts
+    src/parameter-identity.ts
+    src/parameter-snapshot-store.ts
+    src/studio-build-identity.ts
+    # Later application families:
     commands/
     queries/
     reviews/
@@ -179,6 +195,14 @@ tools/
 
 Feature routes consume packages; packages never import route code. Raw
 OpenAPI/DQL/SourceHub/WASM response types remain inside their adapters.
+
+The nine `src/*.ts` entries under `domain` and `application` above are current
+source files; the family directories below them are planned ownership
+boundaries, not implemented packages. Parameter canonicalization and Studio
+build resolution live in the application layer because they call ports. The
+prepared-parameter capability and its private retained-snapshot store are also
+application-owned. Structural context meaning plus build-role and descriptor
+grammar remain domain-owned.
 
 ## Domain foundations
 
@@ -284,8 +308,12 @@ quarantine incomplete node/identity/authority proof in a memory-only isolated
 scope. DAC names Local versus SourceHub independently from the exact NAC
 `not-configured`, `enabled`, or `disabled-temporarily` status. Captured
 snapshots clone/freeze nested evidence and query-key construction accepts the
-opaque snapshot rather than a caller-supplied cache scope. A generic unknown or
-untrusted user assertion never becomes a cross-context reusable key.
+opaque snapshot rather than a caller-supplied cache scope. R03.3 removes the
+public domain query assembler: the application-owned version-2 assembler now
+requires an authority-proven prepared parameter identity and exact authentic
+context, while the historical version-1 fixture remains quarantine evidence. A
+generic unknown or untrusted user assertion never becomes a cross-context
+reusable key.
 
 ### Request settlement and stream ownership
 
@@ -327,10 +355,11 @@ runtime session. Retained attempt/epoch uniqueness is hard-capped; coordinator
 rotation occurs only at a quiescent boundary after cleanup and uncertainty are
 resolved or transferred into explicit recovery state.
 
-All effects are closed immutable instructions for a future adapter or
-infrastructure caller. The current package does not execute them and performs
-no automatic reconnect, scheduling, persistence, redaction, hashing, or UI
-state management.
+All R03.2 effects are closed immutable instructions for a future adapter or
+infrastructure caller. The coordinators do not execute them and perform no
+automatic reconnect, scheduling, persistence, redaction, or UI state
+management. R03.3 adds application-owned canonical hashing through an abstract
+port; no production hash provider, network, storage, or runtime effect exists.
 
 ### Command gateway
 
@@ -479,15 +508,21 @@ Each meaningful operation records a safe structured event with:
 
 - controlled event name;
 - occurrence time;
-- hashed node key when allowed;
+- a future keyed, session-local node pseudonym when explicitly allowed, never a
+  raw node key or plain dictionary-guessable digest;
 - actor kind, never token or raw identity;
 - route/operation kind;
 - result category;
 - duration bucket;
 - correlation identity;
-- safe parameters hash;
+- an export-policy-gated correlation reference; a plain parameter hash is
+  linkable internal metadata and is not safe merely because it is SHA-256;
 - API/capability contract revision;
 - DefraStudio version and commit.
+
+Studio source/build identity, emitted-artifact digest, selected-node build
+evidence, and the audited upstream compatibility combination use separate
+types. None is an authenticity attestation by itself.
 
 Remote analytics is absent by default. Diagnostic export first builds and
 redacts a manifest, then lets the user inspect it before download.

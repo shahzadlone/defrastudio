@@ -84,18 +84,24 @@ Read the relevant specialist contract before touching its area:
 - Accepted R01 draft inputs:
   [R01_SELECTION_RECORD.md](docs/design/R01_SELECTION_RECORD.md)
 - UI library: [UI_LIBRARY_BLUEPRINT.md](docs/design/UI_LIBRARY_BLUEPRINT.md)
-- Current R03 implementation contract:
+- Completed R03.1 implementation contract:
   [R03_EVIDENCE_CONTEXT_KERNEL.md](docs/planning/R03_EVIDENCE_CONTEXT_KERNEL.md)
-- Current R03 request/stream coordination contract:
+- Completed R03.2 request/stream coordination contract:
   [R03_REQUEST_STREAM_KERNEL.md](docs/planning/R03_REQUEST_STREAM_KERNEL.md)
+- Completed R03.3 parameter/build-identity contract:
+  [R03_HASHING_BUILD_IDENTITY.md](docs/planning/R03_HASHING_BUILD_IDENTITY.md)
 - Assumptions and approved descopes: [ASSUMPTIONS.md](docs/ASSUMPTIONS.md) and
   [DESCOPED.md](docs/DESCOPED.md)
 - Internal source/license evidence: [REFERENCE_AUDIT.md](docs/planning/REFERENCE_AUDIT.md)
 
 ## Current state
 
-- Completed product-behavior stage: R03.2 request settlement and stream
-  ownership under
+- Latest completed product-behavior stage: R03.3 deterministic parameter
+  preparation and Studio build identity, completed in this focused changeset
+  under
+  [ADR-0005](docs/planning/decisions/0005-add-deterministic-parameter-and-build-identity.md).
+  R03.2 request settlement and stream ownership is complete in commit
+  `79df778` under
   [ADR-0004](docs/planning/decisions/0004-add-application-coordination-kernel.md).
   R03.1 is complete in commit `d239667` under
   [ADR-0003](docs/planning/decisions/0003-begin-domain-kernel-before-external-validation.md).
@@ -107,10 +113,10 @@ Read the relevant specialist contract before touching its area:
   quality harness are implemented. The framework-independent
   `@defrastudio/domain` workspace owns immutable R03 meaning. The private,
   framework/platform-neutral `@defrastudio/application` workspace now contains
-  the source-only R03.2 coordination kernel. Its 65 focused application tests
-  and final 145-test aggregate pass. Independent code and integration audits
-  are clean after their findings were corrected and replayed. It emits
-  immutable effects but has no
+  the completed source-only R03.2 coordination kernel plus the completed R03.3
+  parameter/build-identity slice. R03.3 passes 111 focused tests, the final
+  190-test aggregate, A-009, and independent API, contract, and security audits
+  after correction and replay. The package emits immutable effects but has no
   adapter, transport, network, storage, timer, node, or UI behavior. The
   isolated R01 component workbench is a fixture-only candidate and must stay
   outside the production application entry until its gates pass.
@@ -132,10 +138,10 @@ Read the relevant specialist contract before touching its area:
   validation, and outlined lockups remain open.
 - Architecture: React, strict TypeScript, Vite static output, and npm repository
   truth are locked by ADR-0002. All feature dependencies remain gated.
-- Current priority: preserve the completed R03.2 boundary in a focused commit,
-  then define the separately gated R03.3 redaction/diagnostics and hashing/build-
-  identity contract before implementing it. A-008 is PASS. Keep R01 candidate styling
-  isolated and
+- Current priority: preserve the completed R03.3 boundary, then frame and gate
+  R03.4 centralized redaction and structured diagnostics before implementation.
+  A-008 and A-009 are PASS.
+  Keep R01 candidate styling isolated and
   preserve the accepted eighteen-choice baseline. Separately capture the open
   browser evidence and certify the exact registry-backed R02 graph when those
   environments become available.

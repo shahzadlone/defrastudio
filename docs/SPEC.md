@@ -46,6 +46,7 @@ safe without requiring the command line for ordinary work.
 | R01 visual and runtime contract | [`design/R01_SPECTRAL_REFINEMENT.md`](design/R01_SPECTRAL_REFINEMENT.md) |
 | R03.1 evidence/context contract | [`planning/R03_EVIDENCE_CONTEXT_KERNEL.md`](planning/R03_EVIDENCE_CONTEXT_KERNEL.md) |
 | R03.2 request/stream contract | [`planning/R03_REQUEST_STREAM_KERNEL.md`](planning/R03_REQUEST_STREAM_KERNEL.md) |
+| R03.3 parameter/build-identity contract | [`planning/R03_HASHING_BUILD_IDENTITY.md`](planning/R03_HASHING_BUILD_IDENTITY.md) |
 
 ## Feature stages
 
@@ -85,10 +86,15 @@ safe without requiring the command line for ordinary work.
   R03.1, complete in commit `d239667`, adds a dependency-free framework-
   independent evidence/context package with branded parsers, explicit
   provenance, typed authority boundaries, memory-only cache quarantine, and
-  structural query keys. R03.2 adds a private framework/platform-neutral
+  structural context/cache identity. R03.2 adds a private framework/platform-neutral
   application package for request settlement and stream ownership. Its 65
   focused application tests, final 145-test A-008 aggregate, and independent
-  clean code/integration audits pass after correction and replay. Exact
+  clean code/integration audits pass after correction and replay. R03.3 is
+  complete in this focused changeset with deterministic parameter preparation,
+  authority-proven query-key version 2, and Studio build identity. Its 111
+  focused tests, 190-test aggregate, A-009, and independent API, contract, and
+  security audits pass after correction and replay.
+  Exact
   registry-backed install/security certification and the later browser,
   accessibility, promoted component-library, fixture-adapter, diagnostics, and
   command-gateway work remain. The current candidate workbench is an R01
@@ -119,9 +125,10 @@ safe without requiring the command line for ordinary work.
   neutral tooling scaffold and separately built fixture-only candidate
   workbench. [ADR-0003](planning/decisions/0003-begin-domain-kernel-before-external-validation.md)
   separately permits the pure R03 domain kernel. ADR-0004 permits the R03.2
-  application coordination kernel. Neither permits promoted production styling
-  or tokens, an adapter, command execution, persistence, network/runtime
-  behavior, or a node request.
+  application coordination kernel; ADR-0005 permits the R03.3 parameter/build-
+  identity slice. None permits promoted production styling or tokens, an
+  adapter, command execution, persistence, network/runtime behavior, or a node
+  request.
 - No production token, outlined wordmark, or release approval. Formal
   trademark/legal clearance is required at release, not for R01 closure.
 - No behavior copied from historical products without file-level provenance

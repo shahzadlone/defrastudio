@@ -21,8 +21,6 @@ import type {
   NodeIdentityFingerprint,
   NodeOverlayFingerprint,
   NodeProfileKey,
-  OperationId,
-  ParamsHash,
   ProfileLabel,
   TemporalTargetFingerprint,
   TemporalTargetId,
@@ -32,6 +30,8 @@ import type {
 
 declare const contextSnapshotBrand: unique symbol;
 declare const contextIdentityBrand: unique symbol;
+
+const authenticContextSnapshots = new WeakSet();
 
 export const runtimeModes = Object.freeze([
   "embedded-same-origin",
@@ -194,13 +194,6 @@ export interface IsolatedCacheScope {
 }
 
 export type CacheScope = ReusableCacheScope | IsolatedCacheScope;
-export type QueryKey = readonly [
-  "defrastudio-query",
-  1,
-  readonly ContextKeyPart[],
-  OperationId,
-  ParamsHash,
-];
 
 export type EvidenceSourceTrust = "endpoint-input" | "observed-proof";
 
@@ -495,7 +488,7 @@ function cloneSchema(schema: SchemaContext): SchemaContext {
 export function createContextSnapshot(
   input: ContextSnapshotInput,
 ): ContextSnapshot {
-  return Object.freeze({
+  const snapshot = Object.freeze({
     ...input,
     actor: cloneActor(input.actor),
     apiContract: cloneStringEvidence(input.apiContract),
@@ -511,12 +504,35 @@ export function createContextSnapshot(
     temporal: freezeRecord({ ...input.temporal }),
     transaction: freezeRecord({ ...input.transaction }),
   }) as ContextSnapshot;
+  authenticContextSnapshots.add(snapshot);
+  return snapshot;
+}
+
+export function contextSnapshotIsAuthentic(
+  value: unknown,
+): value is ContextSnapshot {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    authenticContextSnapshots.has(value)
+  );
+}
+
+function requireAuthenticContextSnapshot(
+  context: ContextSnapshot,
+): ContextSnapshot {
+  if (!contextSnapshotIsAuthentic(context)) {
+    throw new TypeError("The context snapshot is not Studio-issued.");
+  }
+  return context;
 }
 
 export function createContextIdentity(
   context: ContextSnapshot,
 ): ContextIdentity {
-  return contextStructuralKey(context) as ContextIdentity;
+  return contextStructuralKey(
+    requireAuthenticContextSnapshot(context),
+  ) as ContextIdentity;
 }
 
 export function contextIdentityEquals(
@@ -527,6 +543,7 @@ export function contextIdentityEquals(
 }
 
 export function resolveCacheScope(context: ContextSnapshot): CacheScope {
+  requireAuthenticContextSnapshot(context);
   const gaps: ContextGap[] = [];
 
   requireTrustedKnown(context.endpoint, "endpoint", "endpoint-input", gaps);
@@ -618,19 +635,4 @@ export function resolveCacheScope(context: ContextSnapshot): CacheScope {
     kind: "isolated",
     persistence: "memory-only",
   });
-}
-
-export function makeQueryKey(
-  context: ContextSnapshot,
-  operation: OperationId,
-  paramsHash: ParamsHash,
-): QueryKey {
-  const scope = resolveCacheScope(context);
-  return freezeTuple([
-    "defrastudio-query",
-    1,
-    scope.key,
-    operation,
-    paramsHash,
-  ]);
 }

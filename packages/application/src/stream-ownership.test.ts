@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
@@ -43,6 +44,14 @@ import {
 } from "@defrastudio/domain";
 
 import {
+  createPreparedParameterAuthority,
+  initializeSha256Service,
+  validatePreparedParameterIdentity,
+  type PreparedParameterAuthority,
+  type PreparedParameterIdentity,
+} from "./parameter-identity.ts";
+
+import {
   createDefaultStreamBufferPolicy,
   createStreamBufferPolicy,
   defaultStreamApproximateByteLimit,
@@ -62,6 +71,7 @@ import {
   type StreamEffect,
   type StreamIngressLease,
   type StreamLease,
+  type StreamOwnershipCoordinatorOptions,
 } from "./stream-ownership.ts";
 
 interface RequestStreamGoldenContract {
@@ -160,6 +170,54 @@ function context(
   };
   return createContextSnapshot({ ...base, ...overrides });
 }
+
+const sha256ServiceCreation = await initializeSha256Service({
+  digest(input) {
+    return Promise.resolve(
+      new Uint8Array(createHash("sha256").update(input).digest()),
+    );
+  },
+});
+assert.equal(sha256ServiceCreation.ok, true);
+const sha256Service = sha256ServiceCreation.service;
+
+function createParameterAuthority(): PreparedParameterAuthority {
+  const creation = createPreparedParameterAuthority(sha256Service);
+  assert.equal(creation.ok, true);
+  return creation.authority;
+}
+
+async function prepareParameters(
+  authority: PreparedParameterAuthority,
+  selectedContext: ContextSnapshot,
+  parameters: unknown = { includeInactive: false, limit: 50 },
+): Promise<PreparedParameterIdentity> {
+  const preparation = await authority.prepare(selectedContext, parameters);
+  assert.equal(preparation.ok, true);
+  return preparation.identity;
+}
+
+const parameterAuthority = createParameterAuthority();
+const defaultParameters = await prepareParameters(
+  parameterAuthority,
+  context(),
+);
+
+function streamCoordinator(
+  options: Omit<StreamOwnershipCoordinatorOptions, "parameterAuthority"> = {},
+): StreamOwnershipCoordinator {
+  return new StreamOwnershipCoordinator({
+    ...options,
+    parameterAuthority,
+  });
+}
+
+function constructorWithoutParameterAuthorityDoesNotCompile(): void {
+  // @ts-expect-error A stream coordinator cannot validate parameters without its issuing authority.
+  const coordinator = new StreamOwnershipCoordinator();
+  void coordinator;
+}
+void constructorWithoutParameterAuthorityDoesNotCompile;
 
 function structurallyDistinctContexts(): readonly ContextSnapshot[] {
   return [
@@ -299,7 +357,7 @@ function startInput(
     epochId: must(parseStreamEpochId("epoch-1")),
     operation: must(parseOperationId("subscribe-users")),
     ownerId: must(parseStreamOwnerId("query-pane-1")),
-    paramsHash: must(parseParamsHash(digest("2"))),
+    parameters: defaultParameters,
     retryPolicy: { kind: "never" },
     streamId: must(parseStreamId("stream-1")),
     ...overrides,
@@ -408,7 +466,7 @@ void test("stream buffer policies are bounded, exact, and immutable", () => {
 });
 
 void test("stream admission validates and clones runtime policy inputs", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const mutablePolicy = {
     approximateByteLimit: 100,
     eventApproximateByteLimit: 60,
@@ -456,8 +514,297 @@ void test("stream admission validates and clones runtime policy inputs", () => {
   assert.equal(Object.isFrozen(started.lease.bufferPolicy), true);
 });
 
+void test("stream admission requires a live exact-context parameter identity without consuming ownership on rejection", async () => {
+  const selectedContext = context();
+  const released = await prepareParameters(
+    parameterAuthority,
+    selectedContext,
+    { case: "released" },
+  );
+  assert.equal(parameterAuthority.release(released, selectedContext).ok, true);
+
+  const foreignAuthority = createParameterAuthority();
+  const foreign = await prepareParameters(foreignAuthority, selectedContext, {
+    case: "foreign",
+  });
+  const wrongContext = await prepareParameters(
+    parameterAuthority,
+    context({ revision: must(parseContextRevision(2)) }),
+    { case: "wrong-context" },
+  );
+  const copied = Object.freeze({
+    ...defaultParameters,
+  }) as PreparedParameterIdentity;
+  const bareHash = must(parseParamsHash(digest("2")));
+
+  const compileTimeBareHashRejection: StartStreamInput = {
+    ...startInput("transport-close"),
+    // @ts-expect-error A parsed digest is not an authority-issued parameter identity.
+    parameters: bareHash,
+  };
+  void compileTimeBareHashRejection;
+  const compileTimeCallerHashRejection: StartStreamInput = {
+    ...startInput("transport-close"),
+    // @ts-expect-error StartStreamInput has no caller-controlled paramsHash field.
+    paramsHash: bareHash,
+  };
+  void compileTimeCallerHashRejection;
+
+  const cases = [
+    null as unknown as PreparedParameterIdentity,
+    Object.freeze({}) as PreparedParameterIdentity,
+    copied,
+    released,
+    foreign,
+    wrongContext,
+    bareHash as unknown as PreparedParameterIdentity,
+  ] as const;
+
+  for (const parameters of cases) {
+    const coordinator = streamCoordinator();
+    const invalidInput = startInput("transport-close", { parameters });
+    assert.deepEqual(coordinator.start(invalidInput), {
+      kind: "rejected",
+      reason: "invalid-parameters",
+    });
+    assert.equal(coordinator.ownedCount, 0);
+
+    const validInput = startInput("transport-close");
+    const started = coordinator.start(validInput);
+    assert.equal(started.kind, "started");
+    assert.equal(started.lease.epochId, invalidInput.epochId);
+    assert.equal(started.lease.generation, 1);
+    const validation = validatePreparedParameterIdentity(
+      parameterAuthority,
+      defaultParameters,
+      validInput.context,
+    );
+    assert.equal(validation.ok, true);
+    assert.equal(started.lease.paramsHash, validation.metadata.hash);
+    assert.equal(started.snapshot.paramsHash, validation.metadata.hash);
+  }
+});
+
+void test("stream admission never invokes accessors and revalidates after proxy side effects", async () => {
+  const selected = context();
+  const accessorIdentity = await prepareParameters(
+    parameterAuthority,
+    selected,
+    { case: "accessor-context" },
+  );
+  const accessorBase = startInput("transport-close", {
+    context: selected,
+    parameters: accessorIdentity,
+  });
+  let contextGetterCalls = 0;
+  const accessorInput = { ...accessorBase } as unknown as Record<
+    string,
+    unknown
+  >;
+  Object.defineProperty(accessorInput, "context", {
+    configurable: true,
+    enumerable: true,
+    get() {
+      contextGetterCalls += 1;
+      return contextGetterCalls === 1
+        ? selected
+        : context({ revision: must(parseContextRevision(2)) });
+    },
+  });
+  const accessorCoordinator = streamCoordinator();
+  assert.deepEqual(
+    accessorCoordinator.start(accessorInput as unknown as StartStreamInput),
+    { kind: "rejected", reason: "invalid-parameters" },
+  );
+  assert.equal(contextGetterCalls, 0);
+  assert.equal(accessorCoordinator.ownedCount, 0);
+  const accessorRecovery = accessorCoordinator.start(accessorBase);
+  assert.equal(accessorRecovery.kind, "started");
+  assert.equal(accessorRecovery.lease.generation, 1);
+
+  const retryBase = startInput("transport-close");
+  let retryGetterCalls = 0;
+  const retryPolicy = {};
+  Object.defineProperty(retryPolicy, "kind", {
+    configurable: true,
+    enumerable: true,
+    get() {
+      retryGetterCalls += 1;
+      return "never";
+    },
+  });
+  const retryCoordinator = streamCoordinator();
+  assert.deepEqual(
+    retryCoordinator.start({
+      ...retryBase,
+      retryPolicy,
+    } as StartStreamInput),
+    { kind: "rejected", reason: "invalid-retry-policy" },
+  );
+  assert.equal(retryGetterCalls, 0);
+  assert.equal(retryCoordinator.start(retryBase).kind, "started");
+
+  const bufferBase = startInput("transport-close");
+  let bufferGetterCalls = 0;
+  const bufferPolicy = {
+    approximateByteLimit: 100,
+    eventApproximateByteLimit: 60,
+    overflow: "drop-newest",
+  };
+  Object.defineProperty(bufferPolicy, "itemLimit", {
+    configurable: true,
+    enumerable: true,
+    get() {
+      bufferGetterCalls += 1;
+      return 2;
+    },
+  });
+  const bufferCoordinator = streamCoordinator();
+  assert.deepEqual(
+    bufferCoordinator.start({
+      ...bufferBase,
+      bufferPolicy,
+    } as unknown as StartStreamInput),
+    { kind: "rejected", reason: "invalid-buffer-policy" },
+  );
+  assert.equal(bufferGetterCalls, 0);
+  assert.equal(bufferCoordinator.start(bufferBase).kind, "started");
+
+  const ignoredExtraBase = startInput("transport-close");
+  let ignoredExtraGetterCalls = 0;
+  const ignoredExtraInput = { ...ignoredExtraBase } as StartStreamInput & {
+    readonly rawPayload?: unknown;
+  };
+  Object.defineProperty(ignoredExtraInput, "rawPayload", {
+    configurable: true,
+    enumerable: true,
+    get() {
+      ignoredExtraGetterCalls += 1;
+      throw new Error("ignored raw payload getter must not run");
+    },
+  });
+  const ignoredExtraCoordinator = streamCoordinator();
+  assert.equal(
+    ignoredExtraCoordinator.start(ignoredExtraInput).kind,
+    "started",
+  );
+  assert.equal(ignoredExtraGetterCalls, 0);
+
+  const releaseAuthority = createParameterAuthority();
+  const releaseIdentity = await prepareParameters(releaseAuthority, selected, {
+    case: "release-during-capture",
+  });
+  const releaseBase = startInput("transport-close", {
+    context: selected,
+    parameters: releaseIdentity,
+  });
+  let released = false;
+  const releaseProxy = new Proxy(releaseBase, {
+    getOwnPropertyDescriptor(target, property) {
+      if (property === "parameters" && !released) {
+        released = true;
+        assert.equal(
+          releaseAuthority.release(releaseIdentity, selected).ok,
+          true,
+        );
+      }
+      return Reflect.getOwnPropertyDescriptor(target, property);
+    },
+  });
+  const releaseCoordinator = new StreamOwnershipCoordinator({
+    parameterAuthority: releaseAuthority,
+  });
+  assert.deepEqual(releaseCoordinator.start(releaseProxy), {
+    kind: "rejected",
+    reason: "invalid-parameters",
+  });
+  assert.equal(releaseCoordinator.ownedCount, 0);
+  const replacement = await prepareParameters(releaseAuthority, selected, {
+    case: "replacement-after-release",
+  });
+  const releaseRecovery = releaseCoordinator.start({
+    ...releaseBase,
+    parameters: replacement,
+  });
+  assert.equal(releaseRecovery.kind, "started");
+  assert.equal(releaseRecovery.lease.generation, 1);
+
+  const disposeAuthority = createParameterAuthority();
+  const disposeIdentity = await prepareParameters(disposeAuthority, selected, {
+    case: "dispose-during-capture",
+  });
+  const disposeBase = startInput("transport-close", {
+    context: selected,
+    parameters: disposeIdentity,
+  });
+  let disposed = false;
+  const disposeProxy = new Proxy(disposeBase, {
+    getOwnPropertyDescriptor(target, property) {
+      if (property === "parameters" && !disposed) {
+        disposed = true;
+        disposeAuthority.dispose();
+      }
+      return Reflect.getOwnPropertyDescriptor(target, property);
+    },
+  });
+  const disposeCoordinator = new StreamOwnershipCoordinator({
+    parameterAuthority: disposeAuthority,
+  });
+  assert.deepEqual(disposeCoordinator.start(disposeProxy), {
+    kind: "rejected",
+    reason: "invalid-parameters",
+  });
+  assert.equal(disposeCoordinator.ownedCount, 0);
+  assert.deepEqual(disposeCoordinator.start(disposeBase), {
+    kind: "rejected",
+    reason: "invalid-parameters",
+  });
+});
+
+void test("stream posture and policy precedence survive forged parameters without consuming ownership", () => {
+  const forged = Object.freeze({}) as PreparedParameterIdentity;
+  const cases = [
+    {
+      input: startInput("invalid" as StreamCloseContract, {
+        parameters: forged,
+      }),
+      reason: "invalid-close-contract",
+    },
+    {
+      input: startInput("transport-close", {
+        parameters: forged,
+        retryPolicy: null as unknown as StartStreamInput["retryPolicy"],
+      }),
+      reason: "invalid-retry-policy",
+    },
+    {
+      input: startInput("transport-close", {
+        bufferPolicy: {
+          approximateByteLimit: 100,
+          eventApproximateByteLimit: 60,
+          itemLimit: 0,
+          overflow: "drop-newest",
+        } as StreamBufferPolicy,
+        parameters: forged,
+      }),
+      reason: "invalid-buffer-policy",
+    },
+  ] as const;
+  for (const testCase of cases) {
+    const coordinator = streamCoordinator();
+    assert.deepEqual(coordinator.start(testCase.input), {
+      kind: "rejected",
+      reason: testCase.reason,
+    });
+    assert.equal(coordinator.ownedCount, 0);
+    const accepted = coordinator.start(startInput("transport-close"));
+    assert.equal(accepted.kind, "started");
+    assert.equal(accepted.lease.generation, 1);
+  }
+});
+
 void test("one owner and one ingress capability control an epoch", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const input = startInput();
   const started = coordinator.start(input);
   assert.equal(started.kind, "started");
@@ -493,16 +840,13 @@ void test("retained epoch lifetime limits validate constructor boundaries", () =
     Number.POSITIVE_INFINITY,
     maximumRetainedStreamEpochsPerCoordinator + 1,
   ]) {
-    assert.throws(
-      () => new StreamOwnershipCoordinator({ maximumRetainedEpochs }),
-      {
-        message: `The retained stream-epoch limit must be a positive safe integer no greater than ${String(maximumRetainedStreamEpochsPerCoordinator)}.`,
-        name: "TypeError",
-      },
-    );
+    assert.throws(() => streamCoordinator({ maximumRetainedEpochs }), {
+      message: `The retained stream-epoch limit must be a positive safe integer no greater than ${String(maximumRetainedStreamEpochsPerCoordinator)}.`,
+      name: "TypeError",
+    });
   }
 
-  const maximum = new StreamOwnershipCoordinator({
+  const maximum = streamCoordinator({
     maximumRetainedEpochs: maximumRetainedStreamEpochsPerCoordinator,
   });
   assert.equal(maximum.start(startInput()).kind, "started");
@@ -517,24 +861,20 @@ void test("stream accounting ceilings validate constructor boundaries", () => {
     Number.POSITIVE_INFINITY,
     Number.MAX_SAFE_INTEGER + 1,
   ]) {
-    assert.throws(
-      () => new StreamOwnershipCoordinator({ maximumAccountingValue }),
-      {
-        message:
-          "The stream accounting ceiling must be a positive safe integer.",
-        name: "TypeError",
-      },
-    );
+    assert.throws(() => streamCoordinator({ maximumAccountingValue }), {
+      message: "The stream accounting ceiling must be a positive safe integer.",
+      name: "TypeError",
+    });
   }
 
-  const maximum = new StreamOwnershipCoordinator({
+  const maximum = streamCoordinator({
     maximumAccountingValue: Number.MAX_SAFE_INTEGER,
   });
   assert.equal(maximum.start(startInput()).kind, "started");
 });
 
 void test("retained epoch exhaustion is lifetime-bounded and duplicate-first", () => {
-  const coordinator = new StreamOwnershipCoordinator({
+  const coordinator = streamCoordinator({
     maximumRetainedEpochs: 1,
   });
   const first = coordinator.start(startInput("transport-close"));
@@ -577,7 +917,7 @@ void test("retained epoch exhaustion is lifetime-bounded and duplicate-first", (
 });
 
 void test("reconnect capacity exhaustion is atomic and locally stoppable", () => {
-  const coordinator = new StreamOwnershipCoordinator({
+  const coordinator = streamCoordinator({
     maximumRetainedEpochs: 1,
   });
   const input = startInput("upstream-handle-close", {
@@ -631,7 +971,7 @@ void test("reconnect capacity exhaustion is atomic and locally stoppable", () =>
     { kind: "rejected", reason: "coordinator-capacity-exhausted" },
   );
 
-  const freshCoordinator = new StreamOwnershipCoordinator({
+  const freshCoordinator = streamCoordinator({
     maximumRetainedEpochs: 1,
   });
   const reused = freshCoordinator.start(
@@ -647,7 +987,7 @@ void test("reconnect capacity exhaustion is atomic and locally stoppable", () =>
 });
 
 void test("one logical stream id is exclusive across owners and epochs", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const first = coordinator.start(startInput("detach-only"));
   assert.equal(first.kind, "started");
 
@@ -678,9 +1018,10 @@ void test("one logical stream id is exclusive across owners and epochs", () => {
 });
 
 void test("browser WASM subscriptions reject before claiming ownership", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const browserInput = startInput("transport-close", {
     context: context({ runtime: "browser-wasm" }),
+    parameters: Object.freeze({}) as PreparedParameterIdentity,
   });
   assert.deepEqual(coordinator.start(browserInput), {
     kind: "rejected",
@@ -700,7 +1041,7 @@ void test("explicit transaction-bound subscriptions fail closed", () => {
     "unsupported",
   );
   assert.equal(goldenContract.stream.browserWasmSubscription, "unavailable");
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const transactionContext = context({
     transaction: {
       fingerprint: must(parseTransactionFingerprint(digest("8"))),
@@ -714,6 +1055,7 @@ void test("explicit transaction-bound subscriptions fail closed", () => {
     coordinator.start(
       startInput("subscription-context-cancel", {
         context: transactionContext,
+        parameters: Object.freeze({}) as PreparedParameterIdentity,
       }),
     ),
     {
@@ -721,10 +1063,14 @@ void test("explicit transaction-bound subscriptions fail closed", () => {
       reason: "transaction-bound-stream-unsupported",
     },
   );
+  assert.equal(coordinator.ownedCount, 0);
+  const native = coordinator.start(startInput("subscription-context-cancel"));
+  assert.equal(native.kind, "started");
+  assert.equal(native.lease.generation, 1);
 });
 
 void test("context changes revoke publication before cleanup", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const { ingress, lease } = startAndOpen(coordinator);
   const stale = coordinator.admitEvent(
     ingress,
@@ -749,7 +1095,7 @@ void test("context changes revoke publication before cleanup", () => {
 void test("every modeled structural context axis suppresses stream events", () => {
   const original = context();
   for (const changed of structurallyDistinctContexts()) {
-    const coordinator = new StreamOwnershipCoordinator();
+    const coordinator = streamCoordinator();
     const input = startInput("subscription-context-cancel", {
       context: original,
     });
@@ -772,7 +1118,7 @@ void test("every close contract emits one truthful idempotent cleanup plan", () 
   ) as readonly (readonly [StreamCloseContract, readonly string[]])[];
 
   for (const [contract, expected] of cases) {
-    const coordinator = new StreamOwnershipCoordinator();
+    const coordinator = streamCoordinator();
     const input = startInput(contract, {
       epochId: must(parseStreamEpochId(`epoch-${contract}`)),
     });
@@ -797,7 +1143,7 @@ void test("public stop ignores forged causes and records only user-stop", () => 
 
   for (const phase of ["open", "retry-wait"] as const) {
     for (const forgedReason of forgedReasons) {
-      const coordinator = new StreamOwnershipCoordinator();
+      const coordinator = streamCoordinator();
       const input = startInput("upstream-handle-close", {
         retryPolicy: { kind: "bounded-manual", maximumEpochs: 2 },
       });
@@ -841,7 +1187,7 @@ void test("public stop ignores forged causes and records only user-stop", () => 
 });
 
 void test("unconfirmed cleanup quarantines owner reuse until typed proof", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const input = startInput("detach-only");
   const { lease } = startAndOpen(coordinator, input);
   assert.equal(coordinator.stop(lease).kind, "stopping");
@@ -877,7 +1223,7 @@ void test("unconfirmed cleanup quarantines owner reuse until typed proof", () =>
 });
 
 void test("event admission enforces item, byte, and per-event caps", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const input = startInput("transport-close", {
     bufferPolicy: policy(),
   });
@@ -923,7 +1269,7 @@ void test("bounded admission corpus preserves counters and overflow semantics", 
   ] as const;
 
   for (const corpus of cases) {
-    const coordinator = new StreamOwnershipCoordinator();
+    const coordinator = streamCoordinator();
     const input = startInput("transport-close", {
       bufferPolicy: policy({ overflow: corpus.overflow }),
     });
@@ -969,7 +1315,7 @@ void test("bounded admission corpus preserves counters and overflow semantics", 
 void test("event size boundary corpus rejects malformed sizes and accounts limits", () => {
   const malformed = [-1, 0.5, Number.NaN, Number.POSITIVE_INFINITY];
   for (const size of malformed) {
-    const coordinator = new StreamOwnershipCoordinator();
+    const coordinator = streamCoordinator();
     const input = startInput("transport-close");
     const { ingress } = startAndOpen(coordinator, input);
     assert.deepEqual(coordinator.admitEvent(ingress, input.context, size), {
@@ -979,7 +1325,7 @@ void test("event size boundary corpus rejects malformed sizes and accounts limit
   }
 
   for (const size of [0, 1, 59, 60, 61, 100, 101]) {
-    const coordinator = new StreamOwnershipCoordinator();
+    const coordinator = streamCoordinator();
     const input = startInput("transport-close");
     const { ingress } = startAndOpen(coordinator, input);
     const result = coordinator.admitEvent(ingress, input.context, size);
@@ -997,7 +1343,7 @@ void test("event size boundary corpus rejects malformed sizes and accounts limit
 });
 
 void test("local pause keeps draining by dropping and accounting events", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const input = startInput("transport-close", {
     bufferPolicy: policy({ overflow: "pause-local" }),
   });
@@ -1080,7 +1426,7 @@ void test("hard buffer limits keep drop accounting arithmetic bounded", () => {
     },
   );
 
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const input = startInput("transport-close", {
     bufferPolicy: policy({
       approximateByteLimit: maximumStreamApproximateBytes,
@@ -1111,7 +1457,7 @@ void test("hard buffer limits keep drop accounting arithmetic bounded", () => {
 });
 
 void test("drop-accounting exhaustion fails closed with one cleanup plan", () => {
-  const coordinator = new StreamOwnershipCoordinator({
+  const coordinator = streamCoordinator({
     maximumAccountingValue: 3,
   });
   const input = startInput("upstream-handle-close", {
@@ -1153,7 +1499,7 @@ void test("drop-accounting exhaustion fails closed with one cleanup plan", () =>
 });
 
 void test("event ordinal exhaustion fails closed with one cleanup plan", () => {
-  const coordinator = new StreamOwnershipCoordinator({
+  const coordinator = streamCoordinator({
     maximumAccountingValue: 1,
   });
   const input = startInput("upstream-handle-close");
@@ -1186,7 +1532,7 @@ void test("event ordinal exhaustion fails closed with one cleanup plan", () => {
 });
 
 void test("manual reconnect mints a new epoch and permanently records a gap", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const input = startInput("transport-close", {
     retryPolicy: { kind: "bounded-manual", maximumEpochs: 2 },
   });
@@ -1246,13 +1592,49 @@ void test("manual reconnect mints a new epoch and permanently records a gap", ()
   assert.equal(coordinator.ownedCount, 0);
 });
 
+void test("post-admission release keeps reconnect correlation without re-dispatching parameters", async () => {
+  const selected = context();
+  const parameters = await prepareParameters(parameterAuthority, selected, {
+    filter: "Bearer raw-reconnect-secret",
+  });
+  const coordinator = streamCoordinator();
+  const input = startInput("transport-close", {
+    context: selected,
+    parameters,
+    retryPolicy: { kind: "bounded-manual", maximumEpochs: 2 },
+  });
+  const { ingress, lease } = startAndOpen(coordinator, input);
+  const correlationHash = lease.paramsHash;
+  assert.deepEqual(parameterAuthority.release(parameters, selected), {
+    ok: true,
+    value: true,
+  });
+
+  const waiting = coordinator.markRetryWaiting(
+    ingress,
+    selected,
+    must(parseErrorCode("transport_lost")),
+    cleanupReceipt(lease),
+  );
+  assert.equal(waiting.kind, "waiting");
+  const reconnected = coordinator.reconnect(
+    lease,
+    must(parseStreamEpochId("epoch-after-parameter-release")),
+    selected,
+  );
+  assert.equal(reconnected.kind, "reconnected");
+  assert.equal(reconnected.lease.paramsHash, correlationHash);
+  assert.equal(reconnected.snapshot.paramsHash, correlationHash);
+  assert.doesNotMatch(JSON.stringify(reconnected), /raw-reconnect-secret/);
+});
+
 void test("exact retry cleanup closes safely when retry is not permitted", () => {
   for (const reason of [
     "epoch-limit-reached",
     "invalid-error-code",
     "retry-disabled",
   ] as const) {
-    const coordinator = new StreamOwnershipCoordinator();
+    const coordinator = streamCoordinator();
     const input = startInput("upstream-handle-close", {
       retryPolicy:
         reason === "retry-disabled"
@@ -1342,7 +1724,7 @@ void test("exact retry cleanup closes safely when retry is not permitted", () =>
 });
 
 void test("stale retry accepts exact cleanup truth without closing upstream twice", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const input = startInput("upstream-handle-close", {
     retryPolicy: { kind: "bounded-manual", maximumEpochs: 2 },
   });
@@ -1418,7 +1800,7 @@ void test("stale retry latches revocation before ordinary retry validation", () 
   ] as const;
 
   for (const testCase of cases) {
-    const coordinator = new StreamOwnershipCoordinator();
+    const coordinator = streamCoordinator();
     const input = startInput("upstream-handle-close", {
       retryPolicy:
         testCase.kind === "retry-disabled-with-exact-proof"
@@ -1488,7 +1870,7 @@ void test("stale retry latches revocation before ordinary retry validation", () 
 
 void test("every stale retry-wait control closes locally and releases reuse", () => {
   for (const action of ["pause", "reconnect", "resume"] as const) {
-    const coordinator = new StreamOwnershipCoordinator();
+    const coordinator = streamCoordinator();
     const input = startInput("upstream-handle-close", {
       retryPolicy: { kind: "bounded-manual", maximumEpochs: 2 },
     });
@@ -1546,7 +1928,7 @@ void test("every stale retry-wait control closes locally and releases reuse", ()
 });
 
 void test("stopping a cleaned retry wait does not close the old source twice", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const input = startInput("transport-close", {
     retryPolicy: { kind: "bounded-manual", maximumEpochs: 2 },
   });
@@ -1572,7 +1954,7 @@ void test("stopping a cleaned retry wait does not close the old source twice", (
 });
 
 void test("an old epoch cannot reclaim or control ingress across reconnect", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const input = startInput("upstream-handle-close", {
     retryPolicy: { kind: "bounded-manual", maximumEpochs: 2 },
   });
@@ -1628,7 +2010,7 @@ void test("an old epoch cannot reclaim or control ingress across reconnect", () 
 });
 
 void test("a closing stream cannot re-enter retry or reconnect", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const input = startInput("transport-close", {
     retryPolicy: { kind: "bounded-manual", maximumEpochs: 2 },
   });
@@ -1654,7 +2036,7 @@ void test("a closing stream cannot re-enter retry or reconnect", () => {
 });
 
 void test("phase and obsolete-capability transition matrix fails closed", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const input = startInput("transport-close", {
     retryPolicy: { kind: "bounded-manual", maximumEpochs: 2 },
   });
@@ -1762,7 +2144,7 @@ void test("phase and obsolete-capability transition matrix fails closed", () => 
 
 void test("events after stop or terminal are never admitted", () => {
   for (const terminalFirst of [false, true]) {
-    const coordinator = new StreamOwnershipCoordinator();
+    const coordinator = streamCoordinator();
     const input = startInput("transport-close");
     const { ingress, lease } = startAndOpen(coordinator, input);
     if (terminalFirst) {
@@ -1789,7 +2171,7 @@ void test("events after stop or terminal are never admitted", () => {
 });
 
 void test("terminal close clears capacity and suppresses every later event", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const input = startInput("transport-close");
   const { ingress } = startAndOpen(coordinator, input);
   const admitted = coordinator.admitEvent(ingress, input.context, 10);
@@ -1815,7 +2197,7 @@ void test("terminal close clears capacity and suppresses every later event", () 
 });
 
 void test("cleanup failure is terminal but keeps owner quarantined", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const input = startInput("upstream-handle-close");
   const { ingress, lease } = startAndOpen(coordinator, input);
   assert.equal(coordinator.stop(lease).kind, "stopping");
@@ -1849,7 +2231,7 @@ void test("cleanup failure is terminal but keeps owner quarantined", () => {
 });
 
 void test("close observations prove only their matching cleanup contract", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const input = startInput("upstream-handle-close");
   const { ingress, lease } = startAndOpen(coordinator, input);
   assert.equal(coordinator.stop(lease).kind, "stopping");
@@ -1883,7 +2265,7 @@ void test("close observations prove only their matching cleanup contract", () =>
 });
 
 void test("runtime-malformed close observations and receipts fail closed", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const input = startInput("transport-close");
   const { ingress, lease } = startAndOpen(coordinator, input);
   assert.deepEqual(
@@ -1918,11 +2300,10 @@ void test("malformed runtime identifiers, error codes, and evidence fail closed"
     { epochId: "bad\nepoch" as StartStreamInput["epochId"] },
     { operation: "bad operation" as StartStreamInput["operation"] },
     { ownerId: "bad\nowner" as StartStreamInput["ownerId"] },
-    { paramsHash: "not-a-hash" as StartStreamInput["paramsHash"] },
     { streamId: "bad\nstream" as StartStreamInput["streamId"] },
   ];
   for (const malformed of invalidIdentifierInputs) {
-    const coordinator = new StreamOwnershipCoordinator();
+    const coordinator = streamCoordinator();
     assert.deepEqual(
       coordinator.start(startInput("transport-close", malformed)),
       {
@@ -1937,7 +2318,20 @@ void test("malformed runtime identifiers, error codes, and evidence fail closed"
     );
   }
 
-  const invalidCodeCoordinator = new StreamOwnershipCoordinator();
+  const identifierFirst = streamCoordinator();
+  assert.deepEqual(
+    identifierFirst.start(
+      startInput("transport-close", {
+        context: context({ runtime: "browser-wasm" }),
+        epochId: "bad\nepoch" as StartStreamInput["epochId"],
+        parameters: Object.freeze({}) as PreparedParameterIdentity,
+      }),
+    ),
+    { kind: "rejected", reason: "invalid-identifiers" },
+  );
+  assert.equal(identifierFirst.ownedCount, 0);
+
+  const invalidCodeCoordinator = streamCoordinator();
   const invalidCodeInput = startInput("transport-close", {
     retryPolicy: { kind: "bounded-manual", maximumEpochs: 2 },
   });
@@ -1957,7 +2351,7 @@ void test("malformed runtime identifiers, error codes, and evidence fail closed"
   assert.equal(invalidCodeClosed.snapshot.phase, "closed");
   assert.equal(invalidCodeCoordinator.ownedCount, 0);
 
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const input = startInput("transport-close");
   const { ingress, lease } = startAndOpen(coordinator, input);
   assert.deepEqual(
@@ -1980,7 +2374,7 @@ void test("malformed runtime identifiers, error codes, and evidence fail closed"
 });
 
 void test("owner disposal revokes only that owner", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const first = startAndOpen(coordinator, startInput("transport-close"));
   const secondInput = startInput("transport-close", {
     epochId: must(parseStreamEpochId("epoch-other")),
@@ -1998,8 +2392,8 @@ void test("owner disposal revokes only that owner", () => {
   assert.equal(coordinator.stop(second.lease).kind, "stopping");
 });
 
-void test("stream metadata contains no raw context or payload material", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+void test("stream metadata contains no raw context or payload material", async () => {
+  const coordinator = streamCoordinator();
   const secret = "https://secret.invalid/path?token=raw-secret";
   const secretContext = context({
     profile: {
@@ -2011,6 +2405,9 @@ void test("stream metadata contains no raw context or payload material", () => {
   const started = coordinator.start(
     startInput("transport-close", {
       context: secretContext,
+      parameters: await prepareParameters(parameterAuthority, secretContext, {
+        filter: secret,
+      }),
     }),
   );
   assert.equal(started.kind, "started");
@@ -2018,7 +2415,7 @@ void test("stream metadata contains no raw context or payload material", () => {
 });
 
 void test("leases and ingress capabilities cannot be forged or interchanged", () => {
-  const coordinator = new StreamOwnershipCoordinator();
+  const coordinator = streamCoordinator();
   const started = coordinator.start(startInput());
   assert.equal(started.kind, "started");
   const claimed = coordinator.claimIngress(started.lease);

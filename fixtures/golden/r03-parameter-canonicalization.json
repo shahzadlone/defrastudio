@@ -1,0 +1,34 @@
+{
+  "revision": "defrastudio-json-v1",
+  "domain": "defrastudio.params",
+  "vectors": [
+    {
+      "name": "null",
+      "canonical": "null",
+      "canonicalByteLength": 4,
+      "valueNodeCount": 1,
+      "hash": "sha256:2500a5ad379179f45ffc71ef56c143cbed093e9e21950304656318471da734d6"
+    },
+    {
+      "name": "sorted-record",
+      "canonical": "{\"a\":1,\"b\":2}",
+      "canonicalByteLength": 13,
+      "valueNodeCount": 3,
+      "hash": "sha256:54479721d7d7bfda07061f2fb6f8506fb38584fdd6443b2eaf233a7470c14fb9"
+    },
+    {
+      "name": "unicode",
+      "canonical": "{\"emoji\":\"😀\",\"text\":\"é漢\"}",
+      "canonicalByteLength": 31,
+      "valueNodeCount": 3,
+      "hash": "sha256:a3aa1c025ddc7eed7d6c86621ee1a6adcce2f6feaf076aff3f7702c07521a91c"
+    },
+    {
+      "name": "array",
+      "canonical": "[0,true,null,\"x\"]",
+      "canonicalByteLength": 17,
+      "valueNodeCount": 5,
+      "hash": "sha256:a1f18d2ee51bab3860c3355eacadd87b1dfe36bda28306d8dd7cf6517e1461bc"
+    }
+  ]
+}

@@ -4,20 +4,25 @@ import {
   parseErrorCode,
   parseEvidenceReference,
   parseOperationId,
-  parseParamsHash,
   parseStreamEpochId,
   parseStreamId,
   parseStreamOwnerId,
+  type CanonicalParamsHash,
   type ContextIdentity,
   type ContextSnapshot,
   type ErrorCode,
   type EvidenceReference,
   type OperationId,
-  type ParamsHash,
   type StreamEpochId,
   type StreamId,
   type StreamOwnerId,
 } from "@defrastudio/domain";
+
+import {
+  validatePreparedParameterIdentity,
+  type PreparedParameterAuthority,
+  type PreparedParameterIdentity,
+} from "./parameter-identity.ts";
 
 declare const streamBufferPolicyBrand: unique symbol;
 declare const streamEventTokenBrand: unique symbol;
@@ -110,7 +115,7 @@ export interface StreamLease {
   readonly generation: number;
   readonly operation: OperationId;
   readonly ownerId: StreamOwnerId;
-  readonly paramsHash: ParamsHash;
+  readonly paramsHash: CanonicalParamsHash;
   readonly retryPolicy: StreamRetryPolicy;
   readonly streamId: StreamId;
 }
@@ -154,7 +159,7 @@ export interface StreamOwnershipSnapshot {
   readonly lastCode?: ErrorCode;
   readonly operation: OperationId;
   readonly ownerId: StreamOwnerId;
-  readonly paramsHash: ParamsHash;
+  readonly paramsHash: CanonicalParamsHash;
   readonly phase: StreamPhase;
   readonly retryPolicy: StreamRetryPolicy;
   readonly streamId: StreamId;
@@ -183,7 +188,7 @@ export interface StartStreamInput {
   readonly epochId: StreamEpochId;
   readonly operation: OperationId;
   readonly ownerId: StreamOwnerId;
-  readonly paramsHash: ParamsHash;
+  readonly parameters: PreparedParameterIdentity;
   readonly retryPolicy: StreamRetryPolicy;
   readonly streamId: StreamId;
 }
@@ -196,6 +201,7 @@ export type StartStreamRejection =
   | "invalid-buffer-policy"
   | "invalid-close-contract"
   | "invalid-identifiers"
+  | "invalid-parameters"
   | "invalid-retry-policy"
   | "owner-busy"
   | "owner-cleanup-unconfirmed"
@@ -451,6 +457,7 @@ interface StreamEventRecord {
 export interface StreamOwnershipCoordinatorOptions {
   readonly maximumAccountingValue?: number;
   readonly maximumRetainedEpochs?: number;
+  readonly parameterAuthority: PreparedParameterAuthority;
 }
 
 function frozen<const Value extends object>(value: Value): Readonly<Value> {
@@ -469,16 +476,74 @@ function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function retryPolicyIsValid(policy: unknown): policy is StreamRetryPolicy {
-  if (typeof policy !== "object" || policy === null) return false;
-  const candidate = policy as Readonly<Record<string, unknown>>;
-  return (
-    candidate["kind"] === "never" ||
-    (candidate["kind"] === "bounded-manual" &&
-      positiveSafeInteger(candidate["maximumEpochs"]) &&
-      candidate["maximumEpochs"] >= 2 &&
-      candidate["maximumEpochs"] <= maximumStreamEpochs)
+type OwnDataPropertyResult =
+  | Readonly<{ readonly ok: true; readonly value: unknown }>
+  | Readonly<{ readonly ok: false }>;
+
+function readOwnDataProperty(
+  source: unknown,
+  key: PropertyKey,
+): OwnDataPropertyResult {
+  if (typeof source !== "object" || source === null) {
+    return frozen({ ok: false });
+  }
+  try {
+    const descriptor = Reflect.getOwnPropertyDescriptor(source, key);
+    return descriptor !== undefined && "value" in descriptor
+      ? frozen({ ok: true, value: descriptor.value as unknown })
+      : frozen({ ok: false });
+  } catch {
+    return frozen({ ok: false });
+  }
+}
+
+function captureRetryPolicy(source: unknown): StreamRetryPolicy | null {
+  const kind = readOwnDataProperty(source, "kind");
+  if (!kind.ok) return null;
+  if (kind.value === "never") return frozen({ kind: "never" });
+  if (kind.value !== "bounded-manual") return null;
+  const maximumEpochs = readOwnDataProperty(source, "maximumEpochs");
+  if (
+    !maximumEpochs.ok ||
+    !positiveSafeInteger(maximumEpochs.value) ||
+    maximumEpochs.value < 2 ||
+    maximumEpochs.value > maximumStreamEpochs
+  ) {
+    return null;
+  }
+  return frozen({
+    kind: "bounded-manual",
+    maximumEpochs: maximumEpochs.value,
+  });
+}
+
+function captureBufferPolicyInput(
+  source: unknown,
+): StreamBufferPolicyInput | null {
+  const approximateByteLimit = readOwnDataProperty(
+    source,
+    "approximateByteLimit",
   );
+  const eventApproximateByteLimit = readOwnDataProperty(
+    source,
+    "eventApproximateByteLimit",
+  );
+  const itemLimit = readOwnDataProperty(source, "itemLimit");
+  const overflow = readOwnDataProperty(source, "overflow");
+  if (
+    !approximateByteLimit.ok ||
+    !eventApproximateByteLimit.ok ||
+    !itemLimit.ok ||
+    !overflow.ok
+  ) {
+    return null;
+  }
+  return frozen({
+    approximateByteLimit: approximateByteLimit.value as number,
+    eventApproximateByteLimit: eventApproximateByteLimit.value as number,
+    itemLimit: itemLimit.value as number,
+    overflow: overflow.value as StreamOverflowPolicy,
+  });
 }
 
 function cloneRetryPolicy(policy: StreamRetryPolicy): StreamRetryPolicy {
@@ -488,6 +553,116 @@ function cloneRetryPolicy(policy: StreamRetryPolicy): StreamRetryPolicy {
         kind: "bounded-manual",
         maximumEpochs: policy.maximumEpochs,
       });
+}
+
+type StartStreamCaptureResult =
+  | Readonly<{
+      readonly contextIdentity: ContextIdentity;
+      readonly input: StartStreamInput;
+      readonly ok: true;
+    }>
+  | Readonly<{
+      readonly ok: false;
+      readonly reason: StartStreamRejection;
+    }>;
+
+function captureStartStreamInput(source: unknown): StartStreamCaptureResult {
+  const epochIdProperty = readOwnDataProperty(source, "epochId");
+  const operationProperty = readOwnDataProperty(source, "operation");
+  const ownerIdProperty = readOwnDataProperty(source, "ownerId");
+  const streamIdProperty = readOwnDataProperty(source, "streamId");
+  if (
+    !epochIdProperty.ok ||
+    !operationProperty.ok ||
+    !ownerIdProperty.ok ||
+    !streamIdProperty.ok
+  ) {
+    return frozen({ ok: false, reason: "invalid-identifiers" });
+  }
+  const epochId = parseStreamEpochId(epochIdProperty.value);
+  const operation = parseOperationId(operationProperty.value);
+  const ownerId = parseStreamOwnerId(ownerIdProperty.value);
+  const streamId = parseStreamId(streamIdProperty.value);
+  if (!epochId.ok || !operation.ok || !ownerId.ok || !streamId.ok) {
+    return frozen({ ok: false, reason: "invalid-identifiers" });
+  }
+
+  const contextProperty = readOwnDataProperty(source, "context");
+  if (!contextProperty.ok) {
+    return frozen({ ok: false, reason: "invalid-parameters" });
+  }
+  const context = contextProperty.value as ContextSnapshot;
+  let contextIdentity: ContextIdentity;
+  try {
+    contextIdentity = createContextIdentity(context);
+  } catch {
+    return frozen({ ok: false, reason: "invalid-parameters" });
+  }
+  if (context.runtime === "browser-wasm") {
+    return frozen({
+      ok: false,
+      reason: "browser-wasm-subscription-unavailable",
+    });
+  }
+  if (context.transaction.kind === "bound") {
+    return frozen({
+      ok: false,
+      reason: "transaction-bound-stream-unsupported",
+    });
+  }
+
+  const retryPolicyProperty = readOwnDataProperty(source, "retryPolicy");
+  const retryPolicy = retryPolicyProperty.ok
+    ? captureRetryPolicy(retryPolicyProperty.value)
+    : null;
+  if (retryPolicy === null) {
+    return frozen({ ok: false, reason: "invalid-retry-policy" });
+  }
+
+  const closeContractProperty = readOwnDataProperty(source, "closeContract");
+  const closeContract = closeContractProperty.ok
+    ? closeContractProperty.value
+    : undefined;
+  if (
+    closeContract !== "detach-only" &&
+    closeContract !== "subscription-context-cancel" &&
+    closeContract !== "transport-close" &&
+    closeContract !== "upstream-handle-close"
+  ) {
+    return frozen({ ok: false, reason: "invalid-close-contract" });
+  }
+
+  const bufferPolicyProperty = readOwnDataProperty(source, "bufferPolicy");
+  const bufferPolicyInput = bufferPolicyProperty.ok
+    ? captureBufferPolicyInput(bufferPolicyProperty.value)
+    : null;
+  if (bufferPolicyInput === null) {
+    return frozen({ ok: false, reason: "invalid-buffer-policy" });
+  }
+  const bufferPolicy = createStreamBufferPolicy(bufferPolicyInput);
+  if (!bufferPolicy.ok) {
+    return frozen({ ok: false, reason: "invalid-buffer-policy" });
+  }
+
+  const parametersProperty = readOwnDataProperty(source, "parameters");
+  if (!parametersProperty.ok) {
+    return frozen({ ok: false, reason: "invalid-parameters" });
+  }
+  return frozen({
+    contextIdentity,
+    input: frozen({
+      bufferPolicy: bufferPolicy.value,
+      closeContract,
+      context,
+      epochId: epochId.value,
+      operation: operation.value,
+      ownerId: ownerId.value,
+      parameters: parametersProperty.value as PreparedParameterIdentity,
+      retryPolicy,
+      streamId: streamId.value,
+    }),
+    ok: true,
+  });
 }
 
 export function createStreamBufferPolicy(
@@ -571,6 +746,7 @@ function createStreamLease(
   bufferPolicy: StreamBufferPolicy,
   contextIdentity: ContextIdentity,
   generation: number,
+  paramsHash: CanonicalParamsHash,
 ): StreamLease {
   return frozen({
     bufferPolicy,
@@ -580,7 +756,7 @@ function createStreamLease(
     generation,
     operation: input.operation,
     ownerId: input.ownerId,
-    paramsHash: input.paramsHash,
+    paramsHash,
     retryPolicy: cloneRetryPolicy(input.retryPolicy),
     streamId: input.streamId,
   }) as StreamLease;
@@ -663,8 +839,9 @@ export class StreamOwnershipCoordinator {
   readonly #terminalLeases = new WeakSet<StreamLease>();
   readonly #maximumAccountingValue: number;
   readonly #maximumRetainedEpochs: number;
+  readonly #parameterAuthority: PreparedParameterAuthority;
 
-  constructor(options: StreamOwnershipCoordinatorOptions = {}) {
+  constructor(options: StreamOwnershipCoordinatorOptions) {
     const maximumAccountingValue =
       options.maximumAccountingValue ?? Number.MAX_SAFE_INTEGER;
     const maximumRetainedEpochs =
@@ -689,49 +866,16 @@ export class StreamOwnershipCoordinator {
     }
     this.#maximumAccountingValue = maximumAccountingValue;
     this.#maximumRetainedEpochs = maximumRetainedEpochs;
+    this.#parameterAuthority = options.parameterAuthority;
   }
 
   start(input: StartStreamInput): StartStreamResult {
-    if (
-      !parseStreamEpochId(input.epochId).ok ||
-      !parseOperationId(input.operation).ok ||
-      !parseStreamOwnerId(input.ownerId).ok ||
-      !parseParamsHash(input.paramsHash).ok ||
-      !parseStreamId(input.streamId).ok
-    ) {
-      return frozen({ kind: "rejected", reason: "invalid-identifiers" });
+    const capture = captureStartStreamInput(input);
+    if (!capture.ok) {
+      return frozen({ kind: "rejected", reason: capture.reason });
     }
-    if (input.context.runtime === "browser-wasm") {
-      return frozen({
-        kind: "rejected",
-        reason: "browser-wasm-subscription-unavailable",
-      });
-    }
-    if (input.context.transaction.kind === "bound") {
-      return frozen({
-        kind: "rejected",
-        reason: "transaction-bound-stream-unsupported",
-      });
-    }
-    if (!retryPolicyIsValid(input.retryPolicy)) {
-      return frozen({ kind: "rejected", reason: "invalid-retry-policy" });
-    }
-    const closeContract = (
-      input as unknown as Readonly<Record<string, unknown>>
-    )["closeContract"];
-    if (
-      closeContract !== "detach-only" &&
-      closeContract !== "subscription-context-cancel" &&
-      closeContract !== "transport-close" &&
-      closeContract !== "upstream-handle-close"
-    ) {
-      return frozen({ kind: "rejected", reason: "invalid-close-contract" });
-    }
-    const bufferPolicy = createStreamBufferPolicy(input.bufferPolicy);
-    if (!bufferPolicy.ok) {
-      return frozen({ kind: "rejected", reason: "invalid-buffer-policy" });
-    }
-    if (this.#seenEpochs.has(input.epochId)) {
+    const captured = capture.input;
+    if (this.#seenEpochs.has(captured.epochId)) {
       return frozen({ kind: "rejected", reason: "duplicate-epoch" });
     }
     if (this.#seenEpochs.size >= this.#maximumRetainedEpochs) {
@@ -741,7 +885,7 @@ export class StreamOwnershipCoordinator {
       });
     }
 
-    const occupied = this.#byOwner.get(input.ownerId);
+    const occupied = this.#byOwner.get(captured.ownerId);
     if (occupied !== undefined) {
       return frozen({
         kind: "rejected",
@@ -752,7 +896,7 @@ export class StreamOwnershipCoordinator {
             : "owner-busy",
       });
     }
-    const occupiedStream = this.#byStream.get(input.streamId);
+    const occupiedStream = this.#byStream.get(captured.streamId);
     if (occupiedStream !== undefined) {
       return frozen({
         kind: "rejected",
@@ -764,16 +908,25 @@ export class StreamOwnershipCoordinator {
       });
     }
 
-    const previousGeneration = this.#generations.get(input.ownerId) ?? 0;
+    const previousGeneration = this.#generations.get(captured.ownerId) ?? 0;
     if (previousGeneration >= Number.MAX_SAFE_INTEGER) {
       return frozen({ kind: "rejected", reason: "generation-exhausted" });
     }
     const generation = previousGeneration + 1;
+    const validatedParameters = validatePreparedParameterIdentity(
+      this.#parameterAuthority,
+      captured.parameters,
+      captured.context,
+    );
+    if (!validatedParameters.ok) {
+      return frozen({ kind: "rejected", reason: "invalid-parameters" });
+    }
     const lease = createStreamLease(
-      input,
-      bufferPolicy.value,
-      createContextIdentity(input.context),
+      captured,
+      captured.bufferPolicy,
+      capture.contextIdentity,
       generation,
+      validatedParameters.metadata.hash,
     );
     const record: StreamRecord = {
       cleanupConfirmed: false,
@@ -794,10 +947,10 @@ export class StreamOwnershipCoordinator {
       terminalReason: undefined,
     };
 
-    this.#generations.set(input.ownerId, generation);
-    this.#seenEpochs.add(input.epochId);
-    this.#byOwner.set(input.ownerId, record);
-    this.#byStream.set(input.streamId, record);
+    this.#generations.set(captured.ownerId, generation);
+    this.#seenEpochs.add(captured.epochId);
+    this.#byOwner.set(captured.ownerId, record);
+    this.#byStream.set(captured.streamId, record);
     this.#leaseRecords.set(lease, record);
     return frozen({ kind: "started", lease, snapshot: this.#snapshot(record) });
   }

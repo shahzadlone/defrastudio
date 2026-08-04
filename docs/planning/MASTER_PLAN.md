@@ -467,9 +467,15 @@ outcome-unknown semantics, transaction uncertainty, bounded stream admission,
 and cleanup quarantine. All 65 focused application tests, the final 145-test
 aggregate, A-008 automated evidence, and independent clean code/integration
 audits pass after correction and replay.
-Hashing, diagnostics/redaction, and the command gateway
-remain later independently gated R03 slices. R03.2 includes no adapter, node
-call, transport/network execution, storage, clock/timer, or production UI.
+R03.3 is complete in this focused changeset under
+[ADR-0005](decisions/0005-add-deterministic-parameter-and-build-identity.md)
+and owns bounded canonical parameter preparation, computed parameter identity,
+and deterministic Studio build identity. Its 111 focused tests, final 190-test
+aggregate, A-009, and independent clean audits pass after correction and
+replay. R03.4 diagnostics/redaction and R03.5 the command gateway remain later
+independently gated slices. R03.3 includes no
+crypto provider, adapter, node call, transport/network execution, storage,
+clock/timer, diagnostics, redaction, or production UI.
 
 Exit: pure and integration tests prove no unknown-to-success promotion, no
 cross-context protected cache reuse, and no command bypass.
@@ -594,11 +600,15 @@ Deliverables:
 | Quality/security | tests, threat models, accessibility, performance, SCA | every stage, not a final phase |
 
 Only one product-behavior stage is current in a single working tree.
-Independent research and review may run in parallel. R03 is now that product-
-behavior stage under
-[ADR-0004](decisions/0004-add-application-coordination-kernel.md), building on
-the committed R03.1 foundation authorized by
+Independent research and review may run in parallel. R03.3 is the latest
+completed product-behavior slice under
+[ADR-0005](decisions/0005-add-deterministic-parameter-and-build-identity.md),
+building on the completed R03.2 coordination slice under
+[ADR-0004](decisions/0004-add-application-coordination-kernel.md) and committed
+R03.1 foundation under
 [ADR-0003](decisions/0003-begin-domain-kernel-before-external-validation.md).
+R03.4 redaction/diagnostics is next but cannot begin implementation before its
+own contract, ADR, and A-010 acceptance ledger are defined.
 The remaining R01 rendered/release validation and R02 registry-backed
 certification are evidence workstreams; they do not authorize concurrent UI,
 adapter, command, or node behavior. Other implementation slices do not share
@@ -712,7 +722,7 @@ R01 continues with reproducible rendered/DOM evidence plus browser/
 accessibility/optical and asset-gap evidence using the isolated component
 workbench. R02 retains its external exact-install and CI certification gates.
 ADR-0003 establishes the committed framework-independent R03 domain kernel;
-ADR-0004 establishes its completed source-only application coordination slice.
-The next product-behavior boundary is a separately gated R03.3 contract; no R03
+ADR-0004 establishes its completed source-only application coordination slice;
+ADR-0005 establishes the completed R03.3 parameter/build-identity boundary. No R03
 slice promotes production semantic tokens, component styling, adapters,
 transports, network/runtime execution, or node behavior.

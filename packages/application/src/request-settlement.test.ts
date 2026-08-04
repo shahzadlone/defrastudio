@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
@@ -27,7 +28,6 @@ import {
   parseNodeOverlayFingerprint,
   parseNodeProfileKey,
   parseOperationId,
-  parseParamsHash,
   parseProfileLabel,
   parseRequestId,
   parseRequestOwnerId,
@@ -36,6 +36,7 @@ import {
   parseTransactionFingerprint,
   parseTransactionId,
   type AttemptId,
+  type CanonicalParamsHash,
   type ContextSnapshot,
   type ContextSnapshotInput,
   type EvidenceSource,
@@ -45,14 +46,23 @@ import {
 } from "@defrastudio/domain";
 
 import {
+  createPreparedParameterAuthority,
+  initializeSha256Service,
+  type PreparedParameterAuthority,
+  type PreparedParameterIdentity,
+  type Sha256Port,
+} from "./parameter-identity.ts";
+
+import {
   maximumRequestAttemptsPerCoordinator,
-  RequestSettlementCoordinator,
+  RequestSettlementCoordinator as ApplicationRequestSettlementCoordinator,
   type ReadRequestSpec,
   type RequestCancellationContract,
   type RequestClass,
   type RequestEffect,
   type RequestIngressLease,
   type RequestOwnerLease,
+  type RequestSettlementCoordinatorOptions,
   type RequestSpec,
   type RequestTerminalObservation,
   type SideEffectRequestClass,
@@ -98,7 +108,6 @@ const source: EvidenceSource = Object.freeze({
 });
 const safeReason = must(attestSafeMessage("The normalized request stopped."));
 const operation = must(parseOperationId("run-query"));
-const paramsHash = must(parseParamsHash(digest("2")));
 const normalizedError = must(parseErrorCode("normalized-failure"));
 const receiptEvidence = must(parseEvidenceReference(digest("7")));
 
@@ -164,6 +173,45 @@ function context(
   return createContextSnapshot({ ...base, ...overrides });
 }
 
+const nodeSha256Port: Sha256Port = Object.freeze({
+  digest(input: Uint8Array): Promise<Uint8Array> {
+    return Promise.resolve(
+      new Uint8Array(createHash("sha256").update(input).digest()),
+    );
+  },
+});
+
+const sha256Initialization = await initializeSha256Service(nodeSha256Port);
+assert.equal(sha256Initialization.ok, true);
+const authorityCreation = createPreparedParameterAuthority(
+  sha256Initialization.service,
+);
+assert.equal(authorityCreation.ok, true);
+const parameterAuthority = authorityCreation.authority;
+
+async function prepareParameters(
+  selectedContext: ContextSnapshot,
+  parameters: unknown = Object.freeze({ query: "query { Book { title } }" }),
+  authority: PreparedParameterAuthority = parameterAuthority,
+): Promise<PreparedParameterIdentity> {
+  const prepared = await authority.prepare(selectedContext, parameters);
+  assert.equal(prepared.ok, true);
+  return prepared.identity;
+}
+
+const defaultParameters = await prepareParameters(context());
+
+class RequestSettlementCoordinator extends ApplicationRequestSettlementCoordinator {
+  constructor(
+    options: Omit<
+      RequestSettlementCoordinatorOptions,
+      "parameterAuthority"
+    > = {},
+  ) {
+    super({ ...options, parameterAuthority });
+  }
+}
+
 function requestIds(label: string): {
   readonly attemptId: AttemptId;
   readonly ownerId: RequestOwnerId;
@@ -187,6 +235,7 @@ function readSpec(
     cancellation?: RequestCancellationContract;
     ownerId?: RequestOwnerId;
     ownerPolicy?: ReadRequestSpec["ownerPolicy"];
+    parameters?: PreparedParameterIdentity;
     replayPolicy?: ReadRequestSpec["replayPolicy"];
   }> = {},
 ): ReadRequestSpec {
@@ -198,7 +247,7 @@ function readSpec(
     operation,
     ownerId: options.ownerId ?? ids.ownerId,
     ownerPolicy: options.ownerPolicy ?? "reject-occupied",
-    paramsHash,
+    parameters: options.parameters ?? defaultParameters,
     replayPolicy: options.replayPolicy ?? "never",
     requestClass: "read",
   };
@@ -211,6 +260,7 @@ function sideEffectSpec(
   options: Readonly<{
     cancellation?: RequestCancellationContract;
     ownerId?: RequestOwnerId;
+    parameters?: PreparedParameterIdentity;
   }> = {},
 ): SideEffectRequestSpec {
   const ids = requestIds(label);
@@ -221,7 +271,7 @@ function sideEffectSpec(
     operation,
     ownerId: options.ownerId ?? ids.ownerId,
     ownerPolicy: "reject-occupied" as const,
-    paramsHash,
+    parameters: options.parameters ?? defaultParameters,
     replayPolicy: "never" as const,
   };
   return requestClass === "transaction-control"
@@ -482,6 +532,337 @@ void test("runtime-forged request identifiers and diagnostics are rejected", () 
     JSON.stringify(coordinator.snapshot(request.ownerLease)),
     /raw-token-secret|stack/,
   );
+});
+
+void test("opaque parameter admission rejects invalid identities without consuming lifecycle state", async () => {
+  const selected = context();
+  const changed = context({ revision: must(parseContextRevision(2)) });
+  const changedParameters = await prepareParameters(changed);
+  const releasedParameters = await prepareParameters(selected, {
+    query: "released",
+  });
+  assert.equal(
+    parameterAuthority.release(releasedParameters, selected).ok,
+    true,
+  );
+
+  const foreignCreation = createPreparedParameterAuthority(
+    sha256Initialization.service,
+  );
+  assert.equal(foreignCreation.ok, true);
+  const foreignParameters = await prepareParameters(
+    selected,
+    { query: "foreign" },
+    foreignCreation.authority,
+  );
+
+  const cases: readonly Readonly<{
+    invalid: PreparedParameterIdentity;
+    name: string;
+    selectedContext: ContextSnapshot;
+    valid: PreparedParameterIdentity;
+  }>[] = [
+    {
+      invalid: "invalid" as unknown as PreparedParameterIdentity,
+      name: "invalid",
+      selectedContext: selected,
+      valid: defaultParameters,
+    },
+    {
+      invalid: {} as PreparedParameterIdentity,
+      name: "forged",
+      selectedContext: selected,
+      valid: defaultParameters,
+    },
+    {
+      invalid: { ...defaultParameters },
+      name: "copied",
+      selectedContext: selected,
+      valid: defaultParameters,
+    },
+    {
+      invalid: releasedParameters,
+      name: "released",
+      selectedContext: selected,
+      valid: defaultParameters,
+    },
+    {
+      invalid: foreignParameters,
+      name: "cross-authority",
+      selectedContext: selected,
+      valid: defaultParameters,
+    },
+    {
+      invalid: defaultParameters,
+      name: "wrong-context",
+      selectedContext: changed,
+      valid: changedParameters,
+    },
+  ];
+
+  for (const testCase of cases) {
+    const coordinator = new RequestSettlementCoordinator({
+      maximumAttempts: 1,
+    });
+    const spec = readSpec(`opaque-${testCase.name}`, testCase.selectedContext, {
+      parameters: testCase.invalid,
+    });
+    assert.deepEqual(coordinator.begin(spec), {
+      effects: [],
+      ok: false,
+      reason: "invalid-parameters",
+    });
+
+    const accepted = admitted(coordinator, {
+      ...spec,
+      parameters: testCase.valid,
+    });
+    const canonicalHash: CanonicalParamsHash = accepted.snapshot.paramsHash;
+    assert.equal(canonicalHash, testCase.valid.hash);
+    assert.equal(accepted.snapshot.generation, 1);
+  }
+});
+
+void test("request admission never invokes accessors and revalidates after proxy side effects", async () => {
+  const selected = context();
+
+  const accessorBase = readSpec("accessor-context", selected, {
+    parameters: await prepareParameters(selected, { case: "accessor" }),
+  });
+  let contextGetterCalls = 0;
+  const accessorSpec = { ...accessorBase } as unknown as Record<
+    string,
+    unknown
+  >;
+  Object.defineProperty(accessorSpec, "context", {
+    configurable: true,
+    enumerable: true,
+    get() {
+      contextGetterCalls += 1;
+      return contextGetterCalls === 1
+        ? selected
+        : context({ revision: must(parseContextRevision(2)) });
+    },
+  });
+  const accessorCoordinator = new RequestSettlementCoordinator();
+  assert.deepEqual(
+    accessorCoordinator.begin(accessorSpec as unknown as RequestSpec),
+    { effects: [], ok: false, reason: "invalid-parameters" },
+  );
+  assert.equal(contextGetterCalls, 0);
+  const accessorRecovery = accessorCoordinator.begin(accessorBase);
+  assert.equal(accessorRecovery.ok, true);
+  assert.equal(accessorRecovery.snapshot.generation, 1);
+
+  const cancellationBase = readSpec("accessor-cancellation", selected, {
+    parameters: await prepareParameters(selected, { case: "cancellation" }),
+  });
+  let cancellationGetterCalls = 0;
+  const cancellation = {};
+  Object.defineProperty(cancellation, "kind", {
+    configurable: true,
+    enumerable: true,
+    get() {
+      cancellationGetterCalls += 1;
+      return "client-abort";
+    },
+  });
+  const cancellationCoordinator = new RequestSettlementCoordinator();
+  assert.deepEqual(
+    cancellationCoordinator.begin({
+      ...cancellationBase,
+      cancellation,
+    } as RequestSpec),
+    { effects: [], ok: false, reason: "invalid-policy" },
+  );
+  assert.equal(cancellationGetterCalls, 0);
+  const cancellationRecovery = cancellationCoordinator.begin(cancellationBase);
+  assert.equal(cancellationRecovery.ok, true);
+  assert.equal(cancellationRecovery.snapshot.generation, 1);
+
+  const ignoredExtraBase = readSpec("ignored-extra", selected, {
+    parameters: await prepareParameters(selected, { case: "ignored-extra" }),
+  });
+  let ignoredExtraGetterCalls = 0;
+  const ignoredExtraSpec = { ...ignoredExtraBase } as RequestSpec & {
+    readonly rawPayload?: unknown;
+  };
+  Object.defineProperty(ignoredExtraSpec, "rawPayload", {
+    configurable: true,
+    enumerable: true,
+    get() {
+      ignoredExtraGetterCalls += 1;
+      throw new Error("ignored raw payload getter must not run");
+    },
+  });
+  const ignoredExtraCoordinator = new RequestSettlementCoordinator();
+  assert.equal(ignoredExtraCoordinator.begin(ignoredExtraSpec).ok, true);
+  assert.equal(ignoredExtraGetterCalls, 0);
+
+  const releaseCreation = createPreparedParameterAuthority(
+    sha256Initialization.service,
+  );
+  assert.equal(releaseCreation.ok, true);
+  const releaseIdentity = await prepareParameters(
+    selected,
+    { case: "release-during-capture" },
+    releaseCreation.authority,
+  );
+  const releaseBase = readSpec("proxy-release", selected, {
+    parameters: releaseIdentity,
+  });
+  let released = false;
+  const releaseProxy = new Proxy(releaseBase, {
+    getOwnPropertyDescriptor(target, property) {
+      if (property === "parameters" && !released) {
+        released = true;
+        assert.equal(
+          releaseCreation.authority.release(releaseIdentity, selected).ok,
+          true,
+        );
+      }
+      return Reflect.getOwnPropertyDescriptor(target, property);
+    },
+  });
+  const releaseCoordinator = new ApplicationRequestSettlementCoordinator({
+    maximumAttempts: 1,
+    parameterAuthority: releaseCreation.authority,
+  });
+  assert.deepEqual(releaseCoordinator.begin(releaseProxy), {
+    effects: [],
+    ok: false,
+    reason: "invalid-parameters",
+  });
+  const releaseReplacement = await prepareParameters(
+    selected,
+    { case: "replacement-after-release" },
+    releaseCreation.authority,
+  );
+  const releaseRecovery = releaseCoordinator.begin({
+    ...releaseBase,
+    parameters: releaseReplacement,
+  });
+  assert.equal(releaseRecovery.ok, true);
+  assert.equal(releaseRecovery.snapshot.generation, 1);
+
+  const disposeCreation = createPreparedParameterAuthority(
+    sha256Initialization.service,
+  );
+  assert.equal(disposeCreation.ok, true);
+  const disposeIdentity = await prepareParameters(
+    selected,
+    { case: "dispose-during-capture" },
+    disposeCreation.authority,
+  );
+  const disposeBase = readSpec("proxy-dispose", selected, {
+    parameters: disposeIdentity,
+  });
+  let disposed = false;
+  const disposeProxy = new Proxy(disposeBase, {
+    getOwnPropertyDescriptor(target, property) {
+      if (property === "parameters" && !disposed) {
+        disposed = true;
+        disposeCreation.authority.dispose();
+      }
+      return Reflect.getOwnPropertyDescriptor(target, property);
+    },
+  });
+  const disposeCoordinator = new ApplicationRequestSettlementCoordinator({
+    maximumAttempts: 1,
+    parameterAuthority: disposeCreation.authority,
+  });
+  assert.deepEqual(disposeCoordinator.begin(disposeProxy), {
+    effects: [],
+    ok: false,
+    reason: "invalid-parameters",
+  });
+  assert.deepEqual(disposeCoordinator.begin(disposeBase), {
+    effects: [],
+    ok: false,
+    reason: "invalid-parameters",
+  });
+});
+
+void test("invalid request policy retains precedence over forged parameters without consuming admission", () => {
+  const selected = context();
+  const base = readSpec("policy-precedence", selected);
+  const coordinator = new RequestSettlementCoordinator();
+  assert.deepEqual(
+    coordinator.begin({
+      ...base,
+      attemptId: "bad\nattempt" as AttemptId,
+      parameters: Object.freeze({}) as PreparedParameterIdentity,
+    }),
+    { effects: [], ok: false, reason: "invalid-policy" },
+  );
+  const accepted = coordinator.begin(base);
+  assert.equal(accepted.ok, true);
+  assert.equal(accepted.snapshot.generation, 1);
+});
+
+void test("invalid replacement parameters cannot revoke or advance an existing owner", () => {
+  const selected = context();
+  const ownerId = must(parseRequestOwnerId("owner-invalid-replacement"));
+  const coordinator = new RequestSettlementCoordinator({ maximumAttempts: 2 });
+  const existing = admitted(
+    coordinator,
+    readSpec("invalid-replacement-existing", selected, {
+      ownerId,
+      ownerPolicy: "replace-read",
+    }),
+  );
+  const replacement = readSpec("invalid-replacement", selected, {
+    ownerId,
+    ownerPolicy: "replace-read",
+    parameters: { ...defaultParameters },
+  });
+
+  assert.deepEqual(coordinator.begin(replacement), {
+    effects: [],
+    ok: false,
+    reason: "invalid-parameters",
+  });
+  assert.equal(
+    coordinator.snapshot(existing.ownerLease)?.ownership.kind,
+    "active",
+  );
+
+  const accepted = admitted(coordinator, {
+    ...replacement,
+    parameters: defaultParameters,
+  });
+  assert.equal(accepted.snapshot.generation, 2);
+  assert.deepEqual(effectKinds(accepted.effects), [
+    "discard-protected",
+    "detach-local",
+  ]);
+});
+
+void test("post-admission parameter release preserves correlation without granting dispatch content", async () => {
+  const selected = context();
+  const parameters = await prepareParameters(selected, {
+    query: "query { Book { title } }",
+    token: "Bearer raw-post-admission-secret",
+  });
+  const coordinator = new RequestSettlementCoordinator();
+  const accepted = admitted(
+    coordinator,
+    readSpec("post-admission-release", selected, { parameters }),
+  );
+  const correlationHash = accepted.snapshot.paramsHash;
+
+  assert.deepEqual(parameterAuthority.release(parameters, selected), {
+    ok: true,
+    value: true,
+  });
+  assert.equal(
+    coordinator.snapshot(accepted.ownerLease)?.paramsHash,
+    correlationHash,
+  );
+  const dispatched = coordinator.dispatch(accepted.ingressLease, selected);
+  assert.equal(dispatched.status, "accepted");
+  assert.equal(dispatched.snapshot?.paramsHash, correlationHash);
+  assert.doesNotMatch(JSON.stringify(dispatched), /raw-post-admission-secret/);
 });
 
 void test("newer replaceable reads own publication regardless of completion order", () => {
@@ -925,20 +1306,22 @@ void test("proved server cancellation requires a matching requested receipt", ()
   assert.equal(rejected.reason, "server-cancel-not-requested");
 });
 
-void test("proved cancellation releases only its exact uncertain transaction", () => {
+void test("proved cancellation releases only its exact uncertain transaction", async () => {
   const fingerprint = must(parseTransactionFingerprint(digest("4")));
   const selected = transactionContext(fingerprint);
+  const parameters = await prepareParameters(selected);
   const coordinator = new RequestSettlementCoordinator();
   const request = admitted(
     coordinator,
     sideEffectSpec("transaction-proved-cancel", "mutation", selected, {
       cancellation: { kind: "server-cancel" },
+      parameters,
     }),
   );
   coordinator.dispatch(request.ingressLease, selected);
   coordinator.stop(request.ownerLease);
   const uncertain = coordinator.begin(
-    readSpec("transaction-before-cancel-proof", selected),
+    readSpec("transaction-before-cancel-proof", selected, { parameters }),
   );
   assert.equal(uncertain.ok, false);
   assert.equal(uncertain.reason, "transaction-uncertain");
@@ -954,7 +1337,9 @@ void test("proved cancellation releases only its exact uncertain transaction", (
   });
   assert.equal(proved.snapshot?.outcome.kind, "server-cancelled-proven");
   assert.equal(
-    coordinator.begin(readSpec("transaction-after-cancel-proof", selected)).ok,
+    coordinator.begin(
+      readSpec("transaction-after-cancel-proof", selected, { parameters }),
+    ).ok,
     true,
   );
 });
@@ -1110,17 +1495,22 @@ void test("deadline and transport loss make every side effect unknown without re
   });
 });
 
-void test("explicit transactions serialize and uncertainty needs a matching receipt", () => {
+void test("explicit transactions serialize and uncertainty needs a matching receipt", async () => {
   const fingerprint = must(parseTransactionFingerprint(digest("7")));
   const selected = transactionContext(fingerprint);
+  const selectedParameters = await prepareParameters(selected);
   const coordinator = new RequestSettlementCoordinator();
   const first = admitted(
     coordinator,
-    sideEffectSpec("transaction-first", "mutation", selected),
+    sideEffectSpec("transaction-first", "mutation", selected, {
+      parameters: selectedParameters,
+    }),
   );
 
   const occupied = coordinator.begin(
-    readSpec("transaction-occupied", selected),
+    readSpec("transaction-occupied", selected, {
+      parameters: selectedParameters,
+    }),
   );
   assert.equal(occupied.ok, false);
   assert.equal(occupied.reason, "transaction-occupied");
@@ -1134,7 +1524,9 @@ void test("explicit transactions serialize and uncertainty needs a matching rece
   assert.equal(lost.effects[0]?.kind, "verify-uncertain-outcome");
 
   const uncertain = coordinator.begin(
-    readSpec("transaction-uncertain", selected),
+    readSpec("transaction-uncertain", selected, {
+      parameters: selectedParameters,
+    }),
   );
   assert.equal(uncertain.ok, false);
   assert.equal(uncertain.reason, "transaction-uncertain");
@@ -1144,8 +1536,11 @@ void test("explicit transactions serialize and uncertainty needs a matching rece
     revision: must(parseContextRevision(2)),
     transaction: selected.transaction,
   });
+  const revisedParameters = await prepareParameters(revisedSameInstance);
   const uncertainAfterRevision = coordinator.begin(
-    readSpec("transaction-uncertain-revision", revisedSameInstance),
+    readSpec("transaction-uncertain-revision", revisedSameInstance, {
+      parameters: revisedParameters,
+    }),
   );
   assert.equal(uncertainAfterRevision.ok, false);
   assert.equal(uncertainAfterRevision.reason, "transaction-uncertain");
@@ -1154,10 +1549,14 @@ void test("explicit transactions serialize and uncertainty needs a matching rece
     instanceId: must(parseContextInstanceId("context-independent")),
     transaction: selected.transaction,
   });
+  const crossInstanceParameters = await prepareParameters(
+    sameServerDifferentInstance,
+  );
   const crossInstanceUncertain = coordinator.begin(
     readSpec(
       "transaction-same-server-new-instance",
       sameServerDifferentInstance,
+      { parameters: crossInstanceParameters },
     ),
   );
   assert.equal(crossInstanceUncertain.ok, false);
@@ -1171,8 +1570,11 @@ void test("explicit transactions serialize and uncertainty needs a matching rece
     instanceId: must(parseContextInstanceId("context-endpoint-alias")),
     transaction: selected.transaction,
   });
+  const aliasParameters = await prepareParameters(endpointAlias);
   const aliasUncertain = coordinator.begin(
-    readSpec("transaction-same-node-endpoint-alias", endpointAlias),
+    readSpec("transaction-same-node-endpoint-alias", endpointAlias, {
+      parameters: aliasParameters,
+    }),
   );
   assert.equal(aliasUncertain.ok, false);
   assert.equal(aliasUncertain.reason, "transaction-uncertain");
@@ -1189,9 +1591,12 @@ void test("explicit transactions serialize and uncertainty needs a matching rece
     ),
     transaction: selected.transaction,
   });
+  const independentParameters = await prepareParameters(independentServer);
   const independent = admitted(
     coordinator,
-    readSpec("transaction-independent", independentServer),
+    readSpec("transaction-independent", independentServer, {
+      parameters: independentParameters,
+    }),
   );
   assert.equal(independent.snapshot.transaction.kind, "bound");
   coordinator.stop(independent.ownerLease);
@@ -1277,7 +1682,9 @@ void test("explicit transactions serialize and uncertainty needs a matching rece
 
   const resumed = admitted(
     coordinator,
-    readSpec("transaction-resumed", selected),
+    readSpec("transaction-resumed", selected, {
+      parameters: selectedParameters,
+    }),
   );
   coordinator.dispatch(resumed.ingressLease, selected);
   coordinator.settle(resumed.ingressLease, selected, {
@@ -1296,7 +1703,11 @@ void test("explicit transactions serialize and uncertainty needs a matching rece
     coordinator.resolveTransaction(resumed.ownerLease, closedReceipt).ok,
     true,
   );
-  const closed = coordinator.begin(readSpec("transaction-closed", selected));
+  const closed = coordinator.begin(
+    readSpec("transaction-closed", selected, {
+      parameters: selectedParameters,
+    }),
+  );
   assert.equal(closed.ok, false);
   assert.equal(closed.reason, "transaction-closed");
 
@@ -1304,8 +1715,11 @@ void test("explicit transactions serialize and uncertainty needs a matching rece
     must(parseTransactionFingerprint(digest("8"))),
     "read-only",
   );
+  const readOnlyParameters = await prepareParameters(readOnly);
   const blocked = new RequestSettlementCoordinator().begin(
-    sideEffectSpec("transaction-read-only", "mutation", readOnly),
+    sideEffectSpec("transaction-read-only", "mutation", readOnly, {
+      parameters: readOnlyParameters,
+    }),
   );
   assert.equal(blocked.ok, false);
   assert.equal(blocked.reason, "read-only-transaction-side-effect");
@@ -1317,6 +1731,7 @@ void test("explicit transactions serialize and uncertainty needs a matching rece
       "transaction-read-only-control",
       "transaction-control",
       readOnly,
+      { parameters: readOnlyParameters },
     ),
   );
   assert.equal(control.snapshot.transactionEffect, "close-bound");
@@ -1328,7 +1743,9 @@ void test("explicit transactions serialize and uncertainty needs a matching rece
   );
   assert.equal(closedByControl.snapshot?.outcome.kind, "completed");
   const staleClosed = readOnlyCoordinator.begin(
-    readSpec("transaction-stale-after-close", readOnly),
+    readSpec("transaction-stale-after-close", readOnly, {
+      parameters: readOnlyParameters,
+    }),
   );
   assert.equal(staleClosed.ok, false);
   assert.equal(staleClosed.reason, "transaction-closed");
@@ -1338,6 +1755,7 @@ void test("explicit transactions serialize and uncertainty needs a matching rece
       "transaction-invalid-effect",
       "transaction-control",
       readOnly,
+      { parameters: readOnlyParameters },
     ),
     transactionEffect: "none",
   });
@@ -1353,8 +1771,11 @@ void test("explicit transactions serialize and uncertainty needs a matching rece
       serverBinding: "unproved",
     },
   });
+  const unprovedParameters = await prepareParameters(unproved);
   const unprovedAdmission = new RequestSettlementCoordinator().begin(
-    readSpec("transaction-unproved-scope", unproved),
+    readSpec("transaction-unproved-scope", unproved, {
+      parameters: unprovedParameters,
+    }),
   );
   assert.equal(unprovedAdmission.ok, false);
   assert.equal(unprovedAdmission.reason, "transaction-scope-unproved");
@@ -1372,16 +1793,20 @@ void test("explicit transactions serialize and uncertainty needs a matching rece
     ),
     transaction: readOnly.transaction,
   });
+  const inferredParameters = await prepareParameters(inferredNode);
   const inferredAdmission = new RequestSettlementCoordinator().begin(
-    readSpec("transaction-inferred-node", inferredNode),
+    readSpec("transaction-inferred-node", inferredNode, {
+      parameters: inferredParameters,
+    }),
   );
   assert.equal(inferredAdmission.ok, false);
   assert.equal(inferredAdmission.reason, "transaction-scope-unproved");
 });
 
-void test("partial transaction close becomes uncertain while proved failure remains reusable", () => {
+void test("partial transaction close becomes uncertain while proved failure remains reusable", async () => {
   const fingerprint = must(parseTransactionFingerprint(digest("9")));
   const selected = transactionContext(fingerprint);
+  const parameters = await prepareParameters(selected);
   const partialCoordinator = new RequestSettlementCoordinator();
   const partial = admitted(
     partialCoordinator,
@@ -1389,6 +1814,7 @@ void test("partial transaction close becomes uncertain while proved failure rema
       "transaction-close-partial",
       "transaction-control",
       selected,
+      { parameters },
     ),
   );
   partialCoordinator.dispatch(partial.ingressLease, selected);
@@ -1404,7 +1830,7 @@ void test("partial transaction close becomes uncertain while proved failure rema
     "verify-uncertain-outcome",
   ]);
   const blocked = partialCoordinator.begin(
-    readSpec("transaction-after-partial", selected),
+    readSpec("transaction-after-partial", selected, { parameters }),
   );
   assert.equal(blocked.ok, false);
   assert.equal(blocked.reason, "transaction-uncertain");
@@ -1412,7 +1838,14 @@ void test("partial transaction close becomes uncertain while proved failure rema
   const failedCoordinator = new RequestSettlementCoordinator();
   const failed = admitted(
     failedCoordinator,
-    sideEffectSpec("transaction-close-failed", "transaction-control", selected),
+    sideEffectSpec(
+      "transaction-close-failed",
+      "transaction-control",
+      selected,
+      {
+        parameters,
+      },
+    ),
   );
   failedCoordinator.dispatch(failed.ingressLease, selected);
   failedCoordinator.settle(failed.ingressLease, selected, {
@@ -1420,12 +1853,12 @@ void test("partial transaction close becomes uncertain while proved failure rema
     kind: "server-failure",
   });
   const reusable = failedCoordinator.begin(
-    readSpec("transaction-after-failure", selected),
+    readSpec("transaction-after-failure", selected, { parameters }),
   );
   assert.equal(reusable.ok, true);
 });
 
-void test("privacy corpus cannot enter snapshots, transitions, or effects", () => {
+void test("privacy corpus cannot enter snapshots, transitions, or effects", async () => {
   const sentinels = [
     "RAW_PROFILE_SECRET",
     "RAW_TRANSACTION_SECRET",
@@ -1463,9 +1896,15 @@ void test("privacy corpus cannot enter snapshots, transitions, or effects", () =
       serverBinding: "proved",
     },
   });
+  const parameters = await prepareParameters(protectedContext, {
+    query: sentinels[0],
+    variables: { secret: sentinels[4] },
+  });
   const coordinator = new RequestSettlementCoordinator();
   const forgedSpec = {
-    ...sideEffectSpec("privacy", "mutation", protectedContext),
+    ...sideEffectSpec("privacy", "mutation", protectedContext, {
+      parameters,
+    }),
     headers: { authorization: sentinels[4] },
     payload: { raw: sentinels[2] },
     variables: { secret: sentinels[1] },
@@ -1562,6 +2001,10 @@ void test("bounded property corpus preserves publication and effect invariants",
 void test("compile-time contracts reject forged leases, payloads, and unsafe replacement", () => {
   const ids = requestIds("compile-contract");
 
+  const missingAuthorityFactory = () =>
+    // @ts-expect-error Production coordinators require an explicit parameter authority.
+    new ApplicationRequestSettlementCoordinator();
+
   // @ts-expect-error Owner leases require a module-private capability brand.
   const forgedOwner: RequestOwnerLease = { ...ids, generation: 1 };
   // @ts-expect-error Ingress leases require a distinct private capability brand.
@@ -1577,6 +2020,11 @@ void test("compile-time contracts reject forged leases, payloads, and unsafe rep
     errorCode: normalizedError,
     kind: "server-failure",
   };
+  const bareHashRequest: ReadRequestSpec = {
+    ...readSpec("compile-bare-hash"),
+    // @ts-expect-error Caller-supplied hashes are not prepared parameter identities.
+    parameters: defaultParameters.hash,
+  };
   // @ts-expect-error Side-effecting requests cannot opt into replacement.
   const replacingMutation: RequestSpec = {
     ...sideEffectSpec("compile-mutation"),
@@ -1590,8 +2038,10 @@ void test("compile-time contracts reject forged leases, payloads, and unsafe rep
 
   void forgedOwner;
   void forgedIngress;
+  void missingAuthorityFactory;
   void payloadObservation;
   void rawErrorObservation;
+  void bareHashRequest;
   void replacingMutation;
   void replayingMutation;
   void safeReason;

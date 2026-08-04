@@ -1,12 +1,11 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
 import {
   contextIdentityEquals,
+  contextSnapshotIsAuthentic,
   createContextIdentity,
   createContextSnapshot,
-  makeQueryKey,
   resolveCacheScope,
   type ActorContext,
   type ContextKeyPart,
@@ -35,8 +34,6 @@ import {
   parseNacAuthorityFingerprint,
   parseNodeOverlayFingerprint,
   parseNodeProfileKey,
-  parseOperationId,
-  parseParamsHash,
   parseProfileLabel,
   parseTemporalTargetFingerprint,
   parseTemporalTargetId,
@@ -69,9 +66,6 @@ const reason = must(
   attestSafeMessage("No compatible observation is available."),
 );
 const capability = must(parseCapabilityId("context_probe"));
-const operation = must(parseOperationId("run-query"));
-const paramsHash = must(parseParamsHash(digest("2")));
-
 function snapshot(
   overrides: Partial<ContextSnapshotInput> = {},
 ): ContextSnapshot {
@@ -134,12 +128,8 @@ function snapshot(
   return createContextSnapshot({ ...base, ...overrides });
 }
 
-function serializedKey(
-  context: ContextSnapshot,
-  hash = paramsHash,
-  operationId = operation,
-): string {
-  return JSON.stringify(makeQueryKey(context, operationId, hash));
+function serializedKey(context: ContextSnapshot): string {
+  return JSON.stringify(resolveCacheScope(context).key);
 }
 
 void test("complete security context creates a deterministic context-bound key", () => {
@@ -359,16 +349,23 @@ void test("context identity can only be minted from an opaque snapshot", () => {
   assert.equal(invalidContext, scope);
 });
 
-void test("the canonical complete-context key matches its golden contract", async () => {
-  const fixtureUrl = new URL(
-    "../../../fixtures/golden/r03-context-key.json",
-    import.meta.url,
-  );
-  const golden: unknown = JSON.parse(await readFile(fixtureUrl, "utf8"));
-  assert.deepEqual(makeQueryKey(snapshot(), operation, paramsHash), golden);
+void test("runtime-forged context snapshots cannot enter identity or cache scope", () => {
+  const authentic = snapshot();
+  const forged = Object.freeze({ ...authentic }) as ContextSnapshot;
+
+  assert.equal(contextSnapshotIsAuthentic(authentic), true);
+  assert.equal(contextSnapshotIsAuthentic(forged), false);
+  assert.throws(() => createContextIdentity(forged), {
+    message: "The context snapshot is not Studio-issued.",
+    name: "TypeError",
+  });
+  assert.throws(() => resolveCacheScope(forged), {
+    message: "The context snapshot is not Studio-issued.",
+    name: "TypeError",
+  });
 });
 
-void test("every modeled isolation dimension changes the protected query key", () => {
+void test("every modeled isolation dimension changes the protected cache scope", () => {
   const base = serializedKey(snapshot());
   const alternatives: readonly ContextSnapshot[] = [
     snapshot({
@@ -476,10 +473,6 @@ void test("every modeled isolation dimension changes the protected query key", (
   for (const alternative of alternatives) {
     assert.notEqual(serializedKey(alternative), base);
   }
-  assert.notEqual(
-    serializedKey(snapshot(), must(parseParamsHash(digest("3")))),
-    base,
-  );
 });
 
 void test("profile presentation changes do not enter the cache key", () => {
@@ -563,7 +556,7 @@ void test("inconsistent credentials and unproved transactions fail closed", () =
   assert.equal(resolveCacheScope(unprovedTransaction).kind, "isolated");
 });
 
-void test("query keys exclude labels and raw upstream identifiers", () => {
+void test("cache scopes exclude labels and raw upstream identifiers", () => {
   const context = snapshot({
     schema: {
       collectionVersionFingerprint: must(
@@ -819,7 +812,7 @@ void test("DAC backend and NAC status remain separate from their fingerprints", 
   );
 });
 
-void test("schema, overlay, temporal, operation, and parameters isolate independently", () => {
+void test("schema, overlay, and temporal context isolate independently", () => {
   const baseSchema = snapshot({
     schema: {
       collectionVersionFingerprint: must(
@@ -902,22 +895,10 @@ void test("schema, overlay, temporal, operation, and parameters isolate independ
     },
   });
   assert.notEqual(serializedKey(historicalOne), serializedKey(historicalTwo));
-  assert.notEqual(
-    serializedKey(
-      snapshot(),
-      paramsHash,
-      must(parseOperationId("explain-query")),
-    ),
-    serializedKey(snapshot()),
-  );
-  assert.notEqual(
-    serializedKey(snapshot(), must(parseParamsHash(digest("8")))),
-    serializedKey(snapshot()),
-  );
   assert.notEqual(currentKey, serializedKey(snapshot()));
 });
 
-void test("context snapshots and query-key arrays break mutable input aliases", () => {
+void test("context snapshots and cache-scope arrays break mutable input aliases", () => {
   const mutableSource = {
     kind: "server" as const,
     observedAt,
@@ -955,7 +936,7 @@ void test("context snapshots and query-key arrays break mutable input aliases", 
     for (const part of value) assertFrozenKey(part);
   }
 
-  assertFrozenKey(makeQueryKey(context, operation, paramsHash));
+  assertFrozenKey(resolveCacheScope(context).key);
 });
 
 void test("a bounded property corpus keeps actor and credential keys deterministic and unique", () => {
@@ -1007,11 +988,4 @@ void test("node identity cannot satisfy the actor contract", () => {
     kind: "identified",
   };
   assert.equal(invalidActor.kind, "identified");
-});
-
-void test("query-key construction cannot accept a caller-forged cache scope", () => {
-  const scope = resolveCacheScope(snapshot());
-  // @ts-expect-error Query keys must resolve scope from an opaque snapshot.
-  const invalidContext: Parameters<typeof makeQueryKey>[0] = scope;
-  assert.equal(invalidContext, scope);
 });

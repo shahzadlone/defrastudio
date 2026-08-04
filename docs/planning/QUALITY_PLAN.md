@@ -259,6 +259,8 @@ screen-reader evidence.
 - protected document, schema, policy, relationship, and history data;
 - actor and node identity context;
 - generated queries, variables, drafts, receipts, and diagnostics;
+- captured canonical parameter snapshots and their authority lifecycle;
+- integrity of parameter/build fingerprints and self-reported build metadata;
 - browser keys in capability-gated WASM mode;
 - destructive and authority-changing command scope;
 - release artifacts and embedded supply chain.
@@ -273,6 +275,9 @@ screen-reader evidence.
 - SourceHub/ACP endpoint -> authority adapter;
 - static artifact acquisition -> DefraDB embed;
 - diagnostic/export manifest -> user filesystem.
+- normalized inert parameter value -> bounded canonicalizer;
+- application canonical envelope -> asynchronous hashing provider;
+- generated build metadata -> Studio build-identity resolver.
 
 ### Abuse cases and controls
 
@@ -297,6 +302,11 @@ screen-reader evidence.
 | Transaction ID is reused under another actor | Shared/untrusted-node quarantine, session/context guard, upstream actor-binding capability gate |
 | Malicious archive escapes extraction | Path/link/type/count/size validation, digest, signature/attestation, isolated staging |
 | Dependency or asset license violation | SCA, license scan, SBOM, asset provenance registry and internal authorization |
+| Accessor/proxy or depth/byte bomb abuses parameter preparation | Inert-value boundary, no accessor coercion, incremental hard budgets, controlled reflection failure |
+| Concurrent or revoked preparation overcommits capacity or mints late | Synchronous reservations, exact-once cleanup, generation/revocation checks after every await |
+| Hash provider mutates, retains, hangs, or fails protected bytes | Disposable copies, post-await mutation check, bounded authority state, provider-specific conformance/non-retention gate; timeout/isolation remains an infrastructure concern |
+| Caller supplies a copied digest or wrong-context prepared identity | Opaque authority capability and runtime object/context validation at request, stream, and query-key ingress |
+| Self-reported Studio build data appears to authorize release | Closed descriptor, explicit gaps, exact declared toolchain, structural-completeness-only label, separate artifact/signature/human release gates |
 
 Any stage touching auth, input, file I/O, external calls, permissions, or
 destruction updates this threat model and receives a separate security review.
@@ -324,10 +334,11 @@ crash recovery, schema migration, downgrade quarantine, selective delete,
 complete wipe, export disclosure, and memory-only/private mode. Ciphertext
 existence is never described as proof that a secret is recoverable.
 
-Local diagnostics use controlled event names, bucketed durations, hashed local
-node keys where allowed, actor kind, result category, correlation identity,
-and build/contract revisions. The user previews the complete redacted manifest
-before download.
+Local diagnostics use controlled event names, bucketed durations, a future
+keyed session-local node pseudonym where explicitly allowed, actor kind, result
+category, correlation identity, and build/contract revisions. Plain hashes of
+node keys or parameters are linkable metadata, not redaction. The user previews
+the complete redacted manifest before download.
 
 ## 8. Dependency and asset gate
 

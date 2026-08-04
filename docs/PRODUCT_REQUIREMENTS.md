@@ -971,7 +971,9 @@ authentication, supports read-only grants, and never appears automatically.
   redacted manifest preview.
 - R-DIAG-002: No diagnostic bundle contains tokens, auth headers, private keys,
   raw endpoints, protected values, policies, queries, variables, or identities
-  unless the user individually opts in after a second review.
+  unless the user individually opts in after a second review. Replacing any of
+  those values with a plain digest does not by itself satisfy redaction or
+  confidentiality.
 
 ## 20. Visual and interaction requirements
 
@@ -1057,6 +1059,13 @@ authentication, supports read-only grants, and never appears automatically.
 - R-SEC-010: The local companion remains a versioned allowlisted control plane.
   Even broader automation never accepts an arbitrary executable, shell string,
   environment map, working directory, glob, or unresolved renderer path.
+- R-SEC-011: A parameter/cache fingerprint is derived from a bounded immutable
+  snapshot of the exact value later dispatched. Shape-valid caller digests,
+  mutable source aliases, and cross-context prepared identities are rejected.
+  A digest is never authorization, confidentiality, anonymity, or redaction
+  evidence by itself. R03.3 proves preparation, identity, and admission binding;
+  the "exact value later dispatched" and release-lifetime portion remains open
+  until the R03.5 command gateway consumes a one-shot authority dispatch lease.
 - R-PRIV-001: Analytics are off by default. Embedded and hosted direct-connect
   send no product data to a Source-operated proxy.
 - R-PRIV-002: After explicit local-vault setup, query and builder drafts persist
@@ -1076,9 +1085,11 @@ authentication, supports read-only grants, and never appears automatically.
   application snapshot.
 - R-STORE-003: Workspace export lists exactly what it contains and excludes
   credentials. Import validates version and previews conflicts.
-- R-REPRO-001: A reproducibility record can include redacted request, variable
-  hash, operation, node/API/build identity, schema fingerprint, transaction
-  context, observation time, result hash/count, Explain mode, and known gaps.
+- R-REPRO-001: A reproducibility record can include redacted request, an
+  explicitly reviewed variable hash, operation, node/API/build identity, schema
+  fingerprint, transaction context, observation time, result hash/count,
+  Explain mode, and known gaps. A variable hash is correlatable integrity
+  metadata, not proof that the underlying variables are anonymous or redacted.
 - R-REPRO-002: Generated CLI commands are version-specific educational output.
   They are not used as the browser execution layer and never contain secrets
   by default.

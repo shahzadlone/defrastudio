@@ -16,6 +16,7 @@ export type CapabilityProfileFingerprint = Brand<
   string,
   "CapabilityProfileFingerprint"
 >;
+export type CanonicalParamsHash = Brand<string, "CanonicalParamsHash">;
 export type CollectionVersionId = Brand<string, "CollectionVersionId">;
 export type CollectionVersionFingerprint = Brand<
   string,

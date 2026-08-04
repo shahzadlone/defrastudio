@@ -7,6 +7,13 @@ project has not produced a production release.
 
 ### Added
 
+- ADR-0005 and the normative R03.3 contract for bounded deterministic JSON
+  parameter preparation, a conformance-gated SHA-256 application port, opaque
+  context-bound parameter identities, query-key version 2, and deterministic
+  Studio build identity. Its 111 focused tests, final 190-test aggregate,
+  A-009 ledger, and independent API, contract, and security audits pass after
+  correction and replay; redaction/diagnostics and the command gateway remain
+  separate R03.4/R03.5 slices.
 - Private `@defrastudio/application` R03.2 workspace whose only production
   dependency is the exact local domain workspace, with source-only request
   settlement and stream ownership, opaque owner/ingress leases, complete

@@ -2,6 +2,9 @@
 
 Status: completed implementation contract. R03.1 is committed under
 [ADR-0003](decisions/0003-begin-domain-kernel-before-external-validation.md).
+Its historical version-1 query assembler is superseded by R03.3's authority-
+proven application assembler; the original v1 fixture remains checked in as
+migration/quarantine evidence.
 
 This document owns the incremental implementation shape for the framework-
 independent truth and context model. The broader product behavior remains in
@@ -167,11 +170,11 @@ security review.
 
 R03.1 deliberately leaves these seams unimplemented rather than faking them:
 
-1. request coordination, stale-response suppression, and stream ownership;
-2. deterministic parameter hashing and build identity through infrastructure
-   ports;
-3. centralized redaction and structured diagnostic events;
-4. the command gateway, risk classification, confirmation, and receipts.
+1. R03.2 request coordination, stale-response suppression, and stream ownership;
+2. R03.3 deterministic parameter preparation and Studio build identity through
+   infrastructure ports;
+3. R03.4 centralized redaction and structured diagnostic events;
+4. R03.5 command gateway, risk classification, confirmation, and receipts.
 
 Each later slice receives its own tests, manual evidence, independent clean
 audit, and commit before the next begins.
