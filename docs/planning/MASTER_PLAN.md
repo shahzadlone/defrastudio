@@ -472,11 +472,19 @@ R03.3 is complete in this focused changeset under
 and owns bounded canonical parameter preparation, computed parameter identity,
 and deterministic Studio build identity. Its 111 focused tests, final 190-test
 aggregate, A-009, and independent clean audits pass after correction and
-replay. R03.4 diagnostics/redaction is the current independently gated slice:
-its contract, ADR, threat model, and A-010 passed the required clean pre-source
-audit. R03.5 the command gateway remains later. R03.3 includes no
+replay. R03.4 diagnostics/redaction is complete
+under
+[ADR-0006](decisions/0006-add-central-redaction-and-diagnostic-events.md): its
+contract, ADR, threat model, and A-010 passed the required clean pre-source
+audit. The source-only implementation provides its closed vocabulary,
+authentic projections, bounded authority, and immutable manifest preview. Its
+49 new tests, 37-test focused domain/behavior/privacy run, and 239-test aggregate pass;
+the two identified P1 findings are corrected and the exact replay passes. The
+independent post-source implementation/contract and security/privacy re-reviews
+are CLEAN with no unresolved P0/P1/P2, and A-010 is PASS. R03.5 the command
+gateway is next but has not started. R03.4 includes no
 crypto provider, adapter, node call, transport/network execution, storage,
-clock/timer, diagnostics, redaction, or production UI.
+clock/timer, diagnostic sink, or production UI.
 
 Exit: pure and integration tests prove no unknown-to-success promotion, no
 cross-context protected cache reuse, and no command bypass.
@@ -608,9 +616,12 @@ building on the completed R03.2 coordination slice under
 [ADR-0004](decisions/0004-add-application-coordination-kernel.md) and committed
 R03.1 foundation under
 [ADR-0003](decisions/0003-begin-domain-kernel-before-external-validation.md).
-R03.4 redaction/diagnostics is current. Its contract, ADR, A-010 acceptance
-ledger, and threat model are defined and passed the fresh independent pre-source
-audit; implementation remains constrained to that exact source-only contract.
+R03.4 redaction/diagnostics is complete. Its contract, ADR, A-010 acceptance
+ledger, and threat model passed the fresh independent pre-source audit. Its
+source-only implementation and automated verification are complete. Both
+independent post-source re-reviews are CLEAN after two P1 corrections and exact
+replay, with no unresolved P0/P1/P2; A-010 is PASS. R03.5 is the next
+source-only slice but has not started.
 The remaining R01 rendered/release validation and R02 registry-backed
 certification are evidence workstreams; they do not authorize concurrent UI,
 adapter, command, or node behavior. Other implementation slices do not share
@@ -725,6 +736,8 @@ accessibility/optical and asset-gap evidence using the isolated component
 workbench. R02 retains its external exact-install and CI certification gates.
 ADR-0003 establishes the committed framework-independent R03 domain kernel;
 ADR-0004 establishes its completed source-only application coordination slice;
-ADR-0005 establishes the completed R03.3 parameter/build-identity boundary. No R03
-slice promotes production semantic tokens, component styling, adapters,
-transports, network/runtime execution, or node behavior.
+ADR-0005 establishes the completed R03.3 parameter/build-identity boundary;
+ADR-0006 constrains the completed, clean-audited R03.4 diagnostic authority. No
+R03 slice promotes production semantic tokens, component styling,
+adapters, diagnostic sinks, transports, network/runtime execution, or node
+behavior.

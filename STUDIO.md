@@ -4,7 +4,8 @@
 
 - Product: DefraStudio.
 - Handbook status: working specification with R03.3 parameter/build-identity
-  implementation complete and R03.4 redaction/diagnostics next.
+  and source-only R03.4 redaction/diagnostics complete; R03.5 command-gateway
+  source work has not started.
 - Last updated: 2026-08-04.
 - DefraDB evidence revision:
   `30498038191bd9c4a46e44cfd6a5f25f6ba92c51`.
@@ -17,7 +18,14 @@
   R03.3 deterministic parameter preparation and Studio build identity is
   complete in this focused changeset: 111 focused tests, the final 190-test
   aggregate, A-009, and independent API, contract, and security audits pass
-  after correction and replay. No DefraDB product UI, adapter,
+  after correction and replay. R03.4 now implements the closed diagnostic
+  vocabulary and catalog, authentic request/stream/parameter/build projections,
+  bounded session-local diagnostic authority, fixed loss accounting, and
+  immutable re-aliased manifest previews. Its 49 new tests, focused 37-test
+  domain/behavior/privacy run, and clean 239-test aggregate pass. A-010 and the
+  two independent post-source audits are CLEAN after two P1 corrections and
+  exact replay, with no unresolved P0/P1/P2.
+  No DefraDB product UI, adapter,
   transport/network behavior, node request, command execution,
   persistence, or production styling is implemented.
 - License: DefraStudio-authored material is MIT.
@@ -34,9 +42,9 @@ inventory lives in
 
 No feature in this handbook should be read as already implemented unless it is
 explicitly marked **Implemented**. The current repository has completed the
-R03.1 domain behavior, source-only R03.2 coordination, and source-only R03.3
-parameter/build-identity slices; none implements a user-facing DefraDB
-workflow.
+R03.1 domain behavior, source-only R03.2 coordination, source-only R03.3
+parameter/build identity, and source-only R03.4 diagnostics; none implements a
+user-facing DefraDB workflow.
 
 ## 1. Product definition
 
@@ -1606,8 +1614,13 @@ audits pass. It still opens no request or stream and executes no effect. R03.3
 is **Implemented** as a source-only parameter/build-identity slice with
 deterministic parameter preparation, application-owned query-key version 2,
 and Studio build identity. Its A-009 ledger, 111 focused tests, 190-test
-aggregate, and independent clean audits pass. R03.4
-separately adds redaction/diagnostics, and R03.5 adds the command gateway. R04
+aggregate, and independent clean audits pass. R03.4 is **Implemented** as a
+source-only closed diagnostic vocabulary, authentic-projection,
+bounded-authority, and deterministic manifest-preview slice. Its 49 new tests,
+37 focused domain/behavior/privacy tests, and 239-test aggregate pass. A-010 and
+both independent post-source audits are CLEAN after correction and replay, with
+no unresolved P0/P1/P2. R03.5 next adds the command gateway but has not started.
+R04
 then builds profiles, adapters, capability handshake,
 shell, navigator, inspector, and fixture-first states; none of those surfaces
 is implemented yet.

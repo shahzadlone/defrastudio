@@ -96,12 +96,16 @@ safe without requiring the command line for ordinary work.
   focused tests, 190-test aggregate, A-009, and independent API, contract, and
   security audits pass after correction and replay.
   R03.4's ADR, normative contract, threat model, and A-010 ledger have passed
-  the mandatory fresh independent pre-source audit and its source-only
-  implementation is current.
-  Exact
+  the mandatory fresh independent pre-source audit. Its source-only closed
+  diagnostic vocabulary, authentic projections, bounded authority, and
+  deterministic manifest previews are now complete; 49 new tests,
+  the 37-test focused domain/behavior/privacy target, and the clean 239-test aggregate
+  pass. A-010 and the independent post-source implementation/contract and
+  security/privacy audits are CLEAN after two P1 corrections and exact replay,
+  with no unresolved P0/P1/P2. R03.4 is complete; R03.5 has not started. Exact
   registry-backed install/security certification and the later browser,
-  accessibility, promoted component-library, fixture-adapter, diagnostics, and
-  command-gateway work remain. The current candidate workbench is an R01
+  accessibility, promoted component-library, fixture-adapter, diagnostic-sink,
+  and command-gateway work remain. The current candidate workbench is an R01
   validation implementation, not the production component library.
 - Acceptance: R02 and R03 gates in
   [`planning/MASTER_PLAN.md`](planning/MASTER_PLAN.md).

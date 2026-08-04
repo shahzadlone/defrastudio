@@ -322,11 +322,12 @@ export function parseRequestOwnerId(
 }
 
 /**
- * Attest that an already-redacted message is safe for presentation.
+ * Package-internal final shape assertion for audited fixed catalog literals
+ * and colocated domain test scaffolding. Shape does not prove content safety.
+ * This function is deliberately absent from the package-root API and must
+ * never be used as a redactor or diagnostic ingress constructor.
  *
- * This validates only bounded single-line shape. It does not redact input and
- * must be called only after the owning adapter or diagnostic boundary removes
- * secrets and protected values.
+ * @internal
  */
 export function attestSafeMessage(input: unknown): ParseResult<SafeMessage> {
   const parsed = parseString(input, "safeMessage", maximumSafeMessageLength);

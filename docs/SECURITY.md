@@ -14,7 +14,11 @@ validation and R02 registry-backed certification. R03.1 is complete in commit
 `d239667`; R03.2's aggregate, A-008 automated evidence, and independent clean
 audits pass after correction and replay. R03.3 parameter/build identity now
 passes A-009, its 190-test aggregate, and independent API, contract, and
-security audits after correction and replay. No release is supported yet.
+security audits after correction and replay. The R03.4 source-only diagnostic
+authority passes 49 new tests, the 37-test focused
+domain/behavior/privacy run, and the 239-test aggregate. A-010 and the two
+independent post-source audits are CLEAN after two P1 corrections and exact
+replay, with no unresolved P0/P1/P2. No release is supported yet.
 Security defects in the planning and decision
 artifacts, isolated component workbench, domain/application packages, npm
 workspace, neutral sentinel, lockfile, build/quality tools, or CI definition
@@ -221,8 +225,9 @@ Residual risk:
 
 ## R03.4 normative redaction and diagnostics threat model
 
-Status: PLANNED / NOT RUN. This section constrains the R03.4 source-only
-implementation; it is not evidence that the authority, tests, or audits exist.
+Status: PASS. This section constrains the completed R03.4 source-only
+implementation. The authority, automated evidence, A-010 ledger, and both
+independent post-source audits are clean after correction and exact replay.
 The ADR, implementation contract, this threat model, and A-010 in
 `TESTING_CHECKLIST.md` require an independent clean contract/security audit
 before source work. The completed implementation requires a second independent
@@ -408,6 +413,17 @@ Taxonomy, schema, message, bucket, correlation, or manifest-policy changes
 require an explicit revision bump and renewed golden/privacy review. Neither
 audit closes R01 rendered evidence, R02 registry-backed certification, R03.5
 dispatch, adapters, persistence, sinks, node behavior, or production UI.
+
+Current automated evidence: the implementation contributes 49 new tests; the
+focused domain/behavior/privacy target passes 37/37, and the canonical
+aggregate passes 239/239 with 181 text files, 218 local links, and deterministic
+15-file output across two targets.
+The implementation adds no adapter, UI, sink, clock, network, or storage
+behavior. The pre-source review is CLEAN. The independent post-source
+implementation/contract and security/privacy re-review verdicts are CLEAN with
+no unresolved P0/P1/P2. The two identified P1 findings are corrected and the
+exact replay passes. The aggregate also passes 35 production/import boundary
+checks across three workspaces.
 
 ## Future production requirements
 

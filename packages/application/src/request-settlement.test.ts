@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import {
-  attestSafeMessage,
   createContextSnapshot,
+  diagnosticMessageCatalog,
   evidence,
   parseActorFingerprint,
   parseAttemptId,
@@ -54,6 +54,7 @@ import {
 } from "./parameter-identity.ts";
 
 import {
+  inspectRequestLifecycleForDiagnostics,
   maximumRequestAttemptsPerCoordinator,
   RequestSettlementCoordinator as ApplicationRequestSettlementCoordinator,
   type ReadRequestSpec,
@@ -106,7 +107,7 @@ const source: EvidenceSource = Object.freeze({
   observedAt,
   provenance: "reported",
 });
-const safeReason = must(attestSafeMessage("The normalized request stopped."));
+const safeReason = diagnosticMessageCatalog["request-lifecycle:failed"];
 const operation = must(parseOperationId("run-query"));
 const normalizedError = must(parseErrorCode("normalized-failure"));
 const receiptEvidence = must(parseEvidenceReference(digest("7")));
@@ -2045,4 +2046,188 @@ void test("compile-time contracts reject forged leases, payloads, and unsafe rep
   void replacingMutation;
   void replayingMutation;
   void safeReason;
+});
+
+void test("diagnostic inspection authenticates the exact request coordinator, owner lease, and captured context", async () => {
+  const selected = context();
+  const parameters = await prepareParameters(selected);
+  const coordinator = new ApplicationRequestSettlementCoordinator({
+    parameterAuthority,
+  });
+  const begun = coordinator.begin(
+    readSpec("diagnostic-authentic", selected, { parameters }),
+  );
+  assert.equal(begun.ok, true);
+
+  assert.deepEqual(
+    inspectRequestLifecycleForDiagnostics(
+      coordinator,
+      begun.ownerLease,
+      selected,
+    ),
+    begun.snapshot,
+  );
+  assert.equal(
+    inspectRequestLifecycleForDiagnostics(
+      coordinator,
+      { ...begun.ownerLease },
+      selected,
+    ),
+    null,
+  );
+  assert.equal(
+    inspectRequestLifecycleForDiagnostics(
+      coordinator,
+      begun.ownerLease,
+      context(),
+    ),
+    null,
+  );
+  assert.equal(
+    inspectRequestLifecycleForDiagnostics(
+      new ApplicationRequestSettlementCoordinator({ parameterAuthority }),
+      begun.ownerLease,
+      selected,
+    ),
+    null,
+  );
+
+  assert.equal(
+    coordinator.dispatch(begun.ingressLease, selected).status,
+    "accepted",
+  );
+  const terminal = coordinator.settle(begun.ingressLease, selected, {
+    kind: "completed",
+  });
+  assert.equal(terminal.status, "accepted");
+  assert.equal(terminal.snapshot?.phase, "terminal");
+  assert.equal(terminal.snapshot.ownership.kind, "released");
+  assert.deepEqual(
+    inspectRequestLifecycleForDiagnostics(
+      coordinator,
+      begun.ownerLease,
+      selected,
+    ),
+    terminal.snapshot,
+  );
+});
+
+void test("diagnostic request inspection rejects proxy, subclass, alternate prototype, and own override sources", async () => {
+  const selected = context();
+  const parameters = await prepareParameters(selected);
+  const coordinator = new ApplicationRequestSettlementCoordinator({
+    parameterAuthority,
+  });
+  const begun = coordinator.begin(
+    readSpec("diagnostic-hostile", selected, { parameters }),
+  );
+  assert.equal(begun.ok, true);
+
+  let proxyTrapCalls = 0;
+  const proxy = new Proxy(coordinator, {
+    getOwnPropertyDescriptor() {
+      proxyTrapCalls += 1;
+      throw new Error("Bearer proxy-secret");
+    },
+    getPrototypeOf() {
+      proxyTrapCalls += 1;
+      throw new Error("Bearer proxy-secret");
+    },
+  });
+  assert.equal(
+    inspectRequestLifecycleForDiagnostics(proxy, begun.ownerLease, selected),
+    null,
+  );
+  assert.equal(proxyTrapCalls, 0);
+
+  const subclass = new RequestSettlementCoordinator();
+  const subclassBegun = subclass.begin(
+    readSpec("diagnostic-subclass", selected, { parameters }),
+  );
+  assert.equal(subclassBegun.ok, true);
+  assert.equal(
+    inspectRequestLifecycleForDiagnostics(
+      subclass,
+      subclassBegun.ownerLease,
+      selected,
+    ),
+    null,
+  );
+
+  class AlternateRequestCoordinator {
+    readonly alternate = true;
+  }
+  const alternate = Reflect.construct(
+    ApplicationRequestSettlementCoordinator,
+    [{ parameterAuthority }],
+    AlternateRequestCoordinator,
+  );
+  assert.equal(
+    inspectRequestLifecycleForDiagnostics(
+      alternate,
+      begun.ownerLease,
+      selected,
+    ),
+    null,
+  );
+
+  let ownSnapshotReads = 0;
+  Object.defineProperty(coordinator, "snapshot", {
+    configurable: true,
+    get() {
+      ownSnapshotReads += 1;
+      throw new Error("Bearer own-snapshot-secret");
+    },
+  });
+  assert.equal(
+    inspectRequestLifecycleForDiagnostics(
+      coordinator,
+      begun.ownerLease,
+      selected,
+    ),
+    null,
+  );
+  assert.equal(ownSnapshotReads, 0);
+});
+
+void test("diagnostic request inspection uses its captured snapshot intrinsic after prototype replacement", async () => {
+  const selected = context();
+  const parameters = await prepareParameters(selected);
+  const coordinator = new ApplicationRequestSettlementCoordinator({
+    parameterAuthority,
+  });
+  const begun = coordinator.begin(
+    readSpec("diagnostic-intrinsic", selected, { parameters }),
+  );
+  assert.equal(begun.ok, true);
+
+  const descriptor = Reflect.getOwnPropertyDescriptor(
+    ApplicationRequestSettlementCoordinator.prototype,
+    "snapshot",
+  );
+  assert.notEqual(descriptor, undefined);
+  Object.defineProperty(
+    ApplicationRequestSettlementCoordinator.prototype,
+    "snapshot",
+    {
+      ...descriptor,
+      value: () => null,
+    },
+  );
+  try {
+    assert.deepEqual(
+      inspectRequestLifecycleForDiagnostics(
+        coordinator,
+        begun.ownerLease,
+        selected,
+      ),
+      begun.snapshot,
+    );
+  } finally {
+    Object.defineProperty(
+      ApplicationRequestSettlementCoordinator.prototype,
+      "snapshot",
+      descriptor as PropertyDescriptor,
+    );
+  }
 });

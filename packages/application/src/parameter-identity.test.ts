@@ -29,7 +29,7 @@ import {
 } from "@defrastudio/domain";
 
 import * as applicationPackage from "./index.ts";
-import {
+import inspectParameterPreparationForDiagnostics, {
   createPreparedParameterAuthority,
   defaultPreparedIdentitiesPerAuthority,
   defaultRetainedParameterBytesPerAuthority,
@@ -47,6 +47,8 @@ import {
   validatePreparedParameterIdentity,
   type CanonicalHashPurpose,
   type ParameterAuthorityLimits,
+  type ParameterPreparationFailureReason,
+  type ParameterPreparationResult,
   type PreparedParameterAuthority,
   type PreparedParameterIdentity,
   type Sha256Port,
@@ -254,6 +256,239 @@ function assertRecursivelyFrozen(value: unknown): void {
   for (const nested of Object.values(value)) assertRecursivelyFrozen(nested);
 }
 
+function assertRejectedDiagnostic(
+  selectedAuthority: PreparedParameterAuthority,
+  result: ParameterPreparationResult,
+  selectedContext: ContextSnapshot,
+  reason: ParameterPreparationFailureReason,
+): void {
+  const inspection = inspectParameterPreparationForDiagnostics(
+    selectedAuthority,
+    result,
+    selectedContext,
+  );
+  assert.ok(inspection);
+  assert.equal(inspection.context, selectedContext);
+  assert.deepEqual(inspection.outcome, { kind: "rejected", reason });
+  assertRecursivelyFrozen(inspection);
+}
+
+void test("diagnostic inspection captures safe outcomes and reads current authority state", async () => {
+  const selectedContext = context();
+  const selectedAuthority = await authority();
+  const result = await selectedAuthority.prepare(selectedContext, {
+    token: "Bearer raw-parameter-secret",
+  });
+  assert.equal(result.ok, true);
+
+  const first = inspectParameterPreparationForDiagnostics(
+    selectedAuthority,
+    result,
+    selectedContext,
+  );
+  assert.ok(first);
+  assert.equal(first.context, selectedContext);
+  assert.deepEqual(first.authority, {
+    activeIdentities: 1,
+    disposed: false,
+    retainedCanonicalBytes: result.identity.canonicalByteLength,
+  });
+  assert.deepEqual(first.outcome, {
+    kind: "accepted",
+    canonicalizationRevision: parameterCanonicalizationRevision,
+    canonicalByteLength: result.identity.canonicalByteLength,
+    valueNodeCount: result.identity.valueNodeCount,
+  });
+  assertRecursivelyFrozen(first);
+  const safeProjection = JSON.stringify({
+    authority: first.authority,
+    outcome: first.outcome,
+  });
+  assert.equal(safeProjection.includes("raw-parameter-secret"), false);
+  assert.equal(safeProjection.includes("sha256:"), false);
+  assert.equal(safeProjection.includes('"identity"'), false);
+
+  const second = await selectedAuthority.prepare(selectedContext, null);
+  assert.equal(second.ok, true);
+  const current = inspectParameterPreparationForDiagnostics(
+    selectedAuthority,
+    result,
+    selectedContext,
+  );
+  assert.ok(current);
+  assert.deepEqual(current.authority, {
+    activeIdentities: 2,
+    disposed: false,
+    retainedCanonicalBytes:
+      result.identity.canonicalByteLength + second.identity.canonicalByteLength,
+  });
+
+  selectedAuthority.dispose();
+  const disposed = inspectParameterPreparationForDiagnostics(
+    selectedAuthority,
+    result,
+    selectedContext,
+  );
+  assert.ok(disposed);
+  assert.deepEqual(disposed.authority, {
+    activeIdentities: 0,
+    disposed: true,
+    retainedCanonicalBytes: 0,
+  });
+});
+
+void test("diagnostic inspection rejects cross-authority, forged, proxied, mismatched, and mutated inputs", async () => {
+  const selectedContext = context();
+  const otherContext = context();
+  const selectedAuthority = await authority();
+  const otherAuthority = await authority();
+  const result = await selectedAuthority.prepare(selectedContext, null);
+  assert.equal(result.ok, true);
+
+  assert.equal(
+    inspectParameterPreparationForDiagnostics(
+      otherAuthority,
+      result,
+      selectedContext,
+    ),
+    null,
+  );
+  assert.equal(
+    inspectParameterPreparationForDiagnostics(
+      selectedAuthority,
+      Object.freeze({ ...result }),
+      selectedContext,
+    ),
+    null,
+  );
+  assert.equal(
+    inspectParameterPreparationForDiagnostics(
+      selectedAuthority,
+      result,
+      otherContext,
+    ),
+    null,
+  );
+  assert.equal(
+    inspectParameterPreparationForDiagnostics(selectedAuthority, result, null),
+    null,
+  );
+
+  let authorityTrapCalls = 0;
+  let contextTrapCalls = 0;
+  let resultTrapCalls = 0;
+  const authorityProxy = new Proxy(selectedAuthority, {
+    get() {
+      authorityTrapCalls += 1;
+      throw new Error("must-not-read-authority");
+    },
+  });
+  const resultProxy = new Proxy(result, {
+    get() {
+      resultTrapCalls += 1;
+      throw new Error("must-not-read-result");
+    },
+  });
+  const contextProxy = new Proxy(selectedContext, {
+    get() {
+      contextTrapCalls += 1;
+      throw new Error("must-not-read-context");
+    },
+  });
+  assert.equal(
+    inspectParameterPreparationForDiagnostics(
+      authorityProxy,
+      result,
+      selectedContext,
+    ),
+    null,
+  );
+  assert.equal(
+    inspectParameterPreparationForDiagnostics(
+      selectedAuthority,
+      resultProxy,
+      selectedContext,
+    ),
+    null,
+  );
+  assert.equal(
+    inspectParameterPreparationForDiagnostics(
+      selectedAuthority,
+      result,
+      contextProxy,
+    ),
+    null,
+  );
+  assert.equal(authorityTrapCalls, 0);
+  assert.equal(contextTrapCalls, 0);
+  assert.equal(resultTrapCalls, 0);
+
+  assert.throws(() => {
+    Object.defineProperty(result, "ok", { value: false });
+  }, TypeError);
+  assert.ok(
+    inspectParameterPreparationForDiagnostics(
+      selectedAuthority,
+      result,
+      selectedContext,
+    ),
+  );
+  assert.equal(
+    Object.hasOwn(
+      applicationPackage,
+      "inspectParameterPreparationForDiagnostics",
+    ),
+    false,
+  );
+  assert.equal(Object.hasOwn(applicationPackage, "default"), false);
+});
+
+void test("diagnostic provenance distinguishes no capture from later context loss", async () => {
+  const invalidAuthority = await authority();
+  const invalidContext = Object.freeze({}) as ContextSnapshot;
+  const invalidResult = await invalidAuthority.prepare(invalidContext, null);
+  assert.deepEqual(invalidResult, { ok: false, reason: "invalid-context" });
+  const invalidInspection = inspectParameterPreparationForDiagnostics(
+    invalidAuthority,
+    invalidResult,
+    null,
+  );
+  assert.ok(invalidInspection);
+  assert.equal(invalidInspection.context, null);
+  assert.deepEqual(invalidInspection.outcome, {
+    kind: "rejected",
+    reason: "invalid-context",
+  });
+  assert.equal(
+    inspectParameterPreparationForDiagnostics(
+      invalidAuthority,
+      invalidResult,
+      invalidContext,
+    ),
+    null,
+  );
+
+  const disposedAuthority = await authority();
+  disposedAuthority.dispose();
+  const disposedResult = await disposedAuthority.prepare(context(), null);
+  assert.deepEqual(disposedResult, {
+    ok: false,
+    reason: "authority-disposed",
+  });
+  const disposedInspection = inspectParameterPreparationForDiagnostics(
+    disposedAuthority,
+    disposedResult,
+    null,
+  );
+  assert.ok(disposedInspection);
+  assert.equal(disposedInspection.context, null);
+  assert.deepEqual(disposedInspection.authority, {
+    activeIdentities: 0,
+    disposed: true,
+    retainedCanonicalBytes: 0,
+  });
+});
+
 void test("golden canonical parameter vectors are exact and insertion-order independent", async () => {
   assert.equal(golden.revision, parameterCanonicalizationRevision);
   assert.equal(golden.domain, parameterHashDomain);
@@ -332,17 +567,37 @@ void test("unsupported and ambiguous host values fail with controlled reasons", 
     { reason: "non-plain-object", value: changedArrayPrototype },
   ];
   for (const entry of cases) {
-    const result = await (await authority()).prepare(context(), entry.value);
+    const selectedAuthority = await authority();
+    const selectedContext = context();
+    const result = await selectedAuthority.prepare(
+      selectedContext,
+      entry.value,
+    );
     assert.deepEqual(result, { ok: false, reason: entry.reason });
+    assertRejectedDiagnostic(
+      selectedAuthority,
+      result,
+      selectedContext,
+      entry.reason as ParameterPreparationFailureReason,
+    );
     assert.equal(JSON.stringify(result).includes("secret"), false);
   }
 
   const cycle: Record<string, unknown> = {};
   cycle["self"] = cycle;
-  assert.deepEqual(await (await authority()).prepare(context(), cycle), {
+  const selectedAuthority = await authority();
+  const selectedContext = context();
+  const cycleResult = await selectedAuthority.prepare(selectedContext, cycle);
+  assert.deepEqual(cycleResult, {
     ok: false,
     reason: "cyclic-value",
   });
+  assertRejectedDiagnostic(
+    selectedAuthority,
+    cycleResult,
+    selectedContext,
+    "cyclic-value",
+  );
 });
 
 void test("descriptors, sparse arrays, custom properties, and reflection failures are rejected without invocation", async () => {
@@ -391,8 +646,16 @@ void test("descriptors, sparse arrays, custom properties, and reflection failure
     [reflectionFailure, "reflection-failed"],
   ];
   for (const [value, reason] of cases) {
-    const result = await (await authority()).prepare(context(), value);
+    const selectedAuthority = await authority();
+    const selectedContext = context();
+    const result = await selectedAuthority.prepare(selectedContext, value);
     assert.deepEqual(result, { ok: false, reason });
+    assertRejectedDiagnostic(
+      selectedAuthority,
+      result,
+      selectedContext,
+      reason as ParameterPreparationFailureReason,
+    );
     assert.equal(JSON.stringify(result).includes("secret"), false);
   }
   assert.equal(
@@ -427,9 +690,19 @@ void test("reentrant canonicalization cannot outlive context release or authorit
       },
     },
   );
-  assert.deepEqual(
-    await releasedCreation.authority.prepare(selectedContext, releasedInput),
-    { ok: false, reason: "invalid-context" },
+  const releasedResult = await releasedCreation.authority.prepare(
+    selectedContext,
+    releasedInput,
+  );
+  assert.deepEqual(releasedResult, {
+    ok: false,
+    reason: "invalid-context",
+  });
+  assertRejectedDiagnostic(
+    releasedCreation.authority,
+    releasedResult,
+    selectedContext,
+    "invalid-context",
   );
   assert.equal(digestCalls, 5);
   assert.deepEqual(releasedCreation.authority.snapshot(), {
@@ -449,9 +722,19 @@ void test("reentrant canonicalization cannot outlive context release or authorit
       },
     },
   );
-  assert.deepEqual(
-    await disposedCreation.authority.prepare(selectedContext, disposedInput),
-    { ok: false, reason: "authority-disposed" },
+  const disposedResult = await disposedCreation.authority.prepare(
+    selectedContext,
+    disposedInput,
+  );
+  assert.deepEqual(disposedResult, {
+    ok: false,
+    reason: "authority-disposed",
+  });
+  assertRejectedDiagnostic(
+    disposedCreation.authority,
+    disposedResult,
+    selectedContext,
+    "authority-disposed",
   );
   assert.equal(digestCalls, 5);
   assert.deepEqual(disposedCreation.authority.snapshot(), {
@@ -488,10 +771,19 @@ void test("all canonicalization hard ceilings fail closed", async () => {
     [excessiveBytes, "canonical-byte-limit-exceeded"],
   ];
   for (const [value, reason] of cases) {
-    assert.deepEqual(await (await authority()).prepare(context(), value), {
+    const selectedAuthority = await authority();
+    const selectedContext = context();
+    const result = await selectedAuthority.prepare(selectedContext, value);
+    assert.deepEqual(result, {
       ok: false,
       reason,
     });
+    assertRejectedDiagnostic(
+      selectedAuthority,
+      result,
+      selectedContext,
+      reason as ParameterPreparationFailureReason,
+    );
   }
 });
 
@@ -664,10 +956,20 @@ void test("every real digest gets an isolated disposable input and mutation fail
   const verified = await service(port);
   const created = createPreparedParameterAuthority(verified);
   assert.equal(created.ok, true);
-  assert.deepEqual(await created.authority.prepare(context(), { safe: true }), {
+  const selectedContext = context();
+  const result = await created.authority.prepare(selectedContext, {
+    safe: true,
+  });
+  assert.deepEqual(result, {
     ok: false,
     reason: "hash-provider-unavailable",
   });
+  assertRejectedDiagnostic(
+    created.authority,
+    result,
+    selectedContext,
+    "hash-provider-unavailable",
+  );
   assert.deepEqual(created.authority.snapshot(), {
     activeIdentities: 0,
     disposed: false,
@@ -748,17 +1050,33 @@ void test("root package exports quarantine retained content and the legacy bare-
     "RequestSettlementCoordinator",
     "StreamOwnershipCoordinator",
     "createDefaultStreamBufferPolicy",
+    "createDiagnosticAuthority",
     "createPreparedParameterAuthority",
     "createStreamBufferPolicy",
+    "defaultDiagnosticAliasCapacity",
+    "defaultDiagnosticEventCapacity",
+    "defaultDiagnosticRetainedByteCapacity",
     "defaultPreparedIdentitiesPerAuthority",
     "defaultRetainedParameterBytesPerAuthority",
     "defaultStreamApproximateByteLimit",
     "defaultStreamEventApproximateByteLimit",
     "defaultStreamItemLimit",
+    "diagnosticEventSchemaRevision",
+    "diagnosticManifestRevision",
+    "diagnosticMessageCatalogRevision",
+    "diagnosticPolicyRevision",
+    "diagnosticTerminalByteReserve",
+    "diagnosticTerminalEventReserve",
     "hashCanonicalJson",
     "initializeSha256Service",
     "makePreparedQueryKey",
     "maximumCanonicalParameterBytes",
+    "maximumDiagnosticAliasCapacity",
+    "maximumDiagnosticEventCanonicalBytes",
+    "maximumDiagnosticEventCapacity",
+    "maximumDiagnosticManifestBytes",
+    "maximumDiagnosticManifestEvents",
+    "maximumDiagnosticRetainedByteCapacity",
     "maximumParameterContainerDepth",
     "maximumParameterContainerMembers",
     "maximumParameterObjectKeyLength",
@@ -907,10 +1225,20 @@ void test("capacity is explicit, never evicts, and releases exact accounting", a
     disposed: false,
     retainedCanonicalBytes: 8,
   });
-  assert.deepEqual(await selectedAuthority.prepare(selectedContext, false), {
+  const capacityResult = await selectedAuthority.prepare(
+    selectedContext,
+    false,
+  );
+  assert.deepEqual(capacityResult, {
     ok: false,
     reason: "authority-capacity-exhausted",
   });
+  assertRejectedDiagnostic(
+    selectedAuthority,
+    capacityResult,
+    selectedContext,
+    "authority-capacity-exhausted",
+  );
   assert.deepEqual(selectedAuthority.release(first, selectedContext), {
     ok: true,
     value: true,
@@ -945,10 +1273,17 @@ void test("capacity is explicit, never evicts, and releases exact accounting", a
 
   const byteLimited = await authority({ maximumRetainedCanonicalBytes: 4 });
   await prepare(byteLimited, null, selectedContext);
-  assert.deepEqual(await byteLimited.prepare(selectedContext, true), {
+  const byteResult = await byteLimited.prepare(selectedContext, true);
+  assert.deepEqual(byteResult, {
     ok: false,
     reason: "authority-byte-capacity-exhausted",
   });
+  assertRejectedDiagnostic(
+    byteLimited,
+    byteResult,
+    selectedContext,
+    "authority-byte-capacity-exhausted",
+  );
 });
 
 void test("authority limits reject accessors, reflection failures, and values above the current policy ceiling", async () => {
@@ -1040,10 +1375,17 @@ void test("in-flight reservations close capacity races and context revocation pr
   const inFlight = created.authority.prepare(selectedContext, null);
   await Promise.resolve();
   assert.equal(deferred.pending.length, 1);
-  assert.deepEqual(await created.authority.prepare(selectedContext, null), {
+  const capacityResult = await created.authority.prepare(selectedContext, null);
+  assert.deepEqual(capacityResult, {
     ok: false,
     reason: "authority-capacity-exhausted",
   });
+  assertRejectedDiagnostic(
+    created.authority,
+    capacityResult,
+    selectedContext,
+    "authority-capacity-exhausted",
+  );
   assert.deepEqual(created.authority.releaseContext(selectedContext), {
     releasedCanonicalBytes: 0,
     releasedIdentities: 0,
@@ -1055,7 +1397,14 @@ void test("in-flight reservations close capacity races and context revocation pr
   const pending = deferred.pending[0];
   assert.ok(pending);
   resolveDeferred(pending);
-  assert.deepEqual(await inFlight, { ok: false, reason: "invalid-context" });
+  const revokedResult = await inFlight;
+  assert.deepEqual(revokedResult, { ok: false, reason: "invalid-context" });
+  assertRejectedDiagnostic(
+    created.authority,
+    revokedResult,
+    selectedContext,
+    "invalid-context",
+  );
   assert.deepEqual(created.authority.snapshot(), {
     activeIdentities: 0,
     disposed: false,
@@ -1072,7 +1421,8 @@ void test("authority disposal during an in-flight digest releases reservation an
   });
   assert.equal(created.ok, true);
   deferred.startDeferring();
-  const inFlight = created.authority.prepare(context(), null);
+  const selectedContext = context();
+  const inFlight = created.authority.prepare(selectedContext, null);
   await Promise.resolve();
   assert.equal(deferred.pending.length, 1);
   assert.deepEqual(created.authority.dispose(), {
@@ -1082,7 +1432,17 @@ void test("authority disposal during an in-flight digest releases reservation an
   const pending = deferred.pending[0];
   assert.ok(pending);
   resolveDeferred(pending);
-  assert.deepEqual(await inFlight, { ok: false, reason: "authority-disposed" });
+  const disposedResult = await inFlight;
+  assert.deepEqual(disposedResult, {
+    ok: false,
+    reason: "authority-disposed",
+  });
+  assertRejectedDiagnostic(
+    created.authority,
+    disposedResult,
+    selectedContext,
+    "authority-disposed",
+  );
   assert.deepEqual(created.authority.snapshot(), {
     activeIdentities: 0,
     disposed: true,

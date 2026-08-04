@@ -7,13 +7,24 @@ project has not produced a production release.
 
 ### Added
 
+- ADR-0006 and the completed source-only R03.4 centralized diagnostics slice: a
+  closed revisioned event/message vocabulary, authentic request/stream/
+  parameter/build projections, session-local opaque correlation, bounded
+  retention and saturating loss accounting, authority disposal, and immutable
+  deterministic manifest previews with fresh export-local re-aliasing. It adds
+  no adapter, UI, sink, clock, network, storage, or command behavior. Its 49 new
+  tests, 37-test focused domain/behavior/privacy run, and post-correction
+  239-test aggregate pass. Fresh post-source reviews identified two P1 findings;
+  both corrections and the canonical replay now pass. A-010 and the independent
+  implementation/contract and security/privacy re-reviews are CLEAN with no
+  unresolved P0/P1/P2.
 - ADR-0005 and the normative R03.3 contract for bounded deterministic JSON
   parameter preparation, a conformance-gated SHA-256 application port, opaque
   context-bound parameter identities, query-key version 2, and deterministic
   Studio build identity. Its 111 focused tests, final 190-test aggregate,
   A-009 ledger, and independent API, contract, and security audits pass after
-  correction and replay; redaction/diagnostics and the command gateway remain
-  separate R03.4/R03.5 slices.
+  correction and replay; completed R03.4 diagnostics and the not-yet-started
+  R03.5 command gateway remain separate slices.
 - Private `@defrastudio/application` R03.2 workspace whose only production
   dependency is the exact local domain workspace, with source-only request
   settlement and stream ownership, opaque owner/ingress leases, complete

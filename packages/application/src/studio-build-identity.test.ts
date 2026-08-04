@@ -5,12 +5,13 @@ import { test } from "node:test";
 
 import type { StudioBuildFingerprint } from "@defrastudio/domain";
 
+import * as applicationPackage from "./index.ts";
 import {
   initializeSha256Service,
   type Sha256Port,
   type Sha256Service,
 } from "./parameter-identity.ts";
-import {
+import inspectStudioBuildResolutionForDiagnostics, {
   resolveStudioBuildIdentity,
   type StudioBuildIdentity,
   type StudioBuildMetadataPort,
@@ -87,6 +88,12 @@ function metadataPort(input: unknown): StudioBuildMetadataPort {
       return Promise.resolve(input);
     },
   };
+}
+
+function assertRecursivelyFrozen(value: unknown): void {
+  if (typeof value !== "object" || value === null) return;
+  assert.equal(Object.isFrozen(value), true);
+  for (const nested of Object.values(value)) assertRecursivelyFrozen(nested);
 }
 
 async function resolve(
@@ -284,4 +291,163 @@ void test("resolved descriptors break caller aliases and are recursively frozen"
   assert.throws(() => {
     (identity.descriptor.toolchain as { vite: string }).vite = "8.0.3";
   }, TypeError);
+});
+
+void test("diagnostic inspection registers every build outcome with only captured safe fields", async () => {
+  const selectedService = await sha256Service();
+  const completeInput = releaseDescriptor();
+  const resolved = await resolveStudioBuildIdentity(
+    selectedService,
+    metadataPort(completeInput),
+  );
+  assert.equal(resolved.ok, true);
+  const resolvedInspection =
+    inspectStudioBuildResolutionForDiagnostics(resolved);
+  assert.ok(resolvedInspection);
+  assert.deepEqual(resolvedInspection, {
+    outcome: {
+      kind: "resolved",
+      product: "defrastudio",
+      productVersion: { state: "known-withheld" },
+      artifact: "studio",
+      channel: "release",
+      contractRevision: "defrastudio-studio-build-v1",
+      evidenceStrength: "self-reported-structural",
+      releaseEvidenceComplete: true,
+      releaseEvidenceGaps: [],
+    },
+  });
+  assertRecursivelyFrozen(resolvedInspection);
+  const serialized = JSON.stringify(resolvedInspection);
+  for (const omitted of [
+    "0.0.0",
+    digestA,
+    digestB,
+    digestC,
+    "1".repeat(40),
+    "24.13.1",
+    "11.17.0",
+    "6.0.3",
+    "8.0.16",
+    "descriptor",
+    "fingerprint",
+    "error",
+  ]) {
+    assert.equal(serialized.includes(omitted), false);
+  }
+
+  const incompleteInput = releaseDescriptor();
+  incompleteInput["artifact"] = "component-workbench";
+  const incomplete = await resolveStudioBuildIdentity(
+    selectedService,
+    metadataPort(incompleteInput),
+  );
+  const incompleteInspection =
+    inspectStudioBuildResolutionForDiagnostics(incomplete);
+  assert.ok(incompleteInspection);
+  assert.deepEqual(incompleteInspection.outcome, {
+    kind: "resolved",
+    product: "defrastudio",
+    productVersion: { state: "known-withheld" },
+    artifact: "component-workbench",
+    channel: "release",
+    contractRevision: "defrastudio-studio-build-v1",
+    evidenceStrength: "self-reported-structural",
+    releaseEvidenceComplete: false,
+    releaseEvidenceGaps: ["artifact-not-studio"],
+  });
+
+  const providerUnavailable = await resolveStudioBuildIdentity(
+    selectedService,
+    Object.freeze({}) as StudioBuildMetadataPort,
+  );
+  assert.deepEqual(
+    inspectStudioBuildResolutionForDiagnostics(providerUnavailable),
+    {
+      outcome: {
+        kind: "unavailable",
+        reason: "build-metadata-provider-unavailable",
+      },
+    },
+  );
+
+  const fingerprintUnavailable = await resolveStudioBuildIdentity(
+    Object.freeze({}) as Sha256Service,
+    metadataPort(releaseDescriptor()),
+  );
+  assert.deepEqual(
+    inspectStudioBuildResolutionForDiagnostics(fingerprintUnavailable),
+    {
+      outcome: {
+        kind: "unavailable",
+        reason: "build-fingerprint-unavailable",
+      },
+    },
+  );
+
+  const invalidInput = releaseDescriptor();
+  invalidInput["private-secret-field"] = "Bearer raw-build-secret";
+  const invalid = await resolveStudioBuildIdentity(
+    selectedService,
+    metadataPort(invalidInput),
+  );
+  assert.deepEqual(inspectStudioBuildResolutionForDiagnostics(invalid), {
+    outcome: { kind: "invalid", reason: "invalid-build-descriptor" },
+  });
+  assert.equal(
+    JSON.stringify(
+      inspectStudioBuildResolutionForDiagnostics(invalid),
+    ).includes("secret"),
+    false,
+  );
+});
+
+void test("build diagnostic inspection rejects forgeries and proxies and never rereads mutable sources", async () => {
+  const input = releaseDescriptor();
+  const resolution = await resolveStudioBuildIdentity(
+    await sha256Service(),
+    metadataPort(input),
+  );
+  assert.equal(resolution.ok, true);
+
+  assert.equal(
+    inspectStudioBuildResolutionForDiagnostics(
+      Object.freeze({ ...resolution }),
+    ),
+    null,
+  );
+  assert.equal(inspectStudioBuildResolutionForDiagnostics(null), null);
+  assert.equal(inspectStudioBuildResolutionForDiagnostics("resolved"), null);
+
+  let trapCalls = 0;
+  const proxy = new Proxy(resolution, {
+    get() {
+      trapCalls += 1;
+      throw new Error("must-not-read-resolution");
+    },
+  });
+  assert.equal(inspectStudioBuildResolutionForDiagnostics(proxy), null);
+  assert.equal(trapCalls, 0);
+
+  const before = inspectStudioBuildResolutionForDiagnostics(resolution);
+  assert.ok(before);
+  input["productVersion"] = "999.999.999-private-secret";
+  input["artifact"] = "component-workbench";
+  (input["toolchain"] as Record<string, unknown>)["vite"] = "0.0.0";
+  assert.deepEqual(
+    inspectStudioBuildResolutionForDiagnostics(resolution),
+    before,
+  );
+  assert.throws(() => {
+    Object.defineProperty(resolution, "ok", { value: false });
+  }, TypeError);
+
+  assert.equal(
+    Object.hasOwn(
+      applicationPackage,
+      "inspectStudioBuildResolutionForDiagnostics",
+    ),
+    false,
+  );
+  assert.equal(Object.hasOwn(applicationPackage, "default"), false);
 });

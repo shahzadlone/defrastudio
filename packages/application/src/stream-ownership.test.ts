@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import {
-  attestSafeMessage,
   createContextSnapshot,
+  diagnosticMessageCatalog,
   evidence,
   parseActorFingerprint,
   parseApiContractRevision,
@@ -57,6 +57,7 @@ import {
   defaultStreamApproximateByteLimit,
   defaultStreamEventApproximateByteLimit,
   defaultStreamItemLimit,
+  inspectStreamLifecycleForDiagnostics,
   maximumRetainedStreamEpochsPerCoordinator,
   maximumStreamApproximateBytes,
   maximumStreamEventApproximateBytes,
@@ -2431,13 +2432,219 @@ void test("leases and ingress capabilities cannot be forged or interchanged", ()
 });
 
 void test("safe cleanup evidence is typed before it reaches the coordinator", () => {
-  const safe = attestSafeMessage(
-    "Cleanup was confirmed by the native adapter.",
-  );
-  assert.equal(safe.ok, true);
+  const safe = diagnosticMessageCatalog["stream-lifecycle:closed"];
+  assert.equal(safe.length > 0, true);
   const evidenceReference = must(parseEvidenceReference(digest("9")));
   // @ts-expect-error Generic evidence is not an epoch-bound cleanup receipt.
   const invalidReceipt: StreamCleanupReceipt = evidenceReference;
   assert.equal(evidenceReference.length > 0, true);
   void invalidReceipt;
+});
+
+void test("diagnostic inspection authenticates exact current stream leases and retained terminal state", async () => {
+  const selected = context();
+  const input = startInput("transport-close", {
+    context: selected,
+    parameters: await prepareParameters(parameterAuthority, selected),
+  });
+  const coordinator = streamCoordinator();
+  const started = coordinator.start(input);
+  assert.equal(started.kind, "started");
+
+  assert.deepEqual(
+    inspectStreamLifecycleForDiagnostics(coordinator, started.lease, selected),
+    started.snapshot,
+  );
+  assert.equal(
+    inspectStreamLifecycleForDiagnostics(
+      coordinator,
+      { ...started.lease },
+      selected,
+    ),
+    null,
+  );
+  assert.equal(
+    inspectStreamLifecycleForDiagnostics(coordinator, started.lease, context()),
+    null,
+  );
+  assert.equal(
+    inspectStreamLifecycleForDiagnostics(
+      streamCoordinator(),
+      started.lease,
+      selected,
+    ),
+    null,
+  );
+
+  assert.equal(coordinator.stop(started.lease).kind, "stopping");
+  const terminal = coordinator.confirmCleanup(
+    started.lease,
+    cleanupReceipt(started.lease),
+  );
+  assert.equal(terminal.kind, "confirmed");
+  assert.equal(terminal.snapshot.phase, "closed");
+  assert.deepEqual(
+    inspectStreamLifecycleForDiagnostics(coordinator, started.lease, selected),
+    terminal.snapshot,
+  );
+});
+
+void test("diagnostic stream inspection rotates exact context provenance on reconnect", async () => {
+  const initialContext = context();
+  const reconnectContext = context();
+  assert.notEqual(initialContext, reconnectContext);
+  const input = startInput("transport-close", {
+    context: initialContext,
+    parameters: await prepareParameters(parameterAuthority, initialContext),
+    retryPolicy: { kind: "bounded-manual", maximumEpochs: 2 },
+  });
+  const coordinator = streamCoordinator();
+  const { ingress, lease } = startAndOpen(coordinator, input);
+  const waiting = coordinator.markRetryWaiting(
+    ingress,
+    initialContext,
+    must(parseErrorCode("transport_lost")),
+    cleanupReceipt(lease),
+  );
+  assert.equal(waiting.kind, "waiting");
+  const reconnected = coordinator.reconnect(
+    lease,
+    must(parseStreamEpochId("epoch-diagnostic-reconnect")),
+    reconnectContext,
+  );
+  assert.equal(reconnected.kind, "reconnected");
+
+  assert.equal(
+    inspectStreamLifecycleForDiagnostics(coordinator, lease, initialContext),
+    null,
+  );
+  assert.equal(
+    inspectStreamLifecycleForDiagnostics(
+      coordinator,
+      reconnected.lease,
+      initialContext,
+    ),
+    null,
+  );
+  assert.deepEqual(
+    inspectStreamLifecycleForDiagnostics(
+      coordinator,
+      reconnected.lease,
+      reconnectContext,
+    ),
+    reconnected.snapshot,
+  );
+});
+
+void test("diagnostic stream inspection rejects proxy, subclass, alternate prototype, and own override sources", async () => {
+  const selected = context();
+  const input = startInput("transport-close", {
+    context: selected,
+    parameters: await prepareParameters(parameterAuthority, selected),
+  });
+  const coordinator = streamCoordinator();
+  const started = coordinator.start(input);
+  assert.equal(started.kind, "started");
+
+  let proxyTrapCalls = 0;
+  const proxy = new Proxy(coordinator, {
+    getOwnPropertyDescriptor() {
+      proxyTrapCalls += 1;
+      throw new Error("Bearer proxy-secret");
+    },
+    getPrototypeOf() {
+      proxyTrapCalls += 1;
+      throw new Error("Bearer proxy-secret");
+    },
+  });
+  assert.equal(
+    inspectStreamLifecycleForDiagnostics(proxy, started.lease, selected),
+    null,
+  );
+  assert.equal(proxyTrapCalls, 0);
+
+  class StreamCoordinatorSubclass extends StreamOwnershipCoordinator {}
+  const subclass = new StreamCoordinatorSubclass({ parameterAuthority });
+  const subclassStarted = subclass.start(
+    startInput("transport-close", {
+      context: selected,
+      epochId: must(parseStreamEpochId("epoch-diagnostic-subclass")),
+      ownerId: must(parseStreamOwnerId("owner-diagnostic-subclass")),
+      parameters: input.parameters,
+      streamId: must(parseStreamId("stream-diagnostic-subclass")),
+    }),
+  );
+  assert.equal(subclassStarted.kind, "started");
+  assert.equal(
+    inspectStreamLifecycleForDiagnostics(
+      subclass,
+      subclassStarted.lease,
+      selected,
+    ),
+    null,
+  );
+
+  class AlternateStreamCoordinator {
+    readonly alternate = true;
+  }
+  const alternate = Reflect.construct(
+    StreamOwnershipCoordinator,
+    [{ parameterAuthority }],
+    AlternateStreamCoordinator,
+  );
+  assert.equal(
+    inspectStreamLifecycleForDiagnostics(alternate, started.lease, selected),
+    null,
+  );
+
+  let ownSnapshotReads = 0;
+  Object.defineProperty(coordinator, "snapshot", {
+    configurable: true,
+    get() {
+      ownSnapshotReads += 1;
+      throw new Error("Bearer own-snapshot-secret");
+    },
+  });
+  assert.equal(
+    inspectStreamLifecycleForDiagnostics(coordinator, started.lease, selected),
+    null,
+  );
+  assert.equal(ownSnapshotReads, 0);
+});
+
+void test("diagnostic stream inspection uses its captured snapshot intrinsic after prototype replacement", async () => {
+  const selected = context();
+  const input = startInput("transport-close", {
+    context: selected,
+    parameters: await prepareParameters(parameterAuthority, selected),
+  });
+  const coordinator = streamCoordinator();
+  const started = coordinator.start(input);
+  assert.equal(started.kind, "started");
+
+  const descriptor = Reflect.getOwnPropertyDescriptor(
+    StreamOwnershipCoordinator.prototype,
+    "snapshot",
+  );
+  assert.notEqual(descriptor, undefined);
+  Object.defineProperty(StreamOwnershipCoordinator.prototype, "snapshot", {
+    ...descriptor,
+    value: () => undefined,
+  });
+  try {
+    assert.deepEqual(
+      inspectStreamLifecycleForDiagnostics(
+        coordinator,
+        started.lease,
+        selected,
+      ),
+      started.snapshot,
+    );
+  } finally {
+    Object.defineProperty(
+      StreamOwnershipCoordinator.prototype,
+      "snapshot",
+      descriptor as PropertyDescriptor,
+    );
+  }
 });

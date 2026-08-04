@@ -29,6 +29,15 @@ declare const streamEventTokenBrand: unique symbol;
 declare const streamIngressLeaseBrand: unique symbol;
 declare const streamLeaseBrand: unique symbol;
 
+const authenticStreamOwnershipCoordinators = new WeakSet();
+const streamDiagnosticLeaseSources = new WeakMap<
+  object,
+  Readonly<{
+    readonly context: ContextSnapshot;
+    readonly coordinator: object;
+  }>
+>();
+
 export const defaultStreamItemLimit = 1_000;
 export const defaultStreamApproximateByteLimit = 16 * 1024 * 1024;
 export const defaultStreamEventApproximateByteLimit = 1024 * 1024;
@@ -867,6 +876,7 @@ export class StreamOwnershipCoordinator {
     this.#maximumAccountingValue = maximumAccountingValue;
     this.#maximumRetainedEpochs = maximumRetainedEpochs;
     this.#parameterAuthority = options.parameterAuthority;
+    authenticStreamOwnershipCoordinators.add(this);
   }
 
   start(input: StartStreamInput): StartStreamResult {
@@ -952,6 +962,10 @@ export class StreamOwnershipCoordinator {
     this.#byOwner.set(captured.ownerId, record);
     this.#byStream.set(captured.streamId, record);
     this.#leaseRecords.set(lease, record);
+    streamDiagnosticLeaseSources.set(
+      lease,
+      frozen({ context: captured.context, coordinator: this }),
+    );
     return frozen({ kind: "started", lease, snapshot: this.#snapshot(record) });
   }
 
@@ -1266,6 +1280,11 @@ export class StreamOwnershipCoordinator {
     this.#seenEpochs.add(epochId);
     this.#terminalLeases.add(previousLease);
     this.#leaseRecords.set(nextLease, record);
+    streamDiagnosticLeaseSources.delete(previousLease);
+    streamDiagnosticLeaseSources.set(
+      nextLease,
+      frozen({ context: current, coordinator: this }),
+    );
     return frozen({
       kind: "reconnected",
       lease: nextLease,
@@ -1712,5 +1731,72 @@ export class StreamOwnershipCoordinator {
     return record.phase === "retry-wait" && record.cleanupConfirmed
       ? this.#finishCleanRetryWait(record, "context-revoked")
       : this.#beginClose(record, "context-revoked");
+  }
+}
+
+const streamOwnershipCoordinatorPrototype =
+  StreamOwnershipCoordinator.prototype;
+const streamOwnershipSnapshotDescriptor = Reflect.getOwnPropertyDescriptor(
+  streamOwnershipCoordinatorPrototype,
+  "snapshot",
+);
+const streamOwnershipSnapshotCandidate: unknown =
+  streamOwnershipSnapshotDescriptor?.value;
+if (typeof streamOwnershipSnapshotCandidate !== "function") {
+  throw new TypeError("The stream ownership snapshot intrinsic is missing.");
+}
+const streamOwnershipSnapshotIntrinsic = streamOwnershipSnapshotCandidate as (
+  this: StreamOwnershipCoordinator,
+  lease: StreamLease,
+) => StreamOwnershipSnapshot | undefined;
+
+/**
+ * Package-internal diagnostic provenance seam.
+ *
+ * This is intentionally omitted from the package root. It returns one
+ * coordinator-owned lifecycle snapshot only when the exact base coordinator,
+ * current stream lease, and captured context object are presented together.
+ */
+export function inspectStreamLifecycleForDiagnostics(
+  coordinator: unknown,
+  lease: unknown,
+  context: unknown,
+): StreamOwnershipSnapshot | null {
+  if (
+    typeof coordinator !== "object" ||
+    coordinator === null ||
+    !authenticStreamOwnershipCoordinators.has(coordinator)
+  ) {
+    return null;
+  }
+
+  try {
+    if (
+      Reflect.getPrototypeOf(coordinator) !==
+        streamOwnershipCoordinatorPrototype ||
+      Reflect.getOwnPropertyDescriptor(coordinator, "snapshot") !== undefined
+    ) {
+      return null;
+    }
+  } catch {
+    return null;
+  }
+
+  if (typeof lease !== "object" || lease === null) return null;
+  const source = streamDiagnosticLeaseSources.get(lease);
+  if (source?.coordinator !== coordinator || source.context !== context) {
+    return null;
+  }
+
+  try {
+    return (
+      Reflect.apply(
+        streamOwnershipSnapshotIntrinsic,
+        coordinator as StreamOwnershipCoordinator,
+        [lease as StreamLease],
+      ) ?? null
+    );
+  } catch {
+    return null;
   }
 }

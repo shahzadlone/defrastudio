@@ -235,6 +235,29 @@ interface AuthorityState {
   retainedBytes: number;
 }
 
+type ParameterPreparationDiagnosticOutcome =
+  | Readonly<{
+      readonly kind: "accepted";
+      readonly canonicalizationRevision: typeof parameterCanonicalizationRevision;
+      readonly canonicalByteLength: number;
+      readonly valueNodeCount: number;
+    }>
+  | Readonly<{
+      readonly kind: "rejected";
+      readonly reason: ParameterPreparationFailureReason;
+    }>;
+
+interface ParameterPreparationDiagnosticRecord {
+  readonly authorityToken: object;
+  readonly context: ContextSnapshot | null;
+  readonly outcome: ParameterPreparationDiagnosticOutcome;
+}
+
+interface ParameterDiagnosticAuthorityRecord {
+  readonly authorityToken: object;
+  readonly readSnapshot: () => ParameterAuthoritySnapshot;
+}
+
 interface PendingReservation {
   active: boolean;
   canonicalByteLength: number;
@@ -244,6 +267,14 @@ interface PendingReservation {
 
 const sha256Services = new WeakMap<object, Sha256ServiceRecord>();
 const identityOwners = new WeakMap<object, object>();
+const parameterDiagnosticAuthorities = new WeakMap<
+  object,
+  ParameterDiagnosticAuthorityRecord
+>();
+const parameterDiagnosticResults = new WeakMap<
+  object,
+  ParameterPreparationDiagnosticRecord
+>();
 const authorityValidators = new WeakMap<
   object,
   (
@@ -859,7 +890,26 @@ export function createPreparedParameterAuthority(
 
   const fail = <Reason extends ParameterPreparationFailureReason>(
     reason: Reason,
-  ) => Object.freeze({ ok: false as const, reason });
+    capturedContext: ContextSnapshot | null,
+  ): Readonly<{ readonly ok: false; readonly reason: Reason }> => {
+    const result = Object.freeze({ ok: false as const, reason });
+    parameterDiagnosticResults.set(
+      result,
+      Object.freeze({
+        authorityToken,
+        context: capturedContext,
+        outcome: Object.freeze({ kind: "rejected" as const, reason }),
+      }),
+    );
+    return result;
+  };
+
+  const readAuthoritySnapshot = (): ParameterAuthoritySnapshot =>
+    Object.freeze({
+      activeIdentities: state.activeIdentities,
+      disposed: state.disposed,
+      retainedCanonicalBytes: state.retainedBytes,
+    });
 
   const releaseRecord = (
     identity: PreparedParameterIdentity,
@@ -949,14 +999,14 @@ export function createPreparedParameterAuthority(
       context: ContextSnapshot,
       parameters: unknown,
     ): Promise<ParameterPreparationResult> {
-      if (authorityIsDisposed(state)) return fail("authority-disposed");
+      if (authorityIsDisposed(state)) return fail("authority-disposed", null);
       const capturedContext = contextIdentity(context);
-      if (capturedContext === null) return fail("invalid-context");
+      if (capturedContext === null) return fail("invalid-context", null);
       if (
         state.activeIdentities + state.pendingIdentities >=
         maximumActiveIdentities
       ) {
-        return fail("authority-capacity-exhausted");
+        return fail("authority-capacity-exhausted", context);
       }
       const reservation: PendingReservation = {
         active: true,
@@ -970,22 +1020,22 @@ export function createPreparedParameterAuthority(
       const canonicalized = canonicalizeParameters(parameters);
       if (typeof canonicalized === "string") {
         releaseReservation(reservation);
-        return fail(canonicalized);
+        return fail(canonicalized, context);
       }
       if (authorityIsDisposed(state)) {
         releaseReservation(reservation);
-        return fail("authority-disposed");
+        return fail("authority-disposed", context);
       }
       if (reservation.revoked) {
         releaseReservation(reservation);
-        return fail("invalid-context");
+        return fail("invalid-context", context);
       }
       if (
         canonicalized.canonicalByteLength >
         maximumRetainedCanonicalBytes - state.retainedBytes - state.pendingBytes
       ) {
         releaseReservation(reservation);
-        return fail("authority-byte-capacity-exhausted");
+        return fail("authority-byte-capacity-exhausted", context);
       }
       reservation.canonicalByteLength = canonicalized.canonicalByteLength;
       state.pendingBytes += canonicalized.canonicalByteLength;
@@ -994,9 +1044,12 @@ export function createPreparedParameterAuthority(
         parameterEnvelope(canonicalized.bytes),
       );
       releaseReservation(reservation);
-      if (digest === null) return fail("hash-provider-unavailable");
-      if (authorityIsDisposed(state)) return fail("authority-disposed");
-      if (reservationIsRevoked(reservation)) return fail("invalid-context");
+      if (digest === null) return fail("hash-provider-unavailable", context);
+      if (authorityIsDisposed(state))
+        return fail("authority-disposed", context);
+      if (reservationIsRevoked(reservation)) {
+        return fail("invalid-context", context);
+      }
 
       const hash = `sha256:${encodeHex(digest)}` as CanonicalParamsHash;
       const identity = Object.freeze({
@@ -1014,7 +1067,21 @@ export function createPreparedParameterAuthority(
       identityOwners.set(identity, authorityToken);
       state.activeIdentities += 1;
       state.retainedBytes += canonicalized.canonicalByteLength;
-      return Object.freeze({ identity, ok: true });
+      const result = Object.freeze({ identity, ok: true as const });
+      parameterDiagnosticResults.set(
+        result,
+        Object.freeze({
+          authorityToken,
+          context,
+          outcome: Object.freeze({
+            kind: "accepted" as const,
+            canonicalizationRevision: parameterCanonicalizationRevision,
+            canonicalByteLength: canonicalized.canonicalByteLength,
+            valueNodeCount: canonicalized.valueNodeCount,
+          }),
+        }),
+      );
+      return result;
     },
 
     release(
@@ -1059,13 +1126,14 @@ export function createPreparedParameterAuthority(
     },
 
     snapshot(): ParameterAuthoritySnapshot {
-      return Object.freeze({
-        activeIdentities: state.activeIdentities,
-        disposed: state.disposed,
-        retainedCanonicalBytes: state.retainedBytes,
-      });
+      return readAuthoritySnapshot();
     },
   });
+
+  parameterDiagnosticAuthorities.set(
+    authority,
+    Object.freeze({ authorityToken, readSnapshot: readAuthoritySnapshot }),
+  );
 
   authorityValidators.set(authority, (identity, context) => {
     const validation = validateIdentity(identity, context);
@@ -1132,4 +1200,43 @@ export function makePreparedQueryKey(
     validation.metadata.hash,
   ]);
   return Object.freeze({ key, ok: true });
+}
+
+export default function inspectParameterPreparationForDiagnostics(
+  authority: unknown,
+  result: unknown,
+  context: unknown,
+): Readonly<{
+  readonly authority: ParameterAuthoritySnapshot;
+  readonly context: ContextSnapshot | null;
+  readonly outcome: ParameterPreparationDiagnosticOutcome;
+}> | null {
+  if (
+    typeof authority !== "object" ||
+    authority === null ||
+    typeof result !== "object" ||
+    result === null
+  ) {
+    return null;
+  }
+  const authorityRecord = parameterDiagnosticAuthorities.get(authority);
+  const resultRecord = parameterDiagnosticResults.get(result);
+  if (authorityRecord === undefined || resultRecord === undefined) {
+    return null;
+  }
+  if (authorityRecord.authorityToken !== resultRecord.authorityToken) {
+    return null;
+  }
+  if (
+    resultRecord.context === null
+      ? context !== null
+      : context !== resultRecord.context
+  ) {
+    return null;
+  }
+  return Object.freeze({
+    authority: authorityRecord.readSnapshot(),
+    context: resultRecord.context,
+    outcome: resultRecord.outcome,
+  });
 }

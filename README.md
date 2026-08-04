@@ -28,8 +28,12 @@ A-008 aggregate. Independent code and integration audits are clean after their
 findings were corrected and replayed. R03.3 deterministic parameter preparation
 and Studio build identity is complete in this focused changeset with 111 focused
 tests, a clean 190-test aggregate, and clean independent API, contract, and
-security audits. R03.4 centralized redaction and structured diagnostics is the
-next separately gated slice. A runnable but intentionally unstyled
+security audits. Source-only R03.4 centralized redaction and structured
+diagnostics is complete. Its 49 new tests, focused 37-test
+domain/behavior/privacy run, and clean 239-test aggregate pass. A-010 and the
+independent post-source implementation/contract and security/privacy audits are
+CLEAN after two P1 corrections and exact replay, with no unresolved P0/P1/P2.
+A runnable but intentionally unstyled
 engineering sentinel exercises the selected React, strict TypeScript, Vite, and
 npm source/build path. A separately built R01 component workbench exercises the
 accepted visual foundation with illustrative fixtures only. Neither surface is
@@ -58,7 +62,9 @@ browser evidence. The current baseline includes:
   truthful stop/outcome-unknown semantics, single-owner stream epochs, bounded
   admission, cleanup quarantine, authority-proven canonical parameters, an
   application-owned query-key-v2 assembler, and deterministic Studio build
-  identity, with no adapter, network, storage, clock, runtime, or UI
+  identity, plus a closed diagnostic vocabulary, authentic lifecycle
+  projections, bounded authority, and deterministic immutable manifest
+  previews, with no adapter, network, storage, clock, sink, runtime, or UI
   implementation;
 - a concise R00 [visual-direction record](docs/design/DIRECTION_CANDIDATES.md),
   with the retired prototypes retained in Git history; and
@@ -256,8 +262,10 @@ each family.
 R03.2 is complete in commit `79df778`; R03.1 is committed as `d239667`,
 and R01 rendered validation and R02 registry-backed certification remain open
 evidence workstreams. R03.3 deterministic parameter preparation and Studio
-build identity is complete in this focused changeset. R03.4 will separately own
-centralized redaction/diagnostics; R03.5 will own the command gateway.
+build identity is complete in this focused changeset. R03.4 source-only
+centralized redaction/diagnostics is also complete after focused and 239-test
+aggregate checks plus clean independent post-source audits. R03.5 will own the
+next source-only command-gateway slice; its source work has not started.
 DefraDB capability discovery, complete CLI parity, node lifecycle/control-plane
 design, workbench synthesis, upstream bump policy, R00 direction package, and
 the non-final spectral/identity review artifacts are complete. All eighteen R01
@@ -266,7 +274,7 @@ and isolated candidate workbench build and have cheap local quality gates. The
 pure domain package implements evidence/context and build-descriptor contracts,
 and the private application package contains the completed source-only
 coordination and parameter/build-identity slices. No surface implements a
-DefraDB workflow, adapter, transport, node request, or promoted
+DefraDB workflow, adapter, transport, diagnostic sink, node request, or promoted
 production styling. Saved rendered/
 DOM evidence plus browser, keyboard, assistive-technology, responsive, optical,
 provenance, release, and reduced-motion validation remain before production

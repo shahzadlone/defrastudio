@@ -9,10 +9,11 @@
 - Product: DefraStudio, a local-first development and operations interface for
   DefraDB.
 - Phase: pre-production evidence and coordination foundation with open R01/R02
-  external evidence; R03.4 redaction/diagnostics implementation is current.
-- Latest completed product-behavior stage: R03.3 deterministic parameter
-  preparation and Studio build identity, completed in this focused changeset
-  under
+  external evidence; R03.4 redaction/diagnostics is complete and R03.5 is next.
+- Latest completed product-behavior stage: R03.4 centralized redaction and
+  structured diagnostics, completed in this focused changeset under ADR-0006.
+  R03.3 deterministic parameter preparation and Studio build identity is
+  complete under
   [ADR-0005](planning/decisions/0005-add-deterministic-parameter-and-build-identity.md).
   R03.2 request settlement and stream ownership completed in commit `79df778`
   under
@@ -50,12 +51,18 @@
   pass after correction and replay.
   The R03.4 ADR, normative diagnostic contract, threat model, and A-010 ledger
   are now locked; their fresh independent pre-source audit is CLEAN after
-  correction and replay. No R03.4 production source exists at this checkpoint.
+  correction and replay. Source-only R03.4 implements the
+  closed diagnostic vocabulary and catalog, authentic lifecycle projections,
+  bounded authority and loss accounting, and deterministic immutable manifest
+  previews. Its 49 new tests, 37-test focused domain/behavior/privacy run, and
+  239-test aggregate pass. A-010 and both independent post-source audits are
+  CLEAN after two P1 corrections and exact replay, with no unresolved P0/P1/P2.
   A separately built, validation-only R01 component workbench
   exercises candidate tokens, responsive fixtures, causal-trace motion, and
   mark treatments without node calls or production imports. There is no
-  adapter, network, transport, node request, command execution, persistence,
-  production UI behavior, or promoted production styling.
+  adapter, network, transport, diagnostic sink, clock, node request, command
+  execution, persistence, production UI behavior, or promoted production
+  styling.
 - Current artifact status: canonical handbook, normative requirements, complete
   67-command parity matrix, full capability map, and specialist DQL, Explain,
   history/time-travel, schema/Lens, ACP, node-control, architecture, quality,
@@ -82,10 +89,11 @@
   stream epochs, bounded capacity accounting, and cleanup quarantine without
   executing any returned effect. The normative R03.3 contract separates
   parameter/build identity from later redaction/diagnostics and command work.
-- Next action: implement the source-only R03.4 closed diagnostic vocabulary,
-  authentic projections, bounded authority, and deterministic manifest preview
-  against the clean-audited contract, then pass focused/full verification and
-  a separate fresh implementation/security audit. In a browser/registry-capable
+  The normative R03.4 contract has a completed, clean-audited source
+  implementation and immutable golden manifest.
+- Next action: preserve R03.4 and frame the source-only R03.5 command-gateway
+  contract before implementation; R03.5 source work has not started. In a
+  browser/registry-capable
   environment, separately close the still-required R01 rendered evidence and
   R02 exact-install/audit/CI gates.
 
@@ -115,8 +123,11 @@
   R03.3 parameter preparation/build identity is complete in this focused
   changeset: 111 focused tests, the 190-test aggregate, A-009, and independent
   clean audits pass after correction and replay. R03.4 redaction/diagnostics is
-  the current source-only slice after a clean pre-source audit; R03.5 the
-  command gateway remains later.
+  complete and passes 49 new tests, the 37-test
+  focused domain/behavior/privacy target, and the 239-test aggregate after its clean
+  pre-source audit. A-010 and both independent post-source audits are CLEAN
+  after two P1 corrections and exact replay, with no unresolved P0/P1/P2. R03.5
+  is next and not started.
 - [ ] R04 - Build the fixture-first shell, routing, context bar, and inspector.
 - [ ] R05 - Restore historical data-workflow parity behind normalized adapters.
 - [ ] R06 - Integrate the DQL workbench and safe OpenAPI reference workflows.
@@ -321,6 +332,18 @@ ignoring it.
 
 ## Current verification evidence
 
+- The final post-correction R03.4 aggregate re-run on 2026-08-04 passes
+  formatting, 181-text-file/218-link content hygiene, typed lint, strict TypeScript, 239/239
+  native tests, R01 regression, production/import boundaries, both static
+  builds and distribution gates, deterministic 15-file output across two
+  targets, and the dependency/license/runtime policy. R03.4 contributes 49 new
+  tests; its focused domain/behavior/privacy target passes 37/37. The source remains limited to domain
+  meaning and application authority: no adapter, UI, sink, clock, network, or
+  storage behavior exists. The pre-source audit is CLEAN. A-010 and the fresh
+  post-source implementation/contract and security/privacy audits are CLEAN
+  after two P1 corrections and exact replay, with no unresolved P0/P1/P2. The
+  aggregate also passes 35 production/import boundary checks across three
+  workspaces. This does not authorize R03.5 source work without its own contract.
 - The final R03.3 aggregate begun at 2026-08-04T12:16:58Z passes the exact Node
   24.13.1/npm 11.17.0/locked Vite 8.0.16 source contract, formatting, 173-text-
   file/214-link content hygiene, typed lint, strict TypeScript, 190/190 native

@@ -90,15 +90,18 @@ Read the relevant specialist contract before touching its area:
   [R03_REQUEST_STREAM_KERNEL.md](docs/planning/R03_REQUEST_STREAM_KERNEL.md)
 - Completed R03.3 parameter/build-identity contract:
   [R03_HASHING_BUILD_IDENTITY.md](docs/planning/R03_HASHING_BUILD_IDENTITY.md)
+- Completed R03.4 redaction/diagnostics contract:
+  [R03_REDACTION_DIAGNOSTICS.md](docs/planning/R03_REDACTION_DIAGNOSTICS.md)
 - Assumptions and approved descopes: [ASSUMPTIONS.md](docs/ASSUMPTIONS.md) and
   [DESCOPED.md](docs/DESCOPED.md)
 - Internal source/license evidence: [REFERENCE_AUDIT.md](docs/planning/REFERENCE_AUDIT.md)
 
 ## Current state
 
-- Latest completed product-behavior stage: R03.3 deterministic parameter
-  preparation and Studio build identity, completed in this focused changeset
-  under
+- Latest completed product-behavior stage: R03.4 centralized redaction and
+  structured diagnostics, completed in this focused changeset under ADR-0006.
+  R03.3 deterministic parameter preparation and Studio build identity is
+  complete under
   [ADR-0005](docs/planning/decisions/0005-add-deterministic-parameter-and-build-identity.md).
   R03.2 request settlement and stream ownership is complete in commit
   `79df778` under
@@ -113,11 +116,16 @@ Read the relevant specialist contract before touching its area:
   quality harness are implemented. The framework-independent
   `@defrastudio/domain` workspace owns immutable R03 meaning. The private,
   framework/platform-neutral `@defrastudio/application` workspace now contains
-  the completed source-only R03.2 coordination kernel plus the completed R03.3
-  parameter/build-identity slice. R03.3 passes 111 focused tests, the final
-  190-test aggregate, A-009, and independent API, contract, and security audits
-  after correction and replay. The package emits immutable effects but has no
-  adapter, transport, network, storage, timer, node, or UI behavior. The
+  the completed source-only R03.2 coordination kernel, the completed R03.3
+  parameter/build-identity slice, and the completed R03.4 diagnostic
+  authority. R03.4 adds the closed diagnostic vocabulary, authentic
+  lifecycle projections, bounded retention and loss accounting, and immutable
+  manifest previews. Its 49 new tests, 37-test focused domain/behavior/privacy
+  run, and 239-test aggregate pass. A-010 and the independent post-source
+  implementation/contract and security/privacy audits are CLEAN after two P1
+  corrections and exact replay, with no unresolved P0/P1/P2. The package
+  emits immutable effects and diagnostics but has no adapter, transport,
+  network, storage, timer, sink, node, or UI behavior. The
   isolated R01 component workbench is a fixture-only candidate and must stay
   outside the production application entry until its gates pass.
 - Repository license: MIT for DefraStudio-authored code/documentation.
@@ -138,10 +146,11 @@ Read the relevant specialist contract before touching its area:
   validation, and outlined lockups remain open.
 - Architecture: React, strict TypeScript, Vite static output, and npm repository
   truth are locked by ADR-0002. All feature dependencies remain gated.
-- Current priority: preserve the completed R03.3 boundary and implement R03.4
-  centralized redaction and structured diagnostics against its clean-audited
-  source-only contract. A-008 and A-009 are PASS; A-010 is PRE-SOURCE PASS and
-  requires focused/full verification plus a fresh post-source clean audit.
+- Current priority: preserve the completed R03.4 source-only boundary and frame
+  R03.5's command-gateway contract as the next Leveloper slice. A-008, A-009,
+  and A-010 are PASS. R03.5 source work has not started and must not introduce
+  adapters, transport, node calls, or UI behavior without its own locked
+  contract and gates.
   Keep R01 candidate styling isolated and
   preserve the accepted eighteen-choice baseline. Separately capture the open
   browser evidence and certify the exact registry-backed R02 graph when those

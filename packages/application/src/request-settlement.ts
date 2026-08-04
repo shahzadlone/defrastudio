@@ -205,6 +205,15 @@ const requestIngressLeaseBrand: unique symbol = Symbol(
   "DefraStudioRequestIngressLease",
 );
 
+const authenticRequestSettlementCoordinators = new WeakSet();
+const requestDiagnosticLeaseSources = new WeakMap<
+  object,
+  Readonly<{
+    readonly context: ContextSnapshot;
+    readonly coordinator: object;
+  }>
+>();
+
 export interface RequestOwnerLease {
   readonly attemptId: AttemptId;
   readonly generation: RequestOwnerGeneration;
@@ -784,6 +793,7 @@ export class RequestSettlementCoordinator {
     this.#generationSeed = seed;
     this.#maximumAttempts = maximumAttempts;
     this.#parameterAuthority = options.parameterAuthority;
+    authenticRequestSettlementCoordinators.add(this);
   }
 
   begin(spec: RequestSpec): RequestAdmissionResult {
@@ -899,6 +909,10 @@ export class RequestSettlementCoordinator {
     this.#ingressRecords.set(ingressLease, record);
     this.#ownerRecords.set(ownerLease, record);
     this.#owners.set(captured.ownerId, record);
+    requestDiagnosticLeaseSources.set(
+      ownerLease,
+      Object.freeze({ context: captured.context, coordinator: this }),
+    );
     const fingerprint = transactionFingerprint(transaction);
     if (fingerprint !== undefined && transactionScope !== undefined) {
       this.#setTransactionState(transactionScope, {
@@ -1476,5 +1490,70 @@ export class RequestSettlementCoordinator {
       snapshot: record === null ? null : this.#snapshot(record),
       status,
     });
+  }
+}
+
+const requestSettlementCoordinatorPrototype =
+  RequestSettlementCoordinator.prototype;
+const requestLifecycleSnapshotDescriptor = Reflect.getOwnPropertyDescriptor(
+  requestSettlementCoordinatorPrototype,
+  "snapshot",
+);
+const requestLifecycleSnapshotCandidate: unknown =
+  requestLifecycleSnapshotDescriptor?.value;
+if (typeof requestLifecycleSnapshotCandidate !== "function") {
+  throw new TypeError("The request lifecycle snapshot intrinsic is missing.");
+}
+const requestLifecycleSnapshotIntrinsic = requestLifecycleSnapshotCandidate as (
+  this: RequestSettlementCoordinator,
+  lease: RequestOwnerLease | RequestIngressLease,
+) => RequestLifecycleSnapshot | null;
+
+/**
+ * Package-internal diagnostic provenance seam.
+ *
+ * This is intentionally omitted from the package root. It returns one
+ * coordinator-owned lifecycle snapshot only when the exact base coordinator,
+ * owner lease, and captured context object are presented together.
+ */
+export function inspectRequestLifecycleForDiagnostics(
+  coordinator: unknown,
+  lease: unknown,
+  context: unknown,
+): RequestLifecycleSnapshot | null {
+  if (
+    typeof coordinator !== "object" ||
+    coordinator === null ||
+    !authenticRequestSettlementCoordinators.has(coordinator)
+  ) {
+    return null;
+  }
+
+  try {
+    if (
+      Reflect.getPrototypeOf(coordinator) !==
+        requestSettlementCoordinatorPrototype ||
+      Reflect.getOwnPropertyDescriptor(coordinator, "snapshot") !== undefined
+    ) {
+      return null;
+    }
+  } catch {
+    return null;
+  }
+
+  if (typeof lease !== "object" || lease === null) return null;
+  const source = requestDiagnosticLeaseSources.get(lease);
+  if (source?.coordinator !== coordinator || source.context !== context) {
+    return null;
+  }
+
+  try {
+    return Reflect.apply(
+      requestLifecycleSnapshotIntrinsic,
+      coordinator as RequestSettlementCoordinator,
+      [lease as RequestOwnerLease],
+    );
+  } catch {
+    return null;
   }
 }

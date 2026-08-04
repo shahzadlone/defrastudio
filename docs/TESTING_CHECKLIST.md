@@ -7,6 +7,18 @@
 
 ## Last automated aggregate re-run
 
+- 2026-08-04 - PASS for the post-correction R03.4 source/build-probe aggregate:
+  formatting; 181-text-file/218-link content hygiene; typed lint; strict
+  TypeScript; 239/239 native tests including 49 new R03.4 tests; R01
+  regression; production/import boundaries; both static builds and
+  distribution gates; deterministic 15-file output across two targets; and the
+  dependency/license/runtime policy. The focused domain/behavior/privacy target
+  passes 37/37. The fresh
+  post-source audits identified two P1 corrections involving disposed-authority
+  reentrancy and authentic-context enum validation. Both corrections and the
+  exact focused/full replay now pass. A-010 and both independent post-source
+  audits are CLEAN with no unresolved P0/P1/P2. The aggregate also passes 35
+  production/import boundary checks across three workspaces.
 - 2026-08-04T12:16:58Z - PASS for the final R03.3 source/build-probe
   aggregate: Node 24.13.1, npm 11.17.0, and locked Vite 8.0.16 source contract;
   formatting; 173-text-file/214-link content hygiene; typed lint; strict
@@ -105,11 +117,12 @@
   provenance, query-key version 2, and Studio build identity pass 111 focused
   tests, the final 190-test aggregate, source/boundary review, and independent
   API, contract, and security audits after correction and replay.
-- A-010 R03.4 is PLANNED / NOT RUN. Its ADR, normative implementation
-  contract, threat model, and this acceptance ledger require an independent
-  clean contract/security audit before source work starts. Implementation then
-  requires a separate independent clean source/security audit after correction
-  and full replay; neither review may be inferred from an R03.3 result.
+- A-010 R03.4 is PASS. Its pre-source audit and focused/full automated runs
+  pass.
+  The fresh post-source reviews identified two P1 corrections. Both are now
+  implemented, the exact focused/full replay passes, and both independent
+  re-reviews are CLEAN with no unresolved P0/P1/P2. No result is inferred from
+  an R03.3 review.
 
 ## Automated and source-level regression
 
@@ -366,10 +379,14 @@
 
 ### A-010 - R03.4 centralized redaction and structured diagnostics
 
-- Gate state: PRE-SOURCE PASS / IMPLEMENTATION NOT RUN. The contract, ADR,
-  threat model, architecture, requirements, and this ledger passed a fresh
-  independent audit after correction and full replay on 2026-08-04. This does
-  not claim that the source implementation or post-source audit exists.
+- Gate state: PASS. The
+  contract, ADR, threat model, architecture, requirements, and this ledger
+  passed a fresh independent pre-source audit after correction and full replay
+  on 2026-08-04. Source and automated evidence now exist. The post-source
+  reviews identified two P1 corrections involving disposed-authority reentrancy
+  and authentic-context enum validation. Both corrections and the canonical
+  replay pass; both post-source audits issued clean final re-review verdicts
+  with no unresolved P0/P1/P2.
 - What: validate the source-only, application-owned authority that projects
   authentic R03 lifecycle observations into a closed, versioned diagnostic
   event union and produces bounded immutable diagnostic-manifest previews from
@@ -518,15 +535,25 @@
   CLEAN with no unresolved P0/P1. Findings may not be waived by calling the
   slice source-only. Taxonomy, schema, bucket, correlation, or manifest-policy
   changes require an explicit revision bump and renewed golden/privacy review.
-- Last run (builder): PRE-SOURCE PASS - content validation passed for 175 text
-  files and 215 local Markdown links; `git diff --check`, formatting, lint, and
-  strict TypeScript passed while the worktree remained documentation-only.
-- Verified (reviewer): PRE-SOURCE PASS - the fresh independent R03.4 contract/
-  security audit is CLEAN with no unresolved P0, P1, or correction-required P2
-  finding after correction and replay. The distinct post-implementation audit
-  remains NOT RUN.
-- Status: READY / IMPLEMENTATION NOT RUN - source implementation is authorized
-  against the locked contract. R03.4 completion must not imply R03.5 dispatch,
+- Last run (builder): POST-CORRECTION AUTOMATED PASS - the source-only
+  implementation adds 49 tests; focused domain/behavior/privacy passes 37/37,
+  and the canonical `npm run check` passes
+  239/239 native tests, formatting, 181-file/218-link content validation, lint,
+  strict TypeScript, R01 regression, boundaries, both builds and distribution
+  gates, deterministic 15-file output across two targets, and dependency/
+  license/runtime checks. No adapter, UI, sink, clock, network, or storage was
+  added. Both P1 audit corrections are covered by regression tests and the
+  exact-tree replay. The aggregate also passes 35 production/import boundary
+  checks across three workspaces.
+- Verified (reviewer): PASS - the fresh
+  independent R03.4 pre-source contract/security audit is CLEAN with no
+  unresolved P0, P1, or correction-required P2 finding after correction and
+  replay. The distinct post-source reviews found two P1 corrections; both are
+  corrected and replayed, and the independent implementation/contract and
+  security/privacy re-reviews are CLEAN with no unresolved P0/P1/P2.
+- Status: PASS - source-only R03.4 is complete against the locked contract.
+  R03.4 completion does not imply
+  R03.5 dispatch,
   adapters, persistence, sinks, node calls, production UI, R01 rendered
   evidence, or R02 registry-backed certification.
 

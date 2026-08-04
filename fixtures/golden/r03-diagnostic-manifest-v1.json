@@ -1,0 +1,312 @@
+{
+  "canonicalByteLength": 5424,
+  "manifest": {
+    "manifestRevision": "defrastudio-diagnostic-manifest-v1",
+    "eventSchemaRevision": "defrastudio-diagnostic-event-v1",
+    "policyRevision": "defrastudio-diagnostic-policy-v1",
+    "messageCatalogRevision": "defrastudio-safe-message-catalog-v1",
+    "source": {
+      "product": "defrastudio",
+      "evidenceStrength": "self-reported"
+    },
+    "scope": {
+      "ordinal": 1,
+      "correlation": "re-aliased"
+    },
+    "occurrence": {
+      "state": "unavailable"
+    },
+    "summary": {
+      "retainedEventCount": 4,
+      "includedEventCount": 4,
+      "truncatedEventCount": 0,
+      "gappedEventCount": 0,
+      "capacityDropped": {
+        "terminalReserveProtected": {
+          "value": 0,
+          "saturated": false
+        },
+        "eventCapacityExhausted": {
+          "value": 0,
+          "saturated": false
+        },
+        "byteCapacityExhausted": {
+          "value": 0,
+          "saturated": false
+        }
+      },
+      "saturated": false,
+      "partial": true,
+      "gapped": false
+    },
+    "privacy": {
+      "posture": "safe-default-only",
+      "absoluteSecretsIncluded": false,
+      "protectedContentIncluded": false,
+      "rawDetailIncluded": false,
+      "plainDigestsIncluded": false,
+      "stableIdentifiersIncluded": false,
+      "exactOccurrencesIncluded": false
+    },
+    "transforms": [
+      "schema-projection",
+      "numeric-bucketing",
+      "catalog-message-id",
+      "correlation-realias",
+      "exact-occurrence-omission",
+      "protected-content-omission"
+    ],
+    "events": [
+      {
+        "schemaRevision": "defrastudio-diagnostic-event-v1",
+        "sequence": 1,
+        "event": "request-lifecycle",
+        "source": "studio-application",
+        "operation": "request",
+        "priority": "ordinary",
+        "severity": "information",
+        "occurrence": {
+          "state": "known-withheld",
+          "source": "supplied"
+        },
+        "duration": "under-1-ms",
+        "context": {
+          "state": "known",
+          "runtime": "local-companion",
+          "environment": "testing",
+          "actor": {
+            "kind": "identified"
+          },
+          "contracts": {
+            "api": {
+              "state": "known"
+            },
+            "capability": {
+              "state": "known"
+            }
+          },
+          "contextEpoch": {
+            "scope": 1,
+            "namespace": "context",
+            "ordinal": 1
+          }
+        },
+        "correlation": {
+          "scope": 1,
+          "namespace": "request",
+          "ordinal": 1
+        },
+        "nodePseudonym": {
+          "state": "unavailable",
+          "reason": "keyed-session-service-unavailable"
+        },
+        "result": "pending",
+        "messageTemplate": "request-lifecycle:pending",
+        "protectedDetail": {
+          "state": "unavailable",
+          "reason": "not-captured-by-diagnostic-v1"
+        },
+        "detail": {
+          "requestClass": "read",
+          "phase": "prepared",
+          "cancellation": "client-abort",
+          "ownership": {
+            "kind": "active"
+          },
+          "replayPolicy": "never",
+          "transaction": {
+            "kind": "none",
+            "effect": "none"
+          },
+          "outcome": {
+            "kind": "pending"
+          }
+        }
+      },
+      {
+        "schemaRevision": "defrastudio-diagnostic-event-v1",
+        "sequence": 2,
+        "event": "stream-lifecycle",
+        "source": "studio-application",
+        "operation": "stream",
+        "priority": "ordinary",
+        "severity": "information",
+        "occurrence": {
+          "state": "unavailable"
+        },
+        "duration": "5-29-seconds",
+        "context": {
+          "state": "known",
+          "runtime": "local-companion",
+          "environment": "testing",
+          "actor": {
+            "kind": "identified"
+          },
+          "contracts": {
+            "api": {
+              "state": "known"
+            },
+            "capability": {
+              "state": "known"
+            }
+          },
+          "contextEpoch": {
+            "scope": 1,
+            "namespace": "context",
+            "ordinal": 1
+          }
+        },
+        "correlation": {
+          "scope": 1,
+          "namespace": "stream",
+          "ordinal": 1
+        },
+        "nodePseudonym": {
+          "state": "unavailable",
+          "reason": "keyed-session-service-unavailable"
+        },
+        "result": "active",
+        "messageTemplate": "stream-lifecycle:active",
+        "protectedDetail": {
+          "state": "unavailable",
+          "reason": "not-captured-by-diagnostic-v1"
+        },
+        "detail": {
+          "phase": "open",
+          "closeContract": "transport-close",
+          "retry": {
+            "kind": "never"
+          },
+          "terminal": {
+            "state": "unavailable"
+          },
+          "cleanupConfirmed": false,
+          "ingressClaimed": true,
+          "epochCount": "one",
+          "buffer": {
+            "overflow": "drop-newest",
+            "gapped": false,
+            "retainedItems": "zero",
+            "droppedItems": "zero",
+            "retainedApproximateBytes": "zero",
+            "droppedApproximateBytes": "zero",
+            "itemLimit": "1k-9k",
+            "approximateByteLimit": "16-mib-or-more",
+            "eventApproximateByteLimit": "1-15-mib"
+          }
+        }
+      },
+      {
+        "schemaRevision": "defrastudio-diagnostic-event-v1",
+        "sequence": 3,
+        "event": "parameter-preparation",
+        "source": "studio-application",
+        "operation": "parameter-preparation",
+        "priority": "terminal",
+        "severity": "information",
+        "occurrence": {
+          "state": "unavailable"
+        },
+        "duration": "unavailable",
+        "context": {
+          "state": "known",
+          "runtime": "embedded-same-origin",
+          "environment": "development",
+          "actor": {
+            "kind": "anonymous"
+          },
+          "contracts": {
+            "api": {
+              "state": "known"
+            },
+            "capability": {
+              "state": "known"
+            }
+          },
+          "contextEpoch": {
+            "scope": 1,
+            "namespace": "context",
+            "ordinal": 2
+          }
+        },
+        "correlation": {
+          "scope": 1,
+          "namespace": "parameter-result",
+          "ordinal": 1
+        },
+        "nodePseudonym": {
+          "state": "unavailable",
+          "reason": "keyed-session-service-unavailable"
+        },
+        "result": "accepted",
+        "messageTemplate": "parameter-preparation:accepted",
+        "protectedDetail": {
+          "state": "unavailable",
+          "reason": "not-captured-by-diagnostic-v1"
+        },
+        "detail": {
+          "outcome": {
+            "kind": "accepted",
+            "canonicalizationRevision": "defrastudio-json-v1",
+            "canonicalBytes": "under-1-kib",
+            "valueNodes": "2-9"
+          },
+          "authority": {
+            "state": "active",
+            "activeIdentities": "one",
+            "retainedCanonicalBytes": "under-1-kib",
+            "pendingProviderWork": "unobserved"
+          }
+        }
+      },
+      {
+        "schemaRevision": "defrastudio-diagnostic-event-v1",
+        "sequence": 4,
+        "event": "studio-build-identity",
+        "source": "studio-application",
+        "operation": "studio-build",
+        "priority": "terminal",
+        "severity": "information",
+        "occurrence": {
+          "state": "known-withheld",
+          "source": "supplied"
+        },
+        "duration": "unavailable",
+        "context": {
+          "state": "unavailable",
+          "reason": "source-has-no-context"
+        },
+        "correlation": {
+          "scope": 1,
+          "namespace": "build-result",
+          "ordinal": 1
+        },
+        "nodePseudonym": {
+          "state": "unavailable",
+          "reason": "keyed-session-service-unavailable"
+        },
+        "result": "resolved",
+        "messageTemplate": "studio-build-identity:resolved",
+        "protectedDetail": {
+          "state": "unavailable",
+          "reason": "not-captured-by-diagnostic-v1"
+        },
+        "detail": {
+          "outcome": {
+            "kind": "resolved",
+            "product": "defrastudio",
+            "productVersion": {
+              "state": "known-withheld"
+            },
+            "artifact": "studio",
+            "channel": "release",
+            "contractRevision": "defrastudio-studio-build-v1",
+            "evidenceStrength": "self-reported-structural",
+            "releaseEvidenceComplete": true,
+            "releaseEvidenceGaps": []
+          }
+        }
+      }
+    ]
+  }
+}
