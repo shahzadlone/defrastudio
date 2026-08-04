@@ -19,16 +19,16 @@ onboarding, help, examples, marketing, and screenshots.
 
 ## Current status
 
-DefraStudio is currently in R01 candidate implementation and technical design
-validation with the disjoint R02 tooling preflight underway. A runnable but
-intentionally unstyled engineering sentinel exercises the selected React,
-strict TypeScript, Vite, and npm source and build path. A separately built R01
-component workbench exercises the accepted visual foundation with illustrative
-fixtures only. Neither surface is the production interface or implements
-DefraDB behavior. Exact installation of the locked Vite 8.0.16 graph and a live
-registry advisory audit remain pending. The current local source/build-probe
-aggregate passes; it cannot substitute for that exact graph or browser
-evidence. The current baseline includes:
+DefraStudio is currently implementing the framework-independent R03 domain
+foundation while R01 rendered validation and R02 registry-backed certification
+remain open evidence workstreams. A runnable but intentionally unstyled
+engineering sentinel exercises the selected React, strict TypeScript, Vite, and
+npm source/build path. A separately built R01 component workbench exercises the
+accepted visual foundation with illustrative fixtures only. Neither surface is
+the production interface or talks to DefraDB. Exact installation of the locked
+Vite 8.0.16 graph and a live registry advisory audit remain pending. The current
+local source/build-probe aggregate cannot substitute for that exact graph or
+browser evidence. The current baseline includes:
 
 - the canonical product handbook and normative requirements;
 - a source-backed master delivery plan;
@@ -42,6 +42,9 @@ evidence. The current baseline includes:
 - an exact-revision ecosystem bump/certification policy;
 - a strict npm workspace, exact lockfile, static build, native Node test,
   dependency-boundary, license, CSP/bundle, and deterministic-output gates;
+- a dependency-free `@defrastudio/domain` package with exhaustive evidence and
+  provenance, branded parser boundaries, typed context isolation, memory-only
+  quarantine for incomplete proof, and versioned structural query keys;
 - a concise R00 [visual-direction record](docs/design/DIRECTION_CANDIDATES.md),
   with the retired prototypes retained in Git history; and
 - an R01 [spectral refinement workshop](design-lab/refinement.html) with an
@@ -168,9 +171,9 @@ released artifacts without adding competing repository lockfiles.
 - Work in light, dark, high contrast, reduced motion, keyboard, touch, and
   narrow-screen environments.
 
-These are product commitments, not claims that the current planning repository
-has implemented them. `STUDIO.md` records the status and caveats for each
-family.
+These are product commitments, not claims that the current repository has
+implemented the user-facing workflows. Only the R03.1 domain foundation is
+implemented today. `STUDIO.md` records the status and caveats for each family.
 
 ## Review order
 
@@ -233,15 +236,16 @@ family.
 
 ## Status
 
-Stage R01 candidate implementation/technical validation and the tooling-only
-R02 preflight are in progress.
+R03.1 is the active product-behavior slice; R01 rendered validation and R02
+registry-backed certification remain open evidence workstreams.
 DefraDB capability discovery, complete CLI parity, node lifecycle/control-plane
 design, workbench synthesis, upstream bump policy, R00 direction package, and
 the non-final spectral/identity review artifacts are complete. All eighteen R01
 choices and 8/8 maintainer visual acceptance are recorded. The neutral workspace
-and isolated candidate workbench build and have cheap local quality gates, but
-contain no product behavior or promoted production styling. Saved rendered/DOM
-evidence plus browser, keyboard, assistive-technology, responsive, optical,
+and isolated candidate workbench build and have cheap local quality gates. The
+pure domain package implements evidence/context contracts only; no surface
+implements a DefraDB workflow or promoted production styling. Saved rendered/
+DOM evidence plus browser, keyboard, assistive-technology, responsive, optical,
 provenance, release, and reduced-motion validation remain before production
 promotion.
 

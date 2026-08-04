@@ -7,6 +7,14 @@ project has not produced a production release.
 
 ### Added
 
+- Dependency-free `@defrastudio/domain` R03.1 workspace with exhaustive
+  evidence/provenance, branded and bounded parser contracts, distinct node/
+  actor/credential/DAC/NAC/transaction/schema/temporal context, memory-only
+  quarantine for incomplete proof, deterministic versioned structural query
+  keys, a golden contract fixture, and package-boundary tests.
+- ADR-0003 and an incremental R03 implementation contract that make the pure
+  domain kernel the only active product-behavior stage while R01/R02 external
+  evidence remains open.
 - Separately built R01 component workbench with paired dark/light wide and 360
   fixtures, exact candidate semantic tokens, density 5-9 contracts, bounded
   causal-trace motion, reduced-motion/transparency and forced-color fallbacks,
@@ -48,6 +56,9 @@ project has not produced a production release.
 
 ### Changed
 
+- Reconciled the architecture evidence-source model so reported, client-
+  observed, derived, inferred, and user-entered provenance are representable,
+  and expanded context identity to include observed node and credential state.
 - Reviewed the official React 19.2.8 release as the next upgrade candidate
   while retaining the actual React/React DOM 19.2.6 pins. No 19.2.8 manifest,
   lockfile, install, audit, or compatibility approval is claimed.
@@ -99,6 +110,16 @@ project has not produced a production release.
 
 ### Fixed
 
+- Made R03 context snapshots opaque and deeply alias-safe; query-key creation
+  now resolves scope internally instead of accepting caller-forged key arrays.
+- Preserved provenance and carried partial/stale values in structural context
+  identity, encoded optional fields without sentinel collisions, and
+  quarantined user-entered/inferred node, contract, and authority claims.
+- Added explicit Local/SourceHub DAC and exact NAC status values, independent
+  transaction/schema/temporal/operation isolation tests, a bounded uniqueness
+  corpus, and an attestation-only boundary for already-redacted safe messages.
+- Hardened safe-message single-line attestation against Unicode line and
+  paragraph separators in addition to ASCII/C1 controls.
 - Preserved one primary landmark, skip target, live status visibility, truthful
   adoption scope, and keyboard-scrollable difference semantics.
 - Kept solo view and edit target synchronized across mixer and long-form paths.

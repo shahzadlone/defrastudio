@@ -76,14 +76,17 @@ safe without requiring the command line for ordinary work.
   state contract is `R01-SPECTRAL-06`; the unchanged brand asset payload
   retains its independent `R01-SPECTRAL-03` revision.
 
-### F03 - Production workspace and evidence kernel - tooling in progress
+### F03 - Production workspace and evidence kernel - in progress
 
 - What: the selected npm workspace, canonical lockfile, exact foundation set,
   strict types, neutral static sentinel, and cheap quality harness now exist.
-  Exact registry-backed install/security certification and the later browser,
-  accessibility, promoted component-library, fixture-adapter, and framework-
-  independent evidence/context work remain. The current candidate workbench is
-  an R01 validation implementation, not the production component library.
+  R03.1 adds a dependency-free framework-independent evidence/context package
+  with branded parsers, explicit provenance, typed authority boundaries,
+  memory-only cache quarantine, and structural query keys. Exact registry-
+  backed install/security certification and the later browser, accessibility,
+  promoted component-library, fixture-adapter, request-settlement, stream,
+  diagnostics, and command-gateway work remain. The current candidate workbench
+  is an R01 validation implementation, not the production component library.
 - Acceptance: R02 and R03 gates in
   [`planning/MASTER_PLAN.md`](planning/MASTER_PLAN.md).
 
@@ -108,8 +111,9 @@ safe without requiring the command line for ordinary work.
 - React, strict TypeScript, Vite, and npm are selected by
   [ADR-0002](planning/decisions/0002-select-web-toolchain.md). R01 permits the
   neutral tooling scaffold and separately built fixture-only candidate
-  workbench: no promoted production styling or token package, domain behavior,
-  adapter, or node request.
+  workbench. [ADR-0003](planning/decisions/0003-begin-domain-kernel-before-external-validation.md)
+  separately permits the pure R03 domain kernel: no promoted production
+  styling or token package, adapter, command, persistence, or node request.
 - No production token, outlined wordmark, or release approval. Formal
   trademark/legal clearance is required at release, not for R01 closure.
 - No behavior copied from historical products without file-level provenance

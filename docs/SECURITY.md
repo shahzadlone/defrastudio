@@ -9,14 +9,14 @@ proof in a public issue.
 
 ## Supported versions
 
-DefraStudio is in non-production R01 candidate implementation/technical
-validation with a disjoint R02 tooling preflight. No release is supported yet.
-Security defects in the planning and decision artifacts, isolated component
-workbench, npm workspace, neutral sentinel, lockfile, build/quality tools, or
-CI definition should still be reported and corrected before production
-promotion.
+DefraStudio is in non-production R03 domain-foundation development with open
+R01 rendered validation and R02 registry-backed certification. No release is
+supported yet. Security defects in the planning and decision artifacts,
+isolated component workbench, domain package, npm workspace, neutral sentinel,
+lockfile, build/quality tools, or CI definition should still be reported and
+corrected before production promotion.
 
-## Current R01/R02 posture
+## Current R01/R02/R03 posture
 
 - The decision pages are static, local-only artifacts. They connect to no node,
   analytics service, font host, or external runtime.
@@ -30,6 +30,16 @@ promotion.
   repository-authored MIT work.
 - The R02 sentinel is static, intentionally unstyled, and contains no node
   adapter, product command, credential flow, remote asset, or network request.
+- The dependency-free R03.1 domain package performs no hashing, storage,
+  network, adapter, or command work. It accepts only branded fingerprints in
+  protected cache identity, keeps node/actor/credential and DAC/NAC types
+  separate, excludes raw sensitive and transaction/schema/temporal object
+  values from structural keys, and limits incomplete or untrusted proof to a
+  context-bound memory-only scope. Captured snapshots clone/freeze nested
+  evidence and only reported/derived node, contract, and authority facts can
+  qualify for reusable scope; user-entered endpoint identity stays separately
+  keyed input. API/capability revision labels are explicit bounded non-secret
+  key values.
 - The R01 component workbench builds separately into
   `dist/component-workbench`, is visibly candidate-only and no-indexed, uses a
   local-only CSP and illustrative fixtures, and contains no adapter, request,
@@ -41,7 +51,7 @@ promotion.
   non-server build probe; its development or preview server must never be
   started.
 
-## Current R01/R02 threat model
+## Current R01/R02/R03 threat model
 
 Assets:
 
@@ -50,7 +60,9 @@ Assets:
 - integrity of downloaded Markdown/JSON and brand assets;
 - integrity of candidate assets and their provenance;
 - integrity and isolation of both static build outputs; and
-- integrity of the npm lockfile and quality evidence.
+- integrity of the npm lockfile and quality evidence;
+- raw endpoints, identities, credentials, transaction/schema/temporal IDs, and
+  protected results at future context/cache boundaries.
 
 Trust boundaries:
 
@@ -59,7 +71,14 @@ Trust boundaries:
 - local static files into the page;
 - clipboard and download APIs out of the page;
 - package registry input into the reviewed lockfile and installed dependency
-  tree.
+  tree;
+- untrusted adapter/user data entering branded R03 parser boundaries; and
+- context identity entering future query caches through the R03 structural key.
+
+`attestSafeMessage` is deliberately not a redactor. It validates the shape of a
+message only after a future adapter/diagnostic boundary has removed credentials
+and protected values. R03 redaction and diagnostic-manifest implementation
+remain a separately gated later slice.
 
 Abuse and failure cases:
 

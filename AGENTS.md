@@ -84,20 +84,25 @@ Read the relevant specialist contract before touching its area:
 - Accepted R01 draft inputs:
   [R01_SELECTION_RECORD.md](docs/design/R01_SELECTION_RECORD.md)
 - UI library: [UI_LIBRARY_BLUEPRINT.md](docs/design/UI_LIBRARY_BLUEPRINT.md)
+- Current R03 implementation contract:
+  [R03_EVIDENCE_CONTEXT_KERNEL.md](docs/planning/R03_EVIDENCE_CONTEXT_KERNEL.md)
 - Assumptions and approved descopes: [ASSUMPTIONS.md](docs/ASSUMPTIONS.md) and
   [DESCOPED.md](docs/DESCOPED.md)
 - Internal source/license evidence: [REFERENCE_AUDIT.md](docs/planning/REFERENCE_AUDIT.md)
 
 ## Current state
 
-- Stage: R01 candidate implementation and technical design validation plus
-  [ADR-0002](docs/planning/decisions/0002-select-web-toolchain.md)'s disjoint
-  R02 tooling-only preflight.
-- Production application behavior and styling: not started. The neutral
+- Current product-behavior stage: R03.1 evidence and context kernel under
+  [ADR-0003](docs/planning/decisions/0003-begin-domain-kernel-before-external-validation.md).
+  R01 rendered/release validation and R02 registry-backed certification remain
+  open evidence workstreams.
+- Production application UI, adapters, node behavior, and styling: not started.
+  The neutral
   React/strict-TypeScript/Vite workspace, static sentinel, lockfile, and cheap
-  quality harness are implemented. The isolated R01 component workbench is a
-  fixture-only candidate and must stay outside the production application
-  entry until its gates pass.
+  quality harness are implemented. The framework-independent
+  `@defrastudio/domain` workspace owns pure R03 contracts only. The isolated
+  R01 component workbench is a fixture-only candidate and must stay outside the
+  production application entry until its gates pass.
 - Repository license: MIT for DefraStudio-authored code/documentation.
 - Local Git repository: initialized on `main`.
 - Remote push: not required or authorized by the current task.
@@ -116,13 +121,12 @@ Read the relevant specialist contract before touching its area:
   validation, and outlined lockups remain open.
 - Architecture: React, strict TypeScript, Vite static output, and npm repository
   truth are locked by ADR-0002. All feature dependencies remain gated.
-- Current priority: preserve the accepted eighteen-choice baseline, validate
-  the isolated component workbench, and capture light/dark, wide/phone,
-  keyboard, assistive-technology, reduced-motion, forced-color, optical, asset,
-  and release evidence. In parallel, certify an exact registry-backed
-  `npm ci --ignore-scripts` for the locked foundation graph. Use the A/B
-  workshop only for deeper single-axis inspection; an audition is not a new
-  accepted selection.
+- Current priority: finish each R03 domain slice with its acceptance tests,
+  full aggregate, fresh evidence ledger, independent clean audit, and focused
+  commit before starting the next. Keep R01 candidate styling isolated and
+  preserve the accepted eighteen-choice baseline. Separately capture the open
+  browser evidence and certify the exact registry-backed R02 graph when those
+  environments become available.
 
 Do not claim a planned feature is implemented. Use the status vocabulary in
 `STUDIO.md`.

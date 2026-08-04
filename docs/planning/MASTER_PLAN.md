@@ -454,6 +454,16 @@ Deliverables:
   identity;
 - shared command gateway with risk classification.
 
+Current progress: R03.1 is active under
+[ADR-0003](decisions/0003-begin-domain-kernel-before-external-validation.md).
+The dependency-free `@defrastudio/domain` workspace now contains exhaustive
+evidence/provenance, branded parser boundaries, separate node/actor/credential/
+DAC/NAC/transaction/schema/temporal context, memory-only quarantine for
+incomplete proof, and versioned structural query keys. Request settlement,
+stream ownership, hashing, diagnostics/redaction, and the command gateway
+remain later independently gated R03 slices. No adapter, node call, storage, or
+production UI is part of R03.1.
+
 Exit: pure and integration tests prove no unknown-to-success promotion, no
 cross-context protected cache reuse, and no command bypass.
 
@@ -577,11 +587,13 @@ Deliverables:
 | Quality/security | tests, threat models, accessibility, performance, SCA | every stage, not a final phase |
 
 Only one product-behavior stage is current in a single working tree.
-Independent research and review may run in parallel. ADR-0002 additionally
-permits the disjoint R02 tooling scaffold to overlap R01 manual design
-validation, but no production styling, token promotion, or product behavior
-crosses that boundary. Other implementation slices do not share mutable state
-without separate branches/worktrees.
+Independent research and review may run in parallel. R03 is now that product-
+behavior stage under
+[ADR-0003](decisions/0003-begin-domain-kernel-before-external-validation.md).
+The remaining R01 rendered/release validation and R02 registry-backed
+certification are evidence workstreams; they do not authorize concurrent UI,
+adapter, command, or node behavior. Other implementation slices do not share
+mutable state without separate branches/worktrees.
 
 ## 9. Definition of ready
 
@@ -685,10 +697,11 @@ The current accepted R01 inputs are:
 
 The exact design, runtime, authority, privacy, and delivery values are recorded
 in `docs/design/R01_SELECTION_RECORD.md`; ADR-0002 records the accepted web
-stack and parallel-work boundary. Selection and 8/8 maintainer visual
+stack and R01 candidate-workbench boundary. Selection and 8/8 maintainer visual
 acceptance are complete; technical validation and production promotion are not.
 R01 continues with reproducible rendered/DOM evidence plus browser/
 accessibility/optical and asset-gap evidence using the isolated component
-workbench. In parallel, R02 may establish the npm-based tested scaffold.
-Production semantic tokens, promoted component styling, evidence primitives,
-and product behavior remain behind their owning gates.
+workbench. R02 retains its external exact-install and CI certification gates.
+ADR-0003 makes the framework-independent R03 domain kernel the one active
+product-behavior stage without promoting production semantic tokens, component
+styling, adapters, or node behavior.

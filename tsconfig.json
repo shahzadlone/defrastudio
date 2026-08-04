@@ -3,6 +3,9 @@
   "references": [
     {
       "path": "./apps/studio"
+    },
+    {
+      "path": "./packages/domain"
     }
   ]
 }

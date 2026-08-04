@@ -13,8 +13,8 @@ Coverage at this revision:
 - 57 `client` leaf commands;
 - 67 total leaf commands;
 - 67 specified graphical outcomes;
-- 0 currently implemented in the current R01-validation/R02-preflight
-  repository.
+- 0 command workflows currently implemented. The R03.1 domain kernel does not
+  claim any CLI-parity row.
 
 A row marked browser-capable describes a source/API-audited candidate in the
 current DefraDB contract, not an implemented or behaviorally certified

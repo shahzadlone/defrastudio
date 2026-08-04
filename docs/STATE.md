@@ -8,9 +8,12 @@
 
 - Product: DefraStudio, a local-first development and operations interface for
   DefraDB.
-- Phase: pre-production design and engineering foundations (R01/R02).
-- Current stage: R01 candidate implementation and technical design validation
-  with the explicitly disjoint R02 tooling preflight authorized in parallel.
+- Phase: pre-production domain foundation with open R01/R02 external evidence.
+- Current product-behavior stage: R03.1 evidence and context kernel under
+  [ADR-0003](planning/decisions/0003-begin-domain-kernel-before-external-validation.md).
+  R01 rendered/release validation and R02 registry-backed certification remain
+  open evidence workstreams; neither authorizes concurrent UI, adapter, command,
+  or node behavior.
   Causal Aperture, its pictured
   Spectral Aperture bridge colors, and the P11 Polar Aurora application palette
   are resolved; all seven visual/brand, eight runtime/authority, and three
@@ -20,17 +23,19 @@
   source checks use this revision. The immutable brand asset payload remains
   revision `R01-SPECTRAL-03`; R06 changes selection state and documentation, not
   the asset pixels or payload manifest.
-- Last updated: 2026-08-03.
+- Last updated: 2026-08-04.
 - Maintainer visual acceptance: 8/8 selected light/dark, wide/phone, minimum-
   size, monochrome, and dual-theme conditions accepted. Saved rendered/DOM
   technical evidence: 0/8.
 - Write boundary: this directory only.
 - Production code status: the neutral React/strict-TypeScript/Vite engineering
-  scaffold and quality harness are implemented. A separately built,
-  validation-only R01 component workbench now exercises candidate tokens,
-  responsive fixtures, causal-trace motion, and mark treatments without node
-  calls or production imports. There is still no product behavior or promoted
-  production styling.
+  scaffold and quality harness are implemented. The dependency-free,
+  framework-independent `@defrastudio/domain` package now implements the R03.1
+  evidence/context value foundation. A separately built, validation-only R01
+  component workbench exercises candidate tokens, responsive fixtures, causal-
+  trace motion, and mark treatments without node calls or production imports.
+  There is no adapter, node request, command execution, persistence, production
+  UI behavior, or promoted production styling.
 - Current artifact status: canonical handbook, normative requirements, complete
   67-command parity matrix, full capability map, and specialist DQL, Explain,
   history/time-travel, schema/Lens, ACP, node-control, architecture, quality,
@@ -49,16 +54,15 @@
   native test, dependency boundary, distribution/CSP/bundle, license, and
   deterministic-build gates. `DESIGN.md` records the working visual contract;
   `docs/SPEC.md` maps canonical scope owners and `docs/TESTING_CHECKLIST.md`
-  records automated, reviewer, and still-pending rendered evidence.
-- Next action: capture reproducible rendered/DOM evidence for the eight
-  maintainer-accepted conditions and perform the pending keyboard, screen-
-  reader, forced-color, reduced-motion, reduced-transparency, optical,
-  provenance, asset, and release validation in a browser-capable environment.
-  In parallel, run a registry-backed exact
-  `npm ci --ignore-scripts`, dependency-tree check, live audit, and exact-graph
-  aggregate suite for the locked R02 foundation graph. Keep candidate tokens
-  and components isolated; do not promote them or begin product behavior while
-  the technical R01 gates remain open.
+  records automated, reviewer, and still-pending rendered evidence. R03.1 adds
+  exhaustive evidence/provenance, branded parser boundaries, typed context,
+  safe structural cache/query identity, a golden contract fixture, and package-
+  boundary coverage.
+- Next action: make the focused R03.1 commit after its corrected aggregate and
+  clean independent re-audit, then begin the separately framed R03.2 request-
+  settlement and stream-ownership slice. In a browser/registry-capable
+  environment, separately close the still-required R01 rendered evidence and
+  R02 exact-install/audit/CI gates.
 
 ## Stage plan
 
@@ -77,7 +81,12 @@
   build-probe aggregate exist under ADR-0002's tooling-only parallel boundary.
   Exact registry-backed install/audit/CI and later browser/accessibility
   harnesses remain open.
-- [ ] R03 - Build the framework-independent evidence and context kernel.
+- [>] R03 - R03.1 implements the framework-independent evidence/provenance,
+  branded-value, context-snapshot, cache-quarantine, and structural-query-key
+  foundation. Its corrected aggregate and independent clean re-audit pass; the
+  focused commit is the remaining current gate. Request settlement, stream
+  ownership, redaction/diagnostics, hashing/build identity, and the command
+  gateway remain.
 - [ ] R04 - Build the fixture-first shell, routing, context bar, and inspector.
 - [ ] R05 - Restore historical data-workflow parity behind normalized adapters.
 - [ ] R06 - Integrate the DQL workbench and safe OpenAPI reference workflows.
@@ -250,8 +259,9 @@ ignoring it.
   secondary.
 - Testing and independent audit are never descoped.
 - ADR-0002 permits the neutral R02 engineering scaffold and a separately built,
-  fixture-only R01 candidate workbench to overlap R01. Production promotion and
-  product behavior remain gated.
+  fixture-only R01 candidate workbench. ADR-0003 permits only the pure R03
+  domain kernel while R01/R02 external evidence remains open; production UI,
+  adapters, commands, persistence, and node behavior remain gated.
 - No remote push is required for local progress.
 - DefraStudio visualizes observed state, configures supported inputs, and
   dispatches reviewed requests; DefraDB remains authoritative for engine
@@ -278,6 +288,27 @@ ignoring it.
 
 ## Current verification evidence
 
+- The final R03.1 aggregate begun at 2026-08-04T08:38:01Z passes the exact
+  source/lock Node/npm contract, formatting, 148-file/193-link content hygiene,
+  typed lint, strict TypeScript, 60 native tests, R01 regression, 18-source-file
+  boundaries across two workspaces, both static distributions, CSP/local-asset/
+  runtime-notice and compressed-size gates, deterministic 15-file output, and
+  four-manifest/138-package dependency/license/runtime closure. The 36 R03-
+  focused tests include package-boundary cases. Three initial independent
+  reviewers found five reconciled P1 issues; the implementation now corrects
+  structural evidence collisions, mutable snapshot aliases, caller-forged
+  scope input, untrusted-provenance reuse, and missing property/isolation
+  coverage. Fresh independent code, security, and documentation/test re-audits
+  are CLEAN with no remaining P0/P1 finding after replaying the original
+  failures, strict TypeScript, all 34 domain tests, package boundaries, direct
+  adversarial probes, and the full aggregate. The only lower-priority security
+  note, Unicode line separators at the safe-message boundary, was corrected,
+  tested, and confirmed clean before this final aggregate. The separate Codex
+  CLI could not initialize against its read-only home state, while two bounded
+  Claude CLI attempts returned no review result; neither attempt is counted as
+  approval and the cross-model CLI gate remains degraded. Cached Vite 8.0.3 is
+  still only a non-server build probe, not exact installed-graph or browser
+  certification.
 - The root aggregate begun at 2026-08-03T21:34:04Z passes the exact source/lock
   Node/npm contract, formatting, 134-file/185-link content hygiene, typed lint,
   strict TypeScript, 24 native tests, R01 source checks, 11-source-file

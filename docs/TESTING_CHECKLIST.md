@@ -7,6 +7,25 @@
 
 ## Last automated aggregate re-run
 
+- 2026-08-04T08:38:01Z - PASS for the final R03.1 source/build-probe
+  aggregate:
+  exact source/lock toolchain contract, formatting, 148-file/193-link content
+  hygiene, typed lint, strict TypeScript, 60 native tests, R01 regression, 18-
+  source-file boundaries across two registered workspaces, separate production
+  and candidate distributions, CSP/local-asset/runtime-notice and compressed-
+  size gates, deterministic 15-file output across two targets, and the four-
+  manifest/138-package dependency/license/runtime-closure policy. The new
+  domain tests cover all nine evidence states, five provenance-source shapes,
+  parser boundaries, type/source-trust separation, deep snapshot immutability,
+  context isolation dimensions, incomplete/untrusted-proof quarantine,
+  structural-collision cases, raw-value exclusion, a bounded property corpus,
+  and the golden query-key contract. The first independent audit found five
+  distinct P1 issues; all are corrected in this aggregate. Fresh independent
+  code, security, and documentation/test re-audits are CLEAN with no remaining
+  P0/P1 finding. The security review's lower-priority Unicode-separator note was
+  also corrected, tested, and confirmed clean. Exact installed Vite 8.0.16,
+  live registry audit/tree/CI, and rendered browser evidence remain separately
+  pending.
 - 2026-08-03T21:34:04Z - PASS for the current R01 candidate/R02 local source-
   build probe: exact source/lock toolchain contract, formatting, 134-file/185-
   link content hygiene, typed lint, strict TypeScript, 24 native tests, R01
@@ -178,6 +197,35 @@
 - Status: PARTIAL - automated source/build checks exist; rendered browser,
   keyboard, assistive-technology, optical, and screenshot evidence remain open.
 
+### A-007 - R03.1 evidence and context kernel
+
+- What: validates the dependency-free `@defrastudio/domain` workspace,
+  exhaustive evidence/provenance states, bounded branded parser contracts,
+  monotonic context revisions, node/actor/credential and DAC/NAC type
+  separation, context-complete structural query keys, memory-only isolation for
+  incomplete proof, and the checked-in golden key fixture.
+- Why: prevents unknown-to-success promotion, raw context leakage, and
+  protected cache reuse across node, actor, token, transaction, authority,
+  schema, temporal, runtime, contract, operation, or parameter changes before
+  any adapter or product UI exists.
+- Last run (builder): 2026-08-04T08:38:01Z - PASS for strict compile/lint, 36
+  R03-focused native tests within the 60-test aggregate, package/import
+  boundaries, golden fixture, content, license, deterministic-build, and
+  `git diff --check` gates.
+- Verified (reviewers): 2026-08-04T08:38:01Z - CLEAN with no remaining P0/P1
+  finding from independent code, security, and documentation/test re-audits.
+  Reviewers replayed the original evidence-collision, alias-mutation, forged-
+  scope, and untrusted-source failures and passed strict TypeScript, all 34
+  domain tests, package boundaries, `git diff --check`, direct adversarial
+  probes, and the aggregate. The security review's lower-priority Unicode line-
+  separator note was corrected, covered by negative tests, and reconfirmed
+  clean. The initial three-specialist audit remains recorded as NOT CLEAN before
+  correction, with five reconciled P1 findings covering those failures and
+  incomplete property/isolation tests.
+- Status: PASS - the corrected R03.1 source/domain slice and its independent
+  clean-audit gate are complete. This does not close the separate R01 rendered
+  evidence or R02 registry-backed install/audit/CI gates.
+
 ## Visual UI and interaction - live browser required
 
 Maintainer acceptance - 8/8 complete:
@@ -318,6 +366,12 @@ maintainer decision; the open checklist records reproducible technical proof.
   cross-model CLI gate PARTIAL. Codex could not initialize its in-process
   reviewer because its home state is read-only; Claude produced no result in
   two minutes and was stopped. Neither failure is counted as approval.
+- R03.1 update: 2026-08-04T08:38:01Z - fresh independent read-only code,
+  security, and documentation/test re-audits CLEAN with no remaining P0/P1
+  finding after direct adversarial replay and the full aggregate. A separate
+  raw Codex CLI review again could not initialize against its read-only home
+  state; two bounded Claude CLI attempts returned no review result. Those CLI
+  attempts are recorded as degraded evidence, never as approval.
 - Status: PARTIAL
 
 ## Edge-case inventory revisited after implementation

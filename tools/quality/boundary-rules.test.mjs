@@ -16,6 +16,13 @@ if (selectedStudioRule === undefined) {
 }
 
 const studioRule = selectedStudioRule;
+const selectedDomainRule = workspaceRules["packages/domain"];
+
+if (selectedDomainRule === undefined) {
+  throw new Error("The domain workspace boundary rule is missing.");
+}
+
+const domainRule = selectedDomainRule;
 
 void test("module extraction covers every supported dependency syntax", () => {
   const references = extractModuleReferences(`
@@ -101,6 +108,53 @@ void test("test code may use Node, server rendering, and reviewed fixtures", () 
       null,
     );
   }
+});
+
+void test("the domain stays platform and dependency independent", () => {
+  const cases = [
+    reference("import", "react"),
+    reference("import", "node:crypto"),
+    reference("import", "unreviewed-package"),
+    reference("import", "../../../apps/studio/src/app.ts"),
+    reference("import", "../../../tools/quality/helper.mjs"),
+  ];
+
+  for (const moduleReference of cases) {
+    const failure = validateModuleReference({
+      filePath: `${repositoryRoot}/packages/domain/src/context.ts`,
+      reference: moduleReference,
+      repositoryRoot,
+      rule: domainRule,
+    });
+    assert.notEqual(failure, null);
+  }
+});
+
+void test("domain tests may use Node and repository fixtures only", () => {
+  for (const moduleReference of [
+    reference("import", "node:assert/strict"),
+    reference("import", "../../../fixtures/golden/example.json"),
+  ]) {
+    assert.equal(
+      validateModuleReference({
+        filePath: `${repositoryRoot}/packages/domain/src/context.test.ts`,
+        reference: moduleReference,
+        repositoryRoot,
+        rule: domainRule,
+      }),
+      null,
+    );
+  }
+
+  assert.match(
+    validateModuleReference({
+      filePath: `${repositoryRoot}/packages/domain/src/context.test.ts`,
+      reference: reference("import", "react"),
+      repositoryRoot,
+      rule: domainRule,
+    }) ?? "",
+    /unreviewed test import/,
+  );
 });
 
 void test("workspace registration rejects both hidden and stale entries", () => {

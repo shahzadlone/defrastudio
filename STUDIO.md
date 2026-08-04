@@ -3,13 +3,14 @@
 ## Document status
 
 - Product: DefraStudio.
-- Handbook status: R01 working specification with accepted refinement inputs.
-- Last updated: 2026-08-03.
+- Handbook status: working specification with R03 domain foundation active.
+- Last updated: 2026-08-04.
 - DefraDB evidence revision:
   `30498038191bd9c4a46e44cfd6a5f25f6ba92c51`.
 - DefraStudio implementation status: a neutral runnable R02 engineering
-  sentinel and quality harness exist; no DefraDB product UI, adapter, node
-  request, feature behavior, or production styling is implemented.
+  sentinel and quality harness exist. R03.1 adds a framework-independent
+  evidence/context domain kernel; no DefraDB product UI, adapter, node request,
+  command, persistence, or production styling is implemented.
 - License: DefraStudio-authored material is MIT.
 
 This is the canonical product handbook. It explains what DefraStudio is, how
@@ -23,8 +24,9 @@ inventory lives in
 [DEFRADB_CAPABILITY_MAP.md](docs/planning/DEFRADB_CAPABILITY_MAP.md).
 
 No feature in this handbook should be read as already implemented unless it is
-explicitly marked **Implemented**. The current R01-validation/R02-preflight
-repository contains no production feature implementation.
+explicitly marked **Implemented**. The current repository implements only the
+R03.1 domain foundation described in the delivery section; it does not
+implement a user-facing DefraDB workflow.
 
 ## 1. Product definition
 
@@ -1408,7 +1410,7 @@ surfaces; Funnel Display for branding and 32px+ display with Inter for
 operations; global density 7 with workspace and pane overrides; causal-trace
 motion; a simplified/monochrome 16px mark and two-tone mark from 20px;
 `FOR DEFRADB` only on About/brand-detail surfaces; and a static-by-default,
-user-triggered 1.34 second brand reveal. Current R03 assets still need the
+user-triggered 1.34 second brand reveal. Current R01 assets still need the
 qualifier-free, compact, and single-cycle deliverables that implement those
 policies.
 
@@ -1547,8 +1549,13 @@ pass.
 
 ### R03-R04 - context kernel and shell
 
-Build typed context/evidence/errors, adapters, capability handshake, command
-gateway, profiles, shell, navigator, inspector and fixture-first states.
+R03.1 now implements dependency-free typed evidence/provenance, branded parser
+boundaries, separate node/actor/credential/DAC/NAC/transaction/schema/temporal
+context, memory-only quarantine for incomplete proof, and structural query
+identity. Remaining R03 slices add request settlement, stream ownership,
+hashing, redaction/diagnostics, and the command gateway. R04 then builds
+profiles, adapters, capability handshake, shell, navigator, inspector, and
+fixture-first states; none of those surfaces is implemented yet.
 
 ### R05-R08 - native data workbench
 

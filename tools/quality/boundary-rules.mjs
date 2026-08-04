@@ -17,6 +17,12 @@ export const workspaceRules = Object.freeze({
     sourceRoot: "apps/studio/src",
     testImports,
   }),
+  "packages/domain": Object.freeze({
+    isolatedSourceRoots: Object.freeze([]),
+    productionImports: new Set(),
+    sourceRoot: "packages/domain/src",
+    testImports: new Set(),
+  }),
 });
 
 /**

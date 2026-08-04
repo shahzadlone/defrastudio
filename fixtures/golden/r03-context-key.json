@@ -1,0 +1,61 @@
+[
+  "defrastudio-query",
+  1,
+  [
+    "reusable",
+    [
+      "context-v1",
+      "ctx-a",
+      1,
+      "node-a",
+      [
+        "known",
+        "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        ["server", "reported", ["absent"]]
+      ],
+      [
+        "known",
+        "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        ["server", "reported", ["absent"]]
+      ],
+      "embedded-same-origin",
+      [
+        "identified",
+        "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      ],
+      [
+        "bound",
+        "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      ["known", "api-v1", ["server", "reported", ["absent"]]],
+      ["known", "cap-v1", ["server", "reported", ["absent"]]],
+      [
+        "known",
+        "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        ["server", "reported", ["absent"]]
+      ],
+      [
+        "known",
+        [
+          "local",
+          "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        ["server", "reported", ["absent"]]
+      ],
+      [
+        "known",
+        [
+          "enabled",
+          "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        ],
+        ["server", "reported", ["absent"]]
+      ],
+      ["none"],
+      ["not-applicable"],
+      ["current"],
+      "read-only"
+    ]
+  ],
+  "run-query",
+  "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+]

@@ -185,11 +185,25 @@ type EvidenceState =
   | "stale"
   | "error";
 
-type EvidenceSource = {
-  kind: "server" | "client-observation" | "derived" | "user-input";
-  observedAt?: string;
-  contractRevision?: string;
-};
+type EvidenceSource =
+  | { kind: "server"; provenance: "reported"; observedAt: IsoInstant }
+  | {
+      kind: "client-observation";
+      provenance: "derived";
+      observedAt: IsoInstant;
+      basis: NonEmptyEvidenceReferences;
+    }
+  | {
+      kind: "derived";
+      provenance: "derived" | "inferred";
+      observedAt: IsoInstant;
+      basis: NonEmptyEvidenceReferences;
+    }
+  | {
+      kind: "user-input";
+      provenance: "user-input";
+      observedAt: IsoInstant;
+    };
 
 type EvidenceGap = {
   kind: "unknown" | "unsupported" | "not-authorized" | "stale" | "error";
@@ -204,12 +218,24 @@ type Evidence<T> =
   | { state: "not-authorized"; reason: string }
   | { state: "not-applicable"; reason: string }
   | { state: "partial"; value?: T; gaps: EvidenceGap[]; source: EvidenceSource }
-  | { state: "stale"; value?: T; observedAt: string; reason: string }
+  | {
+      state: "stale";
+      value?: T;
+      observedAt: IsoInstant;
+      reason: string;
+      source: EvidenceSource;
+    }
   | { state: "error"; code: string; safeMessage: string; retryable: boolean };
 ```
 
 Unknown is never represented as `undefined`. Only `known` may derive a
 healthy status.
+
+The implemented R03.1 contract additionally brands safe messages, source
+references, capability/error identifiers, canonical instants, and fingerprints;
+requires non-empty partial gaps; and preserves non-known discriminants through
+value mapping. The exact incremental contract is
+[`R03_EVIDENCE_CONTEXT_KERNEL.md`](R03_EVIDENCE_CONTEXT_KERNEL.md).
 
 ### Provenance
 
@@ -220,15 +246,20 @@ type ProvenanceKind = "reported" | "derived" | "inferred" | "user-input";
 ```
 
 `inferred` is never rendered like `reported`, and proof exports carry the
-distinction.
+distinction. Source provenance also participates in R03 cache identity. A
+user-entered endpoint fingerprint is valid selected input, but user-entered or
+inferred node identity, capability, DAC, or NAC state is never accepted as
+reusable observed proof.
 
 ### Context identity
 
 Request/cache/stream identity includes:
 
 - normalized endpoint identity;
+- observed node identity separately from the selected local node profile;
 - API and capability contract revisions;
 - actor fingerprint;
+- session credential fingerprint separately from the actor;
 - DAC backend/network and NAC status revision where relevant;
 - transaction context;
 - collection VersionID and global-schema/node-overlay fingerprints;
@@ -236,8 +267,14 @@ Request/cache/stream identity includes:
 - runtime mode;
 - request parameters hash where results depend on parameters.
 
-A context revision token is captured at request start and checked before data
-enters active state.
+A context instance plus monotonic revision is captured at request start and
+checked before data enters active state. R03.1 structural keys include both and
+quarantine incomplete node/identity/authority proof in a memory-only isolated
+scope. DAC names Local versus SourceHub independently from the exact NAC
+`not-configured`, `enabled`, or `disabled-temporarily` status. Captured
+snapshots clone/freeze nested evidence and query-key construction accepts the
+opaque snapshot rather than a caller-supplied cache scope. A generic unknown or
+untrusted user assertion never becomes a cross-context reusable key.
 
 ### Command gateway
 
