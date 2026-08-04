@@ -1302,9 +1302,14 @@ health or monitoring data. The roadmap requests authenticated capability,
 deep-health, metrics, events, action-progress/cancel and streaming transfer
 contracts.
 
-Diagnostic export begins with a manifest and redaction review. Tokens,
-headers, private keys, raw sensitive endpoints, protected values, policies,
-queries, variables and identities are excluded unless individually approved.
+Copying or exporting diagnostics begins with review of the exact final manifest
+tree. Tokens, authorization headers, cookies/session secrets, passwords,
+private keys, seeds/mnemonics, signer/vault secrets, and decrypted key material
+are always forbidden. Raw endpoints, protected values, policies, queries,
+variables, identities, identifiers, timestamps, errors, stacks, paths, logs,
+and stable fingerprints/digests are excluded by default. A future protected-
+detail attachment requires individual selection and a second review through a
+separate contract; R03.4 provides no raw inclusion path.
 
 ### API and SDK reference
 
@@ -1488,7 +1493,9 @@ compressed columns. Node/actor context and Run/review controls remain sticky.
 - Query and builder drafts persist encrypted locally by default after vault
   setup, with a visible memory-only/private mode. Variables, result metadata,
   and protected recent references retain separate redaction and consent rules.
-- Analytics are off by default.
+- Remote product analytics are absent from the current product boundary; any
+  future aggregate-only analytics contract requires separate consent,
+  destination, retention, deletion, and legal review.
 - Screenshot/privacy mode can obscure configured sensitive values.
 - Companion commands use loopback/session authentication, exact origins,
   scoped file handles, normalized paths and an argv allowlist.
@@ -1753,6 +1760,11 @@ the limitation no longer applies.
 
 ## 36. Glossary
 
+**Analytics**
+
+Remote product-usage collection. It is separate from node telemetry and local
+diagnostic events and is absent from the current DefraStudio boundary.
+
 **Action**
 
 A node-managed background operation such as index work, truncate or view
@@ -1772,6 +1784,61 @@ allowing branch/history synchronization and collection-CID time travel.
 
 The observed set of supported, unsupported, unknown and unavailable features
 for one node/build/runtime/context.
+
+**Correlation alias**
+
+An opaque, non-authoritative reference minted from authentic object identity
+for one diagnostic-authority lifetime. It is not an operation ID, digest,
+pseudonym or stable identity. Every manifest preview replaces it with a fresh
+export-local alias.
+
+**Diagnostic event**
+
+One immutable member of a closed revisioned union containing only approved
+categories, availability states, bounded buckets and local aliases. It is not a
+generic log record and never carries arbitrary caller text or payloads.
+
+**Diagnostic manifest preview**
+
+The exact bounded JSON tree proposed for a later copy or download action,
+together with retained/included/truncated arithmetic, bounded capacity-loss and
+gapped-event counts, the privacy-omission posture and applied transformations.
+Preparing a preview does not perform the sink action.
+
+**Node pseudonym**
+
+A future unlinkability aid requiring a domain-separated keyed per-session
+service. Diagnostic version 1 reports it as unavailable and never substitutes a
+plain hash.
+
+**Protected content**
+
+Content that is not safe for ordinary diagnostic retention or disclosure. It
+must be omitted or replaced by a typed availability/category marker unless a
+separate authority and explicit review contract permits access.
+
+**Redaction**
+
+A policy decision that prevents protected content from reaching a sink while
+preserving truthful typed state. String formatting, deletion to an empty value,
+and plain hashing are not redaction by themselves.
+
+**Safe message**
+
+A bounded single-line presentation string whose shape has been attested after
+content safety was established elsewhere. The type is not proof of redaction
+and is not accepted as diagnostic input authority.
+
+**Secret**
+
+Credential or key material that is absolutely forbidden from diagnostics,
+including tokens, authorization/session secrets, passwords, private keys,
+seeds, mnemonics, signer/vault secrets and decrypted key material.
+
+**Telemetry**
+
+Node/runtime measurement facilities. Telemetry evidence is separate from local
+DefraStudio diagnostic events and from remote product analytics.
 
 **CID**
 

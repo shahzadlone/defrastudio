@@ -472,8 +472,9 @@ R03.3 is complete in this focused changeset under
 and owns bounded canonical parameter preparation, computed parameter identity,
 and deterministic Studio build identity. Its 111 focused tests, final 190-test
 aggregate, A-009, and independent clean audits pass after correction and
-replay. R03.4 diagnostics/redaction and R03.5 the command gateway remain later
-independently gated slices. R03.3 includes no
+replay. R03.4 diagnostics/redaction is the current independently gated slice:
+its contract, ADR, threat model, and A-010 passed the required clean pre-source
+audit. R03.5 the command gateway remains later. R03.3 includes no
 crypto provider, adapter, node call, transport/network execution, storage,
 clock/timer, diagnostics, redaction, or production UI.
 
@@ -607,8 +608,9 @@ building on the completed R03.2 coordination slice under
 [ADR-0004](decisions/0004-add-application-coordination-kernel.md) and committed
 R03.1 foundation under
 [ADR-0003](decisions/0003-begin-domain-kernel-before-external-validation.md).
-R03.4 redaction/diagnostics is next but cannot begin implementation before its
-own contract, ADR, and A-010 acceptance ledger are defined.
+R03.4 redaction/diagnostics is current. Its contract, ADR, A-010 acceptance
+ledger, and threat model are defined and passed the fresh independent pre-source
+audit; implementation remains constrained to that exact source-only contract.
 The remaining R01 rendered/release validation and R02 registry-backed
 certification are evidence workstreams; they do not authorize concurrent UI,
 adapter, command, or node behavior. Other implementation slices do not share

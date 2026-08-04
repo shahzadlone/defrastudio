@@ -105,6 +105,11 @@
   provenance, query-key version 2, and Studio build identity pass 111 focused
   tests, the final 190-test aggregate, source/boundary review, and independent
   API, contract, and security audits after correction and replay.
+- A-010 R03.4 is PLANNED / NOT RUN. Its ADR, normative implementation
+  contract, threat model, and this acceptance ledger require an independent
+  clean contract/security audit before source work starts. Implementation then
+  requires a separate independent clean source/security audit after correction
+  and full replay; neither review may be inferred from an R03.3 result.
 
 ## Automated and source-level regression
 
@@ -358,6 +363,172 @@
 - Status: PASS - source-only R03.3 is complete. This does not close R01 rendered
   evidence, R02 registry-backed certification, or authorize R03.4 diagnostics,
   R03.5 dispatch, adapters, persistence, node calls, or production UI.
+
+### A-010 - R03.4 centralized redaction and structured diagnostics
+
+- Gate state: PRE-SOURCE PASS / IMPLEMENTATION NOT RUN. The contract, ADR,
+  threat model, architecture, requirements, and this ledger passed a fresh
+  independent audit after correction and full replay on 2026-08-04. This does
+  not claim that the source implementation or post-source audit exists.
+- What: validate the source-only, application-owned authority that projects
+  authentic R03 lifecycle observations into a closed, versioned diagnostic
+  event union and produces bounded immutable diagnostic-manifest previews from
+  those safe events. The domain layer owns the finite event, template,
+  sensitivity, exposure, evidence-gap, bucket, and policy vocabularies; the
+  application layer owns event issuance, correlation aliases, retention/drop
+  accounting, export-scope re-aliasing, and manifest assembly.
+- Why: provide useful support evidence without turning errors, identifiers,
+  hashes, snapshots, or application state into an accidental data-exfiltration
+  path. Diagnostics observe behavior only: they never authorize, settle,
+  retry, replay, cache, release, consume parameter bytes, prove cleanup, or
+  strengthen node/runtime evidence.
+- Required contract prerequisites: the R03.4 ADR, normative implementation
+  contract, security threat model, taxonomy ownership, and this A-010 ledger
+  must agree before source changes. A fresh independent contract and security
+  review must return CLEAN with no unresolved P0/P1 finding before
+  implementation begins. Any correction requires replay of the affected
+  contract checks before that verdict is recorded.
+- Message boundary: `attestSafeMessage` is only a bounded, trimmed, single-line
+  shape attester. It can accept a syntactically valid bearer secret and is not
+  a redactor, sanitizer, diagnostic issuer, export approval, or proof of safe
+  content. R03.4 must not expose a bare public attester as diagnostic authority;
+  safe user-facing wording comes only from fixed, versioned template IDs and
+  controlled catalog text.
+- Absolute exclusion corpus: access/bearer/refresh/API tokens; authorization
+  and proxy-authorization headers; cookies and session secrets; passwords and
+  passphrases; private keys; seeds and mnemonic material; signer/vault handles
+  or decrypted key material. These values are forbidden in events, retained
+  state, messages, manifests, aliases, hashes, counters, and test snapshots;
+  there is no review, debug, opt-in, or failure-mode exception.
+- Protected/review-required corpus: raw endpoints; actor, node, document,
+  transaction, schema, temporal, request, stream, operation, and credential
+  identifiers; queries and variables; policies; schema and document values;
+  raw errors, stacks, logs, and paths; exact timestamps; fingerprints, digests,
+  evidence references, and cache/query keys. R03.4 must omit these values or
+  represent only a typed availability/category/bucket state. A later protected
+  detail channel may define explicit review, but R03.4 implements no raw-value
+  inclusion or reveal path.
+- Closed event schema: every accepted event belongs to an exhaustive
+  `DiagnosticEventV1`-style union with fixed event names, source categories,
+  actor kinds, runtime categories, result/severity states, evidence-gap codes,
+  duration/count/byte buckets, and message template IDs. Generic event names,
+  arbitrary text, free-form tags/maps, `{ name: string, data: unknown }`, raw
+  object serializers, logger facades, and user-supplied messages are rejected.
+  Unknown, unavailable, partial, stale, cancelled, suppressed, dropped,
+  gapped, or outcome-unknown evidence must never be projected as success.
+- Required lifecycle projections: request and stream events expose only their
+  audited finite lifecycle/ownership/result states; parameter events expose a
+  preparation outcome plus bucketed active/retained utilization and must label
+  pending provider work `unobserved`; build events expose only safe
+  self-reported product-version availability plus artifact/channel/contract/gap
+  categories. Default
+  events and manifests must not include operation/request/stream IDs, context
+  structural keys or revisions, parameter hashes, build fingerprints, source
+  revisions, payloads, cleanup evidence references, or retained snapshots.
+- Time and actor posture: a caller-supplied canonical occurrence instant is
+  validated and discarded before retention; events preserve only
+  `known-withheld` or `unavailable`, and R03.4 owns no clock. A captured context
+  projects actor only as `anonymous`, `identified`,
+  or `unresolved` and never includes an identity value. Authentic parameter
+  results produced before/without valid captured context and all build-
+  resolution events use fixed unavailable-context states rather than a caller-
+  supplied replacement.
+  Runtime and build observations remain explicitly self-reported/derived and
+  cannot be promoted to observed node evidence or compatibility certification.
+- Correlation posture: internal request/stream/context correlation uses
+  session-local opaque sequential aliases minted only from authentic R03
+  coordinator, lease, and context object identities. It must not reuse or hash
+  operation IDs, context keys/revisions, endpoints, identities, digests,
+  fingerprints, or evidence references. Alias tables rotate on authority
+  disposal. A node pseudonym is unavailable in version 1 until a future keyed,
+  per-session pseudonym service exists; an unkeyed hash fallback is forbidden.
+- Export posture: each manifest preview creates a fresh export scope and
+  re-aliases local correlation/context references without exposing session
+  aliases. It omits exact occurrence times and stable/linkable metadata by
+  default, and reports schema/policy revision, safe retained/included counts,
+  privacy omission posture, capacity-loss counts, gapped-event count,
+  manifest-local truncation count, and every applied transformation.
+  Copy and download must eventually consume the exact reviewed final JSON tree,
+  but R03.4 only returns that pure preview and performs neither action.
+- Bounds and failure accounting: the normative contract must lock finite
+  per-event, retained-event, retained-byte, alias-table, manifest, and hard
+  construction ceilings before source work. Tests must cover below/at/above
+  every boundary, reserve capacity for terminal/critical records, emit explicit
+  non-recursive drop/gap accounting, and prove that invalid, inauthentic,
+  malformed, or oversize rejection cannot consume a sequence number, alias,
+  counter, capacity reservation, event slot, or other authority state. A fully
+  validated candidate blocked by reserve/event/byte capacity increments only
+  its appropriate fixed saturating loss counter. Every rejection returns a
+  fixed typed result without reflecting caller content.
+- Required unit and golden coverage: exact event variants and field order;
+  every source/actor/runtime/result/evidence state; duration/count/byte bucket
+  edges; known-withheld/unavailable occurrence state; fixed message catalogs; authentic
+  request/stream/context/parameter/build projections; local alias reuse and
+  separation; authority disposal; retention/drop/gap/critical-reserve behavior;
+  known/unavailable source context; and byte-identical immutable manifest
+  fixtures with exact exclusion and transformation records.
+- Required hostile-shape coverage: forged coordinators, leases, contexts,
+  parameter authorities, and build identities; null and primitive values;
+  extras, missing fields, symbols, non-enumerables, accessors, throwing getters,
+  proxies, coordinator own-method overrides, subclasses/alternate prototypes,
+  prototype-method replacement, cycles, deep/wide values, oversized strings/
+  collections, malformed Unicode, bidi/control/line-separator text, and post-
+  call mutation. Coordinator inspection invokes only the module-captured
+  original method after private membership/exact-prototype proof; structural
+  validation inspects exact own data descriptors only, fails with fixed non-
+  echoing results, and never traverses or serializes an unapproved arbitrary
+  object graph.
+- Required privacy corpus: place every absolute-secret and protected-value
+  sentinel independently in every candidate field, nested object, error cause,
+  message, ID, hash, key, accessor/proxy trap, and build/request/stream/parameter
+  source. Assert absence from events, retained state, JSON, manifests, error
+  text, aliases, counters, and plain hashes. Repeat with lookalike prefixes,
+  Unicode/bidi variants, boundary lengths, and combined sentinels. Shape-valid
+  `SafeMessage`, `ErrorCode`, `OperationId`, request/stream IDs, fingerprints,
+  and hashes must be proved unsafe as redaction shortcuts.
+- Required determinism and isolation coverage: event and manifest outputs are
+  detached, deeply frozen, stable for the same approved observations, and
+  unaffected by mutation of inputs or returned values. Separate authority
+  scopes cannot be treated as one identity domain even when ordinal spellings
+  repeat; separate local object identities cannot collapse; repeated
+  references within one authority remain coherent; each export preview from an
+  authority receives a new alias scope; and disposal clears events, aliases,
+  counters, and all locally held diagnostic state. No cross-session anonymity
+  claim is made.
+- Required package/API checks: package-root exports expose only closed event,
+  policy, manifest, and controlled authority contracts; they expose no generic
+  redactor, logger, serializer, raw-detail accessor, caller-message constructor,
+  or bare diagnostic `SafeMessage` attester. Domain code owns immutable meaning,
+  application code owns issuance/policy, and no adapter/infrastructure import
+  crosses into either source-only boundary.
+- Explicit non-goals: no console, analytics, telemetry transport, file,
+  clipboard, download, browser storage, database, filesystem, network, crypto,
+  timer, worker, adapter, node, command, UI, or production metadata-provider
+  work. The analytics path is absent rather than disabled. Raw technical detail
+  retention/reveal, keyed node pseudonyms, actual copy/export, persistence, and
+  sinks require separate later threat models and acceptance gates.
+- Required implementation verification: focused type/lint/unit/golden/privacy
+  tests, package-boundary and root-export checks, complete `npm run check`,
+  deterministic builds, distribution/content/license gates, and `git diff
+  --check` must all pass on the final exact tree. Browser, screenshot, keyboard,
+  screen-reader, responsive, and visual evidence do not apply to this
+  source-only slice; R01 and registry-backed R02 remain separate open gates.
+- Required post-implementation audit: after all corrections and exact-tree
+  replay, fresh independent API/contract and security reviewers must return
+  CLEAN with no unresolved P0/P1. Findings may not be waived by calling the
+  slice source-only. Taxonomy, schema, bucket, correlation, or manifest-policy
+  changes require an explicit revision bump and renewed golden/privacy review.
+- Last run (builder): PRE-SOURCE PASS - content validation passed for 175 text
+  files and 215 local Markdown links; `git diff --check`, formatting, lint, and
+  strict TypeScript passed while the worktree remained documentation-only.
+- Verified (reviewer): PRE-SOURCE PASS - the fresh independent R03.4 contract/
+  security audit is CLEAN with no unresolved P0, P1, or correction-required P2
+  finding after correction and replay. The distinct post-implementation audit
+  remains NOT RUN.
+- Status: READY / IMPLEMENTATION NOT RUN - source implementation is authorized
+  against the locked contract. R03.4 completion must not imply R03.5 dispatch,
+  adapters, persistence, sinks, node calls, production UI, R01 rendered
+  evidence, or R02 registry-backed certification.
 
 ## Visual UI and interaction - live browser required
 

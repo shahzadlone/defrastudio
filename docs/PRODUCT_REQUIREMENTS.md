@@ -953,8 +953,10 @@ authentication, supports read-only grants, and never appears automatically.
   `Why is this request slow?`, `Is this node reachable?`, `What movement is
   configured?`, `Which operation failed?`, and `What changed?`.
 - R-OBS-002: Every observation carries source, node, actor relevance,
-  timestamp, freshness policy, API/build revision, and collection/operation
-  scope where applicable.
+  timestamp evidence, freshness policy, API/build revision evidence, and collection/
+  operation scope where applicable. Exact revision text appears only after a
+  closed non-secret registry validates it; otherwise the observation carries
+  the truthful evidence state without the value.
 - R-OBS-003: Client timings, process metrics, server metrics, log-derived
   facts, and inferences use different evidence labels.
 - R-OBS-004: Polling is opt-in, visible, pausable, bounded, and read-only.
@@ -969,11 +971,21 @@ authentication, supports read-only grants, and never appears automatically.
   explains continued execution.
 - R-DIAG-001: Connection diagnostics can be copied or exported only through a
   redacted manifest preview.
-- R-DIAG-002: No diagnostic bundle contains tokens, auth headers, private keys,
-  raw endpoints, protected values, policies, queries, variables, or identities
-  unless the user individually opts in after a second review. Replacing any of
-  those values with a plain digest does not by itself satisfy redaction or
-  confidentiality.
+- R-DIAG-002: Tokens, authorization headers, cookies/session secrets,
+  passwords/passphrases, private keys, seeds/mnemonics, signer/vault secrets,
+  and decrypted key material are absolutely forbidden from diagnostic events,
+  retained diagnostic state, previews, bundles, and failure output. No local,
+  debug, hash-only, test, opt-in, or second-review exception exists.
+- R-DIAG-003: Raw endpoints, protected values, policies, queries, variables,
+  identities, identifiers, timestamps, errors, stacks, paths, logs, and stable
+  fingerprints/digests are protected and excluded by default. Any future raw-
+  detail attachment requires individual selection and a second review through
+  a separately gated contract. R03.4 implements no such inclusion path.
+- R-DIAG-004: Diagnostic safety is schema-first. Closed projections may carry
+  only revisioned categories, availability markers, bounded buckets, and
+  diagnostics-minted local aliases. Caller text and arbitrary records are not
+  scrubbed into events. Replacing protected content with a plain digest does
+  not satisfy redaction, confidentiality, anonymity, or pseudonymization.
 
 ## 20. Visual and interaction requirements
 
@@ -1066,8 +1078,11 @@ authentication, supports read-only grants, and never appears automatically.
   evidence by itself. R03.3 proves preparation, identity, and admission binding;
   the "exact value later dispatched" and release-lifetime portion remains open
   until the R03.5 command gateway consumes a one-shot authority dispatch lease.
-- R-PRIV-001: Analytics are off by default. Embedded and hosted direct-connect
-  send no product data to a Source-operated proxy.
+- R-PRIV-001: Remote product analytics are absent from the current product
+  boundary, not merely disabled. Embedded and hosted direct-connect send no
+  product data to a Source-operated proxy. Any future aggregate-only analytics
+  schema, consent, destination, retention, and deletion contract requires a
+  separate ADR and cannot accept diagnostic events or manifests directly.
 - R-PRIV-002: After explicit local-vault setup, query and builder drafts persist
   encrypted locally by default. A visible memory-only/private mode remains
   available. Result metadata and recent protected object references remain

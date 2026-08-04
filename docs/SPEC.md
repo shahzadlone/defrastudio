@@ -47,6 +47,7 @@ safe without requiring the command line for ordinary work.
 | R03.1 evidence/context contract | [`planning/R03_EVIDENCE_CONTEXT_KERNEL.md`](planning/R03_EVIDENCE_CONTEXT_KERNEL.md) |
 | R03.2 request/stream contract | [`planning/R03_REQUEST_STREAM_KERNEL.md`](planning/R03_REQUEST_STREAM_KERNEL.md) |
 | R03.3 parameter/build-identity contract | [`planning/R03_HASHING_BUILD_IDENTITY.md`](planning/R03_HASHING_BUILD_IDENTITY.md) |
+| R03.4 redaction/diagnostics contract | [`planning/R03_REDACTION_DIAGNOSTICS.md`](planning/R03_REDACTION_DIAGNOSTICS.md) |
 
 ## Feature stages
 
@@ -94,6 +95,9 @@ safe without requiring the command line for ordinary work.
   authority-proven query-key version 2, and Studio build identity. Its 111
   focused tests, 190-test aggregate, A-009, and independent API, contract, and
   security audits pass after correction and replay.
+  R03.4's ADR, normative contract, threat model, and A-010 ledger have passed
+  the mandatory fresh independent pre-source audit and its source-only
+  implementation is current.
   Exact
   registry-backed install/security certification and the later browser,
   accessibility, promoted component-library, fixture-adapter, diagnostics, and

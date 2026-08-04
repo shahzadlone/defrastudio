@@ -138,9 +138,10 @@ Read the relevant specialist contract before touching its area:
   validation, and outlined lockups remain open.
 - Architecture: React, strict TypeScript, Vite static output, and npm repository
   truth are locked by ADR-0002. All feature dependencies remain gated.
-- Current priority: preserve the completed R03.3 boundary, then frame and gate
-  R03.4 centralized redaction and structured diagnostics before implementation.
-  A-008 and A-009 are PASS.
+- Current priority: preserve the completed R03.3 boundary and implement R03.4
+  centralized redaction and structured diagnostics against its clean-audited
+  source-only contract. A-008 and A-009 are PASS; A-010 is PRE-SOURCE PASS and
+  requires focused/full verification plus a fresh post-source clean audit.
   Keep R01 candidate styling isolated and
   preserve the accepted eighteen-choice baseline. Separately capture the open
   browser evidence and certify the exact registry-backed R02 graph when those

@@ -89,7 +89,8 @@ presentation
 
 application
   request and stream coordination, commands, queries, reviews, diagnostics,
-  exports, route continuity, read-only and capability policy
+  central safe-event projection, diagnostic policy/manifest previews, exports,
+  route continuity, read-only and capability policy
 
 domain
   evidence, identifiers, node/actor/transaction context, collections,
@@ -101,8 +102,8 @@ adapters
   browser-WASM, SourceHub, local companion, Lens inspection, compatibility
 
 infrastructure
-  authenticated fetch, cancellation, clock, storage, workers, hashing,
-  redaction, structured diagnostics, build metadata
+  authenticated fetch, cancellation, clock, storage, workers, hashing, build
+  metadata, future keyed pseudonyms and approved diagnostic sinks
 ```
 
 Dependency rule:
@@ -420,7 +421,8 @@ It owns:
 - wire decoding and schema validation;
 - error normalization;
 - redaction classification;
-- safe diagnostic fields;
+- closed normalization categories accepted by the application diagnostic
+  authority, never caller-authored messages or arbitrary records;
 - contract revision and compatibility behavior.
 
 The UI never interprets raw status codes or GraphQL envelopes.
@@ -504,28 +506,43 @@ protected evidence.
 
 ## Observability and reproducibility
 
-Each meaningful operation records a safe structured event with:
+The source-only application boundary may prepare a safe structured event for a
+meaningful operation. It reads no clock, persists nothing, and sends nothing.
+Each accepted event is one member of a closed revisioned union and may contain:
 
-- controlled event name;
-- occurrence time;
-- a future keyed, session-local node pseudonym when explicitly allowed, never a
-  raw node key or plain dictionary-guessable digest;
+- controlled event and message-template identifiers;
+- a known-withheld occurrence state after validating and discarding a supplied
+  canonical instant, or an explicit unavailable state;
+- no node pseudonym in diagnostic version 1; a future keyed, session-local
+  pseudonym requires a separately gated provider and never falls back to a raw
+  node key or plain dictionary-guessable digest;
 - actor kind, never token or raw identity;
-- route/operation kind;
+- controlled request, stream, parameter, or build operation category;
 - result category;
 - duration bucket;
-- correlation identity;
-- an export-policy-gated correlation reference; a plain parameter hash is
-  linkable internal metadata and is not safe merely because it is SHA-256;
-- API/capability contract revision;
-- DefraStudio version and commit.
+- an opaque authority-local correlation alias minted from authentic object
+  identity, never an operation/request/stream ID or structural context key;
+- a fresh export-local re-alias in each diagnostic manifest preview; session
+  aliases and plain hashes never cross that boundary;
+- safe API/capability evidence state; and
+- an allowlisted self-reported DefraStudio build projection with product-
+  version availability but without exact version text, commit, toolchain, or
+  stable fingerprints by default.
+
+The application diagnostic authority accepts only authentic kernel objects and
+closed inputs. It never serializes request, stream, context, parameter, build,
+error, or adapter objects wholesale and never treats `SafeMessage`, an ID, a
+digest, or a fingerprint as proof of redaction. Raw protected technical detail
+is a separate future authority and does not enter the version-1 event ledger.
 
 Studio source/build identity, emitted-artifact digest, selected-node build
 evidence, and the audited upstream compatibility combination use separate
 types. None is an authenticity attestation by itself.
 
-Remote analytics is absent by default. Diagnostic export first builds and
-redacts a manifest, then lets the user inspect it before download.
+Remote analytics is absent. R03.4 can build only a pure, bounded, immutable
+diagnostic manifest preview from already-safe events. Clipboard, serialization,
+archive, filesystem, download, persistence, and analytics remain later sinks;
+both future copy and download actions must inspect the exact final tree first.
 
 ## Build and release
 

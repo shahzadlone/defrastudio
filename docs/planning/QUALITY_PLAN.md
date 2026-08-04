@@ -274,10 +274,12 @@ screen-reader evidence.
 - worker/WASM message -> application domain;
 - SourceHub/ACP endpoint -> authority adapter;
 - static artifact acquisition -> DefraDB embed;
-- diagnostic/export manifest -> user filesystem.
+- diagnostic/export manifest -> user filesystem;
 - normalized inert parameter value -> bounded canonicalizer;
 - application canonical envelope -> asynchronous hashing provider;
 - generated build metadata -> Studio build-identity resolver.
+- authentic R03 kernel object -> closed application diagnostic projection;
+- session-local diagnostic aliases -> freshly re-aliased manifest preview.
 
 ### Abuse cases and controls
 
@@ -313,8 +315,11 @@ destruction updates this threat model and receives a separate security review.
 
 ## 7. Privacy and diagnostics
 
-Remote analytics is off. Hosted mode sends requests only to the selected node
-and never through a Source-operated proxy.
+Remote product analytics are absent from the current boundary. Hosted mode
+sends requests only to the selected node and never through a Source-operated
+proxy. A future analytics schema requires its own consent, destination,
+retention, deletion, and legal gates and cannot consume diagnostic events or
+manifests directly.
 
 Never persist or export in plaintext by default:
 
@@ -334,11 +339,15 @@ crash recovery, schema migration, downgrade quarantine, selective delete,
 complete wipe, export disclosure, and memory-only/private mode. Ciphertext
 existence is never described as proof that a secret is recoverable.
 
-Local diagnostics use controlled event names, bucketed durations, a future
-keyed session-local node pseudonym where explicitly allowed, actor kind, result
-category, correlation identity, and build/contract revisions. Plain hashes of
-node keys or parameters are linkable metadata, not redaction. The user previews
-the complete redacted manifest before download.
+Local diagnostics use a closed revisioned event union, fixed message-template
+IDs, bounded buckets, actor kind, explicit unavailable states, and opaque
+authority-local correlation aliases. Version 1 has no node pseudonym; a future
+keyed session-local provider requires a separate gate and cannot use a plain-
+hash fallback. Plain hashes of node keys or parameters are linkable metadata,
+not redaction. Each copy or download preview freshly re-aliases correlations
+and presents the exact final bounded JSON tree. R03.4 implements the pure
+preview only, with no clipboard, download, storage, logging, telemetry, or
+analytics sink.
 
 ## 8. Dependency and asset gate
 

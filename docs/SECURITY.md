@@ -120,8 +120,11 @@ Trust boundaries:
 
 `attestSafeMessage` is deliberately not a redactor. It validates the shape of a
 message only after a future adapter/diagnostic boundary has removed credentials
-and protected values. R03 redaction and diagnostic-manifest implementation
-remain a separately gated later slice.
+and protected values. A shape-valid message can still contain a bearer token,
+identity, endpoint, query, or other protected value. It grants no diagnostic
+issuance, retention, display, copy, or export authority. R03.4 redaction and
+diagnostic-manifest implementation remains a separately gated slice under the
+normative threat model below.
 
 Abuse and failure cases:
 
@@ -215,6 +218,196 @@ Residual risk:
   deliberately owns no clock or cancellation primitive; production metadata
   injection requires an infrastructure timeout/isolation gate before it is
   trusted as observed build evidence.
+
+## R03.4 normative redaction and diagnostics threat model
+
+Status: PLANNED / NOT RUN. This section constrains the R03.4 source-only
+implementation; it is not evidence that the authority, tests, or audits exist.
+The ADR, implementation contract, this threat model, and A-010 in
+`TESTING_CHECKLIST.md` require an independent clean contract/security audit
+before source work. The completed implementation requires a second independent
+clean audit after correction and exact-tree replay.
+
+### Security objective and authority boundary
+
+R03.4 may derive bounded support evidence from authentic R03 state without
+copying that state into a generic log. Safety comes from schema-first projection
+and omission, not from attempting to scrub an arbitrary serialized object or
+caller-supplied string. The domain layer owns finite, revisioned diagnostic
+meaning. The application layer owns the sole diagnostic-event authority,
+session-local aliases, retention/drop accounting, and pure manifest-preview
+assembly. Later adapters may normalize external observations; later
+infrastructure may provide clocks, keyed pseudonyms, protected persistence, or
+sinks only under separate gates.
+
+Diagnostic output is evidence, never control. It cannot authorize a request,
+dispatch, retry, replay, cache hit, stream-owner release, cleanup receipt,
+prepared-parameter consumption, compatibility claim, or release decision. It
+must preserve unavailable, unknown, partial, stale, cancelled, suppressed,
+dropped, gapped, and outcome-unknown states and must never strengthen one of
+them to success.
+
+### Protected assets and classification
+
+The following secrets are absolutely forbidden from diagnostic inputs retained
+by the authority and from every event, message, alias, counter, hash, preview,
+manifest, error, fixture, and test snapshot:
+
+- access, bearer, refresh, and API tokens;
+- authorization and proxy-authorization headers, cookies, and session secrets;
+- passwords and passphrases;
+- private keys, seeds, and mnemonic material; and
+- signer or vault material, decrypted keys, and equivalent recovery material.
+
+No debug, review, opt-in, hash-only, test, failure, or local-only exception
+exists for that list. A fixed marker may report only that protected detail is
+unavailable; it must not encode the value or its length.
+
+The following values are protected and review-required rather than safe by
+default: raw endpoints; actor, node, document, transaction, schema, temporal,
+request, stream, operation, and credential identifiers; queries and variables;
+policies; schema/document values; raw errors, causes, stacks, logs, and paths;
+exact timestamps; fingerprints, digests, evidence references, context/query
+keys, and other stable correlators. R03.4 either omits them or projects only a
+closed category, availability state, or approved bucket. It implements no
+opt-in raw inclusion, raw-detail retention, reveal, copy, or export path.
+
+`SafeMessage`, `ErrorCode`, `OperationId`, request/stream IDs, fingerprints,
+digests, and evidence references are grammar- or integrity-valid values, not
+redacted values. Plain hashing is linkable and must never be used as anonymity,
+a pseudonym, an export alias, or a replacement for omission.
+
+### Closed event and message model
+
+Every issued event must be one member of a versioned closed union. Each variant
+has an exact allowlist of fixed event name, source category, actor kind, runtime
+category, result/severity state, evidence-gap code, message template ID,
+duration/count/byte bucket, and safe lifecycle projection. Arbitrary event
+names, user text, free-form tags/maps, generic `unknown` payloads, error-object
+serialization, logger facades, printf-style formatting, and caller-created
+diagnostic messages are forbidden.
+
+Controlled message text is issued only through a fixed revisioned template
+catalog. `attestSafeMessage` may remain an internal final shape assertion for
+catalog text, but it cannot mint safe content from a caller string and must not
+be exposed as a diagnostic authority. Runtime rejection returns a fixed typed
+result or catalog message and never echoes the rejected value, property name,
+getter error, stack, or object description.
+
+Required safe projections are limited as follows:
+
+- request and stream events expose audited finite lifecycle, ownership,
+  cancellation, close, retry, gap/drop, and outcome states without IDs,
+  payloads, cleanup references, snapshots, or structural keys;
+- parameter events expose only preparation result and bucketed active/retained
+  utilization; pending provider work is `unobserved`, never zero or absent;
+- build events expose product-version availability, artifact kind, channel,
+  contract, and structural-gap categories, without exact version text, source
+  revision, fingerprint, toolchain detail, checksum, signature, or attestation;
+  the current semantic-version parser proves shape rather than safe catalog
+  membership; and
+- a captured actor projects only `anonymous`, `identified`, or `unresolved`
+  kind. Parameter failures without valid captured context and build-resolution
+  events use fixed unavailable-context states rather than caller replacement.
+  Runtime evidence is known only when captured from authentic context. A
+  supplied occurrence instant is validated and discarded before retention;
+  only `known-withheld` or `unavailable` remains. R03.4 owns no clock.
+
+### Authenticity, hostile input, and non-echoing failure
+
+The authority accepts lifecycle projections only from authentic R03
+coordinators, capabilities, context objects, parameter authorities, and build
+identities. Structural resemblance, a cast, a branded string, or a copied
+digest is insufficient. It reads only the exact approved properties from exact
+own data descriptors and never traverses or serializes an arbitrary input graph.
+
+Authentic request/stream coordinator inspection never calls a dynamically read
+instance method. Each owning module captures its original snapshot intrinsic
+and invokes it only after private instance membership and exact base-prototype
+proof. Own-method overrides, subclasses/alternate prototypes, proxies, and
+later prototype-method replacement cannot manufacture lifecycle evidence.
+
+Nulls, primitives, extras, missing fields, symbols, non-enumerables, accessors,
+throwing getters, proxies, cycles, deep/wide values, malformed Unicode,
+controls/bidi/line separators, and overlong values fail closed with bounded,
+fixed, non-echoing results. Validation and size calculation occur before a
+sequence number, alias, byte reservation, counter, or event slot is consumed.
+Invalid, inauthentic, malformed, and oversize input changes no authority state;
+only a fully validated candidate later blocked by reserve/event/byte capacity
+may increment its dedicated saturating loss counter. No source-derived counter
+label or recursive event is allowed. A hostile JavaScript proxy can still fail
+to return from a synchronous trap; future adapters must decode bounded bytes
+into inert records and use an isolation budget before live hostile objects can
+cross this boundary.
+
+### Correlation, retention, and disposal
+
+Internal correlation uses opaque sequential aliases scoped to one authority
+and minted only from authentic object identity. It does not derive from
+operation IDs, endpoints, actor identities, context keys or revisions,
+parameter hashes, build fingerprints, evidence references, or any other stable
+value. The same authentic object remains coherent within one authority and
+different objects in that authority remain distinct. A separate authority may
+reuse an ordinal spelling, but its aliases belong to another enclosing scope;
+equal spellings never prove equal source identity. Version 1 claims no cross-
+session anonymity or resistance to inference from event order/content.
+
+Node pseudonyms are unavailable in diagnostic version 1. They require a later
+keyed, per-session pseudonym service and key-lifecycle threat model. An unkeyed
+or plain-hash fallback is forbidden. Disposing the diagnostic authority clears
+retained events, aliases, counters, capacity state, and any other locally held
+diagnostic state and prevents further issuance.
+
+The implementation contract must select finite per-event, retained-event,
+retained-byte, alias-table, manifest, and hard construction ceilings before
+source work. Terminal/critical evidence has reserved capacity. Capacity loss
+uses persistent bounded counters; manifest truncation uses only its returned
+manifest-local count. Neither recursively emits a diagnostic event. Malformed
+and oversize rejection is reported only to the caller and leaves no retained
+history. The authority
+stores only already-projected safe events; it never stores raw source objects
+for later redaction.
+
+### Manifest preview and export non-linkability
+
+A diagnostic manifest is assembled from safe retained events only. Each preview
+creates a fresh export scope and replaces session-local context/correlation
+aliases with new export-local aliases. It omits exact occurrence times and
+stable/linkable metadata by default and reports the event schema and policy
+revision, retained/included/truncated event counts, bounded capacity-loss and
+gapped-event counts, the privacy-omission posture, and every applied
+transformation. The returned JSON tree is deterministic for its
+approved inputs, detached, deeply immutable, and exactly the tree later copy
+and download actions would have to present for review.
+
+R03.4 performs no copy or download. It also owns no console, analytics,
+telemetry transport, file, clipboard, browser storage, database, filesystem,
+network, crypto, timer, worker, adapter, node, command, or UI behavior. The
+analytics path is absent, not merely disabled. Sinks, protected raw details,
+actual export, persistence, and keyed pseudonyms require their own later threat
+models and acceptance gates.
+
+### Required adversarial proof and audit gates
+
+A-010 must prove exact closed-union and template behavior; every evidence and
+bucket edge; immutable deterministic outputs; authentic-object checks; local
+alias isolation/reuse/disposal; fresh export re-aliasing; finite retention and
+critical-reserve behavior; and fixed non-echoing rejection before any authority
+state is consumed. Its privacy corpus must place every absolute secret and
+protected sentinel in every candidate field, nested value, error cause,
+identifier, hash/key, accessor/proxy trap, and lifecycle/build source, then
+prove absence from memory snapshots, events, errors, aliases, hashes, and final
+JSON. Shape-valid `SafeMessage` and identifier/hash values must be included as
+negative redaction controls.
+
+The pre-source independent audit must be CLEAN with no unresolved P0/P1 before
+implementation begins. The post-implementation independent API/contract and
+security audits must independently reach the same verdict after corrections and
+the focused plus full aggregate have been replayed on the exact final tree.
+Taxonomy, schema, message, bucket, correlation, or manifest-policy changes
+require an explicit revision bump and renewed golden/privacy review. Neither
+audit closes R01 rendered evidence, R02 registry-backed certification, R03.5
+dispatch, adapters, persistence, sinks, node behavior, or production UI.
 
 ## Future production requirements
 

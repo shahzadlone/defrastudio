@@ -9,7 +9,7 @@
 - Product: DefraStudio, a local-first development and operations interface for
   DefraDB.
 - Phase: pre-production evidence and coordination foundation with open R01/R02
-  external evidence; R03.4 redaction/diagnostics is next.
+  external evidence; R03.4 redaction/diagnostics implementation is current.
 - Latest completed product-behavior stage: R03.3 deterministic parameter
   preparation and Studio build identity, completed in this focused changeset
   under
@@ -48,6 +48,9 @@
   deterministic Studio build identity. Its 111 focused tests, final 190-test
   aggregate, A-009 ledger, and independent API, contract, and security audits
   pass after correction and replay.
+  The R03.4 ADR, normative diagnostic contract, threat model, and A-010 ledger
+  are now locked; their fresh independent pre-source audit is CLEAN after
+  correction and replay. No R03.4 production source exists at this checkpoint.
   A separately built, validation-only R01 component workbench
   exercises candidate tokens, responsive fixtures, causal-trace motion, and
   mark treatments without node calls or production imports. There is no
@@ -79,9 +82,10 @@
   stream epochs, bounded capacity accounting, and cleanup quarantine without
   executing any returned effect. The normative R03.3 contract separates
   parameter/build identity from later redaction/diagnostics and command work.
-- Next action: frame the R03.4 centralized redaction and structured-diagnostics
-  contract, ADR, threat model, and A-010 acceptance ledger before its source
-  implementation begins. In a browser/registry-capable
+- Next action: implement the source-only R03.4 closed diagnostic vocabulary,
+  authentic projections, bounded authority, and deterministic manifest preview
+  against the clean-audited contract, then pass focused/full verification and
+  a separate fresh implementation/security audit. In a browser/registry-capable
   environment, separately close the still-required R01 rendered evidence and
   R02 exact-install/audit/CI gates.
 
@@ -110,8 +114,9 @@
   clean code/integration audits pass after correction and replay.
   R03.3 parameter preparation/build identity is complete in this focused
   changeset: 111 focused tests, the 190-test aggregate, A-009, and independent
-  clean audits pass after correction and replay. R03.4 redaction/diagnostics
-  and R03.5 the command gateway remain later slices.
+  clean audits pass after correction and replay. R03.4 redaction/diagnostics is
+  the current source-only slice after a clean pre-source audit; R03.5 the
+  command gateway remains later.
 - [ ] R04 - Build the fixture-first shell, routing, context bar, and inspector.
 - [ ] R05 - Restore historical data-workflow parity behind normalized adapters.
 - [ ] R06 - Integrate the DQL workbench and safe OpenAPI reference workflows.
