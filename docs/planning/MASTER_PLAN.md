@@ -481,8 +481,12 @@ authentic projections, bounded authority, and immutable manifest preview. Its
 49 new tests, 37-test focused domain/behavior/privacy run, and 239-test aggregate pass;
 the two identified P1 findings are corrected and the exact replay passes. The
 independent post-source implementation/contract and security/privacy re-reviews
-are CLEAN with no unresolved P0/P1/P2, and A-010 is PASS. R03.5 the command
-gateway is next but has not started. R03.4 includes no
+are CLEAN with no unresolved P0/P1/P2, and A-010 is PASS. R03.5's normative
+command-gateway contract, ADR-0007, threat model, and A-011 passed independent
+pre-source feasibility/API, security, and contract/API audits with no unresolved
+P0/P1 or correction-required P2; source implementation is authorized and in
+progress.
+R03.4 includes no
 crypto provider, adapter, node call, transport/network execution, storage,
 clock/timer, diagnostic sink, or production UI.
 
@@ -609,19 +613,23 @@ Deliverables:
 | Quality/security | tests, threat models, accessibility, performance, SCA | every stage, not a final phase |
 
 Only one product-behavior stage is current in a single working tree.
-Independent research and review may run in parallel. R03.3 is the latest
+Independent research and review may run in parallel. R03.4 is the latest
 completed product-behavior slice under
+[ADR-0006](decisions/0006-add-central-redaction-and-diagnostic-events.md),
+building on completed R03.3 parameter/build identity under
 [ADR-0005](decisions/0005-add-deterministic-parameter-and-build-identity.md),
-building on the completed R03.2 coordination slice under
-[ADR-0004](decisions/0004-add-application-coordination-kernel.md) and committed
-R03.1 foundation under
+R03.2 coordination under
+[ADR-0004](decisions/0004-add-application-coordination-kernel.md), and the
+committed R03.1 foundation under
 [ADR-0003](decisions/0003-begin-domain-kernel-before-external-validation.md).
-R03.4 redaction/diagnostics is complete. Its contract, ADR, A-010 acceptance
+R03.4's contract, ADR, A-010 acceptance
 ledger, and threat model passed the fresh independent pre-source audit. Its
 source-only implementation and automated verification are complete. Both
 independent post-source re-reviews are CLEAN after two P1 corrections and exact
-replay, with no unresolved P0/P1/P2; A-010 is PASS. R03.5 is the next
-source-only slice but has not started.
+replay, with no unresolved P0/P1/P2; A-010 is PASS. R03.5's pre-source contract
+set and A-011 passed independent feasibility/API, security, and contract/API
+audits with no unresolved blocking finding. Source implementation is authorized
+and in progress; adapters, runtime effects, and UI remain prohibited.
 The remaining R01 rendered/release validation and R02 registry-backed
 certification are evidence workstreams; they do not authorize concurrent UI,
 adapter, command, or node behavior. Other implementation slices do not share

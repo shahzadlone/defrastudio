@@ -4,8 +4,9 @@
 
 - Product: DefraStudio.
 - Handbook status: working specification with R03.3 parameter/build-identity
-  and source-only R03.4 redaction/diagnostics complete; R03.5 command-gateway
-  source work has not started.
+  and source-only R03.4 redaction/diagnostics complete; the R03.5 command-
+  gateway contract set passed its clean independent pre-source audits and its
+  source-only implementation is in progress.
 - Last updated: 2026-08-04.
 - DefraDB evidence revision:
   `30498038191bd9c4a46e44cfd6a5f25f6ba92c51`.
@@ -1619,7 +1620,11 @@ source-only closed diagnostic vocabulary, authentic-projection,
 bounded-authority, and deterministic manifest-preview slice. Its 49 new tests,
 37 focused domain/behavior/privacy tests, and 239-test aggregate pass. A-010 and
 both independent post-source audits are CLEAN after correction and replay, with
-no unresolved P0/P1/P2. R03.5 next adds the command gateway but has not started.
+no unresolved P0/P1/P2. R03.5's normative contract, ADR-0007, threat-model
+update, and A-011 passed independent pre-source feasibility/API, security, and
+contract/API audits with no unresolved P0/P1 or correction-required P2. The
+source-only implementation is authorized and in progress; it remains
+unimplemented until the source and A-011 evidence actually pass.
 R04
 then builds profiles, adapters, capability handshake,
 shell, navigator, inspector, and fixture-first states; none of those surfaces

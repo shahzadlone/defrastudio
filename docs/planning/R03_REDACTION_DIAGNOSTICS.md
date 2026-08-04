@@ -3,8 +3,8 @@
 > Status: completed normative implementation contract. A-010 and both fresh
 > post-source audits are CLEAN after two P1 corrections and exact replay, with
 > no unresolved P0/P1/P2.
-> R03.4 remains source-only; R03.5 command dispatch is not authorized by this
-> document.
+> R03.4 remains source-only; R03.5 command-gateway work or later command
+> execution is not authorized by this document.
 
 ## 1. Purpose
 

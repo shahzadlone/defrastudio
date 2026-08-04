@@ -92,6 +92,8 @@ Read the relevant specialist contract before touching its area:
   [R03_HASHING_BUILD_IDENTITY.md](docs/planning/R03_HASHING_BUILD_IDENTITY.md)
 - Completed R03.4 redaction/diagnostics contract:
   [R03_REDACTION_DIAGNOSTICS.md](docs/planning/R03_REDACTION_DIAGNOSTICS.md)
+- Current R03.5 command-gateway contract:
+  [R03_COMMAND_GATEWAY.md](docs/planning/R03_COMMAND_GATEWAY.md)
 - Assumptions and approved descopes: [ASSUMPTIONS.md](docs/ASSUMPTIONS.md) and
   [DESCOPED.md](docs/DESCOPED.md)
 - Internal source/license evidence: [REFERENCE_AUDIT.md](docs/planning/REFERENCE_AUDIT.md)
@@ -146,11 +148,12 @@ Read the relevant specialist contract before touching its area:
   validation, and outlined lockups remain open.
 - Architecture: React, strict TypeScript, Vite static output, and npm repository
   truth are locked by ADR-0002. All feature dependencies remain gated.
-- Current priority: preserve the completed R03.4 source-only boundary and frame
-  R03.5's command-gateway contract as the next Leveloper slice. A-008, A-009,
-  and A-010 are PASS. R03.5 source work has not started and must not introduce
-  adapters, transport, node calls, or UI behavior without its own locked
-  contract and gates.
+- Current priority: implement the source-only R03.5 command-gateway slice
+  against its frozen contract. The mandatory independent pre-source
+  feasibility/API, security, and contract/API audits are CLEAN with no
+  unresolved P0/P1 or correction-required P2 finding; A-008, A-009, and A-010
+  are PASS. R03.5 source work is authorized but not yet complete and must not
+  introduce adapters, transport, node calls, or UI behavior.
   Keep R01 candidate styling isolated and
   preserve the accepted eighteen-choice baseline. Separately capture the open
   browser evidence and certify the exact registry-backed R02 graph when those

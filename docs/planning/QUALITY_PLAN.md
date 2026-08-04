@@ -280,6 +280,15 @@ screen-reader evidence.
 - generated build metadata -> Studio build-identity resolver.
 - authentic R03 kernel object -> closed application diagnostic projection;
 - session-local diagnostic aliases -> freshly re-aliased manifest preview.
+- caller parameters -> current-publication-bound preparation wrapper;
+- caller command intent -> fixed catalog and inert family validator;
+- gateway-bound current context/whole capability snapshot -> immutable review;
+- exclusive coordinator plus parameter-authority pair -> one gateway attempt/
+  concurrency owner for the lifetime of those authorities;
+- reviewed prepared snapshot -> one-shot opaque adapter-preparation lease;
+- adapter-preparation lease -> future exact wire materialization/review boundary;
+- future execution claim -> R03.2 dispatch and trusted adapter;
+- future adapter-normalized observation/postcondition -> command receipt.
 
 ### Abuse cases and controls
 
@@ -309,6 +318,21 @@ screen-reader evidence.
 | Hash provider mutates, retains, hangs, or fails protected bytes | Disposable copies, post-await mutation check, bounded authority state, provider-specific conformance/non-retention gate; timeout/isolation remains an infrastructure concern |
 | Caller supplies a copied digest or wrong-context prepared identity | Opaque authority capability and runtime object/context validation at request, stream, and query-key ingress |
 | Self-reported Studio build data appears to authorize release | Closed descriptor, explicit gaps, exact declared toolchain, structural-completeness-only label, separate artifact/signature/human release gates |
+| Caller downgrades a destructive/authority/secret command | Fixed internal catalog, escalation-only family classifier, no per-invocation metadata override |
+| Old context is passed back as current | Gateway-bound publication authority with a new generation on every publish and synchronous revalidation |
+| Old parameters survive same-object context republication | Only the gateway's pre/post-await current-publication wrapper can stage; raw R03.3 identities reject and internal revocation releases stale work |
+| Capability fingerprint is treated as command support | Separate immutable whole capability snapshot bound to one current publication; unknown and unsupported both reject without collapsing |
+| Caller relabels a mutation as a read or bypasses command review | Authentic opaque classification grant required by every R03.2 admission; future read-classifier and command-gateway issuers remain distinct and request leases stay private |
+| Authentic coordinator subclass or method shadow redirects admission | Direct-base-construction provenance, exact base-prototype/no-own-critical-method composition, non-extensible bound instance, captured-intrinsic private operations and hostile subclass/prototype tests |
+| Prepared parameters are released, copied or sealed twice | Non-recursive two-path parameter release/transfer protocol plus atomic authority transfer into one opaque non-dispatchable adapter-preparation lease; no R03.5 materializer/claim API |
+| Parameter context release/disposal misses sealed/transferred work or frees a post-claim conflict | Bounded lifecycle association independent of the live identity map; seal/release/dispose race matrix, atomic future registration transfer, pre-claim cancel/release and post-claim uncertainty retention |
+| Immediate/external command appears transaction-bound | Exact per-row transaction posture; truncate, NAC and companion rows reject any bound DefraDB transaction at every gate |
+| Two DocID spellings identify one document but acquire separate claims | Accept only the audited DefraDB DocIDV0 canonical round-trip spelling before claim derivation; alias corpus and future parser-equality gate |
+| Historical pane or weak node evidence stages a mutation | Current-only temporal posture and exact remote-live/local-profile evidence matrix |
+| Review is mistaken for wire request or execution | Complete protected application-intent label, separate safe receipt summary, and future wire-materialized/claimed/external-attempt/accepted/verified states |
+| Materialization drops conflict/revocation ownership or refills quota | One session command-resource index retains exact node/profile-scoped shared/exclusive multi-claims and aggregate byte charge across atomic owner transfer; collection/document and transaction/command overlap are tested bidirectionally; unknown/unverified results retain both until reconciliation |
+| Structurally valid actor/node data is treated as proven source | Future authentic role-provenance decision is required before materialization and revalidated before admission/claim |
+| Success is synthesized from transport/log/no-op output | Authentic observation authority, command-specific postcondition requirement and normalized receipt truth |
 
 Any stage touching auth, input, file I/O, external calls, permissions, or
 destruction updates this threat model and receives a separate security review.

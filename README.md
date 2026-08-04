@@ -264,8 +264,12 @@ and R01 rendered validation and R02 registry-backed certification remain open
 evidence workstreams. R03.3 deterministic parameter preparation and Studio
 build identity is complete in this focused changeset. R03.4 source-only
 centralized redaction/diagnostics is also complete after focused and 239-test
-aggregate checks plus clean independent post-source audits. R03.5 will own the
-next source-only command-gateway slice; its source work has not started.
+aggregate checks plus clean independent post-source audits. R03.5 owns the next
+source-only command-gateway slice. Its normative contract, ADR-0007,
+threat-model update, and A-011 passed independent pre-source feasibility/API,
+security, and contract/API audits with no unresolved blocking finding. Source
+implementation is authorized and in progress; A-011 remains open until its
+focused/full checks and fresh post-source audits pass.
 DefraDB capability discovery, complete CLI parity, node lifecycle/control-plane
 design, workbench synthesis, upstream bump policy, R00 direction package, and
 the non-final spectral/identity review artifacts are complete. All eighteen R01

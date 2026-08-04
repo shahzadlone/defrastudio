@@ -9,7 +9,9 @@
 - Product: DefraStudio, a local-first development and operations interface for
   DefraDB.
 - Phase: pre-production evidence and coordination foundation with open R01/R02
-  external evidence; R03.4 redaction/diagnostics is complete and R03.5 is next.
+  external evidence; R03.4 is complete, the R03.5 command-gateway contract
+  passed its clean independent pre-source audits, and source implementation is
+  in progress.
 - Latest completed product-behavior stage: R03.4 centralized redaction and
   structured diagnostics, completed in this focused changeset under ADR-0006.
   R03.3 deterministic parameter preparation and Studio build identity is
@@ -91,8 +93,17 @@
   parameter/build identity from later redaction/diagnostics and command work.
   The normative R03.4 contract has a completed, clean-audited source
   implementation and immutable golden manifest.
-- Next action: preserve R03.4 and frame the source-only R03.5 command-gateway
-  contract before implementation; R03.5 source work has not started. In a
+- The normative R03.5 command-gateway contract, ADR-0007, threat-model update,
+  architecture/requirements corrections, and A-011 ledger passed independent
+  pre-source feasibility/API, security, and contract/API audits with no
+  unresolved P0/P1 or correction-required P2 finding. They close the caller-
+  defined risk, stale-current-context, capability-fingerprint, one-shot
+  parameter and direct R03.2 side-effect-admission gaps contractually; source
+  evidence is not claimed yet.
+- Next action: implement the bounded source-only R03.5 slice, run A-011 focused
+  and canonical aggregate checks, correct every active finding, and replay
+  fresh independent post-source API/contract and security audits until CLEAN.
+  In a
   browser/registry-capable
   environment, separately close the still-required R01 rendered evidence and
   R02 exact-install/audit/CI gates.
@@ -126,8 +137,10 @@
   complete and passes 49 new tests, the 37-test
   focused domain/behavior/privacy target, and the 239-test aggregate after its clean
   pre-source audit. A-010 and both independent post-source audits are CLEAN
-  after two P1 corrections and exact replay, with no unresolved P0/P1/P2. R03.5
-  is next and not started.
+  after two P1 corrections and exact replay, with no unresolved P0/P1/P2. The
+  R03.5 pre-source contract set passed clean independent feasibility/API,
+  security, and contract/API audits; source implementation is in progress and
+  A-011 remains open.
 - [ ] R04 - Build the fixture-first shell, routing, context bar, and inspector.
 - [ ] R05 - Restore historical data-workflow parity behind normalized adapters.
 - [ ] R06 - Integrate the DQL workbench and safe OpenAPI reference workflows.

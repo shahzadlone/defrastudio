@@ -48,6 +48,7 @@ safe without requiring the command line for ordinary work.
 | R03.2 request/stream contract | [`planning/R03_REQUEST_STREAM_KERNEL.md`](planning/R03_REQUEST_STREAM_KERNEL.md) |
 | R03.3 parameter/build-identity contract | [`planning/R03_HASHING_BUILD_IDENTITY.md`](planning/R03_HASHING_BUILD_IDENTITY.md) |
 | R03.4 redaction/diagnostics contract | [`planning/R03_REDACTION_DIAGNOSTICS.md`](planning/R03_REDACTION_DIAGNOSTICS.md) |
+| R03.5 command-gateway contract | [`planning/R03_COMMAND_GATEWAY.md`](planning/R03_COMMAND_GATEWAY.md) |
 
 ## Feature stages
 
@@ -102,10 +103,14 @@ safe without requiring the command line for ordinary work.
   the 37-test focused domain/behavior/privacy target, and the clean 239-test aggregate
   pass. A-010 and the independent post-source implementation/contract and
   security/privacy audits are CLEAN after two P1 corrections and exact replay,
-  with no unresolved P0/P1/P2. R03.4 is complete; R03.5 has not started. Exact
+  with no unresolved P0/P1/P2. R03.4 is complete. R03.5's normative command-
+  gateway contract, ADR-0007, threat model, and A-011 passed independent
+  pre-source feasibility/API, security, and contract/API audits with no
+  unresolved blocking finding; source implementation is authorized and in
+  progress. Exact
   registry-backed install/security certification and the later browser,
   accessibility, promoted component-library, fixture-adapter, diagnostic-sink,
-  and command-gateway work remain. The current candidate workbench is an R01
+  and command-gateway source work remain. The current candidate workbench is an R01
   validation implementation, not the production component library.
 - Acceptance: R02 and R03 gates in
   [`planning/MASTER_PLAN.md`](planning/MASTER_PLAN.md).

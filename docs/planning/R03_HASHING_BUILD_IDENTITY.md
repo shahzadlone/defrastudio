@@ -63,14 +63,16 @@ successfully initialized parameter authority can mint one. Runtime provenance
 is checked through private object-identity records, not a public property or a
 TypeScript brand alone.
 
-### 3.2 Hash/dispatch time of check and time of use
+### 3.2 Hash/handoff time of check and time of use
 
 Hashing a mutable object and later dispatching the original alias is unsafe.
 Preparation canonicalizes and captures the exact parameter snapshot before the
 asynchronous digest call. Mutating the source afterward cannot change the
-prepared snapshot or its identity. The future command gateway must dispatch
-that captured snapshot through the authority; it must not re-read the original
-object.
+prepared snapshot or its identity. The R03.5 command gateway must transfer and
+seal that captured snapshot through the authority without dispatching it; a
+later adapter must consume it once, materialize and review the exact wire
+request, then admit/claim immediately before I/O. Neither stage may re-read the
+original object.
 
 ### 3.3 Hashes are correlatable metadata
 
@@ -251,21 +253,28 @@ by an in-flight continuation, cancel a provider call, or erase a disposable byte
 copy retained by that provider. Capacity exhaustion is explicit and never
 evicts a live identity silently.
 
-Request and stream admission replace bare `paramsHash` input with the opaque
-identity. They validate provenance and exact structural context before storing
-only the derived canonical hash. A forged object carrying a copied hash is
-rejected. Existing stop, terminal, cleanup, and outcome truth remain unchanged.
-Admission is coordination only: releasing the prepared identity afterward does
-not retroactively rewrite an admitted lifecycle record, but that record also
-does not authorize or execute dispatch. R03.5 must acquire and consume the live
-authority-owned snapshot under a one-shot dispatch lease; it must fail closed if
-the identity was released between admission and dispatch. Stream reconnect uses
-the already admitted correlation hash and is not a new parameter dispatch.
+R03.3 request and stream admission replaced bare `paramsHash` input with the
+opaque identity. It validates provenance and exact structural context before
+storing only the derived canonical hash. A forged object carrying a copied hash
+is rejected. Existing stop, terminal, cleanup, and outcome truth remain
+unchanged. Admission is coordination only: releasing the prepared identity
+afterward does not retroactively rewrite an admitted lifecycle record, but that
+record also does not authorize or execute dispatch.
+
+ADR-0007 subsequently hardens R03.2 request admission so every request requires
+an authentic classification grant. For a command, R03.5 first wraps preparation
+in an exact current-publication capability, rejects raw/stale identities, then
+atomically moves the still-live authority snapshot and its non-read grant into a
+non-dispatchable adapter-preparation lease before request admission. A future adapter gate
+must materialize and present the exact wire request, then consume the sealed
+grant for admission and claim dispatch immediately before I/O. Stream reconnect
+uses the already admitted correlation hash and is not parameter re-dispatch.
 
 No package-public R03.3 API returns canonical text, bytes, or the captured value.
 Colocated tests may exercise a package-private seam without exporting it. R03.5
-owns the first production consumer plus any one-shot dispatch lease, clone,
-lifetime, release, and single-consumer contract.
+owns the first production transfer into a one-shot adapter-preparation lease,
+including clone, lifetime, release, and single-consumer rules. A later adapter
+contract owns the first executable consumer.
 
 ## 7. Query-key revision
 
@@ -417,7 +426,8 @@ trusted observation remain future infrastructure concerns.
 13. At least one fresh independent audit is CLEAN after all corrections before
     the R03.3 commit.
 14. No package-public API returns canonical parameter content. Package exports
-    and boundary tests lock this absence until the R03.5 dispatch contract.
+    and boundary tests lock this absence through R03.5; the later adapter
+    materialization contract must preserve one-shot private access.
 
 ## 10. Evolution and bump policy
 
@@ -454,12 +464,12 @@ remain separate and open.
 - emitted artifact/SBOM/signature/attestation verification;
 - node/DefraDB build handshake and upstream certification execution;
 - replacement of the package-private retained-snapshot store with an authority-
-  validated, one-shot R03.5 dispatch lease;
+  validated, one-shot R03.5 adapter-preparation lease;
 - single-capture inert build-metadata decoding and controlled normalization of
   runtime current-context objects at future adapter boundaries;
 - redaction, structured diagnostic events, manifests, export, analytics, and
   protected-content review; and
-- the command gateway and actual dispatch of captured parameters.
+- the command gateway and later actual dispatch of captured parameters.
 
 R03.4 owns centralized redaction and structured diagnostics. R03.5 owns the
 command gateway. Each receives its own ADR, ledger, aggregate, independent clean

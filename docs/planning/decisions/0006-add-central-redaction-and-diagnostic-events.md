@@ -204,4 +204,5 @@ privacy corpora, focused and aggregate gates, current documentation, and a
 separate fresh independent clean implementation audit after correction and
 replay.
 The slice does not close R01 rendered evidence or R02 registry-backed
-certification and does not authorize R03.5 command dispatch.
+certification and does not authorize R03.5 command-gateway work or later command
+execution.

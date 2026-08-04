@@ -640,8 +640,8 @@ authentication, supports read-only grants, and never appears automatically.
   filesystem write, process operation, key operation, import, export, and
   destructive read with sensitive output.
 - R-CMD-002: Each command declares capability, runtime, read/write class,
-  reversibility, idempotency, retry policy, concurrency key, sensitive fields,
-  confirmation class, and receipt schema.
+  reversibility, idempotency, retry policy, concurrency scope/claim policy,
+  sensitive fields, confirmation class, and receipt schema.
 - R-CMD-003: Execution captures an immutable context revision and revalidates
   immediately before dispatch.
 - R-CMD-004: Confirmation classes are routine mutation, consequential,
@@ -651,6 +651,77 @@ authentication, supports read-only grants, and never appears automatically.
   for review with secrets redacted and can be copied after a warning.
 - R-CMD-006: Commands with unknown outcome after timeout are `outcome unknown`,
   not failed or safe to retry. The UI offers verification before retry.
+- R-CMD-007: Command safety metadata comes from a closed revisioned Studio
+  catalog and command-family validator. Per-invocation input cannot define or
+  weaken runtime, capability, risk, boundary, reversibility, idempotency, retry,
+  concurrency, confirmation, sensitivity, or receipt policy. Unlisted commands
+  are unavailable rather than mapped to a generic mutation.
+- R-CMD-008: Current-context and command-capability authorities are separate.
+  Reusing a captured context as a caller-provided “current” value or presenting
+  a capability profile fingerprint cannot authorize dispatch. Only a supported
+  row in one immutable whole capability snapshot bound to the gateway's exact
+  current publication can pass the local capability guard; DefraDB still decides
+  server authorization.
+- R-CMD-009: Adapter-preparation-ready, wire-materialized, execution-claimed/
+  dispatched, externally attempted, backend-accepted, request-completed, and
+  command-result-verified are distinct states. Every R03.2 request admission
+  requires an opaque classification grant. The command gateway seals non-read
+  grants; read admission requires a separate grant from an audited query/
+  operation classifier, so a caller cannot relabel a mutation as `read`. A
+  completed transport cannot produce verified command success when the command
+  requires a postcondition.
+- R-CMD-010: The source-only gateway reviews the exact normalized application
+  intent. Exact GraphQL/HTTP/WASM/companion wire preview remains adapter-owned
+  and must be bound to the same command before external execution; application
+  intent is never mislabeled as the R-CMD-005 wire request.
+- R-CMD-011: Command parameters are prepared through a gateway wrapper bound to
+  the exact current-context publication before and after asynchronous hashing.
+  Raw, prepublication, same-object-republication, stale, released, or cross-
+  gateway prepared identities cannot stage a command.
+- R-CMD-012: Every command has an exact temporal, evidence, and transaction
+  posture. V1 commands reject historical context. Every immediate/
+  nontransactional or external boundary rejects a bound DefraDB transaction;
+  no adapter may silently detach it or imply rollback.
+- R-CMD-013: Structural current-context publication is not role-source proof.
+  Future wire materialization requires authentic command/target/publication-
+  bound role provenance, and admission/claim revalidates it without turning it
+  into a server-authorization verdict.
+- R-CMD-014: Future materialization atomically inherits parameters, request
+  grant, cancellation/revocation hooks, receipt, attempt, concurrency and byte
+  ownership. A conflicting command remains occupied through materialization and
+  any unknown/unverified outcome until verified completion or reconciliation.
+- R-CMD-015: One authentic request coordinator and its matching prepared-
+  parameter authority are each permanently exclusive to one command gateway.
+  Reusing either object in a second gateway rejects, and disposal does not
+  reopen the binding or split attempt/concurrency ownership.
+- R-CMD-016: The cancellation capability spans review, acknowledgement, and
+  adapter-preparation-ready. Seal preserves it; pre-seal seal/cancel/revoke and
+  future post-seal cancel/revoke/materialization races each have one atomic
+  winner with exact ownership accounting.
+- R-CMD-017: One session command-resource authority owns exact node/profile-
+  scoped shared/exclusive claim sets and the aggregate retained-command-byte
+  quota. Collection-wide work conflicts with member-document work; transaction
+  close conflicts with every command bound to it. Future materialization
+  transfers lease ownership without freeing occupancy or bytes; unknown/
+  unverified outcomes retain both until verified or reconciled release.
+- R-CMD-018: Resource identifiers with backend aliases are canonical before
+  claim derivation. V1 accepts only DefraDB DocIDV0's exact round-tripping
+  lowercase `bae-<uuid>` spelling; decodable aliases reject, and future adapter
+  round-trip drift blocks before wire preview rather than changing a live claim.
+- R-CMD-019: Parameter `releaseContext` and authority disposal remain revocation
+  sources after local sealing through a bounded lifecycle association independent
+  of the live identity map. Future materialization transfers that association
+  atomically, so no notification falls between owners. Existing parameter release
+  results count only the authority's live-map subset. Pre-claim notification
+  cancels/releases the command resource; post-claim notification retains claims/
+  bytes through uncertainty until verification/reconciliation. Neither is double
+  counted in the parameter result.
+- R-CMD-020: Command-gateway composition requires private direct-base-construction
+  provenance and rejects request-coordinator subclasses even after prototype
+  rewriting, plus proxies, alternate prototypes, own critical-method shadows,
+  and modified base-method descriptors. Successful binding prevents instance
+  extension/prototype replacement, and trusted grant/lifecycle work uses captured
+  intrinsics.
 
 ## 14. Causal history and verification requirements
 
@@ -1076,8 +1147,9 @@ authentication, supports read-only grants, and never appears automatically.
   mutable source aliases, and cross-context prepared identities are rejected.
   A digest is never authorization, confidentiality, anonymity, or redaction
   evidence by itself. R03.3 proves preparation, identity, and admission binding;
-  the "exact value later dispatched" and release-lifetime portion remains open
-  until the R03.5 command gateway consumes a one-shot authority dispatch lease.
+  R03.5 proves current-publication wrapping and one-shot transfer into a non-
+  dispatchable adapter-preparation lease. The "exact value later dispatched" portion remains open until a future
+  adapter privately materializes, reviews, admits, and claims that same value.
 - R-PRIV-001: Remote product analytics are absent from the current product
   boundary, not merely disabled. Embedded and hosted direct-connect send no
   product data to a Source-operated proxy. Any future aggregate-only analytics

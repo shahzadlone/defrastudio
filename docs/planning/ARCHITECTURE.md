@@ -395,6 +395,41 @@ Commands also declare a side-effect boundary:
 A multi-boundary workflow is a reviewable sequence/saga with per-command
 receipts and partial recovery. It is never presented as one atomic transaction.
 
+R03.5's normative source contract is
+[`R03_COMMAND_GATEWAY.md`](R03_COMMAND_GATEWAY.md). It adds an application-owned
+current-context generation, whole-snapshot command-capability decision, fixed
+internal catalog, deployment-policy authority, current-publication-bound
+parameter preparation, exact protected application-intent review, one-shot
+acknowledgement/cancellation/parameter sealing, an opaque future non-read
+classification grant, and safe preparation receipts. The source-only gateway stops at
+`adapter-preparation-ready`: it has no wire materializer, final wire review,
+request admission/dispatch, executable handoff, terminal observation, or final
+command-result reducer. Those later transitions must distinguish wire-
+materialized, adapter-claimed, externally attempted, backend-accepted, request-
+completed, and command-result-verified. Every R03.2 admission requires an opaque
+classification grant: a future audited query/operation classifier owns reads,
+and the command gateway seals the grant for non-reads. R03.2 `begin` accepts the
+opaque grant rather than a caller-constructed request spec. This prevents
+relabeling a mutation as a read to bypass the gateway.
+
+Gateway construction permanently and exclusively registers both its authentic
+request coordinator and the matching prepared-parameter authority. Neither can
+back a second gateway, even after disposal, so attempt and concurrency ownership
+cannot be split across two same-kernel gateway maps.
+
+Structural context publication is explicitly not source provenance. The future
+adapter gate must require role-specific command/target/publication-bound evidence
+before materialization and revalidate it before admission/claim. Materialization
+must atomically inherit every reservation and revocation hook through one
+session command-resource authority with atomic shared/exclusive multi-claims for
+document/collection and transaction/command overlap; ownership transfer does not
+remove the gateway-visible conflict entry or refill the aggregate byte quota. Immediate/
+nontransactional and external
+commands reject a bound DefraDB transaction, and v1 commands reject historical
+temporal context. Local seal preserves the phase-spanning cancellation lease;
+future materialization must win atomically against post-seal cancellation or
+revocation and transfer equivalent cancellation ownership.
+
 ### DefraDB semantic contracts
 
 - `GlobalCollectionSchema` and `NodeCollectionOverlay` are separate types.

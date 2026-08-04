@@ -123,6 +123,12 @@
   implemented, the exact focused/full replay passes, and both independent
   re-reviews are CLEAN with no unresolved P0/P1/P2. No result is inferred from
   an R03.3 review.
+- A-011 R03.5 is IN PROGRESS. Its contract, ADR, threat-model update,
+  requirements/architecture corrections, and acceptance ledger passed clean
+  independent pre-source feasibility/API, security, and contract/API audits
+  with no unresolved P0/P1 or correction-required P2 after documentation
+  replay. Source is authorized; focused/full implementation evidence and fresh
+  post-source audits remain pending.
 
 ## Automated and source-level regression
 
@@ -375,7 +381,8 @@
   capture and controlled-rejection boundaries.
 - Status: PASS - source-only R03.3 is complete. This does not close R01 rendered
   evidence, R02 registry-backed certification, or authorize R03.4 diagnostics,
-  R03.5 dispatch, adapters, persistence, node calls, or production UI.
+  R03.5 command-gateway work, adapters, persistence, node calls, or production
+  UI.
 
 ### A-010 - R03.4 centralized redaction and structured diagnostics
 
@@ -553,9 +560,175 @@
   security/privacy re-reviews are CLEAN with no unresolved P0/P1/P2.
 - Status: PASS - source-only R03.4 is complete against the locked contract.
   R03.4 completion does not imply
-  R03.5 dispatch,
+  R03.5 command-gateway source,
   adapters, persistence, sinks, node calls, production UI, R01 rendered
   evidence, or R02 registry-backed certification.
+
+### A-011 - R03.5 source-only command gateway and adapter-preparation authority
+
+- Gate state: SOURCE AUTHORIZED. The normative contract, ADR-0007, threat-model
+  update, architecture/requirements corrections, and this ledger passed fresh
+  independent feasibility/API, security, and contract/API audits on 2026-08-04
+  with no unresolved P0/P1 or correction-required P2 finding after correction
+  and replay. This closes only the pre-source gate.
+- What: validate one bounded source-only command authority per workspace/runtime
+  session: fixed downgrade-resistant catalog; exact inert family validation;
+  current-context, deployment-policy and whole-snapshot command-capability
+  authorities; generation-bound current parameter preparation; exact protected
+  application-intent review; separate safe summary; closed acknowledgement and
+  cancellation capabilities; atomic R03.3 parameter sealing; opaque future
+  R03.2 non-read classification grant; known pre-dispatch cancellation;
+  deterministic safe local preparation receipts; and explicit absence of wire/
+  execution/terminal APIs.
+- Why: prevent a caller from bypassing the command gateway through the current
+  public caller-classified request spec, dispatching a released/cross-context parameter
+  identity, supplying a weaker risk classification, reusing an acknowledgement,
+  or bypassing future exact wire review through direct side-effect admission.
+- A11-01 contract gate: normative contract, ADR, threat model, architecture,
+  requirements, state and ledger agree; documentation checks pass; fresh clean
+  pre-source audit recorded.
+- A11-02 taxonomy/revision gate: catalog, intent, review, adapter-preparation and
+  preparation-receipt revisions are independent; every closed vocabulary/order,
+  read/write class, R03.2 request class, risk facets, confirmation class/
+  ceremony, sensitivity, concurrency, postcondition and boundary cannot collapse.
+- A11-03 catalog gate: fixed immutable entries and exact metadata golden; no
+  caller definition, handler registration, override or downgrade; unlisted
+  command unavailable.
+- A11-04 bounded-authority gate: one explicit gateway/session, validated limits,
+  no singleton/ambient registry, no silent eviction, exact disposal accounting.
+- A11-05 current-context gate: workspace-current publication capability, new
+  generation on same-object republication, invalidate-before-visible clear/
+  replace, invalid cast/enum rejection, every context-axis stale transition,
+  actor/node equality guard, generation-bound parameter preparation including
+  prepublication/in-flight/raw-identity rejection, and no external source-
+  provenance claim.
+- A11-06 safety-policy gate: independent deployment-policy authority and
+  generation plus read-only/runtime/transaction policy enforced before review,
+  acknowledgement and seal; external boundaries never silently detach a bound
+  DefraDB transaction.
+- A11-07 capability/authority gate: exact whole-snapshot publication bound to
+  current context, unique normalized command/capability rows, generation and
+  replace/clear semantics; only supported proceeds; missing/unknown/unsupported/
+  stale/inspection-denied/error remain distinct; local eligibility never becomes
+  server authorization. Gateway creation permanently and exclusively binds both
+  the authentic request coordinator and its matching parameter authority;
+  same-pair, shared-authority/different-coordinator, shared-coordinator/different-
+  authority, disposed-object rebinding, partial-registration-failure, and
+  package-internal second-construction attempts all reject. Private direct-base-
+  construction provenance is required, so subclasses remain rejected after
+  prototype rewriting; proxies, alternate prototypes, own critical-method
+  shadows and modified base-prototype methods reject. Successful binding prevents
+  later own/prototype replacement, and package-private grant/lifecycle operations
+  use captured intrinsics even after shared-prototype mutation.
+- A11-08 semantic guard gate: actor/node separation, current-only temporal mode,
+  exact remote-live/local-profile evidence, schema/transaction/profile targets,
+  truncate/NAC/companion no-transaction rules, NAC `admin -> *` double rejection,
+  and explicit later gates for anonymous protected creation and SourceHub
+  alignment.
+- A11-09 family validation gate: exact canonical schemas, escalation-only risk,
+  six exact tagged v1 protected target shapes, matching safe target-kind golden,
+  exact ordered shared/exclusive resource claim sets and conflict oracle,
+  update/truncate plus transaction-update/commit conflicts in both directions,
+  different-document shared coexistence, and canonical DefraDB DocIDV0 round-
+  trip parsing. Uppercase/compact/braced/URN/alternate-multibase aliases reject,
+  canonical-equivalent aliases cannot acquire different claims, and future
+  authoritative parser mismatch blocks before wire preview. Critical ceremony
+  and no raw path/executable/environment/argument/glob escape are also covered;
+  future-reserved target meanings cannot emit.
+- A11-10 review/acknowledgement gate: immutable complete protected v1 intent,
+  separate safe summary, application-intent-not-wire wording, exact identity/
+  payload binding, equal-summary/different-payload isolation, correct ceremony,
+  non-echoing phrase, and forged/copied/cross-gateway/stale/consumed matrix.
+- A11-11 parameter gate: only the current-generation wrapper can stage; raw,
+  stale, prepublication and post-await identities reject; live exact authority/
+  context proof, bind-once stage, atomic sealing, release/dispose/wrong-authority
+  failure, opaque non-dispatchable preparation lease, and the package-private
+  non-recursive two-path release protocol. Explicit cancel, each authority
+  revocation and gateway disposal use authenticated hook-suppressed exact-record
+  release; external release/disposal invokes a no-callback gateway transition
+  that never calls parameter release. The independent bounded lifecycle registry
+  makes seal-then-`releaseContext` and seal-then-authority-`dispose` revoke with
+  exact `parameter-released`/`parameter-authority-disposed` truth; both orders of
+  releaseContext/dispose versus seal have one winner, dispose-many cannot skip,
+  and future ownership transfer has no notification gap. Exact termination
+  reasons, reentrant/double-release, no parameter-returning root API, source-
+  mutation isolation, and byte/capacity equations are covered. R03.3
+  `ContextReleaseResult` remains live-map-only: seal-only release/dispose returns
+  zero parameter identities/bytes while revoking the command resource; mixed
+  live/sealed cases report only the live subset and never double count. The
+  future adapter gate must prove that lifecycle notification before execution
+  claim cancels/releases, while notification after claim records detach/
+  uncertainty and retains claims/bytes through unknown/unverified outcomes until
+  verified or reconciled release; both return zero for transferred parameters.
+- A11-12 request-bypass gate: R03.2 `begin` accepts only an authentic, active,
+  one-shot classification grant bound to its exact coordinator and immutable
+  admission record; R03.5 seals but cannot use or expose its non-read grant. An
+  internal synthetic read-classifier grant preserves kernel tests, direct
+  caller-selected reads and non-reads both reject, authentic admission failures
+  consume their grant, and existing R03.2 outcomes remain unchanged.
+- A11-13 ordering/race gate: seal consumes acknowledgement, activates the future
+  grant and transfers parameters in one no-callback critical section; every
+  pre-seal seal-versus-cancel/revocation permutation has one winner; successful
+  seal preserves cancellation; sequential seal-then-cancel/revoke and every
+  current post-seal invalidation permutation release snapshot, grant, bytes and
+  concurrency exactly once. A future adapter gate must separately prove every
+  post-seal cancel/revoke-versus-materialization permutation and atomic ownership
+  transfer before materialization exists.
+- A11-14 replay/cancellation gate: no automatic side-effect retry, reconnect or
+  graceful-stop-to-force-kill escalation; every R03.5 cancellation is known
+  before request admission/dispatch.
+- A11-15 preparation-receipt gate: deterministic immutable safe receipt golden
+  has only `reviewed`, `acknowledged`, `adapter-preparation-ready`,
+  `cancelled-before-request-admission`, and
+  `revoked-before-request-admission`; exact termination/omission vocabularies;
+  active release rejection; terminal exact-once release; and explicit request-
+  not-admitted, not-dispatched, no-external-attempt and outcome-unavailable truth.
+- A11-16 privacy/hostile-input gate: no secret/protected echo in failures or safe
+  receipts; accessor/symbol/non-enumerable/prototype/proxy/cycle/`toJSON`/
+  Unicode/depth/member/byte/post-mint mutation corpus consumes no invalid state.
+- A11-17 capacity gate: pending-binding/attempt/review/acknowledgement/retained-
+  byte/concurrency/receipt ceilings, counter exhaustion, cancellation, release
+  and disposal; one shared session resource index remains visible after future
+  ownership transfer; repeated transfer/refill cannot exceed the aggregate byte
+  ceiling; post-transfer same-resource staging, actor/publication changes,
+  cross-node noncollision, unknown/unverified retention and release races follow
+  the exact private key tuples; valid live work is never silently evicted.
+- A11-18 diagnostics gate: R03.4 schema/golden unchanged, no command/request
+  event is created, and diagnostic failure/capacity cannot influence preparation
+  truth.
+- A11-19 package-boundary gate: no raw prepared snapshot or sealed-lease
+  inspector, wire materializer/preview, R03.2 side-effect begin/dispatch wrapper,
+  execution claim, terminal observer/result reducer, arbitrary registry hook,
+  generic success attester, platform primitive, adapter executor, UI import,
+  new dependency or workspace.
+- A11-20 explicit deferral gate: no actual adapter/I/O, exact wire preview/final
+  acknowledgement, request admission/dispatch, executable handoff, observations,
+  final command receipt/verification, complete CLI catalog, protected receipt
+  persistence/export, clock, UI, command diagnostic or parity claim.
+- A11-20B future-order gate: authentic role-specific provenance precedes
+  materialization; the future materializer atomically receives every revocation
+  hook plus the unchanged session resource lease/claim set/byte charge; gateway
+  admission still sees the occupancy and quota, which survive materialization
+  and unknown/unverified outcomes until safe reconciliation.
+- A11-21 automated gate: focused type/lint/unit/property/golden/privacy tests,
+  production/import boundaries, deterministic builds, distribution/content/
+  license checks, `git diff --check`, and canonical `npm run check` on the exact
+  final tree.
+- A11-22 audit/commit gate: fresh independent API/contract and security audits
+  after every correction and exact replay, both CLEAN with no unresolved P0/P1
+  or correction-required P2, documentation synchronized, then one focused
+  commit without push.
+- Applicability: browser, screenshot, keyboard, screen-reader, responsive and
+  visual checks do not apply to this source-only slice. R01 rendered evidence
+  and R02 registry-backed install/tree/audit/CI remain separate open gates.
+- Pre-source audit evidence: CLEAN. The frozen documentation tree passed the
+  canonical `npm run check` aggregate with 239/239 tests, content validation of
+  183 files and 224 local links, and `git diff --check`. Three independent
+  verdicts covered feasibility/API, security, and contract/API; none reported
+  an unresolved P0/P1 or correction-required P2 finding.
+- Status: IN PROGRESS. Source implementation, A11-02 through A11-21 evidence,
+  and the fresh post-source audits in A11-22 remain pending. No result from
+  A-008, A-009 or A-010 is inherited.
 
 ## Visual UI and interaction - live browser required
 

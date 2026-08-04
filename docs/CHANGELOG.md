@@ -7,6 +7,20 @@ project has not produced a production release.
 
 ### Added
 
+- The source-authorized R03.5 command-gateway contract, ADR-0007, threat-model update,
+  R-CMD-007 through R-CMD-020, and A-011. The contract fixes a closed internal
+  catalog, current-context/deployment/whole-capability authorities, current-
+  publication parameter binding, exact application-intent review, one-shot
+  acknowledgement/cancellation and parameter transfer, an opaque non-
+  dispatchable adapter-preparation lease with a future R03.2 non-read
+  classification grant, and bounded safe preparation receipts. Exact role-
+  provenance proof, wire
+  materialization/review, request admission/dispatch, observations and final
+  command-result receipts remain a later adapter gate. Independent pre-source
+  feasibility/API, security, and contract/API audits are CLEAN with no
+  unresolved P0/P1 or correction-required P2 finding. No completed R03.5
+  source, adapter, runtime effect, wire preview, UI, dependency, or parity claim
+  exists; source implementation is authorized and in progress.
 - ADR-0006 and the completed source-only R03.4 centralized diagnostics slice: a
   closed revisioned event/message vocabulary, authentic request/stream/
   parameter/build projections, session-local opaque correlation, bounded

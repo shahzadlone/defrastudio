@@ -44,7 +44,9 @@ Authorize a source-only R03.3 slice that:
 - hashes parameters under a versioned purpose domain and mints an opaque,
   context-bound, runtime-verifiable prepared-parameter identity;
 - privately retains the immutable canonical snapshot until explicit release so
-  a future command gateway can dispatch the exact hashed value;
+  R03.5 can transfer and seal the exact hashed value once inside a non-
+  dispatchable adapter-preparation lease, after which a later adapter owns wire
+  materialization, review, admission and execution claim;
 - changes request and stream admission to reject bare or forged hashes;
 - advances query keys to version 2 through an application constructor that
   runtime-validates the authority, opaque identity, and exact context; no public
@@ -78,12 +80,14 @@ evidence.
 - Future command execution must consume the prepared snapshot rather than
   independently serializing the caller's original object.
 - R03.3 exposes no package-public raw/canonical snapshot accessor. R03.5 owns
-  the first production consumption and dispatch-lease contract.
+  the first production one-shot transfer into a non-dispatchable adapter-
+  preparation lease; a later adapter owns executable materialization, request
+  admission and execution claim.
 - Request/stream admission stores only the verified correlation hash. A later
   identity release neither rewrites that coordination record nor permits
-  dispatch from the hash; R03.5 must require a still-live, one-shot authority
-  snapshot lease. Stream reconnect is coordination continuity, not parameter
-  re-dispatch.
+  dispatch from the hash; R03.5 requires a still-live current-publication
+  parameter binding and seals its snapshot into one opaque preparation lease.
+  Stream reconnect is coordination continuity, not parameter re-dispatch.
 - Existing version-1 query keys cannot be reused as version 2. No persisted
   cache exists today, but future persistence must still quarantine old keys.
 - Build/About and reproducibility work can share one deterministic Studio build

@@ -197,8 +197,11 @@ Residual risk:
 - R03.3 request/stream admission retains only a verified correlation hash. A
   post-admission identity release does not alter the immutable coordination
   record, but the hash cannot authorize or reconstruct a dispatch. R03.5 must
-  reject dispatch unless it can atomically consume a still-live one-shot
-  authority snapshot lease; stream reconnect is not parameter re-dispatch.
+  accept only a current-publication-bound wrapper and atomically move its still-
+  live one-shot authority snapshot into a non-
+  dispatchable adapter-preparation lease; a later adapter gate owns wire
+  materialization, admission and dispatch. Stream reconnect is not parameter
+  re-dispatch.
 - A hostile JavaScript `Proxy` can run or never return from a reflection trap.
   The source-only canonicalizer, request/stream capture, and build-metadata
   parser catch completed reflection failures, but no synchronous library can
@@ -412,7 +415,8 @@ the focused plus full aggregate have been replayed on the exact final tree.
 Taxonomy, schema, message, bucket, correlation, or manifest-policy changes
 require an explicit revision bump and renewed golden/privacy review. Neither
 audit closes R01 rendered evidence, R02 registry-backed certification, R03.5
-dispatch, adapters, persistence, sinks, node behavior, or production UI.
+command-gateway source, adapters, persistence, sinks, node behavior, or
+production UI.
 
 Current automated evidence: the implementation contributes 49 new tests; the
 focused domain/behavior/privacy target passes 37/37, and the canonical
@@ -424,6 +428,207 @@ implementation/contract and security/privacy re-review verdicts are CLEAN with
 no unresolved P0/P1/P2. The two identified P1 findings are corrected and the
 exact replay passes. The aggregate also passes 35 production/import boundary
 checks across three workspaces.
+
+## R03.5 normative command-gateway threat model
+
+### Security objective and non-claim
+
+R03.5 must ensure that no stale, forged, unreviewed, caller-reclassified,
+replayed, wrong-authority, wrong-capability, or wrong-context command can obtain
+or seal a second adapter-preparation lease. A successful local seal moves the
+exact application intent into one opaque, non-dispatchable capability. R03.5
+cannot materialize a wire request, admit or dispatch an R03.2 request, yield
+executable parameters, accept an observation, or mint a final command result.
+Raw R03.3 identities are not command-stage authority; only a gateway-minted
+binding created under the exact current publication can stage.
+
+R03.5 performs no network, node, process, filesystem, keyring, storage, timer,
+UI, or other external effect. It establishes Studio eligibility, not DefraDB
+DAC/NAC authorization, human presence, external execution, backend acceptance,
+or verified success. Same-realm brands and WeakMaps prevent structural forgery
+and accidental cross-authority use; they do not contain XSS or compromised
+bundled code.
+
+The complete normative behavior is
+[`planning/R03_COMMAND_GATEWAY.md`](planning/R03_COMMAND_GATEWAY.md), with
+acceptance evidence owned by A-011.
+
+### Protected assets
+
+- exact command intent, target, runtime and review scope;
+- retained canonical parameters and their release/transfer lifetime;
+- current node, endpoint, actor, credential, DAC, NAC, transaction, schema,
+  temporal, runtime, contract, capability and read-only context;
+- semantic separation of node identity, ordinary actor, NAC owner/admin, DAC
+  creator, SourceHub account and signer;
+- command classification, acknowledgement and concurrency ownership;
+- attempt uniqueness, no-replay state and a sealed future R03.2 non-read
+  classification grant bound to one request coordinator;
+- adapter-preparation lease and preparation-receipt integrity;
+- local profile, file-grant, process, key-entry and authority handles; and
+- bounded parameter-binding, review, retained-command-byte, attempt and
+  preparation-receipt availability.
+
+### Trust boundaries and adversaries
+
+The R03.5 boundaries are caller input into current-publication parameter
+preparation and fixed family normalization; the workspace's current-context
+publication, deployment policy and whole capability snapshot into the gateway;
+prepared-parameter authority into exact protected review and sealing; review
+into closed acknowledgement/cancellation capabilities; and the opaque
+preparation lease into a future adapter contract. Role-provenance proof, wire
+materialization, observations, companion execution, final receipts and protected
+persistence/export are future boundaries, not R03.5 behavior.
+
+Adversaries include stale panes, duplicate submissions, concurrent callers,
+structural casts/copies, malicious accessors/proxies, a misleading node, a buggy
+or compromised adapter, a stale/revoked companion session, target substitution,
+transport loss/crash at every handoff, and a later receipt or diagnostic
+consumer that leaks protected content.
+
+### Required controls
+
+- Command metadata comes only from a fixed internal revisioned catalog. Family
+  validation reads the canonical inert snapshot and can escalate risk but never
+  downgrade it. Unknown commands and classifier results reject.
+- Risk facets, read/write class, R03.2 request class, confirmation ceremony and
+  side-effect boundary are separate axes. One command has one boundary; a
+  multi-boundary workflow is a saga with per-step receipts.
+- Gateway creation permanently and exclusively registers both the authentic
+  request coordinator and its matching prepared-parameter authority. Reusing
+  either object in a second gateway, including through package-internal
+  construction, rejects before either registration commits; disposal never
+  reopens the pair. Separate gateways cannot split attempt/concurrency ownership
+  over one request or parameter kernel.
+- Coordinator composition requires private direct-base-construction provenance,
+  the exact base prototype and no own critical-method shadows; subclasses remain
+  rejected after prototype rewriting, and proxies/mutated descriptors reject.
+  Successful registration prevents extensions/prototype replacement,
+  while trusted grant/admission/lifecycle operations use module-captured
+  intrinsics rather than dynamic method lookup.
+- A gateway-bound current-context authority, not a caller argument, establishes
+  freshness. A command-level capability decision is bound to that exact
+  publication. Missing, unsupported, unknown, stale, inspection-denied or error
+  evidence rejects while retaining its distinct reason.
+- Parameter preparation captures that exact publication before and after its
+  asynchronous hash. Only the opaque current-publication wrapper can stage; raw,
+  prepublication, same-object-republication, in-flight-stale, released and cross-
+  gateway identities reject. Parameter release/disposal uses a package-private
+  total revocation hook and exposes no snapshot.
+- Context publication proves workspace-current selection, not external source
+  provenance. Every command-relevant closed value is validated, automatic node-
+  to-actor substitution is absent/equality-blocked, and execution remains
+  disabled pending future role-specific adapter/context evidence. The gateway
+  makes no positive server-authorization claim.
+- Read-only and a separate generation-bound deployment-policy authority are
+  enforced in the gateway. Context, deployment and capability replacements
+  synchronously invalidate old protected state before becoming visible.
+  Capability publication is an immutable, context-bound, unique-row whole
+  snapshot; individual decisions cannot be patched. Every immediate/nontransactional
+  or external-boundary command, explicitly truncate and NAC administration,
+  rejects a bound DefraDB transaction; transaction context is never silently
+  removed. All v1 commands reject historical temporal context, and remote rows
+  require their exact trusted-evidence matrix.
+- NAC `admin -> *` rejects at family validation and immediately before sealing.
+  Node identity never substitutes for an actor. Later anonymous policy-bound
+  creation and SourceHub commands require their separate exact guards.
+- Protected review contains the exact complete normalized v1 application
+  intent, while its safe receipt summary omits protected values. Two payloads
+  with equal summaries cannot share acknowledgement. Source-only wording is
+  “acknowledgement recorded,” not proof that a human understood it.
+- V1 accepts only DefraDB DocIDV0's exact `bae-` plus lowercase hyphenated UUID
+  round-trip spelling. Decodable uppercase/compact/braced/URN/multibase aliases
+  reject before claims are reserved, so two spellings cannot bypass an exclusive
+  document claim. The future adapter re-parses and requires an identical
+  authoritative round trip before wire preview; drift requires a catalog/claim
+  revision, never live claim refinement.
+- The live prepared snapshot moves atomically from its authority into one opaque
+  non-dispatchable adapter-preparation lease. No root API exposes a reusable
+  prepared-snapshot, sealed-lease inspector, wire materializer, execution claim,
+  request-admission path or terminal observer.
+- Parameter-authority-initiated release/disposal invokes a total gateway revoke
+  hook that never calls back into parameter release. A separate bounded
+  authority-lifecycle association lets `releaseContext` and `dispose` find
+  already sealed records after their identities leave the live authority map;
+  seal does not weaken those revocation sources. Gateway-initiated cancel,
+  authority revocation, disposal, or seal first marks an authenticated exact-
+  record release/transfer mode, for which duplicate identity hooks are no-ops.
+  This preserves the initiating termination reason and prevents recursive/double
+  transition or accounting. Future materialization moves the association
+  atomically so no lifecycle notification falls between owners. The existing
+  parameter-authority release result remains live-map-only and never counts a
+  sealed/transferred command. The command-resource authority releases a current
+  sealed or future pre-claim bundle as known pre-I/O cancellation; after a future
+  execution claim it instead retains claims/bytes through unknown/unverified
+  truth until verification/reconciliation. Neither path is added to or double-
+  counted in the parameter result.
+- R03.2 `begin` accepts only a one-shot coordinator-bound classification grant.
+  Every future non-read admission requires the private gateway grant sealed in
+  that lease. Read admission separately requires a grant from a future audited
+  query/operation classifier, so caller-selected `read` cannot bypass the
+  gateway. R03.5 does not call `begin`.
+- Cancellation uses a phase-spanning opaque lease, never a receipt handle or
+  caller reason. Before seal, seal races with cancellation/revocation and has one
+  winner; successful seal preserves cancellation. After seal, cancellation or
+  revocation releases the sealed bundle exactly once. A future atomic
+  materialization transfer must instead consume the R03.5 cancellation lease and
+  move equivalent ownership before becoming visible. Receipt release rejects
+  while active and succeeds only once after cancellation/revocation.
+- A separately audited adapter phase must materialize and present the exact
+  redacted wire request only after authentic command/target/publication-bound
+  role-source proof. It atomically inherits parameters, grant, cancellation/
+  revocation hooks, receipt, attempt, concurrency and byte accounting without
+  marking dispatched, obtains final wire acknowledgement, revalidates provenance,
+  then marks R03.2 dispatched immediately before releasing the sealed executable
+  request for one I/O attempt. One session command-resource authority keeps the
+  exact node/profile-scoped shared/exclusive claim index and aggregate protected-
+  byte charge visible to gateway admission after ownership transfer. Atomic
+  multi-claim reservation makes collection truncate conflict with all document
+  updates in that collection and transaction commit conflict with every command
+  bound to that transaction without serializing different-document shared
+  collection claims. Concurrency and bytes
+  remain held through unknown or unverified outcomes until safe reconciliation;
+  actor/publication switching and repeated materialize/refill cannot bypass them.
+- Resource occupancy and attempt replay protection are session-local only; they
+  do not serialize separate tabs/processes/devices or survive restart. Any future
+  global/restart-safe claim requires separately audited durable or backend
+  arbitration and reconciliation.
+- No side effect is replayed automatically, even when declared idempotent. A
+  retry after uncertainty requires verification or proof of no effect plus a
+  new attempt, context, parameters and review.
+- All R03.5 cancellation is known pre-admission/pre-dispatch cancellation.
+  Post-claim uncertainty and graceful-stop behavior remain future adapter rules.
+- R03.2 request completion and future command verification remain separate. A
+  missing required postcondition will be `result-unverified`, not a rewritten
+  request outcome; later verification is a separate evidence workflow.
+- Preparation receipts are deterministic, bounded, immutable evidence and not capabilities.
+  Their default projection omits secrets and protected identifiers/content;
+  protected detail, persistence and export remain later gates.
+- R03.4 diagnostics remain closed and non-influential. R03.5 creates no request
+  event, and diagnostics cannot change review, acknowledgement, sealing or
+  cancellation.
+
+### Required adversarial proof and audit gates
+
+A-011 must exercise catalog downgrade attempts and exact vocabulary/order;
+prepublication, same-object and in-flight parameter binding; every context and
+whole-capability-snapshot axis; read-only/deployment/runtime/temporal/evidence/
+transaction/actor/NAC guards; explicit context-source non-claim; forged, copied,
+released, cross-authority and consumed binding/review/acknowledgement/
+cancellation/preparation capabilities; source mutation; exact seal/cancel/
+revocation races; direct request bypass; full protected intent versus safe
+summary; active/terminal receipt release; no replay or force escalation; ACP/
+transaction non-atomicity; hostile shape/reflection/Unicode/size inputs; secret/
+protected non-echo; capacity/disposal/no-eviction; diagnostic non-influence;
+absence of role-provenance/wire/execution/observation APIs; root-export
+quarantine; and platform/import absence.
+
+Before source work, the contract, ADR, this threat model and A-011 require a
+fresh independent clean review with no unresolved P0/P1 or correction-required
+P2. After implementation, all focused/full checks must pass on the exact
+corrected tree and fresh independent API/contract and security audits must again
+be clean. Neither gate closes R01 rendered evidence or R02 registry-backed
+certification.
 
 ## Future production requirements
 
