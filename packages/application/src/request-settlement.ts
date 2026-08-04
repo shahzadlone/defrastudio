@@ -1,0 +1,1329 @@
+import {
+  contextIdentityEquals,
+  createContextIdentity,
+  evidenceSourceIsTrusted,
+  parseAttemptId,
+  parseErrorCode,
+  parseEvidenceReference,
+  parseOperationId,
+  parseParamsHash,
+  parseRequestId,
+  parseRequestOwnerId,
+  parseTransactionFingerprint,
+  type AttemptId,
+  type ContextIdentity,
+  type ContextSnapshot,
+  type ErrorCode,
+  type EvidenceReference,
+  type OperationId,
+  type NodeIdentityFingerprint,
+  type ParamsHash,
+  type RequestId,
+  type RequestOwnerId,
+  type TransactionFingerprint,
+  type TransactionMode,
+} from "@defrastudio/domain";
+
+declare const applicationValueBrand: unique symbol;
+
+type ApplicationBrand<Value, Name extends string> = Value & {
+  readonly [applicationValueBrand]: Name;
+};
+
+export type RequestOwnerGeneration = ApplicationBrand<
+  number,
+  "RequestOwnerGeneration"
+>;
+
+export const maximumRequestAttemptsPerCoordinator = 100_000;
+
+export const requestClasses = Object.freeze([
+  "read",
+  "mutation",
+  "authority-write",
+  "transaction-control",
+  "destructive",
+] as const);
+
+export type RequestClass = (typeof requestClasses)[number];
+export type SideEffectRequestClass = Exclude<RequestClass, "read">;
+export type ReplayPolicy = "never" | "safe-read-new-attempt";
+export type ReadOwnerPolicy = "reject-occupied" | "replace-read";
+export type TransactionEffect = "close-bound" | "none";
+
+export type RequestCancellationContract =
+  | Readonly<{ readonly kind: "detach-only" }>
+  | Readonly<{ readonly kind: "client-abort" }>
+  | Readonly<{ readonly kind: "server-cancel" }>;
+
+interface RequestSpecBase {
+  readonly attemptId: AttemptId;
+  readonly cancellation: RequestCancellationContract;
+  readonly context: ContextSnapshot;
+  readonly operation: OperationId;
+  readonly ownerId: RequestOwnerId;
+  readonly paramsHash: ParamsHash;
+  readonly requestId: RequestId;
+}
+
+export interface ReadRequestSpec extends RequestSpecBase {
+  readonly ownerPolicy: ReadOwnerPolicy;
+  readonly replayPolicy: ReplayPolicy;
+  readonly requestClass: "read";
+}
+
+interface SideEffectRequestSpecBase extends RequestSpecBase {
+  readonly ownerPolicy: "reject-occupied";
+  readonly replayPolicy: "never";
+}
+
+export interface NonTransactionSideEffectRequestSpec extends SideEffectRequestSpecBase {
+  readonly requestClass: Exclude<SideEffectRequestClass, "transaction-control">;
+  readonly transactionEffect: "none";
+}
+
+export interface TransactionControlRequestSpec extends SideEffectRequestSpecBase {
+  readonly requestClass: "transaction-control";
+  readonly transactionEffect: TransactionEffect;
+}
+
+export type SideEffectRequestSpec =
+  NonTransactionSideEffectRequestSpec | TransactionControlRequestSpec;
+
+export type RequestSpec = ReadRequestSpec | SideEffectRequestSpec;
+
+export type TransportLossKind =
+  "connection-lost" | "protocol-closed" | "adapter-unavailable";
+
+export interface ServerCancellationReceipt {
+  readonly attemptId: AttemptId;
+  readonly evidence: EvidenceReference;
+  readonly kind: "server-cancellation";
+  readonly requestId: RequestId;
+}
+
+export type RequestTerminalObservation =
+  | Readonly<{ readonly kind: "completed" }>
+  | Readonly<{ readonly kind: "partial" }>
+  | Readonly<{
+      readonly errorCode: ErrorCode;
+      readonly kind: "server-failure";
+    }>
+  | Readonly<{
+      readonly kind: "transport-loss";
+      readonly loss: TransportLossKind;
+    }>
+  | Readonly<{ readonly kind: "deadline" }>
+  | Readonly<{
+      readonly kind: "server-cancelled";
+      readonly receipt: ServerCancellationReceipt;
+    }>;
+
+export type RequestRevocationReason =
+  "context-mismatch" | "owner-replaced" | "owner-disposed" | "user-stop";
+
+export type RequestOutcome =
+  | Readonly<{ readonly kind: "pending" }>
+  | Readonly<{
+      readonly kind: "detached";
+      readonly reason: RequestRevocationReason;
+      readonly remoteOutcome: "unverified";
+    }>
+  | Readonly<{
+      readonly kind: "cancelled-before-dispatch";
+      readonly reason: RequestRevocationReason;
+    }>
+  | Readonly<{ readonly kind: "completed" }>
+  | Readonly<{ readonly kind: "partial" }>
+  | Readonly<{
+      readonly errorCode: ErrorCode;
+      readonly kind: "server-failure";
+    }>
+  | Readonly<{
+      readonly cause:
+        | "deadline"
+        | "partial-response"
+        | TransportLossKind
+        | RequestRevocationReason;
+      readonly kind: "outcome-unknown";
+    }>
+  | Readonly<{
+      readonly cause: "deadline" | TransportLossKind;
+      readonly kind: "read-failed";
+    }>
+  | Readonly<{
+      readonly evidence: EvidenceReference;
+      readonly kind: "server-cancelled-proven";
+    }>;
+
+export type RequestOwnership =
+  | Readonly<{ readonly kind: "active" }>
+  | Readonly<{
+      readonly kind: "revoked";
+      readonly reason: RequestRevocationReason;
+    }>
+  | Readonly<{ readonly kind: "released" }>;
+
+export type RequestPhase = "prepared" | "dispatched" | "terminal";
+
+export type RequestTransactionSnapshot =
+  | Readonly<{ readonly kind: "none" }>
+  | Readonly<{
+      readonly fingerprint: TransactionFingerprint;
+      readonly kind: "bound";
+      readonly mode: TransactionMode;
+      readonly serverBinding: "proved" | "unproved";
+    }>;
+
+export interface RequestLifecycleSnapshot {
+  readonly attemptId: AttemptId;
+  readonly cancellation: RequestCancellationContract["kind"];
+  readonly contextIdentity: ContextIdentity;
+  readonly generation: RequestOwnerGeneration;
+  readonly operation: OperationId;
+  readonly outcome: RequestOutcome;
+  readonly ownerId: RequestOwnerId;
+  readonly ownership: RequestOwnership;
+  readonly paramsHash: ParamsHash;
+  readonly phase: RequestPhase;
+  readonly replayPolicy: ReplayPolicy;
+  readonly requestClass: RequestClass;
+  readonly requestId: RequestId;
+  readonly transaction: RequestTransactionSnapshot;
+  readonly transactionEffect: TransactionEffect;
+}
+
+const requestOwnerLeaseBrand: unique symbol = Symbol(
+  "DefraStudioRequestOwnerLease",
+);
+const requestIngressLeaseBrand: unique symbol = Symbol(
+  "DefraStudioRequestIngressLease",
+);
+
+export interface RequestOwnerLease {
+  readonly attemptId: AttemptId;
+  readonly generation: RequestOwnerGeneration;
+  readonly ownerId: RequestOwnerId;
+  readonly requestId: RequestId;
+  readonly [requestOwnerLeaseBrand]: true;
+}
+
+export interface RequestIngressLease {
+  readonly attemptId: AttemptId;
+  readonly generation: RequestOwnerGeneration;
+  readonly ownerId: RequestOwnerId;
+  readonly requestId: RequestId;
+  readonly [requestIngressLeaseBrand]: true;
+}
+
+interface RequestEffectBase {
+  readonly attemptId: AttemptId;
+  readonly generation: RequestOwnerGeneration;
+  readonly ownerId: RequestOwnerId;
+  readonly requestId: RequestId;
+}
+
+export type RequestEffect =
+  | Readonly<
+      RequestEffectBase & {
+        readonly kind: "discard-protected";
+        readonly reason: RequestRevocationReason;
+      }
+    >
+  | Readonly<
+      RequestEffectBase & {
+        readonly kind: "detach-local";
+        readonly reason: RequestRevocationReason;
+      }
+    >
+  | Readonly<
+      RequestEffectBase & {
+        readonly kind: "abort-client";
+        readonly reason: RequestRevocationReason;
+      }
+    >
+  | Readonly<
+      RequestEffectBase & {
+        readonly kind: "request-server-cancel";
+        readonly reason: RequestRevocationReason;
+      }
+    >
+  | Readonly<
+      RequestEffectBase & {
+        readonly cause:
+          | "deadline"
+          | "partial-response"
+          | TransportLossKind
+          | RequestRevocationReason;
+        readonly kind: "verify-uncertain-outcome";
+        readonly transaction: RequestTransactionSnapshot;
+      }
+    >;
+
+export type RequestPublication = "none" | "completed" | "partial";
+
+export type RequestTransitionReason =
+  | "accepted"
+  | "context-current"
+  | "duplicate-dispatch"
+  | "invalid-ingress-lease"
+  | "invalid-observation"
+  | "invalid-owner-lease"
+  | "not-dispatched"
+  | "owner-already-revoked"
+  | "receipt-mismatch"
+  | "server-cancel-not-requested"
+  | "terminal-already-accepted";
+
+export interface RequestTransition {
+  readonly effects: readonly RequestEffect[];
+  readonly publication: RequestPublication;
+  readonly reason: RequestTransitionReason;
+  readonly snapshot: RequestLifecycleSnapshot | null;
+  readonly status: "accepted" | "ignored" | "rejected";
+}
+
+export type RequestAdmissionFailureReason =
+  | "attempt-already-used"
+  | "coordinator-capacity-exhausted"
+  | "generation-exhausted"
+  | "invalid-policy"
+  | "owner-occupied"
+  | "read-only-transaction-side-effect"
+  | "transaction-closed"
+  | "transaction-occupied"
+  | "transaction-scope-unproved"
+  | "transaction-uncertain"
+  | "transactional-read-replacement-unsupported";
+
+export type RequestAdmissionResult =
+  | Readonly<{
+      readonly effects: readonly RequestEffect[];
+      readonly ingressLease: RequestIngressLease;
+      readonly ok: true;
+      readonly ownerLease: RequestOwnerLease;
+      readonly snapshot: RequestLifecycleSnapshot;
+    }>
+  | Readonly<{
+      readonly effects: readonly [];
+      readonly ok: false;
+      readonly reason: RequestAdmissionFailureReason;
+    }>;
+
+export type TransactionResolutionReceipt =
+  | Readonly<{
+      readonly attemptId: AttemptId;
+      readonly evidence: EvidenceReference;
+      readonly fingerprint: TransactionFingerprint;
+      readonly kind: "transaction-active-proven";
+      readonly requestId: RequestId;
+    }>
+  | Readonly<{
+      readonly attemptId: AttemptId;
+      readonly disposition: "committed" | "discarded" | "not-found";
+      readonly evidence: EvidenceReference;
+      readonly fingerprint: TransactionFingerprint;
+      readonly kind: "transaction-closed-proven";
+      readonly requestId: RequestId;
+    }>;
+
+export type TransactionResolutionResult =
+  | Readonly<{
+      readonly evidence: EvidenceReference;
+      readonly fingerprint: TransactionFingerprint;
+      readonly ok: true;
+      readonly state: "available" | "closed";
+    }>
+  | Readonly<{
+      readonly ok: false;
+      readonly reason:
+        | "invalid-owner-lease"
+        | "invalid-receipt"
+        | "receipt-mismatch"
+        | "transaction-not-uncertain"
+        | "transaction-state-missing";
+    }>;
+
+export interface RequestSettlementCoordinatorOptions {
+  readonly initialOwnerGeneration?: number;
+  readonly maximumAttempts?: number;
+}
+
+interface MutableRequestRecord {
+  readonly attemptId: AttemptId;
+  readonly cancellation: RequestCancellationContract;
+  readonly contextIdentity: ContextIdentity;
+  readonly generation: RequestOwnerGeneration;
+  readonly ingressLease: RequestIngressLease;
+  readonly operation: OperationId;
+  readonly ownerId: RequestOwnerId;
+  readonly ownerLease: RequestOwnerLease;
+  readonly paramsHash: ParamsHash;
+  readonly replayPolicy: ReplayPolicy;
+  readonly requestClass: RequestClass;
+  readonly requestId: RequestId;
+  readonly transaction: RequestTransactionSnapshot;
+  readonly transactionEffect: TransactionEffect;
+  readonly transactionScope: TransactionScopeIdentity | undefined;
+  cleanupRequested: boolean;
+  ownership: RequestOwnership;
+  outcome: RequestOutcome;
+  phase: RequestPhase;
+  serverCancelRequested: boolean;
+  terminalAccepted: boolean;
+  uncertaintyEffectEmitted: boolean;
+}
+
+type TransactionRegistryState =
+  | Readonly<{
+      readonly kind: "active";
+      readonly record: MutableRequestRecord;
+    }>
+  | Readonly<{
+      readonly attemptId: AttemptId;
+      readonly kind: "uncertain";
+      readonly requestId: RequestId;
+    }>
+  | Readonly<{ readonly kind: "closed" }>;
+
+interface TransactionRegistryEntry {
+  readonly scope: TransactionScopeIdentity;
+  state: TransactionRegistryState;
+}
+
+interface TransactionScopeIdentity {
+  readonly fingerprint: TransactionFingerprint;
+  readonly nodeIdentityFingerprint: NodeIdentityFingerprint;
+}
+
+function deepFreeze<Value>(value: Value): Value {
+  if (typeof value !== "object" || value === null || Object.isFrozen(value)) {
+    return value;
+  }
+  for (const nested of Object.values(value)) deepFreeze(nested);
+  return Object.freeze(value);
+}
+
+function cloneCancellation(
+  cancellation: RequestCancellationContract,
+): RequestCancellationContract {
+  return Object.freeze({ kind: cancellation.kind });
+}
+
+function isSideEffecting(requestClass: RequestClass): boolean {
+  return requestClass !== "read";
+}
+
+function transactionSnapshot(
+  context: ContextSnapshot,
+): RequestTransactionSnapshot {
+  return context.transaction.kind === "none"
+    ? Object.freeze({ kind: "none" })
+    : Object.freeze({
+        fingerprint: context.transaction.fingerprint,
+        kind: "bound",
+        mode: context.transaction.mode,
+        serverBinding: context.transaction.serverBinding,
+      });
+}
+
+function effectBase(record: MutableRequestRecord): RequestEffectBase {
+  return {
+    attemptId: record.attemptId,
+    generation: record.generation,
+    ownerId: record.ownerId,
+    requestId: record.requestId,
+  };
+}
+
+function freezeEffects(effects: RequestEffect[]): readonly RequestEffect[] {
+  for (const effect of effects) deepFreeze(effect);
+  return Object.freeze(effects);
+}
+
+function failedAdmission(
+  reason: RequestAdmissionFailureReason,
+): RequestAdmissionResult {
+  return Object.freeze({
+    effects: Object.freeze([] as const),
+    ok: false,
+    reason,
+  });
+}
+
+function generationFromNumber(value: number): RequestOwnerGeneration {
+  return value as RequestOwnerGeneration;
+}
+
+function transactionFingerprint(
+  transaction: RequestTransactionSnapshot,
+): TransactionFingerprint | undefined {
+  return transaction.kind === "bound" ? transaction.fingerprint : undefined;
+}
+
+function transactionScopeIdentity(
+  context: ContextSnapshot,
+): TransactionScopeIdentity | undefined {
+  if (context.transaction.kind === "none") return undefined;
+  if (
+    context.transaction.serverBinding !== "proved" ||
+    context.endpoint.state !== "known" ||
+    context.nodeIdentity.state !== "known" ||
+    !evidenceSourceIsTrusted(context.nodeIdentity.source, "observed-proof")
+  ) {
+    return undefined;
+  }
+  return Object.freeze({
+    fingerprint: context.transaction.fingerprint,
+    nodeIdentityFingerprint: context.nodeIdentity.value,
+  });
+}
+
+function transactionScopeEquals(
+  left: TransactionScopeIdentity,
+  right: TransactionScopeIdentity,
+): boolean {
+  return (
+    left.fingerprint === right.fingerprint &&
+    left.nodeIdentityFingerprint === right.nodeIdentityFingerprint
+  );
+}
+
+function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function terminalObservationIsValid(
+  observation: unknown,
+): observation is RequestTerminalObservation {
+  if (!isRecord(observation)) return false;
+  switch (observation["kind"]) {
+    case "completed":
+    case "deadline":
+    case "partial":
+      return true;
+    case "server-failure":
+      return parseErrorCode(observation["errorCode"]).ok;
+    case "transport-loss":
+      return (
+        observation["loss"] === "connection-lost" ||
+        observation["loss"] === "protocol-closed" ||
+        observation["loss"] === "adapter-unavailable"
+      );
+    case "server-cancelled": {
+      const receipt = observation["receipt"];
+      return (
+        isRecord(receipt) &&
+        receipt["kind"] === "server-cancellation" &&
+        parseAttemptId(receipt["attemptId"]).ok &&
+        parseEvidenceReference(receipt["evidence"]).ok &&
+        parseRequestId(receipt["requestId"]).ok
+      );
+    }
+    default:
+      return false;
+  }
+}
+
+function transactionResolutionReceiptIsValid(
+  receipt: unknown,
+): receipt is TransactionResolutionReceipt {
+  if (
+    !isRecord(receipt) ||
+    !parseAttemptId(receipt["attemptId"]).ok ||
+    !parseEvidenceReference(receipt["evidence"]).ok ||
+    !parseTransactionFingerprint(receipt["fingerprint"]).ok ||
+    !parseRequestId(receipt["requestId"]).ok
+  ) {
+    return false;
+  }
+  if (receipt["kind"] === "transaction-active-proven") return true;
+  return (
+    receipt["kind"] === "transaction-closed-proven" &&
+    (receipt["disposition"] === "committed" ||
+      receipt["disposition"] === "discarded" ||
+      receipt["disposition"] === "not-found")
+  );
+}
+
+export class RequestSettlementCoordinator {
+  readonly #attempts = new Set<AttemptId>();
+  readonly #generationSeed: number;
+  readonly #maximumAttempts: number;
+  readonly #generations = new Map<RequestOwnerId, RequestOwnerGeneration>();
+  readonly #ingressRecords = new WeakMap<
+    RequestIngressLease,
+    MutableRequestRecord
+  >();
+  readonly #ownerRecords = new WeakMap<
+    RequestOwnerLease,
+    MutableRequestRecord
+  >();
+  readonly #owners = new Map<RequestOwnerId, MutableRequestRecord>();
+  readonly #transactions = new Map<
+    TransactionFingerprint,
+    Map<NodeIdentityFingerprint, TransactionRegistryEntry>
+  >();
+
+  constructor(options: RequestSettlementCoordinatorOptions = {}) {
+    const seed = options.initialOwnerGeneration ?? 0;
+    const maximumAttempts =
+      options.maximumAttempts ?? maximumRequestAttemptsPerCoordinator;
+    if (!Number.isSafeInteger(seed) || seed < 0) {
+      throw new TypeError(
+        "The initial request-owner generation must be a non-negative safe integer.",
+      );
+    }
+    if (
+      !Number.isSafeInteger(maximumAttempts) ||
+      maximumAttempts <= 0 ||
+      maximumAttempts > maximumRequestAttemptsPerCoordinator
+    ) {
+      throw new TypeError(
+        `The request coordinator attempt limit must be a positive safe integer no greater than ${String(maximumRequestAttemptsPerCoordinator)}.`,
+      );
+    }
+    this.#generationSeed = seed;
+    this.#maximumAttempts = maximumAttempts;
+  }
+
+  begin(spec: RequestSpec): RequestAdmissionResult {
+    if (!this.#policyIsValid(spec)) return failedAdmission("invalid-policy");
+    if (this.#attempts.has(spec.attemptId)) {
+      return failedAdmission("attempt-already-used");
+    }
+    if (this.#attempts.size >= this.#maximumAttempts) {
+      return failedAdmission("coordinator-capacity-exhausted");
+    }
+
+    const currentGeneration =
+      this.#generations.get(spec.ownerId) ??
+      generationFromNumber(this.#generationSeed);
+    if (currentGeneration >= Number.MAX_SAFE_INTEGER) {
+      return failedAdmission("generation-exhausted");
+    }
+    const generation = generationFromNumber(currentGeneration + 1);
+    const transaction = transactionSnapshot(spec.context);
+    const contextIdentity = createContextIdentity(spec.context);
+    const transactionScope = transactionScopeIdentity(spec.context);
+
+    if (transaction.kind === "bound" && transactionScope === undefined) {
+      return failedAdmission("transaction-scope-unproved");
+    }
+
+    if (
+      transaction.kind === "bound" &&
+      transaction.mode === "read-only" &&
+      spec.requestClass !== "read" &&
+      spec.requestClass !== "transaction-control"
+    ) {
+      return failedAdmission("read-only-transaction-side-effect");
+    }
+
+    const transactionFailure =
+      this.#transactionAdmissionFailure(transactionScope);
+    if (transactionFailure !== undefined) {
+      return failedAdmission(transactionFailure);
+    }
+
+    const occupied = this.#owners.get(spec.ownerId);
+    let replacementEffects: readonly RequestEffect[] = Object.freeze([]);
+    if (occupied !== undefined) {
+      if (
+        spec.requestClass !== "read" ||
+        spec.ownerPolicy !== "replace-read" ||
+        occupied.requestClass !== "read"
+      ) {
+        return failedAdmission("owner-occupied");
+      }
+      if (
+        occupied.transaction.kind === "bound" ||
+        transaction.kind === "bound"
+      ) {
+        return failedAdmission("transactional-read-replacement-unsupported");
+      }
+      replacementEffects = this.#revoke(occupied, "owner-replaced");
+    }
+
+    const ownerLease = Object.freeze({
+      attemptId: spec.attemptId,
+      generation,
+      ownerId: spec.ownerId,
+      requestId: spec.requestId,
+      [requestOwnerLeaseBrand]: true as const,
+    });
+    const ingressLease = Object.freeze({
+      attemptId: spec.attemptId,
+      generation,
+      ownerId: spec.ownerId,
+      requestId: spec.requestId,
+      [requestIngressLeaseBrand]: true as const,
+    });
+    const record: MutableRequestRecord = {
+      attemptId: spec.attemptId,
+      cancellation: cloneCancellation(spec.cancellation),
+      cleanupRequested: false,
+      contextIdentity,
+      generation,
+      ingressLease,
+      operation: spec.operation,
+      outcome: Object.freeze({ kind: "pending" }),
+      ownerId: spec.ownerId,
+      ownerLease,
+      ownership: Object.freeze({ kind: "active" }),
+      paramsHash: spec.paramsHash,
+      phase: "prepared",
+      replayPolicy: spec.replayPolicy,
+      requestClass: spec.requestClass,
+      requestId: spec.requestId,
+      serverCancelRequested: false,
+      terminalAccepted: false,
+      transaction,
+      transactionEffect:
+        spec.requestClass === "read" ? "none" : spec.transactionEffect,
+      transactionScope,
+      uncertaintyEffectEmitted: false,
+    };
+
+    this.#attempts.add(spec.attemptId);
+    this.#generations.set(spec.ownerId, generation);
+    this.#ingressRecords.set(ingressLease, record);
+    this.#ownerRecords.set(ownerLease, record);
+    this.#owners.set(spec.ownerId, record);
+    const fingerprint = transactionFingerprint(transaction);
+    if (fingerprint !== undefined && transactionScope !== undefined) {
+      this.#setTransactionState(transactionScope, {
+        kind: "active",
+        record,
+      });
+    }
+
+    return deepFreeze({
+      effects: replacementEffects,
+      ingressLease,
+      ok: true as const,
+      ownerLease,
+      snapshot: this.#snapshot(record),
+    });
+  }
+
+  dispatch(
+    ingressLease: RequestIngressLease,
+    currentContext: ContextSnapshot,
+  ): RequestTransition {
+    const record = this.#ingressRecords.get(ingressLease);
+    if (record === undefined) {
+      return this.#transition("rejected", "invalid-ingress-lease", null);
+    }
+    if (record.phase === "terminal") {
+      return this.#transition("ignored", "terminal-already-accepted", record);
+    }
+    const reconciliationEffects = this.#reconcileAtEntry(
+      record,
+      currentContext,
+    );
+    if (reconciliationEffects.length > 0) {
+      return this.#transition(
+        "accepted",
+        "accepted",
+        record,
+        reconciliationEffects,
+      );
+    }
+    if (record.phase === "dispatched") {
+      return this.#transition("ignored", "duplicate-dispatch", record);
+    }
+    if (record.ownership.kind !== "active") {
+      return this.#transition("ignored", "owner-already-revoked", record);
+    }
+    record.phase = "dispatched";
+    return this.#transition("accepted", "accepted", record);
+  }
+
+  settle(
+    ingressLease: RequestIngressLease,
+    currentContext: ContextSnapshot,
+    observation: RequestTerminalObservation,
+  ): RequestTransition {
+    const record = this.#ingressRecords.get(ingressLease);
+    if (record === undefined) {
+      return this.#transition("rejected", "invalid-ingress-lease", null);
+    }
+    if (record.terminalAccepted || record.phase === "terminal") {
+      return this.#transition("ignored", "terminal-already-accepted", record);
+    }
+    const phaseAtEntry = record.phase;
+    const reconciliationEffects = this.#reconcileAtEntry(
+      record,
+      currentContext,
+    );
+    if (reconciliationEffects.length > 0 && phaseAtEntry === "prepared") {
+      return this.#transition(
+        "accepted",
+        "accepted",
+        record,
+        reconciliationEffects,
+      );
+    }
+    if (record.phase !== "dispatched") {
+      return this.#transition(
+        "rejected",
+        "not-dispatched",
+        record,
+        reconciliationEffects,
+      );
+    }
+    if (!terminalObservationIsValid(observation)) {
+      return this.#transition(
+        "rejected",
+        "invalid-observation",
+        record,
+        reconciliationEffects,
+      );
+    }
+    const receiptFailure = this.#receiptFailure(record, observation);
+    if (receiptFailure !== undefined) {
+      return this.#transition(
+        "rejected",
+        receiptFailure,
+        record,
+        reconciliationEffects,
+      );
+    }
+
+    const effects: RequestEffect[] = [...reconciliationEffects];
+
+    const mayPublish = record.ownership.kind === "active";
+    const ambiguousClosePartial =
+      mayPublish &&
+      observation.kind === "partial" &&
+      record.transactionEffect === "close-bound";
+    if (ambiguousClosePartial) {
+      record.outcome = Object.freeze({
+        cause: "partial-response",
+        kind: "outcome-unknown",
+      });
+    } else if (mayPublish || observation.kind === "server-cancelled") {
+      record.outcome = this.#outcomeFor(record, observation);
+    }
+    record.phase = "terminal";
+    record.terminalAccepted = true;
+    if (record.ownership.kind === "active") {
+      record.ownership = Object.freeze({ kind: "released" });
+    }
+    this.#releaseOwner(record);
+
+    if (ambiguousClosePartial) {
+      this.#markTransactionUncertain(record);
+      this.#appendVerificationEffect(record, "partial-response", effects);
+    } else if (
+      observation.kind === "transport-loss" ||
+      observation.kind === "deadline"
+    ) {
+      const cause =
+        observation.kind === "deadline" ? "deadline" : observation.loss;
+      this.#markTransactionUncertain(record);
+      this.#appendVerificationEffect(record, cause, effects);
+    } else if (observation.kind === "server-cancelled") {
+      this.#releaseTransactionAfterProvedCancellation(record);
+    } else if (
+      observation.kind === "completed" &&
+      record.transactionEffect === "close-bound"
+    ) {
+      this.#closeTransactionIfActive(record);
+    } else {
+      this.#releaseTransactionIfActive(record);
+    }
+
+    const publication =
+      mayPublish && !ambiguousClosePartial
+        ? observation.kind === "completed"
+          ? "completed"
+          : observation.kind === "partial"
+            ? "partial"
+            : "none"
+        : "none";
+    return this.#transition(
+      "accepted",
+      "accepted",
+      record,
+      freezeEffects(effects),
+      publication,
+    );
+  }
+
+  stop(ownerLease: RequestOwnerLease): RequestTransition {
+    return this.#revokeByLease(ownerLease, "user-stop");
+  }
+
+  dispose(ownerLease: RequestOwnerLease): RequestTransition {
+    return this.#revokeByLease(ownerLease, "owner-disposed");
+  }
+
+  revalidate(
+    ownerLease: RequestOwnerLease,
+    currentContext: ContextSnapshot,
+  ): RequestTransition {
+    const record = this.#ownerRecords.get(ownerLease);
+    if (record === undefined) {
+      return this.#transition("rejected", "invalid-owner-lease", null);
+    }
+    if (record.ownership.kind !== "active") {
+      return this.#transition("ignored", "owner-already-revoked", record);
+    }
+    if (this.#contextMatches(record, currentContext)) {
+      return this.#transition("ignored", "context-current", record);
+    }
+    const effects = this.#revoke(record, "context-mismatch");
+    return this.#transition("accepted", "accepted", record, effects);
+  }
+
+  snapshot(
+    lease: RequestOwnerLease | RequestIngressLease,
+  ): RequestLifecycleSnapshot | null {
+    const record =
+      this.#ownerRecords.get(lease as RequestOwnerLease) ??
+      this.#ingressRecords.get(lease as RequestIngressLease);
+    return record === undefined ? null : this.#snapshot(record);
+  }
+
+  resolveTransaction(
+    ownerLease: RequestOwnerLease,
+    receipt: TransactionResolutionReceipt,
+  ): TransactionResolutionResult {
+    if (!transactionResolutionReceiptIsValid(receipt)) {
+      return Object.freeze({ ok: false, reason: "invalid-receipt" });
+    }
+    const record = this.#ownerRecords.get(ownerLease);
+    if (record === undefined) {
+      return Object.freeze({ ok: false, reason: "invalid-owner-lease" });
+    }
+    const scope = record.transactionScope;
+    if (scope?.fingerprint !== receipt.fingerprint) {
+      return Object.freeze({ ok: false, reason: "receipt-mismatch" });
+    }
+    const entry = this.#transactionEntry(scope);
+    if (entry === undefined) {
+      return Object.freeze({
+        ok: false,
+        reason: "transaction-state-missing",
+      });
+    }
+    if (entry.state.kind !== "uncertain") {
+      return Object.freeze({
+        ok: false,
+        reason: "transaction-not-uncertain",
+      });
+    }
+    if (
+      entry.state.attemptId !== receipt.attemptId ||
+      entry.state.requestId !== receipt.requestId
+    ) {
+      return Object.freeze({ ok: false, reason: "receipt-mismatch" });
+    }
+
+    if (receipt.kind === "transaction-active-proven") {
+      this.#deleteTransactionEntry(entry);
+      return Object.freeze({
+        evidence: receipt.evidence,
+        fingerprint: receipt.fingerprint,
+        ok: true,
+        state: "available",
+      });
+    }
+    entry.state = Object.freeze({ kind: "closed" });
+    return Object.freeze({
+      evidence: receipt.evidence,
+      fingerprint: receipt.fingerprint,
+      ok: true,
+      state: "closed",
+    });
+  }
+
+  #appendVerificationEffect(
+    record: MutableRequestRecord,
+    cause:
+      | "deadline"
+      | "partial-response"
+      | TransportLossKind
+      | RequestRevocationReason,
+    effects: RequestEffect[],
+  ): void {
+    if (
+      record.uncertaintyEffectEmitted ||
+      (!isSideEffecting(record.requestClass) &&
+        record.transaction.kind === "none")
+    ) {
+      return;
+    }
+    record.uncertaintyEffectEmitted = true;
+    effects.push({
+      ...effectBase(record),
+      cause,
+      kind: "verify-uncertain-outcome",
+      transaction: record.transaction,
+    });
+  }
+
+  #contextMatches(
+    record: MutableRequestRecord,
+    currentContext: ContextSnapshot,
+  ): boolean {
+    return contextIdentityEquals(
+      record.contextIdentity,
+      createContextIdentity(currentContext),
+    );
+  }
+
+  #markTransactionUncertain(record: MutableRequestRecord): void {
+    const scope = record.transactionScope;
+    if (scope === undefined) return;
+    const entry = this.#transactionEntry(scope);
+    if (entry?.state.kind === "active" && entry.state.record === record) {
+      entry.state = Object.freeze({
+        attemptId: record.attemptId,
+        kind: "uncertain",
+        requestId: record.requestId,
+      });
+    }
+  }
+
+  #outcomeFor(
+    record: MutableRequestRecord,
+    observation: RequestTerminalObservation,
+  ): RequestOutcome {
+    switch (observation.kind) {
+      case "completed":
+        return Object.freeze({ kind: "completed" });
+      case "partial":
+        return Object.freeze({ kind: "partial" });
+      case "server-failure":
+        return Object.freeze({
+          errorCode: observation.errorCode,
+          kind: "server-failure",
+        });
+      case "server-cancelled":
+        return Object.freeze({
+          evidence: observation.receipt.evidence,
+          kind: "server-cancelled-proven",
+        });
+      case "deadline":
+        return isSideEffecting(record.requestClass) ||
+          record.transaction.kind === "bound"
+          ? Object.freeze({ cause: "deadline", kind: "outcome-unknown" })
+          : Object.freeze({ cause: "deadline", kind: "read-failed" });
+      case "transport-loss":
+        return isSideEffecting(record.requestClass) ||
+          record.transaction.kind === "bound"
+          ? Object.freeze({
+              cause: observation.loss,
+              kind: "outcome-unknown",
+            })
+          : Object.freeze({
+              cause: observation.loss,
+              kind: "read-failed",
+            });
+    }
+  }
+
+  #policyIsValid(spec: RequestSpec): boolean {
+    const candidate = spec as unknown as Readonly<Record<string, unknown>>;
+    if (
+      !parseAttemptId(candidate["attemptId"]).ok ||
+      !parseOperationId(candidate["operation"]).ok ||
+      !parseParamsHash(candidate["paramsHash"]).ok ||
+      !parseRequestId(candidate["requestId"]).ok ||
+      !parseRequestOwnerId(candidate["ownerId"]).ok
+    ) {
+      return false;
+    }
+    const cancellation = candidate["cancellation"];
+    if (
+      typeof cancellation !== "object" ||
+      cancellation === null ||
+      !("kind" in cancellation) ||
+      (cancellation.kind !== "detach-only" &&
+        cancellation.kind !== "client-abort" &&
+        cancellation.kind !== "server-cancel")
+    ) {
+      return false;
+    }
+
+    const requestClass = candidate["requestClass"];
+    if (
+      requestClass !== "read" &&
+      requestClass !== "mutation" &&
+      requestClass !== "authority-write" &&
+      requestClass !== "transaction-control" &&
+      requestClass !== "destructive"
+    ) {
+      return false;
+    }
+
+    if (requestClass === "read") {
+      return (
+        (candidate["ownerPolicy"] === "reject-occupied" ||
+          candidate["ownerPolicy"] === "replace-read") &&
+        (candidate["replayPolicy"] === "never" ||
+          candidate["replayPolicy"] === "safe-read-new-attempt")
+      );
+    }
+    const context = candidate["context"] as ContextSnapshot;
+    const transactionBound = context.transaction.kind === "bound";
+    const transactionEffect = candidate["transactionEffect"];
+    if (
+      requestClass === "transaction-control"
+        ? transactionEffect !== (transactionBound ? "close-bound" : "none")
+        : transactionEffect !== "none"
+    ) {
+      return false;
+    }
+    return (
+      candidate["ownerPolicy"] === "reject-occupied" &&
+      candidate["replayPolicy"] === "never"
+    );
+  }
+
+  #receiptFailure(
+    record: MutableRequestRecord,
+    observation: RequestTerminalObservation,
+  ): "receipt-mismatch" | "server-cancel-not-requested" | undefined {
+    if (observation.kind !== "server-cancelled") return undefined;
+    if (
+      observation.receipt.attemptId !== record.attemptId ||
+      observation.receipt.requestId !== record.requestId
+    ) {
+      return "receipt-mismatch";
+    }
+    return record.serverCancelRequested
+      ? undefined
+      : "server-cancel-not-requested";
+  }
+
+  #releaseOwner(record: MutableRequestRecord): void {
+    if (this.#owners.get(record.ownerId) === record) {
+      this.#owners.delete(record.ownerId);
+    }
+  }
+
+  #releaseTransactionIfActive(record: MutableRequestRecord): void {
+    const scope = record.transactionScope;
+    if (scope === undefined) return;
+    const entry = this.#transactionEntry(scope);
+    if (entry?.state.kind === "active" && entry.state.record === record) {
+      this.#deleteTransactionEntry(entry);
+    }
+  }
+
+  #releaseTransactionAfterProvedCancellation(
+    record: MutableRequestRecord,
+  ): void {
+    const scope = record.transactionScope;
+    if (scope === undefined) return;
+    const entry = this.#transactionEntry(scope);
+    if (
+      (entry?.state.kind === "active" && entry.state.record === record) ||
+      (entry?.state.kind === "uncertain" &&
+        entry.state.attemptId === record.attemptId &&
+        entry.state.requestId === record.requestId)
+    ) {
+      this.#deleteTransactionEntry(entry);
+    }
+  }
+
+  #closeTransactionIfActive(record: MutableRequestRecord): void {
+    const scope = record.transactionScope;
+    if (scope === undefined) return;
+    const entry = this.#transactionEntry(scope);
+    if (entry?.state.kind === "active" && entry.state.record === record) {
+      entry.state = Object.freeze({ kind: "closed" });
+    }
+  }
+
+  #reconcileAtEntry(
+    record: MutableRequestRecord,
+    currentContext: ContextSnapshot,
+  ): readonly RequestEffect[] {
+    if (
+      record.phase === "terminal" ||
+      record.ownership.kind !== "active" ||
+      this.#contextMatches(record, currentContext)
+    ) {
+      return Object.freeze([]);
+    }
+    return this.#revoke(record, "context-mismatch");
+  }
+
+  #revoke(
+    record: MutableRequestRecord,
+    reason: RequestRevocationReason,
+  ): readonly RequestEffect[] {
+    if (record.ownership.kind !== "active") return Object.freeze([]);
+
+    record.ownership = Object.freeze({ kind: "revoked", reason });
+    this.#releaseOwner(record);
+    const effects: RequestEffect[] = [
+      { ...effectBase(record), kind: "discard-protected", reason },
+      { ...effectBase(record), kind: "detach-local", reason },
+    ];
+
+    if (record.phase === "prepared") {
+      record.outcome = Object.freeze({
+        kind: "cancelled-before-dispatch",
+        reason,
+      });
+      record.phase = "terminal";
+      record.terminalAccepted = true;
+      this.#releaseTransactionIfActive(record);
+      return freezeEffects(effects);
+    }
+
+    if (!record.cleanupRequested) {
+      record.cleanupRequested = true;
+      if (record.cancellation.kind === "client-abort") {
+        effects.push({
+          ...effectBase(record),
+          kind: "abort-client",
+          reason,
+        });
+      } else if (record.cancellation.kind === "server-cancel") {
+        record.serverCancelRequested = true;
+        effects.push({
+          ...effectBase(record),
+          kind: "request-server-cancel",
+          reason,
+        });
+      }
+    }
+
+    const uncertain =
+      isSideEffecting(record.requestClass) ||
+      record.transaction.kind === "bound";
+    record.outcome = uncertain
+      ? Object.freeze({ cause: reason, kind: "outcome-unknown" })
+      : Object.freeze({
+          kind: "detached",
+          reason,
+          remoteOutcome: "unverified",
+        });
+    this.#markTransactionUncertain(record);
+    this.#appendVerificationEffect(record, reason, effects);
+    return freezeEffects(effects);
+  }
+
+  #revokeByLease(
+    ownerLease: RequestOwnerLease,
+    reason: RequestRevocationReason,
+  ): RequestTransition {
+    const record = this.#ownerRecords.get(ownerLease);
+    if (record === undefined) {
+      return this.#transition("rejected", "invalid-owner-lease", null);
+    }
+    if (record.phase === "terminal") {
+      return this.#transition("ignored", "terminal-already-accepted", record);
+    }
+    if (record.ownership.kind !== "active") {
+      return this.#transition("ignored", "owner-already-revoked", record);
+    }
+    const effects = this.#revoke(record, reason);
+    return this.#transition("accepted", "accepted", record, effects);
+  }
+
+  #snapshot(record: MutableRequestRecord): RequestLifecycleSnapshot {
+    return deepFreeze({
+      attemptId: record.attemptId,
+      cancellation: record.cancellation.kind,
+      contextIdentity: record.contextIdentity,
+      generation: record.generation,
+      operation: record.operation,
+      outcome: { ...record.outcome },
+      ownerId: record.ownerId,
+      ownership: { ...record.ownership },
+      paramsHash: record.paramsHash,
+      phase: record.phase,
+      replayPolicy: record.replayPolicy,
+      requestClass: record.requestClass,
+      requestId: record.requestId,
+      transaction: { ...record.transaction },
+      transactionEffect: record.transactionEffect,
+    });
+  }
+
+  #transactionAdmissionFailure(
+    scope: TransactionScopeIdentity | undefined,
+  ):
+    | "transaction-closed"
+    | "transaction-occupied"
+    | "transaction-uncertain"
+    | undefined {
+    if (scope === undefined) return undefined;
+    const entry = this.#transactionEntry(scope);
+    switch (entry?.state.kind) {
+      case undefined:
+        return undefined;
+      case "active":
+        return "transaction-occupied";
+      case "uncertain":
+        return "transaction-uncertain";
+      case "closed":
+        return "transaction-closed";
+    }
+  }
+
+  #transactionEntry(
+    scope: TransactionScopeIdentity,
+  ): TransactionRegistryEntry | undefined {
+    const entry = this.#transactions
+      .get(scope.fingerprint)
+      ?.get(scope.nodeIdentityFingerprint);
+    return entry !== undefined && transactionScopeEquals(entry.scope, scope)
+      ? entry
+      : undefined;
+  }
+
+  #setTransactionState(
+    scope: TransactionScopeIdentity,
+    state: TransactionRegistryState,
+  ): void {
+    const entries = this.#transactions.get(scope.fingerprint);
+    const key = scope.nodeIdentityFingerprint;
+    const entry = entries?.get(key);
+    if (entry !== undefined) {
+      entry.state = state;
+      return;
+    }
+    const nextEntry: TransactionRegistryEntry = {
+      scope,
+      state,
+    };
+    if (entries === undefined) {
+      this.#transactions.set(scope.fingerprint, new Map([[key, nextEntry]]));
+    } else {
+      entries.set(key, nextEntry);
+    }
+  }
+
+  #deleteTransactionEntry(entry: TransactionRegistryEntry): void {
+    const entries = this.#transactions.get(entry.scope.fingerprint);
+    if (entries === undefined) return;
+    const key = entry.scope.nodeIdentityFingerprint;
+    if (entries.get(key) === entry) entries.delete(key);
+    if (entries.size === 0) this.#transactions.delete(entry.scope.fingerprint);
+  }
+
+  #transition(
+    status: RequestTransition["status"],
+    reason: RequestTransitionReason,
+    record: MutableRequestRecord | null,
+    effects: readonly RequestEffect[] = Object.freeze([]),
+    publication: RequestPublication = "none",
+  ): RequestTransition {
+    return deepFreeze({
+      effects,
+      publication,
+      reason,
+      snapshot: record === null ? null : this.#snapshot(record),
+      status,
+    });
+  }
+}

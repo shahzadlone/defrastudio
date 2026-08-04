@@ -12,6 +12,15 @@ delivery. Those decisions do not claim their implementations or validation are
 complete. Router, state, UI primitives, editor, graph, WASM, companion, and
 other feature dependencies remain open behind their individual gates.
 
+R03.1 is complete in commit `d239667`. R03.2 is a completed source-only slice
+under [ADR-0004](decisions/0004-add-application-coordination-kernel.md): the
+private `@defrastudio/application` workspace depends only on the exact local
+domain workspace and owns request/stream transition rules. Its 65 focused tests,
+final 145-test A-008 aggregate, and independent clean code/integration audits
+pass after correction and replay. It does not
+authorize an adapter, transport, network call, storage, clock/timer,
+cancellation execution, node behavior, or UI.
+
 ## Runtime modes
 
 ### Embedded same-origin - primary
@@ -70,8 +79,8 @@ presentation
   routes, shells, tables, forms, editors, graphs, inspectors, dialogs
 
 application
-  commands, queries, request coordination, reviews, diagnostics, exports,
-  route continuity, read-only and capability policy
+  request and stream coordination, commands, queries, reviews, diagnostics,
+  exports, route continuity, read-only and capability policy
 
 domain
   evidence, identifiers, node/actor/transaction context, collections,
@@ -123,6 +132,8 @@ packages/
     access/
     operations/
   application/
+    request-settlement/
+    stream-ownership/
     commands/
     queries/
     reviews/
@@ -276,6 +287,51 @@ snapshots clone/freeze nested evidence and query-key construction accepts the
 opaque snapshot rather than a caller-supplied cache scope. A generic unknown or
 untrusted user assertion never becomes a cross-context reusable key.
 
+### Request settlement and stream ownership
+
+The R03.2 application kernel builds on an opaque, frozen structural context
+identity minted from the full domain snapshot. It owns mutable coordination,
+while domain continues to own immutable values and meaning. The exact contract
+is [`R03_REQUEST_STREAM_KERNEL.md`](R03_REQUEST_STREAM_KERNEL.md); this summary
+does not replace it.
+
+- A request attempt has coordinator-minted owner and ingress leases, a unique
+  attempt ID, a monotonic owner generation, and one accepted terminal
+  observation. Only replaceable reads may supersede an occupied read owner;
+  side effects are never automatically replayed.
+- Detach, client abort, and proved server cancellation are distinct contracts.
+  The adapter selects only a capability-proved contract; audited Browser-WASM
+  maps requests to detach-only. An unmappable effect is adapter failure, not
+  cancellation proof.
+  After dispatch, local stop, deadline, or transport loss leaves a side effect
+  at remote **outcome unknown** unless trusted evidence proves cancellation or
+  a later verification proves the postcondition.
+- Explicit-transaction requests serialize by trusted observed node identity and
+  transaction fingerprint, including across endpoint aliases and context
+  revisions. Completed bound transaction control closes that scope; partial,
+  lost, or timed-out close is uncertain until the original owner lease supplies
+  an exact digest-referenced resolution receipt.
+- A logical stream ID has one controller across all presentation owners and one
+  ingress per epoch. Admission rechecks the complete current context, enforces
+  hard item/approximate-byte/per-event limits, records drops and continuity
+  gaps, and retains capacity tokens rather than protected payloads.
+- Revocation blocks publication before returning close/drain effects. Failed or
+  unproved cleanup quarantines owner reuse. A cleanup receipt is accepted only
+  for its exact owner, stream, epoch, and close contract; manual retry requires
+  that proof for the prior epoch. Browser-WASM subscriptions remain unavailable,
+  and explicit-transaction subscriptions remain unsupported at the audited
+  revision.
+
+One authoritative coordinator pair is scoped to an active Studio workspace/
+runtime session. Retained attempt/epoch uniqueness is hard-capped; coordinator
+rotation occurs only at a quiescent boundary after cleanup and uncertainty are
+resolved or transferred into explicit recovery state.
+
+All effects are closed immutable instructions for a future adapter or
+infrastructure caller. The current package does not execute them and performs
+no automatic reconnect, scheduling, persistence, redaction, hashing, or UI
+state management.
+
 ### Command gateway
 
 Every mutation passes through:
@@ -339,6 +395,11 @@ It owns:
 - contract revision and compatibility behavior.
 
 The UI never interprets raw status codes or GraphQL envelopes.
+
+An adapter executing R03.2 effects must preserve their evidence strength. A
+local abort/close acknowledgement is not a server cancellation receipt; stream
+cleanup is not complete until the contract-specific drain/close proof is
+normalized and returned to the coordinator.
 
 Adapters expose the fullest safe capability set they can prove instead of one
 least-common-denominator surface. Application/domain code distinguishes

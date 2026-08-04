@@ -31,6 +31,7 @@ import type {
 } from "./values.ts";
 
 declare const contextSnapshotBrand: unique symbol;
+declare const contextIdentityBrand: unique symbol;
 
 export const runtimeModes = Object.freeze([
   "embedded-same-origin",
@@ -174,6 +175,10 @@ export interface ContextGap {
 
 export type ContextKeyPart = string | number | readonly ContextKeyPart[];
 
+export type ContextIdentity = readonly ContextKeyPart[] & {
+  readonly [contextIdentityBrand]: "ContextIdentity";
+};
+
 export interface ReusableCacheScope {
   readonly gaps: readonly [];
   readonly key: readonly ContextKeyPart[];
@@ -197,7 +202,7 @@ export type QueryKey = readonly [
   ParamsHash,
 ];
 
-type SourceTrust = "endpoint-input" | "observed-proof";
+export type EvidenceSourceTrust = "endpoint-input" | "observed-proof";
 
 function freezeTuple<Values extends readonly ContextKeyPart[]>(
   values: Values,
@@ -324,7 +329,10 @@ function contextGap(
   return Object.freeze({ field, state });
 }
 
-function sourceIsTrusted(source: EvidenceSource, trust: SourceTrust): boolean {
+export function evidenceSourceIsTrusted(
+  source: EvidenceSource,
+  trust: EvidenceSourceTrust,
+): boolean {
   if (source.provenance === "inferred") return false;
   if (trust === "endpoint-input") return true;
   return source.provenance === "reported" || source.provenance === "derived";
@@ -333,12 +341,12 @@ function sourceIsTrusted(source: EvidenceSource, trust: SourceTrust): boolean {
 function requireTrustedKnown<Value>(
   input: Evidence<Value>,
   field: ContextGapField,
-  trust: SourceTrust,
+  trust: EvidenceSourceTrust,
   gaps: ContextGap[],
 ): void {
   if (input.state !== "known") {
     gaps.push(contextGap(field, input.state));
-  } else if (!sourceIsTrusted(input.source, trust)) {
+  } else if (!evidenceSourceIsTrusted(input.source, trust)) {
     gaps.push(contextGap(field, "untrusted-source"));
   }
 }
@@ -425,6 +433,20 @@ function contextStructuralKey(
   ]);
 }
 
+function equalContextKeyPart(
+  left: ContextKeyPart,
+  right: ContextKeyPart,
+): boolean {
+  if (typeof left === "object") {
+    if (typeof right !== "object" || left.length !== right.length) return false;
+    return left.every((part, index) => {
+      const rightPart = right[index];
+      return rightPart !== undefined && equalContextKeyPart(part, rightPart);
+    });
+  }
+  return typeof right !== "object" && left === right;
+}
+
 function cloneStringEvidence<Value extends string>(
   input: Evidence<Value>,
 ): Evidence<Value> {
@@ -489,6 +511,19 @@ export function createContextSnapshot(
     temporal: freezeRecord({ ...input.temporal }),
     transaction: freezeRecord({ ...input.transaction }),
   }) as ContextSnapshot;
+}
+
+export function createContextIdentity(
+  context: ContextSnapshot,
+): ContextIdentity {
+  return contextStructuralKey(context) as ContextIdentity;
+}
+
+export function contextIdentityEquals(
+  left: ContextIdentity,
+  right: ContextIdentity,
+): boolean {
+  return equalContextKeyPart(left, right);
 }
 
 export function resolveCacheScope(context: ContextSnapshot): CacheScope {
@@ -557,7 +592,10 @@ export function resolveCacheScope(context: ContextSnapshot): CacheScope {
     ) {
       gaps.push(contextGap("node-overlay", context.schema.nodeOverlay.state));
     } else if (
-      !sourceIsTrusted(context.schema.nodeOverlay.source, "observed-proof")
+      !evidenceSourceIsTrusted(
+        context.schema.nodeOverlay.source,
+        "observed-proof",
+      )
     ) {
       gaps.push(contextGap("node-overlay", "untrusted-source"));
     }

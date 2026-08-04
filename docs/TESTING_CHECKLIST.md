@@ -7,6 +7,17 @@
 
 ## Last automated aggregate re-run
 
+- 2026-08-04T10:25:42Z - PASS for the final R03.2 source/build-probe aggregate:
+  Node 24.13.1, npm 11.17.0, and locked Vite 8.0.16 source contract; formatting;
+  161-text-file/205-link content hygiene; typed lint; strict TypeScript; 145/145
+  native tests including 65 application tests; R01 regression; 23 source files
+  across three registered workspaces; both static builds and distribution
+  gates; deterministic 15-file output across two targets; and the five-
+  manifest/138-package dependency/license/runtime policy. A-008 automated
+  aggregate evidence is PASS. The installed build probe still reports cached
+  Vite 8.0.3, so the registry-backed exact-install/tree/audit/CI portion of R02
+  remains open. Independent code and integration audits are CLEAN with no
+  remaining P0/P1 after corrections and affected replay. A-008 is PASS.
 - 2026-08-04T08:38:01Z - PASS for the final R03.1 source/build-probe
   aggregate:
   exact source/lock toolchain contract, formatting, 148-file/193-link content
@@ -76,6 +87,10 @@
   source contracts pass, but this environment cannot launch a browser or bind a
   preview socket. Capture its four viewport/theme and four mark checks in a
   browser-capable environment before promotion.
+- A-008 has no remaining source-slice gate: 65 focused application tests, the
+  final aggregate, and independent clean audits pass. R01 rendered evidence and
+  R02 exact-install/tree/audit/CI remain separate warnings; neither is claimed
+  by R03.2.
 
 ## Automated and source-level regression
 
@@ -225,6 +240,56 @@
 - Status: PASS - the corrected R03.1 source/domain slice and its independent
   clean-audit gate are complete. This does not close the separate R01 rendered
   evidence or R02 registry-backed install/audit/CI gates.
+
+### A-008 - R03.2 request settlement and stream ownership kernel
+
+- What: validates the private framework/platform-neutral
+  `@defrastudio/application` workspace, its exact internal dependency on
+  `@defrastudio/domain`, structural context identity, opaque owner/ingress
+  leases, request generation and first-terminal settlement, cancellation and
+  outcome-unknown truth, transaction serialization/uncertainty, one-owner/
+  one-ingress stream epochs, bounded capacity accounting, drop/gap behavior,
+  idempotent close/drain effects, cleanup receipts bound to the exact owner/
+  stream/epoch/close contract, cleanup quarantine, and cleanup-proof-gated
+  manual retry.
+- Why: prevents late or wrong-context protected results from publishing, avoids
+  replaying side effects after an ambiguous outcome, and prevents abandoned
+  streams from leaking data or falsely freeing their owner before adapters and
+  UI exist.
+- Focused run (builder): PASS for 65 application tests. This verifies source-
+  level coordination only; the package does not open a request/stream or execute
+  an effect.
+- Aggregate run (builder): 2026-08-04T10:25:42Z - PASS for Node 24.13.1/npm
+  11.17.0/locked Vite 8.0.16 source contract, formatting, 161 text files/205
+  links, typed lint, strict TypeScript, 145/145 native tests including all 65
+  application tests, R01 regression, 23 source files/
+  three workspaces, both builds and distribution gates, deterministic 15-file/
+  two-target output, and five manifests/138 packages under the dependency/
+  license/runtime policy.
+  The installed build probe remains cached Vite 8.0.3; this is not the separate
+  registry-backed R02 exact-install/tree/audit/CI evidence.
+- Required audit: PASS - independent code and integration auditors replayed
+  reverse completion, every structural-context axis, late/duplicate terminal
+  ingress, side-effect stop/loss/deadline, typed cancellation/cleanup receipts,
+  transaction uncertainty, buffer and counter ceilings, payload/secret non-
+  retention, stop/close idempotence, owner quarantine/reuse, dependency-link
+  trust, strict typecheck/lint, and the focused/aggregate suites. Earlier P1
+  findings covering transaction scope/close liveness, context-first terminal
+  settlement, stale cleanup proof, evidence-reference privacy, resource caps,
+  browser/transaction stream posture, logical-stream ownership, workspace-link
+  trust, cancellation release, and untrusted stop-cause reflection were fixed
+  with regressions. The remaining P2 public-stop cause footgun was also removed;
+  the public API can record only `user-stop`. Both final verdicts are CLEAN with
+  no unresolved P0/P1.
+- Capability posture: Browser-WASM subscriptions are unavailable because the
+  audited iterator has no proved close bridge. Explicit-transaction
+  subscriptions are unsupported because event evaluation uses fresh
+  transactions. Neither limitation may be converted into a detach-only claim.
+- Visual applicability: browser, screenshot, keyboard, screen-reader, and
+  visual checks are not applicable to this source-only slice. R01 rendered and
+  R02 exact-install gates remain separate and open.
+- Status: PASS - the source-only R03.2 exit gates are complete. This does not
+  close the separate R01 rendered or R02 exact-install certification gates.
 
 ## Visual UI and interaction - live browser required
 

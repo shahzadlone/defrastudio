@@ -5,6 +5,7 @@ type Brand<Value, Name extends string> = Value & {
 };
 
 export type ActorFingerprint = Brand<string, "ActorFingerprint">;
+export type AttemptId = Brand<string, "AttemptId">;
 export type ApiContractRevision = Brand<string, "ApiContractRevision">;
 export type CapabilityContractRevision = Brand<
   string,
@@ -41,8 +42,11 @@ export type OperationId = Brand<string, "OperationId">;
 export type ParamsHash = Brand<string, "ParamsHash">;
 export type ProfileLabel = Brand<string, "ProfileLabel">;
 export type RequestId = Brand<string, "RequestId">;
+export type RequestOwnerId = Brand<string, "RequestOwnerId">;
 export type SafeMessage = Brand<string, "SafeMessage">;
+export type StreamEpochId = Brand<string, "StreamEpochId">;
 export type StreamId = Brand<string, "StreamId">;
+export type StreamOwnerId = Brand<string, "StreamOwnerId">;
 export type TemporalTargetFingerprint = Brand<
   string,
   "TemporalTargetFingerprint"
@@ -148,6 +152,10 @@ export function parseActorFingerprint(
   return parseFingerprint(input, "actorFingerprint");
 }
 
+export function parseAttemptId(input: unknown): ParseResult<AttemptId> {
+  return parseLocalKey(input, "attemptId");
+}
+
 export function parseApiContractRevision(
   input: unknown,
 ): ParseResult<ApiContractRevision> {
@@ -240,7 +248,7 @@ export function parseEvidenceContractRevision(
 export function parseEvidenceReference(
   input: unknown,
 ): ParseResult<EvidenceReference> {
-  return parseOpaqueIdentifier(input, "evidenceReference");
+  return parseFingerprint(input, "evidenceReference");
 }
 
 export function parseGlobalSchemaFingerprint(
@@ -306,6 +314,12 @@ export function parseRequestId(input: unknown): ParseResult<RequestId> {
   return parseLocalKey(input, "requestId");
 }
 
+export function parseRequestOwnerId(
+  input: unknown,
+): ParseResult<RequestOwnerId> {
+  return parseLocalKey(input, "requestOwnerId");
+}
+
 /**
  * Attest that an already-redacted message is safe for presentation.
  *
@@ -324,6 +338,14 @@ export function attestSafeMessage(input: unknown): ParseResult<SafeMessage> {
 
 export function parseStreamId(input: unknown): ParseResult<StreamId> {
   return parseLocalKey(input, "streamId");
+}
+
+export function parseStreamEpochId(input: unknown): ParseResult<StreamEpochId> {
+  return parseLocalKey(input, "streamEpochId");
+}
+
+export function parseStreamOwnerId(input: unknown): ParseResult<StreamOwnerId> {
+  return parseLocalKey(input, "streamOwnerId");
 }
 
 export function parseTemporalTargetFingerprint(

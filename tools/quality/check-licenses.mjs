@@ -2,6 +2,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { basename, join, relative, resolve } from "node:path";
 
 import {
+  deriveWorkspaceManifestPaths,
   shouldTraverseManifestDirectory,
   validateDependencyState,
 } from "./dependency-policy.mjs";
@@ -61,12 +62,20 @@ for (const path of manifestPaths) {
 
 const lock = await readJson(lockPath);
 const policy = await readJson(policyPath);
-const failures = validateDependencyState({
-  allowedLicenses,
-  lock,
-  manifests,
-  policy,
-});
+const workspaceResolution = deriveWorkspaceManifestPaths(
+  manifests.get("package.json"),
+  manifests.keys(),
+);
+const failures = [
+  ...workspaceResolution.failures,
+  ...validateDependencyState({
+    allowedLicenses,
+    lock,
+    manifests,
+    policy,
+    workspaceManifestPaths: workspaceResolution.workspaceManifestPaths,
+  }),
+];
 
 if (failures.length > 0) {
   throw new Error(`License/dependency check failed:\n${failures.join("\n")}`);

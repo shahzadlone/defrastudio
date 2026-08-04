@@ -7,13 +7,20 @@ import {
   maximumOpaqueIdentifierLength,
   nextContextRevision,
   parseActorFingerprint,
+  parseAttemptId,
   parseApiContractRevision,
   parseContextRevision,
   parseEndpointFingerprint,
+  parseEvidenceReference,
   parseIsoInstant,
   parseNodeProfileKey,
   parseProfileLabel,
+  parseRequestOwnerId,
+  parseStreamEpochId,
+  parseStreamOwnerId,
   parseTransactionId,
+  type AttemptId,
+  type RequestOwnerId,
 } from "./values.ts";
 
 void test("local route keys use one bounded path-safe grammar", () => {
@@ -34,10 +41,39 @@ void test("local route keys use one bounded path-safe grammar", () => {
   }
 });
 
+void test("request and stream ownership IDs use the local-key grammar", () => {
+  const parsers = [
+    ["attemptId", parseAttemptId],
+    ["requestOwnerId", parseRequestOwnerId],
+    ["streamEpochId", parseStreamEpochId],
+    ["streamOwnerId", parseStreamOwnerId],
+  ] as const;
+
+  for (const [field, parse] of parsers) {
+    assert.equal(parse("owner_A-7").ok, true);
+    assert.equal(parse("a".repeat(maximumLocalKeyLength)).ok, true);
+    assert.deepEqual(parse("owner/path"), {
+      error: { code: "invalid-format", field },
+      ok: false,
+    });
+    assert.equal(parse(`a${"b".repeat(maximumLocalKeyLength)}`).ok, false);
+  }
+});
+
+void test("request attempt and owner brands cannot be interchanged", () => {
+  const parsedAttempt = parseAttemptId("attempt-1");
+  assert.equal(parsedAttempt.ok, true);
+  const attempt: AttemptId = parsedAttempt.value;
+  // @ts-expect-error Request owner IDs are distinct from attempt IDs.
+  const owner: RequestOwnerId = attempt;
+  assert.equal(owner, attempt);
+});
+
 void test("fingerprints require a named lowercase SHA-256 representation", () => {
   const valid = `sha256:${"a".repeat(64)}`;
   assert.equal(parseActorFingerprint(valid).ok, true);
   assert.equal(parseEndpointFingerprint(valid).ok, true);
+  assert.equal(parseEvidenceReference(valid).ok, true);
 
   for (const input of [
     "a".repeat(64),
@@ -48,6 +84,11 @@ void test("fingerprints require a named lowercase SHA-256 representation", () =>
   ]) {
     assert.equal(parseActorFingerprint(input).ok, false);
   }
+  assert.equal(parseEvidenceReference("Bearer raw-token-secret").ok, false);
+  assert.equal(
+    parseEvidenceReference("https://secret.invalid/?token=raw-secret").ok,
+    false,
+  );
 });
 
 void test("upstream identifiers stay bounded and opaque", () => {

@@ -25,9 +25,13 @@ function must<Value>(result: ParseResult<Value>): Value {
   return result.value;
 }
 
+function digest(character: string): string {
+  return `sha256:${character.repeat(64)}`;
+}
+
 const observedAt = must(parseIsoInstant("2026-08-04T12:34:56.789Z"));
 const reason = must(attestSafeMessage("The adapter has no current proof."));
-const reference = must(parseEvidenceReference("request:test-1"));
+const reference = must(parseEvidenceReference(digest("7")));
 const capability = must(parseCapabilityId("node_identity"));
 const errorCode = must(parseErrorCode("transport_error"));
 
@@ -213,7 +217,7 @@ void test("cloning evidence breaks source, basis, and gap aliases", () => {
   };
   const cloned = cloneEvidence(original, (value) => value);
 
-  mutableBasis[0] = must(parseEvidenceReference("request:changed"));
+  mutableBasis[0] = must(parseEvidenceReference(digest("8")));
   mutableGaps[0] = { kind: "unknown", reason };
 
   assert.notEqual(

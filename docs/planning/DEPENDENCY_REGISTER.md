@@ -2,11 +2,12 @@
 
 ## Status and scope
 
-- Gate revision: `R02-FOUNDATION-02`
-- Reviewed: 2026-08-03
-- Scope: the neutral R02 web workspace only
+- Gate revision: `R03-APPLICATION-01`
+- Reviewed: 2026-08-04
+- Scope: the neutral R02 web foundation and exact private R03 workspace links
 - Canonical manager: npm with one root lockfile
-- Runtime dependency count: two
+- Third-party runtime dependency count: two
+- Private internal workspace dependency count: one
 - Product-feature dependency count: zero
 
 This register is the evidence owner for every package added to the repository.
@@ -18,11 +19,27 @@ An upgrade repeats the review; an unchanged row is not a standing exception.
 The canonical machine-readable allowlist is
 `tools/quality/dependency-allowlist.json`. It records each direct dependency's
 manifest, exact version, scope, and SPDX license, plus the exact runtime closure
-that may enter a static distribution. `npm run check:licenses` discovers every
-repository manifest and rejects undeclared rows, stale policy rows, manifest or
-lock drift, unreviewed licenses, non-registry resolutions, missing SHA-512
-integrity, and unexpected runtime transitive packages. This prose register
+that may enter a static distribution. It separately records exact links between
+private repository workspaces with source manifest, target manifest, scope, and
+version. `npm run check:licenses` discovers every repository manifest and
+rejects undeclared rows, stale policy rows, manifest or lock drift, internal
+source or target manifests outside the root `workspaces` declaration, public or
+mismatched internal targets, unreviewed internal workspace licenses, invalid
+npm workspace links, unreviewed external licenses, non-registry external
+resolutions, missing external SHA-512 integrity, and unexpected runtime
+transitive packages. Internal workspace links are not third-party distributed
+packages and do not weaken any external-package check. A discovered private
+manifest and a hand-authored lock link are insufficient on their own: both ends
+must be selected by the root npm workspace patterns. This prose register
 explains the review evidence; it does not override the machine policy.
+
+The lockfile scan validates every `node_modules/**` entry marked `link: true`,
+not only links named by a direct internal-dependency row. Each link must resolve
+through a safe repository-relative path to a trusted root workspace whose
+manifest is present, private, permissively licensed, and name/version-identical
+to both the link path and workspace lock entry. This closes the unreferenced or
+transitive-link path; a link cannot hide an outside vendor package from the
+ordinary external runtime scan.
 
 ## Accepted foundation set
 
@@ -50,6 +67,29 @@ No Vite React plugin is included in this slice. The sentinel uses ordinary
 ESM/TypeScript transforms and does not promise React Fast Refresh; adding that
 plugin is a separate dependency decision after the exact foundation install is
 certified.
+
+## Accepted private workspace graph
+
+| Source workspace | Exact dependency | Target workspace | Scope | Distribution treatment |
+|---|---|---|---|---|
+| `@defrastudio/application` | `@defrastudio/domain@0.0.0` | `packages/domain/package.json` | runtime | Private internal link; not a third-party runtime package |
+
+ADR-0004 authorizes this one-way coordination boundary. Both source and target
+must remain private, permissively licensed repository workspaces selected from
+the root `package.json` npm `workspaces` declaration. The application
+declaration must use the target's exact manifest version, its lockfile workspace
+declaration must match, and npm's `node_modules/@defrastudio/domain` entry must
+be a `link: true` edge resolving exactly to `packages/domain`. A range, registry
+tarball, external vendor directory, unreviewed or missing workspace license,
+non-private target, name/version mismatch, missing link, or link to another
+workspace fails the gate.
+
+The internal edge has no separate third-party license, integrity, registry,
+vulnerability, or distribution-notice row because it resolves to
+DefraStudio-authored source in this repository. The domain package remains MIT
+and dependency/platform independent. React, React DOM, Scheduler, and every
+other external lockfile package retain the existing registry, integrity,
+license, scope, and distributed-runtime closure checks.
 
 ## Gate evidence
 

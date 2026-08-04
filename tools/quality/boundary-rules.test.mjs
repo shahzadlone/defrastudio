@@ -16,6 +16,13 @@ if (selectedStudioRule === undefined) {
 }
 
 const studioRule = selectedStudioRule;
+const selectedApplicationRule = workspaceRules["packages/application"];
+
+if (selectedApplicationRule === undefined) {
+  throw new Error("The application workspace boundary rule is missing.");
+}
+
+const applicationRule = selectedApplicationRule;
 const selectedDomainRule = workspaceRules["packages/domain"];
 
 if (selectedDomainRule === undefined) {
@@ -70,6 +77,10 @@ void test("production code cannot enter Node, server, test, fixture, or tool sur
   const cases = [
     [reference("import", "node:fs"), /Node import/],
     [reference("import", "react-dom/server"), /unreviewed production import/],
+    [
+      reference("import", "@defrastudio/application"),
+      /unreviewed production import/,
+    ],
     [reference("import", "./app.test.ts"), /test-only source/],
     [
       reference("import", "../../../fixtures/example.json"),
@@ -157,6 +168,90 @@ void test("domain tests may use Node and repository fixtures only", () => {
   );
 });
 
+void test("application production code may import only domain and its own source", () => {
+  for (const moduleReference of [
+    reference("import", "@defrastudio/domain"),
+    reference("import-type", "@defrastudio/domain"),
+    reference("import", "./request-registry.js"),
+  ]) {
+    assert.equal(
+      validateApplicationReference(
+        "packages/application/src/coordinator.ts",
+        moduleReference,
+      ),
+      null,
+    );
+  }
+
+  for (const moduleReference of [
+    reference("import", "@defrastudio/application"),
+    reference("import", "@defrastudio/domain/internal"),
+    reference("import", "react"),
+    reference("import", "node:crypto"),
+    reference("import", "undici"),
+    reference("import", "../../domain/src/index.ts"),
+    reference("import", "../../../apps/studio/src/app.ts"),
+    reference("import", "../../../tools/quality/helper.mjs"),
+  ]) {
+    assert.notEqual(
+      validateApplicationReference(
+        "packages/application/src/coordinator.ts",
+        moduleReference,
+      ),
+      null,
+    );
+  }
+});
+
+void test("application tests may add Node and fixtures but no platform or reverse imports", () => {
+  for (const moduleReference of [
+    reference("import", "@defrastudio/domain"),
+    reference("import", "node:assert/strict"),
+    reference("import", "../../../fixtures/golden/request.json"),
+  ]) {
+    assert.equal(
+      validateApplicationReference(
+        "packages/application/src/coordinator.test.ts",
+        moduleReference,
+      ),
+      null,
+    );
+  }
+
+  for (const moduleReference of [
+    reference("import", "react"),
+    reference("import", "react-dom/server"),
+    reference("import", "@defrastudio/application"),
+    reference("import", "../../../apps/studio/src/app.ts"),
+    reference("import", "../../domain/src/index.ts"),
+  ]) {
+    assert.notEqual(
+      validateApplicationReference(
+        "packages/application/src/coordinator.test.ts",
+        moduleReference,
+      ),
+      null,
+    );
+  }
+});
+
+void test("domain cannot reverse-import the application workspace", () => {
+  for (const moduleReference of [
+    reference("import", "@defrastudio/application"),
+    reference("import", "../../application/src/index.ts"),
+  ]) {
+    assert.notEqual(
+      validateModuleReference({
+        filePath: `${repositoryRoot}/packages/domain/src/context.ts`,
+        reference: moduleReference,
+        repositoryRoot,
+        rule: domainRule,
+      }),
+      null,
+    );
+  }
+});
+
 void test("workspace registration rejects both hidden and stale entries", () => {
   assert.deepEqual(
     validateWorkspaceRegistration(
@@ -180,6 +275,19 @@ function validateReference(file, moduleReference) {
     reference: moduleReference,
     repositoryRoot,
     rule: studioRule,
+  });
+}
+
+/**
+ * @param {string} file
+ * @param {import("./boundary-rules.mjs").ModuleReference} moduleReference
+ */
+function validateApplicationReference(file, moduleReference) {
+  return validateModuleReference({
+    filePath: `${repositoryRoot}/${file}`,
+    reference: moduleReference,
+    repositoryRoot,
+    rule: applicationRule,
   });
 }
 

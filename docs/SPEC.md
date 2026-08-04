@@ -44,6 +44,8 @@ safe without requiring the command line for ordinary work.
 | Visual system | [`DESIGN.md`](../DESIGN.md) |
 | R01 accepted draft selections | [`design/R01_SELECTION_RECORD.md`](design/R01_SELECTION_RECORD.md) |
 | R01 visual and runtime contract | [`design/R01_SPECTRAL_REFINEMENT.md`](design/R01_SPECTRAL_REFINEMENT.md) |
+| R03.1 evidence/context contract | [`planning/R03_EVIDENCE_CONTEXT_KERNEL.md`](planning/R03_EVIDENCE_CONTEXT_KERNEL.md) |
+| R03.2 request/stream contract | [`planning/R03_REQUEST_STREAM_KERNEL.md`](planning/R03_REQUEST_STREAM_KERNEL.md) |
 
 ## Feature stages
 
@@ -80,13 +82,17 @@ safe without requiring the command line for ordinary work.
 
 - What: the selected npm workspace, canonical lockfile, exact foundation set,
   strict types, neutral static sentinel, and cheap quality harness now exist.
-  R03.1 adds a dependency-free framework-independent evidence/context package
-  with branded parsers, explicit provenance, typed authority boundaries,
-  memory-only cache quarantine, and structural query keys. Exact registry-
-  backed install/security certification and the later browser, accessibility,
-  promoted component-library, fixture-adapter, request-settlement, stream,
-  diagnostics, and command-gateway work remain. The current candidate workbench
-  is an R01 validation implementation, not the production component library.
+  R03.1, complete in commit `d239667`, adds a dependency-free framework-
+  independent evidence/context package with branded parsers, explicit
+  provenance, typed authority boundaries, memory-only cache quarantine, and
+  structural query keys. R03.2 adds a private framework/platform-neutral
+  application package for request settlement and stream ownership. Its 65
+  focused application tests, final 145-test A-008 aggregate, and independent
+  clean code/integration audits pass after correction and replay. Exact
+  registry-backed install/security certification and the later browser,
+  accessibility, promoted component-library, fixture-adapter, diagnostics, and
+  command-gateway work remain. The current candidate workbench is an R01
+  validation implementation, not the production component library.
 - Acceptance: R02 and R03 gates in
   [`planning/MASTER_PLAN.md`](planning/MASTER_PLAN.md).
 
@@ -112,8 +118,10 @@ safe without requiring the command line for ordinary work.
   [ADR-0002](planning/decisions/0002-select-web-toolchain.md). R01 permits the
   neutral tooling scaffold and separately built fixture-only candidate
   workbench. [ADR-0003](planning/decisions/0003-begin-domain-kernel-before-external-validation.md)
-  separately permits the pure R03 domain kernel: no promoted production
-  styling or token package, adapter, command, persistence, or node request.
+  separately permits the pure R03 domain kernel. ADR-0004 permits the R03.2
+  application coordination kernel. Neither permits promoted production styling
+  or tokens, an adapter, command execution, persistence, network/runtime
+  behavior, or a node request.
 - No production token, outlined wordmark, or release approval. Formal
   trademark/legal clearance is required at release, not for R01 closure.
 - No behavior copied from historical products without file-level provenance

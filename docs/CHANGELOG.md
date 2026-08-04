@@ -7,14 +7,26 @@ project has not produced a production release.
 
 ### Added
 
+- Private `@defrastudio/application` R03.2 workspace whose only production
+  dependency is the exact local domain workspace, with source-only request
+  settlement and stream ownership, opaque owner/ingress leases, complete
+  structural-context revalidation, first-terminal-wins settlement, truthful
+  stop and outcome-unknown semantics, transaction uncertainty, single-owner
+  stream epochs, bounded admission, gap accounting, and cleanup quarantine.
+  Its 65 focused application tests, final 145-test A-008 aggregate, and
+  independent clean code/integration audits pass after correction and replay.
+- ADR-0004 and the normative R03.2 request/stream contract. Browser-WASM
+  subscriptions remain unavailable, explicit-transaction subscriptions remain
+  unsupported, and this slice adds no adapter, network, storage, timer,
+  runtime, node, or UI behavior.
 - Dependency-free `@defrastudio/domain` R03.1 workspace with exhaustive
   evidence/provenance, branded and bounded parser contracts, distinct node/
   actor/credential/DAC/NAC/transaction/schema/temporal context, memory-only
   quarantine for incomplete proof, deterministic versioned structural query
   keys, a golden contract fixture, and package-boundary tests.
-- ADR-0003 and an incremental R03 implementation contract that make the pure
-  domain kernel the only active product-behavior stage while R01/R02 external
-  evidence remains open.
+- ADR-0003 and an incremental R03 implementation contract that initially made
+  the pure domain kernel the active product-behavior stage while R01/R02
+  external evidence remained open.
 - Separately built R01 component workbench with paired dark/light wide and 360
   fixtures, exact candidate semantic tokens, density 5-9 contracts, bounded
   causal-trace motion, reduced-motion/transparency and forced-color fallbacks,
@@ -56,6 +68,9 @@ project has not produced a production release.
 
 ### Changed
 
+- Recorded R03.1 as complete in commit `d239667`, then completed the separately
+  gated R03.2 coordination kernel and advanced the next-action boundary to the
+  R03.3 contract.
 - Reconciled the architecture evidence-source model so reported, client-
   observed, derived, inferred, and user-entered provenance are representable,
   and expanded context identity to include observed node and credential state.

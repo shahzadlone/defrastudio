@@ -3,6 +3,8 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
 import {
+  contextIdentityEquals,
+  createContextIdentity,
   createContextSnapshot,
   makeQueryKey,
   resolveCacheScope,
@@ -151,6 +153,210 @@ void test("complete security context creates a deterministic context-bound key",
   assert.equal(serializedKey(first), serializedKey(second));
   assert.equal(Object.isFrozen(scope), true);
   assert.equal(Object.isFrozen(scope.key), true);
+});
+
+void test("context identities are structural, recursively frozen, and deterministic", () => {
+  const first = createContextIdentity(snapshot());
+  const second = createContextIdentity(snapshot());
+
+  assert.notEqual(first, second);
+  assert.equal(contextIdentityEquals(first, second), true);
+
+  function assertRecursivelyFrozen(value: ContextKeyPart): void {
+    if (typeof value !== "object") return;
+    assert.equal(Object.isFrozen(value), true);
+    for (const part of value) assertRecursivelyFrozen(part);
+  }
+
+  assertRecursivelyFrozen(first);
+});
+
+void test("context identity covers every structural isolation dimension", () => {
+  const base = createContextIdentity(snapshot());
+  const alternatives: readonly ContextSnapshot[] = [
+    snapshot({ instanceId: must(parseContextInstanceId("ctx-b")) }),
+    snapshot({ revision: must(parseContextRevision(2)) }),
+    snapshot({
+      profile: {
+        environment: "development",
+        key: must(parseNodeProfileKey("node-b")),
+        label: must(parseProfileLabel("Toronto local node")),
+      },
+    }),
+    snapshot({
+      endpoint: evidence.known(
+        must(parseEndpointFingerprint(digest("3"))),
+        source,
+      ),
+    }),
+    snapshot({
+      nodeIdentity: evidence.known(
+        must(parseNodeIdentityFingerprint(digest("3"))),
+        source,
+      ),
+    }),
+    snapshot({ runtime: "hosted-direct" }),
+    snapshot({
+      actor: {
+        fingerprint: must(parseActorFingerprint(digest("3"))),
+        kind: "identified",
+      },
+    }),
+    snapshot({
+      credential: {
+        fingerprint: must(parseCredentialFingerprint(digest("3"))),
+        kind: "bound",
+      },
+    }),
+    snapshot({
+      apiContract: evidence.known(
+        must(parseApiContractRevision("api-v2")),
+        source,
+      ),
+    }),
+    snapshot({
+      capabilityContract: evidence.known(
+        must(parseCapabilityContractRevision("cap-v2")),
+        source,
+      ),
+    }),
+    snapshot({
+      capabilityProfile: evidence.known(
+        must(parseCapabilityProfileFingerprint(digest("3"))),
+        source,
+      ),
+    }),
+    snapshot({
+      dacAuthority: evidence.known(
+        {
+          backend: "sourcehub",
+          fingerprint: must(parseDacAuthorityFingerprint(digest("3"))),
+        },
+        source,
+      ),
+    }),
+    snapshot({
+      nacAuthority: evidence.known(
+        {
+          fingerprint: must(parseNacAuthorityFingerprint(digest("3"))),
+          status: "disabled-temporarily",
+        },
+        source,
+      ),
+    }),
+    snapshot({
+      transaction: {
+        fingerprint: must(parseTransactionFingerprint(digest("3"))),
+        id: must(parseTransactionId("raw-transaction-7")),
+        kind: "bound",
+        mode: "read-only",
+        serverBinding: "proved",
+      },
+    }),
+    snapshot({
+      schema: {
+        collectionVersionFingerprint: must(
+          parseCollectionVersionFingerprint(digest("3")),
+        ),
+        collectionVersionId: must(parseCollectionVersionId("raw-version-id")),
+        globalSchemaFingerprint: must(
+          parseGlobalSchemaFingerprint(digest("4")),
+        ),
+        kind: "selected",
+        nodeOverlay: evidence.absent(source),
+      },
+    }),
+    snapshot({
+      temporal: {
+        fingerprint: must(parseTemporalTargetFingerprint(digest("3"))),
+        kind: "historical",
+        targetId: must(parseTemporalTargetId("raw-history-cid")),
+      },
+    }),
+    snapshot({ mutationPolicy: "reviewed-mutations" }),
+  ];
+
+  for (const alternative of alternatives) {
+    assert.equal(
+      contextIdentityEquals(base, createContextIdentity(alternative)),
+      false,
+    );
+  }
+});
+
+void test("context identity excludes labels and raw upstream IDs", () => {
+  const first = snapshot({
+    profile: {
+      environment: "development",
+      key: must(parseNodeProfileKey("node-a")),
+      label: must(parseProfileLabel("First presentation label")),
+    },
+    schema: {
+      collectionVersionFingerprint: must(
+        parseCollectionVersionFingerprint(digest("3")),
+      ),
+      collectionVersionId: must(parseCollectionVersionId("raw-version-one")),
+      globalSchemaFingerprint: must(parseGlobalSchemaFingerprint(digest("4"))),
+      kind: "selected",
+      nodeOverlay: evidence.absent(source),
+    },
+    temporal: {
+      fingerprint: must(parseTemporalTargetFingerprint(digest("5"))),
+      kind: "historical",
+      targetId: must(parseTemporalTargetId("raw-temporal-one")),
+    },
+    transaction: {
+      fingerprint: must(parseTransactionFingerprint(digest("6"))),
+      id: must(parseTransactionId("raw-transaction-one")),
+      kind: "bound",
+      mode: "read-write",
+      serverBinding: "proved",
+    },
+  });
+  const second = snapshot({
+    profile: {
+      environment: "production",
+      key: must(parseNodeProfileKey("node-a")),
+      label: must(parseProfileLabel("Second presentation label")),
+    },
+    schema: {
+      collectionVersionFingerprint: must(
+        parseCollectionVersionFingerprint(digest("3")),
+      ),
+      collectionVersionId: must(parseCollectionVersionId("raw-version-two")),
+      globalSchemaFingerprint: must(parseGlobalSchemaFingerprint(digest("4"))),
+      kind: "selected",
+      nodeOverlay: evidence.absent(source),
+    },
+    temporal: {
+      fingerprint: must(parseTemporalTargetFingerprint(digest("5"))),
+      kind: "historical",
+      targetId: must(parseTemporalTargetId("raw-temporal-two")),
+    },
+    transaction: {
+      fingerprint: must(parseTransactionFingerprint(digest("6"))),
+      id: must(parseTransactionId("raw-transaction-two")),
+      kind: "bound",
+      mode: "read-write",
+      serverBinding: "proved",
+    },
+  });
+
+  const firstIdentity = createContextIdentity(first);
+  assert.equal(
+    contextIdentityEquals(firstIdentity, createContextIdentity(second)),
+    true,
+  );
+  const serialized = JSON.stringify(firstIdentity);
+  assert.doesNotMatch(serialized, /First presentation label/);
+  assert.doesNotMatch(serialized, /raw-(version|temporal|transaction)-one/);
+});
+
+void test("context identity can only be minted from an opaque snapshot", () => {
+  const scope = resolveCacheScope(snapshot());
+  // @ts-expect-error Context identity cannot be minted from a cache scope.
+  const invalidContext: Parameters<typeof createContextIdentity>[0] = scope;
+  assert.equal(invalidContext, scope);
 });
 
 void test("the canonical complete-context key matches its golden contract", async () => {

@@ -13,8 +13,9 @@ Coverage at this revision:
 - 57 `client` leaf commands;
 - 67 total leaf commands;
 - 67 specified graphical outcomes;
-- 0 command workflows currently implemented. The R03.1 domain kernel does not
-  claim any CLI-parity row.
+- 0 command workflows currently implemented. The committed R03.1 domain kernel
+  and completed source-only R03.2 application coordination kernel claim no CLI-
+  parity row; neither opens a node request or stream.
 
 A row marked browser-capable describes a source/API-audited candidate in the
 current DefraDB contract, not an implemented or behaviorally certified
@@ -143,7 +144,7 @@ must show requested options separately from effective node options.
 
 | ID | Command | Graphical job | Runtime/API | Safety | Current caveats and acceptance |
 |---|---|---|---|---|---|
-| CLI-021 | `client query` | Persistent DQL workbench, variables, operation selection, results, subscriptions, Explain | HTTP, WASM | R/M based on parsed operation | Supports argument/stdin/file, operation, variables. Partial GraphQL data/errors stay together. Ordinary cancellation is Stop waiting unless server cancellation exists. |
+| CLI-021 | `client query` | Persistent DQL workbench, variables, operation selection, results, subscriptions, Explain | HTTP, WASM | R/M based on parsed operation | Supports argument/stdin/file, operation, variables. Partial GraphQL data/errors stay together. Ordinary cancellation is Stop waiting unless a typed server receipt proves cancellation. A dispatched side effect remains outcome unknown after stop/loss/deadline. Browser-WASM subscriptions are unavailable at this revision because iterator cleanup is unproved; explicit-transaction subscriptions are unsupported because each event is evaluated in a fresh transaction. |
 | CLI-022 | `client tx new` | Create read-only/writable transaction in transaction tray | HTTP, WASM | C for writable | Supports read-only and TTL. HTTP default idle TTL is 60s, but authoritative remaining TTL is not returned. Cross-origin use is currently blocked by missing `x-defradb-tx` CORS allowance. HTTP transaction IDs are not actor/token-bound server-side, so shared or untrusted-node use is quarantined. |
 | CLI-023 | `client tx commit` | Commit reviewed transaction | HTTP, WASM | C | Show locally known issued operations, not an invented server write set. Commit conflict can leave transaction available for retry/discard. Possession of an ID is not server-proven actor ownership at this revision. |
 | CLI-024 | `client tx discard` | Discard/roll back transaction and verify result | HTTP, WASM | C | Verify HTTP discard directly; one current Go client path drops discard transport errors. Interrupted transaction remains uncertain until verified, and an ID alone is not an actor-bound authorization fact. |
@@ -274,6 +275,9 @@ action operations, with notable gaps:
 - file path operations need a virtual filesystem/download bridge;
 - calls expose no AbortSignal and transaction handles are not removed after
   commit/discard;
+- the subscription async iterator has no repository-proven close/return bridge,
+  so Browser-WASM subscriptions remain unavailable rather than leaking a reader
+  or claiming cleanup;
 - full/public identity parsing lacks a consistent key-type discriminator;
 - SourceHub global JS bridge calls need a versioned actor/account/signer
   handshake;
@@ -282,6 +286,13 @@ action operations, with notable gaps:
 Browser P2P is a source-level candidate only. DefraStudio exposes no browser
 P2P product controls until recorded tests prove compatible dialing and useful
 full-duplex established-session behavior for the pinned runtime/build.
+
+Across runtimes, subscription support requires one application owner and one
+ingress reader per epoch plus contract-specific close and continued drain/drop
+until cleanup is proved. The current event path has no initial snapshot, resume
+cursor, sequence/event ID, replay, exactly-once guarantee, or total ordering.
+Explicit-transaction subscription is not a parity claim at this audited
+revision.
 
 ### Local companion
 

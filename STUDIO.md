@@ -3,14 +3,20 @@
 ## Document status
 
 - Product: DefraStudio.
-- Handbook status: working specification with R03 domain foundation active.
+- Handbook status: working specification with the R03.2 application
+  coordination slice complete.
 - Last updated: 2026-08-04.
 - DefraDB evidence revision:
   `30498038191bd9c4a46e44cfd6a5f25f6ba92c51`.
 - DefraStudio implementation status: a neutral runnable R02 engineering
-  sentinel and quality harness exist. R03.1 adds a framework-independent
-  evidence/context domain kernel; no DefraDB product UI, adapter, node request,
-  command, persistence, or production styling is implemented.
+  sentinel and quality harness exist. R03.1 is complete in commit `d239667` and
+  provides a framework-independent evidence/context domain kernel. R03.2 has a
+  complete private framework/platform-neutral request/stream coordination
+  kernel with 65 focused application tests, a final 145-test A-008 aggregate,
+  and clean independent code/integration audits after correction and replay.
+  No DefraDB product
+  UI, adapter, transport/network behavior, node request, command execution,
+  persistence, or production styling is implemented.
 - License: DefraStudio-authored material is MIT.
 
 This is the canonical product handbook. It explains what DefraStudio is, how
@@ -24,9 +30,9 @@ inventory lives in
 [DEFRADB_CAPABILITY_MAP.md](docs/planning/DEFRADB_CAPABILITY_MAP.md).
 
 No feature in this handbook should be read as already implemented unless it is
-explicitly marked **Implemented**. The current repository implements only the
-R03.1 domain foundation described in the delivery section; it does not
-implement a user-facing DefraDB workflow.
+explicitly marked **Implemented**. The current repository has completed the
+R03.1 domain behavior slice and source-only R03.2 coordination slice; neither
+implements a user-facing DefraDB workflow.
 
 ## 1. Product definition
 
@@ -252,8 +258,10 @@ The persistent context band contains:
 - observation freshness.
 
 Changing node, actor, transaction, or schema context is an explicit action.
-In-flight reads and streams are cancelled or detached according to their real
-contract. Old-context data cannot silently appear under the new context.
+In-flight reads and streams synchronously lose publication ownership, then
+request only the detach, abort, close, cancel, and drain effects their real
+contract supports. Local stop is not server cancellation or rollback.
+Old-context data cannot silently appear under the new context.
 
 ### 6.2 Resource navigator
 
@@ -602,7 +610,15 @@ sources visually distinct.
 
 The stream UI shows connecting, open, retrying, paused, closed and failed;
 event versus observation time; bounded buffer/drop behavior; filters and
-context; and partial errors. Context change cancels the stream.
+context; and partial errors. The specified application contract uses one
+controller per logical stream ID across owners and one ingress reader per
+stream epoch. Context change blocks publication synchronously and initiates
+contract-specific close/drain work; owner and logical-stream reuse stay
+quarantined until cleanup is proved. Exact cleanup evidence is consumed even
+when retry is no longer permitted, without closing the same upstream twice.
+Pause is local unless a future adapter proves source pause, so continued
+incoming drops remain visible. Buffer and retained-epoch ceilings are hard,
+visible limits rather than best-effort hints.
 
 Current limitations remain visible:
 
@@ -612,7 +628,11 @@ Current limitations remain visible:
 - encrypted query roots are not available as subscriptions;
 - Explain on a subscription is rejected;
 - no replay cursor, exactly-once guarantee or cross-peer total order is
-  exposed.
+  exposed;
+- Browser-WASM subscriptions are unavailable because the audited async iterator
+  has no proved close/return bridge; and
+- explicit-transaction subscriptions are unsupported because each update is
+  evaluated in a fresh transaction rather than the long-lived transaction.
 
 ## 15. Explain and query analysis
 
@@ -663,6 +683,16 @@ DefraStudio does not invent isolation levels, savepoints, write sets, a server
 transaction list or an authoritative remaining TTL. Cross-origin direct
 browser transactions currently need a same-origin broker because the required
 transaction header is not accepted by current CORS configuration.
+
+The R03.2 coordination contract serializes requests sharing a trusted observed
+node identity and explicit transaction fingerprint, including requests reached
+through endpoint aliases or different context instances. A bound
+transaction-control request declares `close-bound`: proved completion marks the
+scope closed, normalized failure/cancellation leaves it available, and partial,
+lost, or timed-out closure remains uncertain. Only the original opaque owner
+lease plus an exact digest-referenced resolution receipt can clear uncertainty.
+This source-level rule does not itself create, commit, discard, verify, or
+recover a DefraDB transaction.
 
 ### Actions
 
@@ -1482,6 +1512,12 @@ is alive, reconnects a stream silently, or replays a mutation.
 ## 31. Architecture boundaries
 
 - Domain types are framework- and transport-independent.
+- The private application kernel is framework/platform neutral and returns
+  closed immutable request/stream effects; it does not execute transport,
+  cancellation, cleanup, timers, persistence, node calls, or UI behavior.
+- One authoritative request/stream coordinator pair belongs to each active
+  workspace/runtime session. Feature-local instances are forbidden; bounded
+  authority rotates only after quiescent cleanup/uncertainty handling.
 - Adapters normalize HTTP, broker, WASM and companion differences.
 - UI consumes typed evidence/error unions, not raw status codes.
 - One command gateway owns all consequential work.
@@ -1549,13 +1585,17 @@ pass.
 
 ### R03-R04 - context kernel and shell
 
-R03.1 now implements dependency-free typed evidence/provenance, branded parser
-boundaries, separate node/actor/credential/DAC/NAC/transaction/schema/temporal
-context, memory-only quarantine for incomplete proof, and structural query
-identity. Remaining R03 slices add request settlement, stream ownership,
-hashing, redaction/diagnostics, and the command gateway. R04 then builds
-profiles, adapters, capability handshake, shell, navigator, inspector, and
-fixture-first states; none of those surfaces is implemented yet.
+R03.1, complete in commit `d239667`, implements dependency-free typed evidence/
+provenance, branded parser boundaries, separate node/actor/credential/DAC/NAC/
+transaction/schema/temporal context, memory-only quarantine for incomplete
+proof, and structural query identity. R03.2 request settlement and stream
+ownership are **Implemented** as a source-only coordination kernel: 65 focused
+application tests, the final 145-test A-008 aggregate, and independent clean
+audits pass. It still opens no request or stream and executes no effect.
+Later R03 slices add hashing, redaction/diagnostics, and the
+command gateway. R04 then builds profiles, adapters, capability handshake,
+shell, navigator, inspector, and fixture-first states; none of those surfaces
+is implemented yet.
 
 ### R05-R08 - native data workbench
 
@@ -1673,6 +1713,14 @@ The following caveats are release-blocking whenever their feature is exposed:
 47. Basic import/export is not actor-aware and can expose raw data or create
     unregistered public documents in policy-bound collections; it remains a
     separately guarded companion/trusted-environment workflow.
+48. Subscription cleanup is runtime-specific. Browser-WASM exposes no proved
+    iterator close bridge, so its subscriptions are unavailable; detaching a
+    consumer is not cleanup. Native/HTTP/C-ABI adapters must keep draining or
+    close the proved upstream handle and must not free the owner before local
+    cleanup acknowledgement.
+49. Explicit-transaction subscriptions are unsupported at the audited revision:
+    subscription updates evaluate in fresh transactions, not the caller's
+    long-lived transaction.
 
 This register grows when source audit reveals a new semantic or safety limit.
 It only shrinks after a selected DefraDB contract and DefraStudio tests prove
@@ -1844,7 +1892,9 @@ The non-local DAC backend using SourceHub authority/network integration.
 **Subscription**
 
 A stream of matching update events in the current contract. It is not a P2P
-interest and does not emit an initial snapshot.
+interest, does not emit an initial snapshot, and provides no replay cursor,
+exactly-once guarantee, or total order. Browser-WASM and explicit-transaction
+subscription modes are unavailable at the audited revision.
 
 **Time travel**
 
@@ -1878,6 +1928,8 @@ The product does not invent savepoints or isolation modes.
   [NODE_CONTROL_PLANE.md](docs/planning/NODE_CONTROL_PLANE.md)
 - Architecture:
   [ARCHITECTURE.md](docs/planning/ARCHITECTURE.md)
+- R03.2 request/stream coordination:
+  [R03_REQUEST_STREAM_KERNEL.md](docs/planning/R03_REQUEST_STREAM_KERNEL.md)
 - Delivery:
   [MASTER_PLAN.md](docs/planning/MASTER_PLAN.md)
 - Quality:

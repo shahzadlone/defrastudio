@@ -1,0 +1,51 @@
+{
+  "revision": "r03-request-stream-v1",
+  "request": {
+    "beforeDispatch": ["discard-protected", "detach-local"],
+    "afterDispatch": {
+      "detach-only": ["discard-protected", "detach-local"],
+      "client-abort": ["discard-protected", "detach-local", "abort-client"],
+      "server-cancel": [
+        "discard-protected",
+        "detach-local",
+        "request-server-cancel"
+      ]
+    },
+    "sideEffectUncertainty": "verify-uncertain-outcome"
+  },
+  "stream": {
+    "bufferDefaults": {
+      "approximateByteLimit": 16777216,
+      "eventApproximateByteLimit": 1048576,
+      "itemLimit": 1000,
+      "overflow": "drop-newest"
+    },
+    "close": {
+      "detach-only": [
+        "discard-protected-buffer",
+        "detach-stream",
+        "start-drain"
+      ],
+      "transport-close": [
+        "discard-protected-buffer",
+        "detach-stream",
+        "close-transport",
+        "start-drain"
+      ],
+      "subscription-context-cancel": [
+        "discard-protected-buffer",
+        "detach-stream",
+        "cancel-stream-context",
+        "start-drain"
+      ],
+      "upstream-handle-close": [
+        "discard-protected-buffer",
+        "detach-stream",
+        "close-upstream-handle",
+        "start-drain"
+      ]
+    },
+    "browserWasmSubscription": "unavailable",
+    "transactionBoundSubscription": "unsupported"
+  }
+}

@@ -8,6 +8,7 @@ import ts from "typescript";
 
 const browserImports = new Set(["react", "react-dom/client"]);
 const testImports = new Set([...browserImports, "react-dom/server"]);
+const applicationImports = new Set(["@defrastudio/domain"]);
 
 /** @type {Readonly<Record<string, WorkspaceRule>>} */
 export const workspaceRules = Object.freeze({
@@ -22,6 +23,12 @@ export const workspaceRules = Object.freeze({
     productionImports: new Set(),
     sourceRoot: "packages/domain/src",
     testImports: new Set(),
+  }),
+  "packages/application": Object.freeze({
+    isolatedSourceRoots: Object.freeze([]),
+    productionImports: applicationImports,
+    sourceRoot: "packages/application/src",
+    testImports: applicationImports,
   }),
 });
 
@@ -119,7 +126,7 @@ export function validateModuleReference({
   if (specifier.startsWith("node:")) {
     return testFile
       ? null
-      : `${displayPath}: Node import ${specifier} in browser code`;
+      : `${displayPath}: Node import ${specifier} in production code`;
   }
 
   if (!specifier.startsWith(".")) {
@@ -159,7 +166,7 @@ export function validateModuleReference({
   }
 
   if (!testFile && isServerOnlyPath(normalizedTarget)) {
-    return `${displayPath}: browser code imports server-only source (${specifier})`;
+    return `${displayPath}: production code imports server-only source (${specifier})`;
   }
 
   return null;

@@ -1,5 +1,5 @@
 {
-  "revision": "R02-FOUNDATION-02",
+  "revision": "R03-APPLICATION-01",
   "directDependencies": [
     {
       "license": "MIT",
@@ -84,6 +84,15 @@
       "name": "vite",
       "scope": "development",
       "version": "8.0.16"
+    }
+  ],
+  "internalWorkspaceDependencies": [
+    {
+      "manifest": "packages/application/package.json",
+      "name": "@defrastudio/domain",
+      "scope": "runtime",
+      "targetManifest": "packages/domain/package.json",
+      "version": "0.0.0"
     }
   ],
   "distributedRuntimePackages": [

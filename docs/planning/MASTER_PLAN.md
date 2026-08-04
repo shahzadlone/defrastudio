@@ -454,15 +454,22 @@ Deliverables:
   identity;
 - shared command gateway with risk classification.
 
-Current progress: R03.1 is active under
+Current progress: R03.1 is complete in commit `d239667` under
 [ADR-0003](decisions/0003-begin-domain-kernel-before-external-validation.md).
-The dependency-free `@defrastudio/domain` workspace now contains exhaustive
+The dependency-free `@defrastudio/domain` workspace contains exhaustive
 evidence/provenance, branded parser boundaries, separate node/actor/credential/
 DAC/NAC/transaction/schema/temporal context, memory-only quarantine for
-incomplete proof, and versioned structural query keys. Request settlement,
-stream ownership, hashing, diagnostics/redaction, and the command gateway
-remain later independently gated R03 slices. No adapter, node call, storage, or
-production UI is part of R03.1.
+incomplete proof, and versioned structural query keys. R03.2 is complete under
+[ADR-0004](decisions/0004-add-application-coordination-kernel.md). Its private,
+framework/platform-neutral application package implements source-only request
+settlement and stream ownership with structural context checks, truthful stop/
+outcome-unknown semantics, transaction uncertainty, bounded stream admission,
+and cleanup quarantine. All 65 focused application tests, the final 145-test
+aggregate, A-008 automated evidence, and independent clean code/integration
+audits pass after correction and replay.
+Hashing, diagnostics/redaction, and the command gateway
+remain later independently gated R03 slices. R03.2 includes no adapter, node
+call, transport/network execution, storage, clock/timer, or production UI.
 
 Exit: pure and integration tests prove no unknown-to-success promotion, no
 cross-context protected cache reuse, and no command bypass.
@@ -589,6 +596,8 @@ Deliverables:
 Only one product-behavior stage is current in a single working tree.
 Independent research and review may run in parallel. R03 is now that product-
 behavior stage under
+[ADR-0004](decisions/0004-add-application-coordination-kernel.md), building on
+the committed R03.1 foundation authorized by
 [ADR-0003](decisions/0003-begin-domain-kernel-before-external-validation.md).
 The remaining R01 rendered/release validation and R02 registry-backed
 certification are evidence workstreams; they do not authorize concurrent UI,
@@ -702,6 +711,8 @@ acceptance are complete; technical validation and production promotion are not.
 R01 continues with reproducible rendered/DOM evidence plus browser/
 accessibility/optical and asset-gap evidence using the isolated component
 workbench. R02 retains its external exact-install and CI certification gates.
-ADR-0003 makes the framework-independent R03 domain kernel the one active
-product-behavior stage without promoting production semantic tokens, component
-styling, adapters, or node behavior.
+ADR-0003 establishes the committed framework-independent R03 domain kernel;
+ADR-0004 establishes its completed source-only application coordination slice.
+The next product-behavior boundary is a separately gated R03.3 contract; no R03
+slice promotes production semantic tokens, component styling, adapters,
+transports, network/runtime execution, or node behavior.

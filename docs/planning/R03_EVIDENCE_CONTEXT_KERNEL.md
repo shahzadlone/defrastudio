@@ -1,6 +1,6 @@
 # R03 evidence and context kernel
 
-Status: implementation contract. R03.1 is current under
+Status: completed implementation contract. R03.1 is committed under
 [ADR-0003](decisions/0003-begin-domain-kernel-before-external-validation.md).
 
 This document owns the incremental implementation shape for the framework-

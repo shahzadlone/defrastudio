@@ -248,7 +248,8 @@ Inspect:
 - Explain modes, result envelopes, counters and execution side effects;
 - HTTP routes, CORS allowlists, transaction headers, middleware and developer-
   mode checks;
-- subscriptions, first-event behavior, selection limits and cancellation;
+- subscriptions, first-event behavior, selection limits, producer blocking,
+  cancellation, close/drain acknowledgement, and iterator return/close bridges;
 - document deletion, truncate, purge and Data Import/Export semantics;
 - identity/key types, token claims, audiences, expiry and keyring backends;
 - node options/defaults, encryption/searchable-encryption and storage formats;
@@ -342,6 +343,13 @@ At minimum retain fixtures for:
 - materialized-view actor-filtered shared cache and partial refresh;
 - Run and Explain mutation execution plus inner errors;
 - subscriptions without initial snapshot and current selection limitations;
+- subscription delivery metadata/cursors, replay/order guarantees, producer
+  backpressure, and whether consumer abandonment can strand a reader;
+- embedded, HTTP, JS/WASM, and C-ABI close semantics, including whether cleanup
+  has a typed local receipt and whether draining remains required after close;
+- explicit-transaction subscription semantics; at the audited baseline every
+  event is evaluated in a fresh transaction, so transaction-bound subscriptions
+  remain unsupported;
 - HTTP versus embedded `SaveDocument`/`ExistsDocument` semantics;
 - embedding egress, explicit-vector bypass and unused template behavior;
 - Data Import/Export omissions, DocID effects and development-mode gating;
@@ -361,6 +369,9 @@ At minimum retain fixtures for:
   distinct from inbound-dial capability; product controls stay hidden until
   that dial and established-session proof exists;
 - JS cancellation/transaction-handle cleanup and long-session boundedness;
+- a request abort or timeout never becoming a server-cancellation/rollback
+  claim without a typed receipt, and side-effect loss remaining outcome unknown
+  until independently verified;
 - browser SourceHub bridge revision/capabilities plus actor, authorized account,
   and signer-account alignment;
 - NAC `admin -> *` anonymous/full-authority rejection;
@@ -434,6 +445,8 @@ A bump cannot weaken:
 - path/URL/SSRF rules for companion, import/export and Lens inputs;
 - command confirmation, context revalidation and no-automatic-retry rules;
 - response, decompression, stream, graph, WASM and worker budgets;
+- request/stream context revalidation, one-owner/one-ingress coordination,
+  bounded event admission, drop/gap accounting, and cleanup quarantine;
 - dependency licensing, asset authorization, SBOM and provenance.
 
 New externally reachable endpoints begin disabled until their authentication,
