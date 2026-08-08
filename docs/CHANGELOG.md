@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased - R04.1 canonical shell-routing contract checkpoint
+## Unreleased - R04.1 canonical source-only shell routing
 
 - Accepted the source-only R04.1 contract for canonical landing and
   eight-workspace path parsing, exact serialization, and bounded local profile-
@@ -13,6 +13,16 @@
   implementation and never implies React presentation, router/history behavior,
   profile persistence, object identifiers in URLs, adapters, node calls, R03
   authority use, production styling, full R04 completion, or CLI parity.
+- Added the third-party-free, no-new-dependency application-owned parser,
+  serializer, bounded local profile-directory resolver, exact package-root
+  exports, 25-test hostile-input matrix, and deterministic synthetic golden.
+  The corrected exact tree passes 365/365 native tests and canonical
+  `npm run check`.
+- The first post-source API/contract and security/privacy reviews found one P2
+  post-capture proxy reread. Moving array-brand validation before capture and a
+  self-revoking-final-descriptor regression corrected it. Final independent API/
+  contract, security/privacy, and evidence/architecture reviews are CLEAN; A-012
+  is PASS.
 
 All notable DefraStudio resource-workspace changes are recorded here. The
 project has not produced a production release.

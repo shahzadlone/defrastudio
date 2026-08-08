@@ -2,11 +2,15 @@
 
 ## Status
 
-Accepted normative contract. The document set passed fresh independent API/
-contract, security/privacy, and test/architecture pre-source review after
-correction and exact replay, with no unresolved P0, P1, or correction-required
-P2 finding. ADR-0008 is accepted and A-012 authorizes the bounded source slice.
-Implementation and every post-source exit gate remain pending.
+Implemented normative source-only contract. The pre-source document set passed
+three independent reviews. The first post-source API/contract and security/
+privacy reviews found one correction-required P2: array-brand validation read a
+live proxy after its descriptor snapshot. Brand validation now precedes capture,
+and a self-revoking-final-descriptor regression proves no post-capture reread.
+The corrected exact tree passes 25/25 focused routing tests, the 365/365 native
+aggregate, canonical `npm run check`, and clean final API/contract, security/
+privacy, and evidence/architecture reviews with no unresolved P0, P1, or
+correction-required P2. ADR-0008 is accepted and A-012 is PASS.
 
 This is the first bounded R04 slice. It does not complete the R04 fixture shell
 and it does not revise any R01 visual decision.

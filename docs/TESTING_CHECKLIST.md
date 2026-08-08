@@ -7,6 +7,16 @@
 
 ## Last automated aggregate re-run
 
+- 2026-08-08 - PASS for the corrected final R04.1 exact tree: 25/25 focused
+  routing tests and 365/365 native tests; format, lint, strict TypeScript,
+  204-text-file/238-link content validation, 53 source files across three
+  workspace boundaries, both builds and distributions, deterministic 15-file
+  output across two targets, and five-manifest/138-locked-package license/
+  runtime policy. Canonical `npm run check` and `git diff --check` pass. Initial
+  post-source reviews found one P2 post-capture proxy reread; the correction and
+  self-revoking-final-descriptor regression pass. Final API/contract, security/
+  privacy, and evidence/architecture reviews are CLEAN with no unresolved P0/
+  P1 or correction-required P2. A-012 is PASS.
 - 2026-08-08 - PASS for the final R03.5 exact-tree aggregate: 170/170 focused
   R03.5 tests and 340/340 native tests; format, typed lint, strict TypeScript,
   R01 source regression, 199-text-file/229-link content validation, 51 source
@@ -761,7 +771,7 @@
 
 ### A-012 - R04.1 canonical source-only shell routing
 
-- Gate state: SOURCE AUTHORIZED; implementation pending. The normative R04.1
+- Gate state: PASS. The normative R04.1
   contract, accepted ADR-0008, architecture, requirements, security boundary,
   state, and this ledger passed fresh independent contract/API, security/
   privacy, and test/architecture reviews after every correction and exact
@@ -892,9 +902,26 @@
   test/architecture exact-tree reviews report no unresolved P0/P1 or correction-
   required P2 after the proxy/provenance, revision, failure-precedence, bounds,
   architecture, and evidence corrections were replayed.
-- Current source evidence: none. The accepted contract authorizes only the
-  bounded source implementation.
-- Status: PRE-SOURCE PASS; SOURCE PENDING.
+- Current source evidence: PASS. The application package exports the pure
+  parser, serializer, resolver, exact closed vocabularies and limits; the
+  deterministic synthetic golden covers landing and all eight workspaces. The
+  focused routing matrix passes 25/25 and the native aggregate passes 365/365.
+  Canonical `npm run check` also passes format, lint, strict types, 204-file/
+  238-link content validation, 53-source-file boundaries across three
+  workspaces, both builds and distributions, deterministic 15-file output
+  across two targets, and five-manifest/138-locked-package license/runtime
+  policy. `git diff --check` passes.
+- Post-source audit evidence: CLEAN after correction and exact replay. Initial
+  API/contract and security/privacy reviews found one correction-required P2:
+  `Array.isArray` consulted a live proxy after descriptor capture. The brand
+  preflight now occurs before capture, and a self-revoking-final-descriptor
+  regression proves resolution relies only on the completed snapshot. Final
+  independent API/contract, security/privacy, and evidence/architecture reviews
+  report no unresolved P0/P1 or correction-required P2.
+- Status: PASS. A-012 and source-only R04.1 are complete. This does not close
+  R04.2/browser/public-alias, presentation, persistence, adapter, node, styling,
+  full-R04, CLI-parity, R01 rendered-evidence, or R02 registry-certification
+  gates.
 
 ## Visual UI and interaction - live browser required
 

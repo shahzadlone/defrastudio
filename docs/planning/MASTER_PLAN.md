@@ -500,7 +500,7 @@ diagnostic sink, or production UI.
 
 Exit: PASS. Pure and integration tests prove no unknown-to-success promotion,
 no cross-context protected cache reuse, and no command bypass. Contract-first
-R04 is the next product-behavior work.
+R04 continues with R04.1 complete and R04.2 next.
 
 ### R04 - Fixture-first application shell
 
@@ -510,11 +510,12 @@ The first bounded slice is R04.1 canonical shell routing under the accepted
 [R04_SHELL_ROUTING.md](R04_SHELL_ROUTING.md) contract and ADR-0008.
 It freezes only pure path parse/serialize and bounded local profile-directory
 resolution for landing plus the eight primary workspaces. Three clean A-012
-pre-source reviews authorize only its bounded source implementation, which
-remains pending, and it adds no React shell,
+pre-source reviews authorized its bounded source implementation; 25/25 focused
+tests, the 365/365 aggregate, canonical validation, one corrected post-source
+P2, and three clean final reviews now close A-012. It adds no React shell,
 router/history integration, persistence, object identifier route, adapter,
-capability handshake, node call, or production styling. The remaining
-deliverables below require later independently gated R04 slices.
+capability handshake, node call, or production styling. Contract-first R04.2
+and the remaining deliverables below require later independent gates.
 
 Deliverables:
 
@@ -632,8 +633,10 @@ Deliverables:
 | Quality/security | tests, threat models, accessibility, performance, SCA | every stage, not a final phase |
 
 Only one product-behavior stage is current in a single working tree.
-Independent research and review may run in parallel. R03.5 is the latest
-completed product-behavior slice under
+Independent research and review may run in parallel. R04.1 is the latest
+completed product-behavior slice under ADR-0008 and A-012. Its 25/25 focused
+matrix, 365/365 native aggregate, canonical full gate, and three clean final
+post-source reviews pass after one corrected P2. It builds on R03.5 under
 [ADR-0007](decisions/0007-add-source-only-command-gateway.md), building on
 completed R03.4 under
 [ADR-0006](decisions/0006-add-central-redaction-and-diagnostic-events.md),

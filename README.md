@@ -44,15 +44,16 @@ is 340/340, canonical `npm run check` is PASS, and fresh final API/contract,
 security, and corrected evidence/documentation audits are CLEAN with no
 unresolved P0/P1 or correction-required P2. A-011 is PASS.
 
-The next bounded product-behavior slice is contract-first R04.1 canonical
-shell routing. Its accepted contract defines a source-only grammar for landing and
+The bounded R04.1 canonical shell-routing slice is complete. Its source-only
+contract and implementation define a grammar for landing and
 the eight primary node workspaces, exact local-profile resolution states, and
 structural URL-field exclusion with explicit alias-provenance deferral, without
 changing the production sentinel or adding React routing,
 adapters, persistence, node calls, object identifiers, or production styling.
-ADR-0008 is accepted and A-012 passed three fresh independent pre-source
-reviews, so only that bounded implementation is authorized; source and every
-post-source exit gate remain pending. See the
+Its focused matrix passes 25/25, the native aggregate passes 365/365, canonical
+`npm run check` is PASS, and the three final post-source audit tracks are CLEAN
+after one P2 snapshot-order correction and exact replay. ADR-0008 is accepted
+and A-012 is PASS. See the
 [R04.1 routing contract](docs/planning/R04_SHELL_ROUTING.md).
 
 A runnable but intentionally unstyled
@@ -297,10 +298,10 @@ security, and contract/API audits with no unresolved blocking finding. Its
 170/170 focused matrix, 340/340 native aggregate, canonical `npm run check`, and
 fresh final API/contract, security, and corrected evidence/documentation audits
 pass with no unresolved P0/P1 or correction-required P2. A-011 is PASS, and
-contract-first R04 is the next product-behavior work. Its first bounded slice
-is the accepted, source-authorized R04.1 canonical shell-routing contract;
-implementation, post-source evidence, the full fixture shell, and live behavior
-remain later gates.
+contract-first R04 continues. Its first bounded slice,
+R04.1 canonical source-only shell routing, is complete under ADR-0008 and A-012.
+Contract-first R04.2, the full fixture shell, and live behavior remain later
+gates.
 DefraDB capability discovery, complete CLI parity, node lifecycle/control-plane
 design, workbench synthesis, upstream bump policy, R00 direction package, and
 the non-final spectral/identity review artifacts are complete. All eighteen R01

@@ -9,12 +9,13 @@
 - Product: DefraStudio, a local-first development and operations interface for
   DefraDB.
 - Phase: pre-production evidence and coordination foundation with open R01/R02
-  external evidence. The bounded source-only R03.5 command gateway is complete;
-  contract-first R04 is the next product-behavior work.
-- Latest completed product-behavior stage: R03.5 under ADR-0007. Its 170/170
-  focused matrix, 340/340 native aggregate, canonical `npm run check`, and fresh
-  final API/contract, security, and corrected evidence/documentation audits pass
-  with no unresolved P0/P1 or correction-required P2. A-011 is PASS.
+  external evidence. R04.1 canonical source-only routing is complete;
+  contract-first R04.2 is next.
+- Latest completed product-behavior stage: R04.1 under ADR-0008. Its 25/25
+  focused matrix, 365/365 native aggregate, canonical `npm run check`, and three
+  final post-source audit tracks pass after one corrected P2. A-012 is PASS.
+  R03.5 under ADR-0007 previously completed its 170/170 focused matrix, 340/340
+  aggregate, canonical gate, and clean final audits; A-011 is PASS.
   R03.4 centralized redaction and structured diagnostics is complete under
   ADR-0006.
   R03.3 deterministic parameter preparation and Studio build identity is
@@ -116,14 +117,12 @@
   still exposes no wire, admission, execution, adapter, observation, node, or UI
   path. The exact-tree aggregate and all three fresh final audit tracks are
   clean; A-011 is PASS.
-- Next action: implement the accepted R04.1 canonical shell-routing contract
-  after three clean independent pre-source reviews. ADR-0008 is accepted and
-  A-012 is `PRE-SOURCE PASS; SOURCE PENDING`. The slice is limited to pure
-  application-owned path parse/serialize
-  and bounded local profile-directory resolution for landing plus eight primary
-  workspaces. It preserves R03.5's no-adapter/no-I/O boundary and does not
-  authorize React presentation, router/history integration, persistence,
-  object identifiers in URLs, or R01 candidate promotion.
+- Next action: frame, freeze, and independently audit contract-first R04.2
+  before source. R04.1 canonical source-only routing is complete under ADR-0008
+  and A-012 PASS after 25/25 focused tests, a 365/365 aggregate, canonical full
+  validation, one corrected P2, and three clean final audit tracks. R04.2 must
+  preserve the no-adapter/no-I/O boundary, public-alias/browser-sink deferral,
+  narrow presentation import, and lack of object routes or promoted styling.
   In a
   browser/registry-capable
   environment, separately close the still-required R01 rendered evidence and
@@ -166,9 +165,8 @@
   evidence/documentation audits with no unresolved P0/P1 or correction-required
   P2. A-011 is PASS.
 - [ ] R04 - Build the fixture-first shell, routing, context bar, and inspector.
-  R04.1 canonical routing is accepted/source-authorized under ADR-0008 after
-  three clean A-012 pre-source reviews; implementation and post-source gates
-  remain pending.
+  R04.1 canonical source-only routing is complete under ADR-0008 and A-012;
+  contract-first R04.2 and the full R04 exit remain pending.
 - [ ] R05 - Restore historical data-workflow parity behind normalized adapters.
 - [ ] R06 - Integrate the DQL workbench and safe OpenAPI reference workflows.
 - [ ] R07 - Prove embedded and hosted-direct delivery.

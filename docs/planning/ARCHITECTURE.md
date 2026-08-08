@@ -44,15 +44,16 @@ A-011 is PASS.
 Neither slice adds an adapter, transport, wire request, node effect, storage,
 clock, sink, command execution, or UI.
 
-The accepted R04.1 slice is governed by
+The completed R04.1 slice is governed by
 [R04_SHELL_ROUTING.md](R04_SHELL_ROUTING.md) and ADR-0008. It may add only pure
 application-owned canonical shell-route parsing, serialization, and bounded
-local profile-directory resolution. Three clean A-012 pre-source reviews
-authorize only that bounded source implementation, which remains pending. The
+local profile-directory resolution. A-012 is PASS after its focused/full gates,
+one corrected post-source P2, and three clean final audit tracks. The
 Studio package continues to reject the
 `@defrastudio/application` package root: a later presentation slice needs a
 narrow shell-specific entry point so R03 authority constructors do not become
-presentation dependencies by accident.
+presentation dependencies by accident. That narrow composition remains an
+independently gated R04.2 concern.
 
 ## Runtime modes
 

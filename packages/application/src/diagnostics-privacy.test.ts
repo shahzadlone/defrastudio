@@ -591,6 +591,12 @@ void test("package roots quarantine generic diagnostic and private provenance se
     assert.equal(domainExports.includes(forbidden), false);
   }
   for (const exported of [...applicationExports, ...domainExports]) {
+    if (
+      exported === "serializeShellRoutePath" ||
+      exported === "shellRouteSerializationFailures"
+    ) {
+      continue;
+    }
     assert.doesNotMatch(
       exported,
       /(?:redact|logger|serializ|raw-detail|raw-event|arbitrary-event|attest-safe-message)/iu,

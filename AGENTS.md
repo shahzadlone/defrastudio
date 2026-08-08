@@ -102,9 +102,13 @@ Read the relevant specialist contract before touching its area:
 
 ## Current state
 
-- Latest completed product-behavior stage: the bounded source-only R03.5 command
-  gateway under ADR-0007. Its 170/170 focused matrix and 340/340 native
-  aggregate pass, canonical `npm run check` is PASS, and the fresh final API/
+- Latest completed product-behavior stage: R04.1 canonical source-only shell
+  routing under ADR-0008. Its 25/25 focused matrix, 365/365 native aggregate,
+  canonical `npm run check`, and final API/contract, security/privacy, and
+  evidence/architecture reviews are CLEAN after one P2 snapshot-order
+  correction and exact replay. A-012 is PASS. The bounded R03.5 command gateway
+  under ADR-0007 previously completed its 170/170 focused matrix and 340/340
+  native aggregate; canonical `npm run check` and the fresh final API/
   contract, security, and corrected evidence/documentation audits are CLEAN
   with no unresolved P0/P1 or correction-required P2. A-011 is PASS.
   R03.4 centralized redaction and structured diagnostics is complete under
@@ -146,6 +150,9 @@ Read the relevant specialist contract before touching its area:
   API/contract, security, and corrected evidence/documentation audits pass on
   the exact tree. A-011 is PASS with no unresolved P0/P1 or correction-required
   P2.
+  R04.1 adds only pure canonical path parse/serialize and bounded local profile-
+  directory resolution. It adds no React, history, persistence, adapter, node,
+  I/O, R03 authority, or production-style behavior.
   The
   isolated R01 component workbench is a fixture-only candidate and must stay
   outside the production application entry until its gates pass.
@@ -167,18 +174,14 @@ Read the relevant specialist contract before touching its area:
   validation, and outlined lockups remain open.
 - Architecture: React, strict TypeScript, Vite static output, and npm repository
   truth are locked by ADR-0002. All feature dependencies remain gated.
-- Current priority: implement the accepted R04.1 canonical shell-routing
-  contract after its three clean independent pre-source reviews. A-008 through
-  A-011 are PASS; R03.5's exact-tree aggregate and fresh final independent
-  audits are clean. R04.1 is limited
-  to pure application-owned parsing, serialization, and local profile-directory
-  resolution for landing plus the eight primary workspaces. It cannot infer
-  authorization for React presentation, router/history integration, adapters,
-  persistence, transport, node calls, wire materialization, request admission/
-  dispatch, command execution, object identifiers in URLs, or promoted UI
-  styling. Its normative owner is
-  [R04_SHELL_ROUTING.md](docs/planning/R04_SHELL_ROUTING.md), with accepted
-  ADR-0008 and A-012 at `PRE-SOURCE PASS; SOURCE PENDING`.
+- Current priority: frame, freeze, and independently audit contract-first R04.2
+  before source. R04.1 is complete under
+  [R04_SHELL_ROUTING.md](docs/planning/R04_SHELL_ROUTING.md), accepted ADR-0008,
+  and A-012 PASS. R04.2 must preserve the public-alias/browser-sink deferral and
+  use a deliberately narrow presentation import; R04.1 does not authorize React
+  presentation, router/history integration, adapters, persistence, transport,
+  node calls, wire materialization, request admission/dispatch, command
+  execution, object identifiers in URLs, or promoted UI styling.
   Keep R01 candidate styling isolated and
   preserve the accepted eighteen-choice baseline. Separately capture the open
   browser evidence and certify the exact registry-backed R02 graph when those

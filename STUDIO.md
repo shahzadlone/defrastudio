@@ -1653,18 +1653,19 @@ stop before wire materialization or admission. The final exact-tree aggregate
 passes 340/340 native tests, including the 170/170 focused R03.5 matrix, through
 canonical `npm run check`. Fresh final API/contract, security, and corrected
 evidence/documentation audits are CLEAN with no unresolved P0/P1 or correction-
-required P2; A-011 is PASS. Contract-first R04 is now the next product-behavior
-work. The first accepted R04.1 slice freezes only
+required P2; A-011 is PASS. Contract-first R04 continues. The completed R04.1
+slice freezes only
 [canonical source-level shell routing](docs/planning/R04_SHELL_ROUTING.md):
 landing plus the eight primary workspaces, opaque local profile keys,
-and distinct resolved/missing/directory-unavailable/invalid states. It remains
-source-pending after accepted ADR-0008 and three clean A-012 pre-source audits;
-only its bounded implementation is authorized. R04.1 adds no
+and distinct resolved/missing/directory-unavailable/invalid states. Its 25/25
+focused matrix, 365/365 native aggregate, canonical full gate, and three final
+post-source audit tracks pass after one P2 snapshot-order correction; A-012 is
+PASS. R04.1 adds no
 React shell, router/history integration, object route, profile persistence,
 adapter, capability handshake, node call, or promoted R01 styling. Later R04
 slices build the semantic fixture shell, context bar, navigator, inspector,
-tray, profiles, capability handshake, and adapter seams; none is implemented
-yet.
+tray, profiles, capability handshake, and adapter seams; they remain contract-
+first R04.2 and later work.
 
 ### R05-R08 - native data workbench
 

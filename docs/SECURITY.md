@@ -23,9 +23,11 @@ replay, with no unresolved P0/P1/P2. The bounded R03.5 source-only command
 gateway is complete after its exact-tree aggregate and fresh final independent
 audits passed. A-011 is PASS with no unresolved P0/P1 or correction-required
 P2. No release is supported yet.
-The accepted R04.1 canonical shell-routing contract passed three fresh
-independent pre-source reviews. ADR-0008 is accepted and A-012 authorizes only
-the bounded source implementation; source and post-source review remain pending.
+R04.1 canonical source-only shell routing is complete under accepted ADR-0008
+and A-012 PASS. Its first post-source reviews found one P2 post-capture proxy
+reread; the ordering correction, regression, exact replay, and three final
+independent review tracks are CLEAN with no unresolved P0/P1 or correction-
+required P2.
 Security defects in the planning and decision
 artifacts, isolated component workbench, domain/application packages, npm
 workspace, neutral sentinel, lockfile, build/quality tools, or CI definition
@@ -110,8 +112,8 @@ should still be reported and corrected before production promotion.
   network, node, command, request, diagnostic, DOM, or presentation work.
   Invalid input receives a fixed non-echoing reason and never redirects to a
   plausible workspace. Browser use remains blocked on future owner-issued
-  public-alias provenance. The contract is accepted and source-authorized, but
-  no implementation or post-source evidence is present yet.
+  public-alias provenance. The bounded implementation and post-source evidence
+  are complete; no browser/history sink or broader R04 behavior is authorized.
 - The R01 component workbench builds separately into
   `dist/component-workbench`, is visibly candidate-only and no-indexed, uses a
   local-only CSP and illustrative fixtures, and contains no adapter, request,

@@ -1,0 +1,137 @@
+{
+  "contract": {
+    "profileDirectoryRevision": "defrastudio-shell-profile-directory-v1",
+    "routeRevision": "defrastudio-shell-route-v1"
+  },
+  "disclaimer": "Fixture profile membership is local-only navigation evidence; no node was contacted.",
+  "invalidReasons": [
+    "not-string",
+    "empty",
+    "too-long",
+    "control-character",
+    "non-ascii",
+    "query-or-fragment-forbidden",
+    "encoded-input-forbidden",
+    "backslash-forbidden",
+    "absolute-path-required",
+    "non-canonical-path",
+    "invalid-node-profile-key",
+    "unknown-workspace"
+  ],
+  "limits": {
+    "maximumDirectoryEntries": 256,
+    "maximumDirectoryKeyCodeUnits": 32768,
+    "maximumPathLength": 142
+  },
+  "profileDirectoryResolutionReasons": [
+    "not-loaded",
+    "source-unavailable",
+    "unsupported-revision",
+    "invalid-source"
+  ],
+  "profileDirectorySourceUnavailableReasons": [
+    "not-loaded",
+    "source-unavailable",
+    "invalid-source"
+  ],
+  "resolutionStates": [
+    "resolved",
+    "profile-missing",
+    "profile-directory-unavailable",
+    "invalid-route"
+  ],
+  "routes": {
+    "landing": {
+      "path": "/",
+      "route": {
+        "kind": "landing",
+        "revision": "defrastudio-shell-route-v1"
+      }
+    },
+    "workspaces": [
+      {
+        "path": "/n/fixture-node/overview",
+        "route": {
+          "kind": "workspace",
+          "nodeProfileKey": "fixture-node",
+          "revision": "defrastudio-shell-route-v1",
+          "workspace": "overview"
+        }
+      },
+      {
+        "path": "/n/fixture-node/data",
+        "route": {
+          "kind": "workspace",
+          "nodeProfileKey": "fixture-node",
+          "revision": "defrastudio-shell-route-v1",
+          "workspace": "data"
+        }
+      },
+      {
+        "path": "/n/fixture-node/query",
+        "route": {
+          "kind": "workspace",
+          "nodeProfileKey": "fixture-node",
+          "revision": "defrastudio-shell-route-v1",
+          "workspace": "query"
+        }
+      },
+      {
+        "path": "/n/fixture-node/history",
+        "route": {
+          "kind": "workspace",
+          "nodeProfileKey": "fixture-node",
+          "revision": "defrastudio-shell-route-v1",
+          "workspace": "history"
+        }
+      },
+      {
+        "path": "/n/fixture-node/network",
+        "route": {
+          "kind": "workspace",
+          "nodeProfileKey": "fixture-node",
+          "revision": "defrastudio-shell-route-v1",
+          "workspace": "network"
+        }
+      },
+      {
+        "path": "/n/fixture-node/access",
+        "route": {
+          "kind": "workspace",
+          "nodeProfileKey": "fixture-node",
+          "revision": "defrastudio-shell-route-v1",
+          "workspace": "access"
+        }
+      },
+      {
+        "path": "/n/fixture-node/operations",
+        "route": {
+          "kind": "workspace",
+          "nodeProfileKey": "fixture-node",
+          "revision": "defrastudio-shell-route-v1",
+          "workspace": "operations"
+        }
+      },
+      {
+        "path": "/n/fixture-node/settings",
+        "route": {
+          "kind": "workspace",
+          "nodeProfileKey": "fixture-node",
+          "revision": "defrastudio-shell-route-v1",
+          "workspace": "settings"
+        }
+      }
+    ]
+  },
+  "serializationFailures": ["invalid-route", "unsupported-revision"],
+  "workspaceIds": [
+    "overview",
+    "data",
+    "query",
+    "history",
+    "network",
+    "access",
+    "operations",
+    "settings"
+  ]
+}

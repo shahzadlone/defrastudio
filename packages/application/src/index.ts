@@ -133,6 +133,34 @@ export {
 } from "./parameter-identity.ts";
 
 export type {
+  ShellProfileDirectoryResolutionReason,
+  ShellProfileDirectorySnapshot,
+  ShellProfileDirectorySourceUnavailableReason,
+  ShellRoute,
+  ShellRouteInvalidReason,
+  ShellRouteParseResult,
+  ShellRouteResolution,
+  ShellRouteSerializationFailure,
+  ShellRouteSerializationResult,
+  ShellWorkspaceId,
+} from "./shell-routing.ts";
+export {
+  maximumShellProfileDirectoryEntries,
+  maximumShellProfileDirectoryKeyCodeUnits,
+  maximumShellRoutePathLength,
+  parseShellRoutePath,
+  resolveShellRoute,
+  serializeShellRoutePath,
+  shellProfileDirectoryContractRevision,
+  shellProfileDirectoryResolutionReasons,
+  shellProfileDirectorySourceUnavailableReasons,
+  shellRouteContractRevision,
+  shellRouteInvalidReasons,
+  shellRouteSerializationFailures,
+  shellWorkspaceIds,
+} from "./shell-routing.ts";
+
+export type {
   NonTransactionSideEffectRequestSpec,
   ReadOwnerPolicy,
   ReadRequestSpec,

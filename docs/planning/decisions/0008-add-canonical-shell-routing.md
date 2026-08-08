@@ -1,6 +1,6 @@
 # ADR-0008: Add canonical source-only shell routing
 
-- Status: accepted; clean pre-source audits passed and bounded source authorized
+- Status: accepted and implemented; A-012 PASS after corrected post-source replay
 - Date: 2026-08-08
 - Decision owners: DefraStudio maintainers
 - Acceptance owner: A-012
