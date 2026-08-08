@@ -428,7 +428,8 @@ candidate tokens and styling in a separate build. Production promotion and
 product behavior still require their owning R01/R02 gates.
 
 Current progress: the npm workspace, exact foundation lockfile, strict
-compiler/linter, neutral static sentinel, native test, import-boundary,
+compiler/linter, initial neutral static foundation now replaced by the bounded
+R04.2 fixture, native test, import-boundary,
 distribution/CSP/bundle, license, deterministic-build, and CI definitions are
 implemented. Registry-backed exact `npm ci --ignore-scripts`/advisory
 certification and the remaining browser/accessibility/fixture deliverables stay
@@ -500,7 +501,8 @@ diagnostic sink, or production UI.
 
 Exit: PASS. Pure and integration tests prove no unknown-to-success promotion,
 no cross-context protected cache reuse, and no command bypass. Contract-first
-R04 continues with R04.1 complete and R04.2 next.
+R04 continues with R04.1 and R04.2 complete; the next slice is not yet
+contracted.
 
 ### R04 - Fixture-first application shell
 
@@ -514,8 +516,9 @@ pre-source reviews authorized its bounded source implementation; 25/25 focused
 tests, the 365/365 aggregate, canonical validation, one corrected post-source
 P2, and three clean final reviews now close A-012. It adds no React shell,
 router/history integration, persistence, object identifier route, adapter,
-capability handshake, node call, or production styling. Contract-first R04.2
-and the remaining deliverables below require later independent gates.
+capability handshake, node call, or production styling. R04.2 has since
+completed through its independent A-013 gates; the remaining deliverables below
+require later independent gates.
 
 The accepted bounded R04.2 slice is governed by
 [R04_FIXTURE_SHELL.md](R04_FIXTURE_SHELL.md), ADR-0009, and A-013. It may add
@@ -524,8 +527,10 @@ fixture with non-interactive workspace vocabulary. Interactive and browser
 navigation, public alias issuance, persistence, authentic context, adapters/
 node calls, R03 authorities, object routes, and promoted styling remain
 deferred. Its pre-source gate passed three fresh exact-tree review tracks after
-one semantic correction. Implementation is authorized and next but not yet
-present; source-exit evidence remains pending.
+one semantic correction. The bounded facade, 50-row golden, seven-region static
+fixture, exact internal edge, and source/bundle quarantine are implemented;
+automated source-exit evidence is green. Three final corrected-tree reviews are
+CLEAN with no unresolved P0/P1/P2; A-013 is PASS.
 
 Deliverables:
 

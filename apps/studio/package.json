@@ -17,6 +17,7 @@
     "preview:workbench": "vite preview --config vite.workbench.config.ts --host 127.0.0.1 --strictPort"
   },
   "dependencies": {
+    "@defrastudio/application": "0.0.0",
     "react": "19.2.6",
     "react-dom": "19.2.6"
   }

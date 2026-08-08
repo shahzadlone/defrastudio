@@ -59,9 +59,11 @@ ordinary external runtime scan.
 | `@types/react-dom` | 19.2.3 | development | MIT | React DOM 19 declarations |
 
 Exact pins are deliberate. npm is the only lockfile truth; consumer-manager
-examples must not add another lockfile. React and React DOM are the only code
-that enters the browser bundle. All other packages are build-time tools or
-type declarations.
+examples must not add another lockfile. React, React DOM, and Scheduler are the
+only third-party code that enters the browser bundle. DefraStudio-authored
+presentation code, the exact fixture-shell facade, R04.1 routing, and the
+narrow node-profile-key parser also enter that bundle. All other external
+packages are build-time tools or type declarations.
 
 No Vite React plugin is included in this slice. The sentinel uses ordinary
 ESM/TypeScript transforms and does not promise React Fast Refresh; adding that
@@ -73,9 +75,11 @@ certified.
 | Source workspace | Exact dependency | Target workspace | Scope | Distribution treatment |
 |---|---|---|---|---|
 | `@defrastudio/application` | `@defrastudio/domain@0.0.0` | `packages/domain/package.json` | runtime | Private internal link; not a third-party runtime package |
+| `@defrastudio/studio` | `@defrastudio/application@0.0.0` | `packages/application/package.json` | runtime | Private internal link; only `@defrastudio/application/fixture-shell` is presentation-authorized |
 
-ADR-0004 authorizes this one-way coordination boundary. Both source and target
-must remain private, permissively licensed repository workspaces selected from
+ADR-0004 authorizes the application-to-domain edge; ADR-0009 authorizes the
+Studio-to-application edge. Every source and target must remain private,
+permissively licensed repository workspaces selected from
 the root `package.json` npm `workspaces` declaration. The application
 declaration must use the target's exact manifest version, its lockfile workspace
 declaration must match, and npm's `node_modules/@defrastudio/domain` entry must
@@ -91,7 +95,7 @@ and dependency/platform independent. React, React DOM, Scheduler, and every
 other external lockfile package retain the existing registry, integrity,
 license, scope, and distributed-runtime closure checks.
 
-### Authorized R04.2 internal edge - not yet locked
+### Locked R04.2 internal edge
 
 ADR-0009 and A-013 authorize this second private link for the bounded source
 implementation:
@@ -100,18 +104,18 @@ implementation:
 |---|---|---|---|---|
 | `@defrastudio/studio` | `@defrastudio/application@0.0.0` | `packages/application/package.json` | runtime | `@defrastudio/application/fixture-shell` only |
 
-The dependency would add no third-party package, but it is not present in the
-current manifest, lockfile, or machine allowlist and must not be described as
-locked until the R04.2 source changes land together. Boundary policy must
-permit only the exact subpath and continue to reject the application root and
-all other subpaths. The application package remains private MIT source selected
-by the root npm workspaces declaration; the existing workspace-link identity,
-version, target, license, and runtime-closure checks apply unchanged.
+The dependency adds no third-party package. It is present atomically in the
+manifest, lockfile, and machine allowlist revision `R04-FIXTURE-SHELL-01`.
+Boundary policy permits only the exact subpath and rejects the application root
+and all other subpaths. The application package remains private MIT source
+selected by the root npm workspaces declaration; the existing workspace-link
+identity, version, target, license, and runtime-closure checks apply unchanged.
 
-When implemented, the register revision, private-link count, machine allowlist,
-manifest, lockfile, tests, and statement about which code enters the browser
-bundle must be updated atomically. No registry-backed third-party install is
-needed for this internal link, but the ordinary exact-tree license and
+Application routing imports only `@defrastudio/domain/node-profile-key`, whose
+entry exposes the syntactic key parser/type without the domain root's unrelated
+R03 catalogs. The Studio distribution gate rejects representative R03
+parameter, request, stream, and build-identity catalog fragments. No registry-
+backed third-party install was required; ordinary exact-tree license and
 distribution gates still apply.
 
 ## Gate evidence
@@ -158,8 +162,8 @@ accepted 8.0.16 pin is above that floor.
 React's previously reviewed server-component advisories identify patched 19.2
 releases no later than the 19.2.6 foundation version locked here. The current
 19.2.8 release is newer, but this documentation review neither installs nor
-security-certifies it. This client-only static sentinel does not expose a React
-Server Components transport; the runtime pin is still re-audited as a normal
+security-certifies it. This client-only static application does not expose a
+React Server Components transport; the runtime pin is still re-audited as a normal
 dependency and is not exempted by that architecture choice.
 
 An isolated npm advisory-cache probe reported zero findings for the available
@@ -174,7 +178,7 @@ zero-finding result as current evidence.
 
 - The application build is static ESM with a relative Vite base and an explicit
   ES2022 output target. There is no runtime Node dependency.
-- The initial sentinel has no dynamic import, worker, remote asset, inline
+- The bounded semantic fixture has no dynamic import, worker, remote asset, inline
   script, inline style, WebAssembly, or network request.
 - The distribution check rejects direct, indirect, computed, reflective, and
   constructor-chain dynamic-code variants; string timers; source maps; any
@@ -198,7 +202,7 @@ zero-finding result as current evidence.
 
 None of the accepted dependencies is a UI component or interaction primitive,
 so dependency-specific keyboard and screen-reader behavior is not applicable.
-The neutral sentinel uses native landmarks and text only. Node's built-in test
+The bounded semantic fixture uses native landmarks and text only. Node's built-in test
 runner renders it through `react-dom/server`; no test framework or DOM emulator
 is added. Browser and assistive-technology suites remain open rather than being
 represented by placeholder scripts.

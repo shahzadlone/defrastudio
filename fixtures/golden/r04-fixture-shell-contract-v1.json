@@ -1,0 +1,625 @@
+{
+  "compositionFailures": [
+    "invalid-scenario",
+    "invalid-workspace-selection",
+    "fixture-contract-violation"
+  ],
+  "contract": {
+    "fixtureShellRevision": "defrastudio-fixture-shell-v1",
+    "profileDirectoryRevision": "defrastudio-shell-profile-directory-v1",
+    "routeRevision": "defrastudio-shell-route-v1"
+  },
+  "defaultSelection": {
+    "scenario": "workspace",
+    "workspace": "overview"
+  },
+  "disclosure": "Illustrative fixture only. No node is connected or contacted, and no request or command is sent.",
+  "evidence": {
+    "fixtureSource": "synthetic-fixture",
+    "nodeContacted": false,
+    "profileMembership": "local-only"
+  },
+  "presentationCopy": {
+    "contextRows": [
+      {
+        "id": "profile",
+        "label": "Profile",
+        "value": "Synthetic fixture"
+      },
+      {
+        "id": "endpoint",
+        "label": "Endpoint",
+        "value": "Not supplied"
+      },
+      {
+        "id": "node-identity",
+        "label": "Node identity",
+        "value": "Not observed"
+      },
+      {
+        "id": "environment",
+        "label": "Environment",
+        "value": "Fixture only"
+      },
+      {
+        "id": "actor",
+        "label": "Actor",
+        "value": "Not supplied"
+      },
+      {
+        "id": "api-contract",
+        "label": "API / contract",
+        "value": "Not observed"
+      },
+      {
+        "id": "transaction",
+        "label": "Transaction",
+        "value": "None"
+      },
+      {
+        "id": "live-state",
+        "label": "Live state",
+        "value": "Not observed"
+      },
+      {
+        "id": "read-only-policy",
+        "label": "Read-only policy",
+        "value": "No operation available"
+      }
+    ],
+    "inspectorBody": "No object is selected. This fixture does not load node data.",
+    "messages": [
+      {
+        "body": "Profile selection is not implemented in this illustrative fixture.",
+        "heading": "Choose a node profile",
+        "id": "landing"
+      },
+      {
+        "body": "Profile and observed node state",
+        "heading": "Overview",
+        "id": "workspace-overview"
+      },
+      {
+        "body": "Collections, schemas, and documents",
+        "heading": "Data",
+        "id": "workspace-data"
+      },
+      {
+        "body": "DQL authoring, results, and Explain",
+        "heading": "Query",
+        "id": "workspace-query"
+      },
+      {
+        "body": "Commits, causal history, and time travel",
+        "heading": "History & Verify",
+        "id": "workspace-history"
+      },
+      {
+        "body": "Peers, interests, replication, and synchronization",
+        "heading": "Network",
+        "id": "workspace-network"
+      },
+      {
+        "body": "Actors, DAC, NAC, policies, and relations",
+        "heading": "Access",
+        "id": "workspace-access"
+      },
+      {
+        "body": "Node lifecycle, tasks, transfer, and receipts",
+        "heading": "Operations",
+        "id": "workspace-operations"
+      },
+      {
+        "body": "Workspace, appearance, privacy, and runtime preferences",
+        "heading": "Settings",
+        "id": "workspace-settings"
+      },
+      {
+        "body": "The synthetic fixture profile is absent from the local fixture directory.",
+        "heading": "Profile not found",
+        "id": "profile-missing"
+      },
+      {
+        "body": "The local fixture directory has not been loaded.",
+        "heading": "Profile directory not loaded",
+        "id": "directory-not-loaded"
+      },
+      {
+        "body": "The local fixture directory source is unavailable.",
+        "heading": "Profile directory unavailable",
+        "id": "directory-source-unavailable"
+      },
+      {
+        "body": "The local fixture directory uses an unsupported contract revision.",
+        "heading": "Profile directory version unavailable",
+        "id": "directory-unsupported-revision"
+      },
+      {
+        "body": "The local fixture directory failed its fixed structural contract.",
+        "heading": "Profile directory invalid",
+        "id": "directory-invalid-source"
+      },
+      {
+        "body": "The synthetic route is intentionally non-canonical.",
+        "heading": "Route fixture invalid",
+        "id": "invalid-route"
+      },
+      {
+        "body": "The requested fixture scenario is not available.",
+        "heading": "Fixture selection invalid",
+        "id": "invalid-scenario"
+      },
+      {
+        "body": "The requested fixture workspace is not available.",
+        "heading": "Workspace fixture invalid",
+        "id": "invalid-workspace-selection"
+      },
+      {
+        "body": "The fixture did not match the accepted shell-routing contract.",
+        "heading": "Fixture contract unavailable",
+        "id": "fixture-contract-violation"
+      }
+    ],
+    "productTitle": "DefraStudio",
+    "resultsActivityBody": "No result or activity is available. This fixture makes no request.",
+    "stagedActionsBody": "No action is staged. This fixture cannot dispatch commands."
+  },
+  "presentationStates": [
+    "landing",
+    "workspace",
+    "profile-missing",
+    "profile-directory-unavailable",
+    "invalid-route"
+  ],
+  "scenarioExpectations": [
+    {
+      "messageId": "landing",
+      "reason": null,
+      "scenario": "landing",
+      "state": "landing",
+      "workspace": null
+    },
+    {
+      "messageId": "workspace-overview",
+      "reason": null,
+      "scenario": "workspace",
+      "state": "workspace",
+      "workspace": "overview"
+    },
+    {
+      "messageId": "workspace-data",
+      "reason": null,
+      "scenario": "workspace",
+      "state": "workspace",
+      "workspace": "data"
+    },
+    {
+      "messageId": "workspace-query",
+      "reason": null,
+      "scenario": "workspace",
+      "state": "workspace",
+      "workspace": "query"
+    },
+    {
+      "messageId": "workspace-history",
+      "reason": null,
+      "scenario": "workspace",
+      "state": "workspace",
+      "workspace": "history"
+    },
+    {
+      "messageId": "workspace-network",
+      "reason": null,
+      "scenario": "workspace",
+      "state": "workspace",
+      "workspace": "network"
+    },
+    {
+      "messageId": "workspace-access",
+      "reason": null,
+      "scenario": "workspace",
+      "state": "workspace",
+      "workspace": "access"
+    },
+    {
+      "messageId": "workspace-operations",
+      "reason": null,
+      "scenario": "workspace",
+      "state": "workspace",
+      "workspace": "operations"
+    },
+    {
+      "messageId": "workspace-settings",
+      "reason": null,
+      "scenario": "workspace",
+      "state": "workspace",
+      "workspace": "settings"
+    },
+    {
+      "messageId": "profile-missing",
+      "reason": null,
+      "scenario": "profile-missing",
+      "state": "profile-missing",
+      "workspace": "overview"
+    },
+    {
+      "messageId": "profile-missing",
+      "reason": null,
+      "scenario": "profile-missing",
+      "state": "profile-missing",
+      "workspace": "data"
+    },
+    {
+      "messageId": "profile-missing",
+      "reason": null,
+      "scenario": "profile-missing",
+      "state": "profile-missing",
+      "workspace": "query"
+    },
+    {
+      "messageId": "profile-missing",
+      "reason": null,
+      "scenario": "profile-missing",
+      "state": "profile-missing",
+      "workspace": "history"
+    },
+    {
+      "messageId": "profile-missing",
+      "reason": null,
+      "scenario": "profile-missing",
+      "state": "profile-missing",
+      "workspace": "network"
+    },
+    {
+      "messageId": "profile-missing",
+      "reason": null,
+      "scenario": "profile-missing",
+      "state": "profile-missing",
+      "workspace": "access"
+    },
+    {
+      "messageId": "profile-missing",
+      "reason": null,
+      "scenario": "profile-missing",
+      "state": "profile-missing",
+      "workspace": "operations"
+    },
+    {
+      "messageId": "profile-missing",
+      "reason": null,
+      "scenario": "profile-missing",
+      "state": "profile-missing",
+      "workspace": "settings"
+    },
+    {
+      "messageId": "directory-not-loaded",
+      "reason": "not-loaded",
+      "scenario": "directory-not-loaded",
+      "state": "profile-directory-unavailable",
+      "workspace": "overview"
+    },
+    {
+      "messageId": "directory-not-loaded",
+      "reason": "not-loaded",
+      "scenario": "directory-not-loaded",
+      "state": "profile-directory-unavailable",
+      "workspace": "data"
+    },
+    {
+      "messageId": "directory-not-loaded",
+      "reason": "not-loaded",
+      "scenario": "directory-not-loaded",
+      "state": "profile-directory-unavailable",
+      "workspace": "query"
+    },
+    {
+      "messageId": "directory-not-loaded",
+      "reason": "not-loaded",
+      "scenario": "directory-not-loaded",
+      "state": "profile-directory-unavailable",
+      "workspace": "history"
+    },
+    {
+      "messageId": "directory-not-loaded",
+      "reason": "not-loaded",
+      "scenario": "directory-not-loaded",
+      "state": "profile-directory-unavailable",
+      "workspace": "network"
+    },
+    {
+      "messageId": "directory-not-loaded",
+      "reason": "not-loaded",
+      "scenario": "directory-not-loaded",
+      "state": "profile-directory-unavailable",
+      "workspace": "access"
+    },
+    {
+      "messageId": "directory-not-loaded",
+      "reason": "not-loaded",
+      "scenario": "directory-not-loaded",
+      "state": "profile-directory-unavailable",
+      "workspace": "operations"
+    },
+    {
+      "messageId": "directory-not-loaded",
+      "reason": "not-loaded",
+      "scenario": "directory-not-loaded",
+      "state": "profile-directory-unavailable",
+      "workspace": "settings"
+    },
+    {
+      "messageId": "directory-source-unavailable",
+      "reason": "source-unavailable",
+      "scenario": "directory-source-unavailable",
+      "state": "profile-directory-unavailable",
+      "workspace": "overview"
+    },
+    {
+      "messageId": "directory-source-unavailable",
+      "reason": "source-unavailable",
+      "scenario": "directory-source-unavailable",
+      "state": "profile-directory-unavailable",
+      "workspace": "data"
+    },
+    {
+      "messageId": "directory-source-unavailable",
+      "reason": "source-unavailable",
+      "scenario": "directory-source-unavailable",
+      "state": "profile-directory-unavailable",
+      "workspace": "query"
+    },
+    {
+      "messageId": "directory-source-unavailable",
+      "reason": "source-unavailable",
+      "scenario": "directory-source-unavailable",
+      "state": "profile-directory-unavailable",
+      "workspace": "history"
+    },
+    {
+      "messageId": "directory-source-unavailable",
+      "reason": "source-unavailable",
+      "scenario": "directory-source-unavailable",
+      "state": "profile-directory-unavailable",
+      "workspace": "network"
+    },
+    {
+      "messageId": "directory-source-unavailable",
+      "reason": "source-unavailable",
+      "scenario": "directory-source-unavailable",
+      "state": "profile-directory-unavailable",
+      "workspace": "access"
+    },
+    {
+      "messageId": "directory-source-unavailable",
+      "reason": "source-unavailable",
+      "scenario": "directory-source-unavailable",
+      "state": "profile-directory-unavailable",
+      "workspace": "operations"
+    },
+    {
+      "messageId": "directory-source-unavailable",
+      "reason": "source-unavailable",
+      "scenario": "directory-source-unavailable",
+      "state": "profile-directory-unavailable",
+      "workspace": "settings"
+    },
+    {
+      "messageId": "directory-unsupported-revision",
+      "reason": "unsupported-revision",
+      "scenario": "directory-unsupported-revision",
+      "state": "profile-directory-unavailable",
+      "workspace": "overview"
+    },
+    {
+      "messageId": "directory-unsupported-revision",
+      "reason": "unsupported-revision",
+      "scenario": "directory-unsupported-revision",
+      "state": "profile-directory-unavailable",
+      "workspace": "data"
+    },
+    {
+      "messageId": "directory-unsupported-revision",
+      "reason": "unsupported-revision",
+      "scenario": "directory-unsupported-revision",
+      "state": "profile-directory-unavailable",
+      "workspace": "query"
+    },
+    {
+      "messageId": "directory-unsupported-revision",
+      "reason": "unsupported-revision",
+      "scenario": "directory-unsupported-revision",
+      "state": "profile-directory-unavailable",
+      "workspace": "history"
+    },
+    {
+      "messageId": "directory-unsupported-revision",
+      "reason": "unsupported-revision",
+      "scenario": "directory-unsupported-revision",
+      "state": "profile-directory-unavailable",
+      "workspace": "network"
+    },
+    {
+      "messageId": "directory-unsupported-revision",
+      "reason": "unsupported-revision",
+      "scenario": "directory-unsupported-revision",
+      "state": "profile-directory-unavailable",
+      "workspace": "access"
+    },
+    {
+      "messageId": "directory-unsupported-revision",
+      "reason": "unsupported-revision",
+      "scenario": "directory-unsupported-revision",
+      "state": "profile-directory-unavailable",
+      "workspace": "operations"
+    },
+    {
+      "messageId": "directory-unsupported-revision",
+      "reason": "unsupported-revision",
+      "scenario": "directory-unsupported-revision",
+      "state": "profile-directory-unavailable",
+      "workspace": "settings"
+    },
+    {
+      "messageId": "directory-invalid-source",
+      "reason": "invalid-source",
+      "scenario": "directory-invalid-source",
+      "state": "profile-directory-unavailable",
+      "workspace": "overview"
+    },
+    {
+      "messageId": "directory-invalid-source",
+      "reason": "invalid-source",
+      "scenario": "directory-invalid-source",
+      "state": "profile-directory-unavailable",
+      "workspace": "data"
+    },
+    {
+      "messageId": "directory-invalid-source",
+      "reason": "invalid-source",
+      "scenario": "directory-invalid-source",
+      "state": "profile-directory-unavailable",
+      "workspace": "query"
+    },
+    {
+      "messageId": "directory-invalid-source",
+      "reason": "invalid-source",
+      "scenario": "directory-invalid-source",
+      "state": "profile-directory-unavailable",
+      "workspace": "history"
+    },
+    {
+      "messageId": "directory-invalid-source",
+      "reason": "invalid-source",
+      "scenario": "directory-invalid-source",
+      "state": "profile-directory-unavailable",
+      "workspace": "network"
+    },
+    {
+      "messageId": "directory-invalid-source",
+      "reason": "invalid-source",
+      "scenario": "directory-invalid-source",
+      "state": "profile-directory-unavailable",
+      "workspace": "access"
+    },
+    {
+      "messageId": "directory-invalid-source",
+      "reason": "invalid-source",
+      "scenario": "directory-invalid-source",
+      "state": "profile-directory-unavailable",
+      "workspace": "operations"
+    },
+    {
+      "messageId": "directory-invalid-source",
+      "reason": "invalid-source",
+      "scenario": "directory-invalid-source",
+      "state": "profile-directory-unavailable",
+      "workspace": "settings"
+    },
+    {
+      "messageId": "invalid-route",
+      "reason": "non-canonical-path",
+      "scenario": "invalid-route",
+      "state": "invalid-route",
+      "workspace": null
+    }
+  ],
+  "scenarioIds": [
+    "landing",
+    "workspace",
+    "profile-missing",
+    "directory-not-loaded",
+    "directory-source-unavailable",
+    "directory-unsupported-revision",
+    "directory-invalid-source",
+    "invalid-route"
+  ],
+  "scopeExclusions": [
+    "interactive-navigation",
+    "browser-navigation",
+    "public-alias",
+    "profile-persistence",
+    "authentic-context",
+    "adapters-and-node-io",
+    "commands-and-results",
+    "object-routes",
+    "production-styling",
+    "live-browser-evidence",
+    "full-r04",
+    "r01-rendered-validation",
+    "r02-registry-certification",
+    "cli-parity",
+    "release-support"
+  ],
+  "semanticRegions": [
+    {
+      "id": "product-header",
+      "name": "DefraStudio"
+    },
+    {
+      "id": "active-context",
+      "name": "Fixture context"
+    },
+    {
+      "id": "primary-workspaces",
+      "name": "Primary workspaces"
+    },
+    {
+      "id": "workspace",
+      "name": "Fixture workspace"
+    },
+    {
+      "id": "inspector",
+      "name": "Inspector"
+    },
+    {
+      "id": "results-activity",
+      "name": "Results and activity"
+    },
+    {
+      "id": "action-tray",
+      "name": "Staged actions"
+    }
+  ],
+  "workspaceItems": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "summary": "Profile and observed node state"
+    },
+    {
+      "id": "data",
+      "label": "Data",
+      "summary": "Collections, schemas, and documents"
+    },
+    {
+      "id": "query",
+      "label": "Query",
+      "summary": "DQL authoring, results, and Explain"
+    },
+    {
+      "id": "history",
+      "label": "History & Verify",
+      "summary": "Commits, causal history, and time travel"
+    },
+    {
+      "id": "network",
+      "label": "Network",
+      "summary": "Peers, interests, replication, and synchronization"
+    },
+    {
+      "id": "access",
+      "label": "Access",
+      "summary": "Actors, DAC, NAC, policies, and relations"
+    },
+    {
+      "id": "operations",
+      "label": "Operations",
+      "summary": "Node lifecycle, tasks, transfer, and receipts"
+    },
+    {
+      "id": "settings",
+      "label": "Settings",
+      "summary": "Workspace, appearance, privacy, and runtime preferences"
+    }
+  ]
+}

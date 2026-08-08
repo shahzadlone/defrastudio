@@ -1,5 +1,5 @@
 {
-  "revision": "R03-APPLICATION-01",
+  "revision": "R04-FIXTURE-SHELL-01",
   "directDependencies": [
     {
       "license": "MIT",
@@ -87,6 +87,13 @@
     }
   ],
   "internalWorkspaceDependencies": [
+    {
+      "manifest": "apps/studio/package.json",
+      "name": "@defrastudio/application",
+      "scope": "runtime",
+      "targetManifest": "packages/application/package.json",
+      "version": "0.0.0"
+    },
     {
       "manifest": "packages/application/package.json",
       "name": "@defrastudio/domain",

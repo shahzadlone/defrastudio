@@ -1662,14 +1662,20 @@ focused matrix, 365/365 native aggregate, canonical full gate, and three final
 post-source audit tracks pass after one P2 snapshot-order correction; A-012 is
 PASS. R04.1 adds no
 React shell, router/history integration, object route, profile persistence,
-adapter, capability handshake, node call, or promoted R01 styling. Later R04
-slices build the semantic fixture shell, context bar, navigator, inspector,
-tray, profiles, capability handshake, and adapter seams; they remain contract-
-first R04.2 and later work. Accepted R04.2 is the bounded semantic-frame slice
+adapter, capability handshake, node call, or promoted R01 styling. R04.2 now
+provides the bounded semantic fixture shell. Later R04 slices build interactive
+context, navigation, inspector, tray, profiles, capability handshake, and
+adapter seams; they remain contract-first post-R04.2 work. R04.2 is the bounded
+semantic-frame slice
 under [`R04_FIXTURE_SHELL.md`](docs/planning/R04_FIXTURE_SHELL.md), ADR-0009,
 and A-013. Its clean pre-source gate permits only a sanitized fixture-shell
-facade and visibly illustrative React structure; implementation is authorized
-and next but not yet present, and source-exit evidence remains pending.
+facade and visibly illustrative React structure. The bounded source is now
+present: an exact private application subpath, frozen sanitized projection,
+50-row golden, seven-region static shell, and package/source/bundle quarantine.
+Focused verification and the 382-test native aggregate pass. Three corrected-
+tree contract/API/presentation, security/privacy/boundary, and evidence/
+accessibility/documentation reviews are CLEAN with no unresolved P0/P1/P2;
+A-013 is PASS.
 
 ### R05-R08 - native data workbench
 

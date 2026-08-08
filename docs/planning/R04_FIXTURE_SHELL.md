@@ -2,11 +2,11 @@
 
 ## Status
 
-Accepted pre-source contract. A-013's contract/API, security/privacy/boundary,
-and evidence/accessibility reviews are CLEAN after one corrected P2. Content,
-boundary, full canonical, and `git diff --check` replay pass on the accepted
-tree. The bounded source implementation is authorized; every source-exit and
-post-source gate in section 12 remains pending.
+Completed under A-013. The exact fixture facade, golden, semantic frame,
+package edge, and source/bundle quarantine are present; focused checks and the
+382-test native aggregate pass. Three final corrected-tree contract/API/
+presentation, security/privacy/boundary, and evidence/accessibility/
+documentation reviews are CLEAN with no unresolved P0/P1/P2. A-013 is PASS.
 
 R04.2 is a deliberately narrow presentation slice. It may replace the neutral
 tooling sentinel with a static semantic React fixture, but it does not
@@ -42,6 +42,9 @@ R04.2 may add only:
 - a pure application-owned fixture-shell facade;
 - the exact `@defrastudio/application/fixture-shell` package subpath;
 - a presentation dependency on that exact subpath;
+- the exact `@defrastudio/domain/node-profile-key` package subpath, exposing
+  only the existing syntactic `NodeProfileKey` type and `parseNodeProfileKey`
+  runtime parser for R04.1 application routing;
 - one static semantic React fixture shell whose production entry renders the
   fixed Overview projection;
 - fixed structural regions for disclosure/header, context, primary
@@ -92,11 +95,25 @@ The only authorized presentation import is:
 apps/studio -> @defrastudio/application/fixture-shell
 ```
 
+The complete browser-reachable authored chain is:
+
+```text
+apps/studio
+  -> @defrastudio/application/fixture-shell
+  -> application-private fixture facade
+  -> application-private R04.1 shell routing
+  -> @defrastudio/domain/node-profile-key
+```
+
 The subpath resolves to an explicit entry module that names only the public
 fixture-shell exports. It is not re-exported from the application package root.
 The facade implementation may import only the existing application-owned R04.1
-routing module by a static relative import. It imports no R03 source and
-exposes no R03 symbol.
+routing module by a static relative import. R04.1 routing imports only the exact
+domain parser subpath above; that explicit entry names only the existing parser
+and type and is not a presentation import. The facade imports no R03 source and
+exposes no R03 symbol. The emitted Studio distribution must contain none of the
+quarantined R03 parameter/request/stream/build catalog markers named by the
+distribution gate.
 
 The Studio workspace manifest records a private exact-version internal
 dependency on `@defrastudio/application`. The dependency register, lockfile,
@@ -661,9 +678,11 @@ Source exit requires:
    without claiming that non-secret implementation literals are absent from
    bundled JavaScript;
 7. exact fixture-shell subpath runtime/type exports and package-root absence;
-8. boundary tests permitting only the exact subpath from Studio and rejecting
-   the root, other subpaths, domain, reverse imports, candidate workbench,
-   Node/server modules, adapters, and tools;
+8. boundary tests permitting only the exact fixture subpath from Studio,
+   permitting only `@defrastudio/domain/node-profile-key` from R04.1 routing,
+   proving that domain entry's exact parser-only surface, and rejecting roots,
+   other/deeper subpaths, direct Studio-to-domain imports, reverse imports,
+   candidate workbench, Node/server modules, adapters, and tools;
 9. exact manifest, lockfile, dependency-register, runtime-closure, license, and
    no-new-third-party-dependency checks;
 10. server-rendered landing, every workspace, missing, each unavailable reason,

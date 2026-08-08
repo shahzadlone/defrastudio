@@ -25,12 +25,29 @@ const internalPolicy = {
       targetManifest: "packages/domain/package.json",
       version: "0.0.0",
     },
+    {
+      manifest: "apps/studio/package.json",
+      name: "@defrastudio/application",
+      scope: "runtime",
+      targetManifest: "packages/application/package.json",
+      version: "0.0.0",
+    },
   ],
-  revision: "TEST-INTERNAL-01",
+  revision: "TEST-INTERNAL-02",
 };
 
 /** @type {Map<string, TestManifest>} */
 const internalManifests = new Map([
+  [
+    "apps/studio/package.json",
+    {
+      dependencies: { "@defrastudio/application": "0.0.0" },
+      license: "MIT",
+      name: "@defrastudio/studio",
+      private: true,
+      version: "0.0.0",
+    },
+  ],
   [
     "packages/application/package.json",
     {
@@ -56,6 +73,11 @@ const internalManifests = new Map([
 const internalLock = {
   lockfileVersion: 3,
   packages: {
+    "apps/studio": {
+      dependencies: { "@defrastudio/application": "0.0.0" },
+      name: "@defrastudio/studio",
+      version: "0.0.0",
+    },
     "packages/application": {
       dependencies: { "@defrastudio/domain": "0.0.0" },
       name: "@defrastudio/application",
@@ -73,10 +95,15 @@ const internalLock = {
       link: true,
       resolved: "packages/domain",
     },
+    "node_modules/@defrastudio/studio": {
+      link: true,
+      resolved: "apps/studio",
+    },
   },
 };
 
 const internalWorkspaceManifestPaths = new Set([
+  "apps/studio/package.json",
   "packages/application/package.json",
   "packages/domain/package.json",
 ]);
@@ -102,6 +129,9 @@ void test("root npm workspace patterns derive the trusted manifest set", () => {
 });
 
 void test("private exact workspace links are accepted without becoming distributed runtime packages", () => {
+  assert.equal(internalPolicy.revision, "TEST-INTERNAL-02");
+  assert.equal(internalPolicy.internalWorkspaceDependencies.length, 2);
+  assert.deepEqual(internalPolicy.distributedRuntimePackages, []);
   assert.deepEqual(validateInternalState(), []);
 });
 
@@ -113,6 +143,16 @@ void test("internal workspace declarations must be exact and policy registered",
 
   assertFailure(
     validateInternalState({ manifests: rangedManifests }),
+    /is not exactly pinned/,
+  );
+
+  const rangedStudioManifests = cloneManifests();
+  const studio = rangedStudioManifests.get("apps/studio/package.json");
+  assert.ok(studio?.dependencies);
+  studio.dependencies["@defrastudio/application"] = "workspace:*";
+
+  assertFailure(
+    validateInternalState({ manifests: rangedStudioManifests }),
     /is not exactly pinned/,
   );
 
@@ -407,17 +447,23 @@ void test("internal links do not weaken external registry, integrity, or runtime
 
   const manifests = cloneManifests();
   manifests.set("apps/studio/package.json", {
-    dependencies: { "external-runtime": "1.2.3" },
+    dependencies: {
+      "@defrastudio/application": "0.0.0",
+      "external-runtime": "1.2.3",
+    },
     license: "MIT",
-    name: "studio",
+    name: "@defrastudio/studio",
     private: true,
     version: "0.0.0",
   });
 
   const validCombinedLock = structuredClone(internalLock);
   validCombinedLock.packages["apps/studio"] = {
-    dependencies: { "external-runtime": "1.2.3" },
-    name: "studio",
+    dependencies: {
+      "@defrastudio/application": "0.0.0",
+      "external-runtime": "1.2.3",
+    },
+    name: "@defrastudio/studio",
     version: "0.0.0",
   };
   validCombinedLock.packages["node_modules/external-runtime"] = {

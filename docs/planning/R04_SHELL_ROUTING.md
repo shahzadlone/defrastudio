@@ -71,7 +71,9 @@ application package root into presentation is not authorized by R04.1.
 The module is application-owned because route continuity and local profile
 resolution are product coordination concerns. It imports only the existing
 `NodeProfileKey` type and `parseNodeProfileKey` parser from
-`@defrastudio/domain`.
+`@defrastudio/domain/node-profile-key`. The narrow domain entry preserves the
+same R04.1 parser contract without making unrelated domain catalogs transitive
+presentation dependencies when R04.2 composes the routing source.
 
 The domain package does not learn application routes. The Studio application
 does not import this source during R04.1. No adapter or infrastructure package

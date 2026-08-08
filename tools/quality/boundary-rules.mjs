@@ -4,19 +4,37 @@ import ts from "typescript";
 
 /** @typedef {"dynamic-import" | "export" | "import" | "import-equals" | "import-type" | "require"} ModuleReferenceKind */
 /** @typedef {{ kind: ModuleReferenceKind, specifier: string | null }} ModuleReference */
-/** @typedef {{ isolatedSourceRoots: readonly string[], productionImports: ReadonlySet<string>, sourceRoot: string, testImports: ReadonlySet<string> }} WorkspaceRule */
+/** @typedef {{ isolatedSourceRoots: readonly string[], productionImportOverrides?: Readonly<Record<string, ReadonlySet<string>>>, productionImports: ReadonlySet<string>, sourceRoot: string, testImports: ReadonlySet<string> }} WorkspaceRule */
 
-const browserImports = new Set(["react", "react-dom/client"]);
-const testImports = new Set([...browserImports, "react-dom/server"]);
+const fixtureShellImport = "@defrastudio/application/fixture-shell";
+const studioProductionImports = new Set([
+  fixtureShellImport,
+  "react",
+  "react-dom/client",
+]);
+const studioTestImports = new Set([
+  ...studioProductionImports,
+  "react-dom/server",
+  "typescript",
+]);
 const applicationImports = new Set(["@defrastudio/domain"]);
+const applicationTestImports = new Set([
+  ...applicationImports,
+  "@defrastudio/application/fixture-shell",
+]);
+const applicationProductionImportOverrides = Object.freeze({
+  "packages/application/src/shell-routing.ts": new Set([
+    "@defrastudio/domain/node-profile-key",
+  ]),
+});
 
 /** @type {Readonly<Record<string, WorkspaceRule>>} */
 export const workspaceRules = Object.freeze({
   "apps/studio": Object.freeze({
     isolatedSourceRoots: Object.freeze(["apps/studio/src/component-workbench"]),
-    productionImports: browserImports,
+    productionImports: studioProductionImports,
     sourceRoot: "apps/studio/src",
-    testImports,
+    testImports: studioTestImports,
   }),
   "packages/domain": Object.freeze({
     isolatedSourceRoots: Object.freeze([]),
@@ -26,9 +44,10 @@ export const workspaceRules = Object.freeze({
   }),
   "packages/application": Object.freeze({
     isolatedSourceRoots: Object.freeze([]),
+    productionImportOverrides: applicationProductionImportOverrides,
     productionImports: applicationImports,
     sourceRoot: "packages/application/src",
-    testImports: applicationImports,
+    testImports: applicationTestImports,
   }),
 });
 
@@ -130,7 +149,10 @@ export function validateModuleReference({
   }
 
   if (!specifier.startsWith(".")) {
-    const allowedImports = testFile ? rule.testImports : rule.productionImports;
+    const allowedImports = testFile
+      ? rule.testImports
+      : (rule.productionImportOverrides?.[displayPath] ??
+        rule.productionImports);
     return allowedImports.has(specifier)
       ? null
       : `${displayPath}: unreviewed ${testFile ? "test" : "production"} import ${specifier}`;

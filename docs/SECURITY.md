@@ -31,10 +31,10 @@ independent review tracks are CLEAN with no unresolved P0/P1 or correction-
 required P2.
 Security defects in the planning and decision
 artifacts, isolated component workbench, domain/application packages, npm
-workspace, neutral sentinel, lockfile, build/quality tools, or CI definition
-should still be reported and corrected before production promotion.
+workspace, bounded semantic fixture, lockfile, build/quality tools, or CI
+definition should still be reported and corrected before production promotion.
 
-## Current R01/R02/R03 and accepted R04.1 posture
+## Current R01/R02/R03 and R04 posture
 
 - The decision pages are static, local-only artifacts. They connect to no node,
   analytics service, font host, or external runtime.
@@ -46,7 +46,7 @@ should still be reported and corrected before production promotion.
   sent.
 - Third-party fonts retain their OFL files and hashes; DefraStudio assets are
   repository-authored MIT work.
-- The R02 sentinel is static, intentionally unstyled, and contains no node
+- The R04.2 fixture is static, intentionally unstyled, and contains no node
   adapter, product command, credential flow, remote asset, or network request.
 - The dependency-free R03.1 domain package performs no hashing, storage,
   network, adapter, or command work. It accepts only branded fingerprints in
@@ -274,7 +274,8 @@ R04.2 is governed by
 [`R04_FIXTURE_SHELL.md`](planning/R04_FIXTURE_SHELL.md) and accepted ADR-0009.
 A-013's contract/API, security/privacy/boundary, and evidence/accessibility
 pre-source reviews are CLEAN after one corrected semantic P2. Bounded source
-implementation is authorized; source-exit and post-source reviews remain open.
+implementation and automated source-exit controls pass. Three final corrected-
+tree post-source reviews are CLEAN with no unresolved P0/P1/P2; A-013 is PASS.
 
 Protected assets at this seam are:
 
@@ -305,6 +306,13 @@ Required controls are:
   state body; and
 - no browser URL/history/storage, adapter, transport, node, command, diagnostic,
   interaction/hook, production styling, or candidate-workbench path.
+
+The implemented presentation imports only the fixture-shell subpath, while the
+facade reaches the syntactic profile-key parser through the separately tested
+`@defrastudio/domain/node-profile-key` entry. This prevents the domain package
+root's unrelated R03 catalogs from entering the Studio bundle. Distribution
+validation also rejects four representative R03 lifecycle/build/parameter
+catalog fragments so a later import broadening fails the build gate.
 
 An unexpected internal scenario/resolver mismatch is
 `fixture-contract-violation`; it never falls back to landing or Overview. A

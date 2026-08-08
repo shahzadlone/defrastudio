@@ -77,9 +77,26 @@ void test("production code cannot enter Node, server, test, fixture, or tool sur
   const cases = [
     [reference("import", "node:fs"), /Node import/],
     [reference("import", "react-dom/server"), /unreviewed production import/],
+    [reference("import", "typescript"), /unreviewed production import/],
     [
       reference("import", "@defrastudio/application"),
       /unreviewed production import/,
+    ],
+    [
+      reference("import", "@defrastudio/application/other-subpath"),
+      /unreviewed production import/,
+    ],
+    [
+      reference("import", "@defrastudio/application/fixture-shell/internal"),
+      /unreviewed production import/,
+    ],
+    [
+      reference("import", "@defrastudio/domain"),
+      /unreviewed production import/,
+    ],
+    [
+      reference("import", "../../../packages/application/src/fixture-shell.ts"),
+      /crosses its registered source boundary/,
     ],
     [reference("import", "./app.test.ts"), /test-only source/],
     [
@@ -106,10 +123,40 @@ void test("production code cannot enter Node, server, test, fixture, or tool sur
   }
 });
 
+void test("Studio production code may import only the exact fixture-shell application subpath", () => {
+  for (const moduleReference of [
+    reference("import", "@defrastudio/application/fixture-shell"),
+    reference("import-type", "@defrastudio/application/fixture-shell"),
+  ]) {
+    assert.equal(
+      validateReference("apps/studio/src/app.ts", moduleReference),
+      null,
+    );
+  }
+
+  for (const specifier of [
+    "@defrastudio/application",
+    "@defrastudio/application/fixture-shell/",
+    "@defrastudio/application/fixture-shell/internal",
+    "@defrastudio/application/shell-routing",
+    "@defrastudio/domain",
+  ]) {
+    assert.match(
+      validateReference(
+        "apps/studio/src/app.ts",
+        reference("import", specifier),
+      ) ?? "",
+      /unreviewed production import/,
+    );
+  }
+});
+
 void test("test code may use Node, server rendering, and reviewed fixtures", () => {
   const cases = [
     reference("import", "node:assert/strict"),
+    reference("import", "@defrastudio/application/fixture-shell"),
     reference("import", "react-dom/server"),
+    reference("import", "typescript"),
     reference("import", "../../../fixtures/example.json"),
   ];
 
@@ -117,6 +164,22 @@ void test("test code may use Node, server rendering, and reviewed fixtures", () 
     assert.equal(
       validateReference("apps/studio/src/app.test.ts", moduleReference),
       null,
+    );
+  }
+
+  for (const specifier of [
+    "@defrastudio/application",
+    "@defrastudio/application/fixture-shell/",
+    "@defrastudio/application/fixture-shell/internal",
+    "@defrastudio/application/shell-routing",
+    "@defrastudio/domain",
+  ]) {
+    assert.match(
+      validateReference(
+        "apps/studio/src/app.test.ts",
+        reference("import", specifier),
+      ) ?? "",
+      /unreviewed test import/,
     );
   }
 });
@@ -185,7 +248,9 @@ void test("application production code may import only domain and its own source
 
   for (const moduleReference of [
     reference("import", "@defrastudio/application"),
+    reference("import", "@defrastudio/domain/node-profile-key"),
     reference("import", "@defrastudio/domain/internal"),
+    reference("import", "@defrastudio/domain/node-profile-key/internal"),
     reference("import", "react"),
     reference("import", "node:crypto"),
     reference("import", "undici"),
@@ -203,8 +268,33 @@ void test("application production code may import only domain and its own source
   }
 });
 
+void test("shell routing may import only the narrow profile-key domain entry", () => {
+  assert.equal(
+    validateApplicationReference(
+      "packages/application/src/shell-routing.ts",
+      reference("import", "@defrastudio/domain/node-profile-key"),
+    ),
+    null,
+  );
+
+  for (const specifier of [
+    "@defrastudio/domain",
+    "@defrastudio/domain/internal",
+    "@defrastudio/domain/node-profile-key/internal",
+  ]) {
+    assert.match(
+      validateApplicationReference(
+        "packages/application/src/shell-routing.ts",
+        reference("import", specifier),
+      ) ?? "",
+      /unreviewed production import/,
+    );
+  }
+});
+
 void test("application tests may add Node and fixtures but no platform or reverse imports", () => {
   for (const moduleReference of [
+    reference("import", "@defrastudio/application/fixture-shell"),
     reference("import", "@defrastudio/domain"),
     reference("import", "node:assert/strict"),
     reference("import", "../../../fixtures/golden/request.json"),
@@ -222,6 +312,8 @@ void test("application tests may add Node and fixtures but no platform or revers
     reference("import", "react"),
     reference("import", "react-dom/server"),
     reference("import", "@defrastudio/application"),
+    reference("import", "@defrastudio/application/fixture-shell/internal"),
+    reference("import", "@defrastudio/domain/node-profile-key"),
     reference("import", "../../../apps/studio/src/app.ts"),
     reference("import", "../../domain/src/index.ts"),
   ]) {

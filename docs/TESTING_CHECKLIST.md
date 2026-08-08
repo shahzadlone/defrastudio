@@ -927,14 +927,16 @@
 
 ### A-013 - R04.2 bounded semantic fixture shell
 
-- Gate state: PRE-SOURCE PASS; SOURCE EXIT PENDING. The normative
+- Gate state: PASS. The normative
   [`R04_FIXTURE_SHELL.md`](planning/R04_FIXTURE_SHELL.md) contract, accepted
   ADR-0009, architecture, requirements, security boundary, state, dependency
   policy, public summaries, and this ledger agree. Three fresh exact-tree
   review tracks are CLEAN after correcting one semantic P2; content, boundary,
-  canonical `npm run check`, and `git diff --check` replay pass. Bounded source
-  implementation is authorized, but A13-02 through A13-15 remain source-exit
-  requirements and A-013 is not yet complete.
+  canonical `npm run check`, and `git diff --check` replay pass. The bounded
+  source is present; A13-02 through A13-14 pass in focused and aggregate
+  verification, including 382/382 native tests. A13-15's three final corrected-
+  tree reviews are CLEAN with no unresolved P0/P1/P2, documentation is
+  synchronized, and the focused local changeset closes A-013 without push.
 - What: add one exact `@defrastudio/application/fixture-shell` facade that
   privately exercises R04.1 synthetic scenarios and returns only a frozen,
   sanitized presentation projection; replace the neutral sentinel with a
@@ -975,10 +977,13 @@
   from the package root, and exposes no R04.1 function or R03 authority.
 - A13-07 workspace-boundary gate: Studio imports only
   `@defrastudio/application/fixture-shell`; the application root, every other
-  subpath, domain, reverse source path, candidate workbench, server/Node module,
-  adapter, and tool remain rejected. Manifest, lockfile, dependency register,
-  runtime closure, and license policy record the exact private internal edge
-  without a third-party addition.
+  application subpath, every direct domain import, reverse source path,
+  candidate workbench, server/Node module, adapter, and tool remain rejected.
+  R04.1 routing alone may import `@defrastudio/domain/node-profile-key`; its
+  entry exposes exactly the existing parser runtime and associated type, while
+  roots and deeper subpaths remain rejected. Manifest, lockfile, dependency
+  register, runtime closure, and license policy record the exact private
+  internal edges without a third-party addition.
 - A13-08 semantic-markup gate: server-rendered landing, all workspaces, missing,
   each unavailable reason, invalid route, and invariant failure have one `h1`,
   one `main`, a fixed named workspace-index section and inspector, logical

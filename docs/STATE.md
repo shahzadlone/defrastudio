@@ -9,11 +9,13 @@
 - Product: DefraStudio, a local-first development and operations interface for
   DefraDB.
 - Phase: pre-production evidence and coordination foundation with open R01/R02
-  external evidence. R04.1 canonical source-only routing is complete;
-  the R04.2 bounded semantic fixture-shell contract is accepted and its
-  pre-source A-013 gate is PASS. Bounded source implementation is authorized
-  and next but not yet present; source-exit evidence is pending.
-- Latest completed product-behavior stage: R04.1 under ADR-0008. Its 25/25
+  external evidence. R04.1 canonical source-only routing and R04.2 bounded
+  semantic fixture shell are complete. R04.2's 382/382 aggregate, canonical
+  gate, and three final corrected-tree reviews pass; A-013 is PASS.
+- Latest completed product-behavior stage: R04.2 under ADR-0009 and A-013. Its
+  contract/API/presentation, security/privacy/boundary, and evidence/
+  accessibility/documentation audits are CLEAN with no unresolved P0/P1/P2.
+  R04.1 under ADR-0008 previously completed its 25/25
   focused matrix, 365/365 native aggregate, canonical `npm run check`, and three
   final post-source audit tracks pass after one corrected P2. A-012 is PASS.
   R03.5 under ADR-0007 previously completed its 170/170 focused matrix, 340/340
@@ -45,8 +47,9 @@
   size, monochrome, and dual-theme conditions accepted. Saved rendered/DOM
   technical evidence: 0/8.
 - Write boundary: this directory only.
-- Production code status: the neutral React/strict-TypeScript/Vite engineering
-  scaffold and quality harness are implemented. The dependency-free,
+- Production code status: the React/strict-TypeScript/Vite engineering
+  scaffold, bounded static semantic fixture shell, and quality harness are
+  implemented. The dependency-free,
   framework-independent `@defrastudio/domain` package now implements the R03.1
   evidence/context value foundation. The private, framework/platform-neutral
   `@defrastudio/application` package now contains the R03.2 request-settlement
@@ -75,6 +78,13 @@
   `npm run check`, and fresh final API/contract, security, and corrected
   evidence/documentation audits are clean with no
   unresolved P0/P1 or correction-required P2. A-011 is PASS.
+  R04.1 adds pure canonical path parse/serialize and bounded local profile-
+  directory resolution. R04.2 adds only a frozen sanitized fixture facade,
+  deterministic 50-row golden, seven-region static React frame, exact private
+  package edge, and source/bundle quarantine. It makes no node, browser-
+  navigation, interaction, live-context, adapter, R03-authority, or production-
+  style claim. Its focused suites and 382-test native aggregate pass; all three
+  final corrected-tree review tracks are CLEAN and A-013 is PASS.
   A separately built, validation-only R01 component workbench
   exercises candidate tokens, responsive fixtures, causal-trace motion, and
   mark treatments without node calls or production imports. There is no
@@ -95,7 +105,8 @@
   mobile representations of Query/Evidence/Objects/Operations, live guided-
   policy/schema builders, source-audited runtime questions, and exact Markdown/
   JSON feedback export. The R02 artifact now also includes a private npm
-  workspace, exact lockfile, unstyled static sentinel, strict compiler/linter,
+  workspace, exact lockfile, initial unstyled static foundation, strict
+  compiler/linter,
   native test, dependency boundary, distribution/CSP/bundle, license, and
   deterministic-build gates. `DESIGN.md` records the working visual contract;
   `docs/SPEC.md` maps canonical scope owners and `docs/TESTING_CHECKLIST.md`
@@ -119,15 +130,14 @@
   still exposes no wire, admission, execution, adapter, observation, node, or UI
   path. The exact-tree aggregate and all three fresh final audit tracks are
   clean; A-011 is PASS.
-- Next action: commit the accepted R04.2 contract checkpoint, implement its
-  bounded application facade, deterministic golden, static semantic React
-  fixture, tests, and exact package edge, then complete canonical validation
-  and three fresh post-source audits. The accepted boundary is
+- Next action: contract the next bounded R04 slice after the focused R04.2
+  source commit. The completed boundary is
   [R04_FIXTURE_SHELL.md](planning/R04_FIXTURE_SHELL.md), ADR-0009, and A-013.
   R04.1 canonical source-only routing is complete under ADR-0008
   and A-012 PASS after 25/25 focused tests, a 365/365 aggregate, canonical full
-  validation, one corrected P2, and three clean final audit tracks. R04.2 must
-  preserve the no-adapter/no-I/O boundary, public-alias/browser-sink deferral,
+  validation, one corrected P2, and three clean final audit tracks. Any next
+  R04 slice must preserve R04.2's no-adapter/no-I/O boundary, public-alias/
+  browser-sink deferral,
   exact `@defrastudio/application/fixture-shell` presentation import, and lack
   of object routes or promoted styling.
   In a
@@ -171,11 +181,11 @@
   `npm run check`, and fresh final API/contract, security, and corrected
   evidence/documentation audits with no unresolved P0/P1 or correction-required
   P2. A-011 is PASS.
-- [ ] R04 - Build the fixture-first shell, routing, context bar, and inspector.
+- [>] R04 - Build the fixture-first shell, routing, context bar, and inspector.
   R04.1 canonical source-only routing is complete under ADR-0008 and A-012;
-  the R04.2 pre-source contract is accepted under ADR-0009 and A-013 after
-  three clean reviews, while implementation, its source exit, and full R04
-  remain pending.
+  R04.2 is complete under ADR-0009 and A-013 after its bounded source, 382/382
+  aggregate, and three clean final corrected-tree reviews. Full R04 remains
+  pending.
 - [ ] R05 - Restore historical data-workflow parity behind normalized adapters.
 - [ ] R06 - Integrate the DQL workbench and safe OpenAPI reference workflows.
 - [ ] R07 - Prove embedded and hosted-direct delivery.
@@ -185,8 +195,8 @@
 
 ## R02 remaining handoff
 
-The workspace, exact lockfile, neutral static sentinel, strict compiler/linter,
-native test, import boundary, static-output/CSP/bundle, deterministic-build,
+The workspace, exact lockfile, bounded static semantic fixture, strict compiler/
+linter, native test, import boundary, static-output/CSP/bundle, deterministic-build,
 license/runtime-scope, and CI definitions are present.
 
 R02 still owns:
@@ -198,7 +208,7 @@ R02 still owns:
   and React DOM 19.2.6 remain the real pins until manifests and lockfile change
   together and the exact install/audit/build/test evidence passes;
 - remaining secret, SCA, asset-provenance, exact package/runtime, browser,
-  accessibility, and static-delivery/CSP-header gates for the neutral sentinel;
+  accessibility, and static-delivery/CSP-header gates for the current fixture;
 - the deterministic fixture server/adapter and package-boundary expansion as
   real packages are introduced.
 

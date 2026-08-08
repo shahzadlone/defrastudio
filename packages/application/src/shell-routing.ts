@@ -1,4 +1,7 @@
-import { parseNodeProfileKey, type NodeProfileKey } from "@defrastudio/domain";
+import {
+  parseNodeProfileKey,
+  type NodeProfileKey,
+} from "@defrastudio/domain/node-profile-key";
 
 export const shellRouteContractRevision = "defrastudio-shell-route-v1" as const;
 export const shellProfileDirectoryContractRevision =

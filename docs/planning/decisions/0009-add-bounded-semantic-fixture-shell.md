@@ -1,6 +1,6 @@
 # ADR-0009: Add a bounded semantic fixture shell
 
-- Status: accepted; A-013 pre-source gate PASS, source exit pending
+- Status: accepted; source complete, A-013 PASS
 - Date: 2026-08-08
 - Decision owners: DefraStudio maintainers
 - Acceptance owner: A-013
@@ -52,6 +52,11 @@ The subpath is not re-exported from the application root. Studio boundary rules
 allow that exact subpath and continue rejecting the application root and every
 other application/domain entry. The private internal dependency, lockfile, and
 dependency policy change atomically. No third-party dependency is added.
+
+Application routing reaches the profile-key parser through the exact
+`@defrastudio/domain/node-profile-key` entry. This preserves the parser contract
+without making unrelated R03 domain catalogs presentation-reachable; the
+distribution gate rejects representative quarantined catalog fragments.
 
 R04.2 adds semantic structure only and imports no CSS, font, token, icon, mark,
 motion, theme, density, or candidate-workbench source. Server-rendered semantic
@@ -114,6 +119,11 @@ inputs, projection privacy, subpath quarantine, dependency graph, semantic
 server rendering, unchanged R03/R04.1 behavior, both distributions,
 determinism, license policy, canonical `npm run check`, and fresh independent
 post-source reviews must pass.
+
+This gate passed on 2026-08-08 after correcting every contract, invariant-test,
+runtime-closure, presentation-source, and file-specific boundary finding. The
+final 382/382 aggregate and three exact-tree post-source review tracks are
+CLEAN with no unresolved P0/P1/P2; A-013 is PASS.
 
 A-013 does not approve browser navigation/history, public aliases, profile
 persistence, live context, adapters, node or command behavior, production

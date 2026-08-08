@@ -104,11 +104,13 @@ Read the relevant specialist contract before touching its area:
 
 ## Current state
 
-- Latest completed product-behavior stage: R04.1 canonical source-only shell
-  routing under ADR-0008. Its 25/25 focused matrix, 365/365 native aggregate,
-  canonical `npm run check`, and final API/contract, security/privacy, and
-  evidence/architecture reviews are CLEAN after one P2 snapshot-order
-  correction and exact replay. A-012 is PASS. The bounded R03.5 command gateway
+- Latest completed product-behavior stage: R04.2 bounded semantic fixture shell
+  under ADR-0009. Its 50-row golden, focused matrices, 382/382 native aggregate,
+  canonical `npm run check`, and final contract/API/presentation, security/
+  privacy/boundary, and evidence/accessibility/documentation reviews are CLEAN
+  after all findings were corrected and replayed. A-013 is PASS. R04.1
+  canonical source-only routing previously completed under ADR-0008 and A-012.
+  The bounded R03.5 command gateway
   under ADR-0007 previously completed its 170/170 focused matrix and 340/340
   native aggregate; canonical `npm run check` and the fresh final API/
   contract, security, and corrected evidence/documentation audits are CLEAN
@@ -125,10 +127,10 @@ Read the relevant specialist contract before touching its area:
   [ADR-0003](docs/planning/decisions/0003-begin-domain-kernel-before-external-validation.md).
   R01 rendered/release validation and R02 registry-backed certification remain
   open evidence workstreams.
-- Production application UI, adapters, node behavior, and styling: not started.
-  The neutral
-  React/strict-TypeScript/Vite workspace, static sentinel, lockfile, and cheap
-  quality harness are implemented. The framework-independent
+- Production workflows, adapters, node behavior, and styling: not started.
+  The React/strict-TypeScript/Vite workspace, bounded static semantic fixture
+  shell, lockfile, and cheap quality harness are implemented. The framework-
+  independent
   `@defrastudio/domain` workspace owns immutable R03 meaning. The private,
   framework/platform-neutral `@defrastudio/application` workspace now contains
   the completed source-only R03.2 coordination kernel, the completed R03.3
@@ -155,6 +157,13 @@ Read the relevant specialist contract before touching its area:
   R04.1 adds only pure canonical path parse/serialize and bounded local profile-
   directory resolution. It adds no React, history, persistence, adapter, node,
   I/O, R03 authority, or production-style behavior.
+  R04.2 source now adds the exact private
+  `@defrastudio/application/fixture-shell` facade, 50-row golden projection
+  matrix, seven-region static React fixture, exact package edge, and source/
+  bundle quarantine. R04.1 reaches the existing profile-key parser only through
+  `@defrastudio/domain/node-profile-key`; Studio cannot import domain directly.
+  Its focused suites and 382-test native aggregate pass; all three final audit
+  tracks are CLEAN and A-013 is PASS.
   The
   isolated R01 component workbench is a fixture-only candidate and must stay
   outside the production application entry until its gates pass.
@@ -176,8 +185,8 @@ Read the relevant specialist contract before touching its area:
   validation, and outlined lockups remain open.
 - Architecture: React, strict TypeScript, Vite static output, and npm repository
   truth are locked by ADR-0002. All feature dependencies remain gated.
-- Current priority: implement the accepted bounded R04.2 source contract, then
-  complete its full validation and three fresh post-source audits. Its
+- Current priority: contract the next bounded R04 slice without broadening the
+  completed R04.2 boundary. Its
   pre-source A-013 gate is PASS after one corrected semantic P2 and three clean
   exact-tree reviews. The contract is
   [R04_FIXTURE_SHELL.md](docs/planning/R04_FIXTURE_SHELL.md) under accepted
@@ -185,8 +194,10 @@ Read the relevant specialist contract before touching its area:
   [R04_SHELL_ROUTING.md](docs/planning/R04_SHELL_ROUTING.md), accepted ADR-0008,
   and A-012 PASS. R04.2 preserves the public-alias/browser-sink
   deferral and permits only `@defrastudio/application/fixture-shell` as a
-  deliberately narrow presentation import. Neither R04.1 nor R04.2 authorizes browser
-  routing/history, adapters, persistence, transport, node calls, wire
+  deliberately narrow presentation import. The bounded source, A13-02 through
+  A13-15 evidence, and three final exact-tree reviews are complete; A-013 is
+  PASS. Neither R04.1 nor R04.2 authorizes
+  browser routing/history, adapters, persistence, transport, node calls, wire
   materialization, request admission/dispatch, command execution, object
   identifiers in URLs, or promoted UI styling.
   Keep R01 candidate styling isolated and
@@ -551,7 +562,7 @@ It does not claim browser, accessibility, pixel, or live-registry validation.
 Those remain separate evidence gates. Registry-backed installation of the
 locked Vite 8.0.16 graph and its live audit are still pending; cached Vite
 8.0.3 was a build-only probe and must never serve development or preview
-traffic. Run `npm run dev` for the neutral R02 sentinel only after
+traffic. Run `npm run dev` for the bounded static R04.2 fixture only after
 `npm ci --ignore-scripts` and `npm ls --all` pass. Use
 `./design-lab/serve.sh` for the R01 workshop; never confuse either surface with
 approved production UI.

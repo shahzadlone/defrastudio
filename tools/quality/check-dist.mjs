@@ -19,6 +19,7 @@ const targetConfigurations = Object.freeze({
   "component-workbench": Object.freeze({
     connectSources: Object.freeze(["'none'"]),
     entryFileName: "workbench.html",
+    forbiddenJavaScriptFragments: Object.freeze([]),
     requiredAssetFragments: Object.freeze([
       "Funnel-OFL",
       "FunnelDisplay-Latin",
@@ -30,6 +31,12 @@ const targetConfigurations = Object.freeze({
   studio: Object.freeze({
     connectSources: Object.freeze(["'self'"]),
     entryFileName: "index.html",
+    forbiddenJavaScriptFragments: Object.freeze([
+      "parameter-preparation:accepted",
+      "request-lifecycle:pending",
+      "stream-lifecycle:retrying-with-gap",
+      "studio-build-identity:invalid",
+    ]),
     requiredAssetFragments: Object.freeze([]),
   }),
 });
@@ -237,6 +244,13 @@ for (const file of files) {
     }
     if (/sourceMappingURL/.test(source)) {
       throw new Error(`${path} unexpectedly references a source map.`);
+    }
+    for (const fragment of targetConfiguration.forbiddenJavaScriptFragments) {
+      if (source.includes(fragment)) {
+        throw new Error(
+          `${path} contains quarantined runtime fragment ${JSON.stringify(fragment)}.`,
+        );
+      }
     }
   }
 

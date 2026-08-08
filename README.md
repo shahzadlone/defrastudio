@@ -56,9 +56,9 @@ after one P2 snapshot-order correction and exact replay. ADR-0008 is accepted
 and A-012 is PASS. See the
 [R04.1 routing contract](docs/planning/R04_SHELL_ROUTING.md).
 
-A runnable but intentionally unstyled
-engineering sentinel exercises the selected React, strict TypeScript, Vite, and
-npm source/build path. A separately built R01 component workbench exercises the
+A runnable but intentionally unstyled static semantic fixture exercises the
+selected React, strict TypeScript, Vite, and npm source/build path. A separately
+built R01 component workbench exercises the
 accepted visual foundation with illustrative fixtures only. Neither surface is
 the production interface or talks to DefraDB. Exact installation of the locked
 Vite 8.0.16 graph and a live registry advisory audit remain pending. The current
@@ -303,19 +303,23 @@ R04.1 canonical source-only shell routing, is complete under ADR-0008 and A-012.
 The bounded R04.2 semantic fixture-shell contract is accepted under ADR-0009;
 its A-013 pre-source gate passed three clean exact-tree reviews after one
 semantic correction. It authorizes only a sanitized application subpath and
-visibly fixture-only semantic React frame. Implementation is authorized and
-next but not yet present; source-exit evidence remains pending. The full fixture
+visibly fixture-only semantic React frame. That bounded source, its 50-row
+golden, semantic server-render matrix, exact private package edge, and bundle
+quarantine are now implemented; focused checks and the 382-test native
+aggregate pass. Three final exact-tree reviews are CLEAN with no unresolved
+P0/P1/P2, and A-013 is PASS. The full interactive fixture
 shell, browser navigation, live behavior, and production styling remain later
 gates.
 DefraDB capability discovery, complete CLI parity, node lifecycle/control-plane
 design, workbench synthesis, upstream bump policy, R00 direction package, and
 the non-final spectral/identity review artifacts are complete. All eighteen R01
-choices and 8/8 maintainer visual acceptance are recorded. The neutral workspace
-and isolated candidate workbench build and have cheap local quality gates. The
+choices and 8/8 maintainer visual acceptance are recorded. The bounded fixture
+workspace and isolated candidate workbench build and have cheap local quality
+gates. The
 pure domain package implements evidence/context and build-descriptor contracts,
 and the private application package contains completed coordination, parameter/
-build-identity, and diagnostic slices plus the completed source-only R03.5
-command-preparation source. No surface implements a DefraDB workflow, adapter,
+build-identity, diagnostic, command-preparation, routing, and sanitized fixture-
+shell slices. No surface implements a live DefraDB workflow, adapter,
 wire request, transport, diagnostic sink, node request, command execution, or
 promoted production styling. Saved rendered/
 DOM evidence plus browser, keyboard, assistive-technology, responsive, optical,

@@ -86,7 +86,8 @@ safe without requiring the command line for ordinary work.
 ### F03 - Production workspace and evidence kernel - in progress
 
 - What: the selected npm workspace, canonical lockfile, exact foundation set,
-  strict types, neutral static sentinel, and cheap quality harness now exist.
+  strict types, bounded static semantic fixture, and cheap quality harness now
+  exist.
   R03.1, complete in commit `d239667`, adds a dependency-free framework-
   independent evidence/context package with branded parsers, explicit
   provenance, typed authority boundaries, memory-only cache quarantine, and
@@ -136,8 +137,9 @@ safe without requiring the command line for ordinary work.
   pre-source gate authorizes one
   sanitized application subpath while keeping paths/profile keys, interactive
   or browser navigation, R03 authorities, adapters, live context, object
-  routes, and production styling excluded. Implementation is authorized and
-  next but not yet present; source-exit evidence remains pending.
+  routes, and production styling excluded. Implementation is now present as a
+  bounded static fixture; the 382/382 aggregate and three final corrected-tree
+  reviews pass, and A-013 is complete.
 - Acceptance: R04 through R09 gates in the master plan and every applicable
   normative requirement.
 

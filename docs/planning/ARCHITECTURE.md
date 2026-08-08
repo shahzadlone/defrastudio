@@ -58,7 +58,8 @@ independently gated R04.2 concern. The accepted boundary is specified in
 only `@defrastudio/application/fixture-shell`, whose facade privately invokes
 R04.1 synthetic scenarios and emits no path, key, route, directory, or R03
 authority. A-013's pre-source gate is PASS; bounded implementation is
-authorized and next but not yet present, and source-exit evidence is pending.
+present, its 382/382 aggregate passes, and three final corrected-tree reviews
+are CLEAN. A-013 is PASS.
 
 ## Runtime modes
 
@@ -230,6 +231,11 @@ application-owned, but presentation must not consume its sink-unsafe values
 directly. Accepted R04.2 instead exposes only the sanitized fixture-shell
 facade. Raw OpenAPI/DQL/SourceHub/WASM response types remain inside their
 adapters.
+
+R04.1 reaches only the exact `@defrastudio/domain/node-profile-key` entry from
+application source. The entry re-exports the syntactic parser/type without
+pulling the domain root's unrelated R03 catalogs into the presentation bundle.
+Studio still cannot import any domain entry directly.
 
 The `domain` and `application` entries above describe current ownership rather
 than a brittle source-file count; family directories below them remain planned

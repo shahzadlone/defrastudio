@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased - R04.2 semantic fixture-shell contract
+## Unreleased - R04.2 semantic fixture shell
 
 - Accepted the bounded R04.2 contract, ADR-0009, and A-013 pre-source gate for one exact
   `@defrastudio/application/fixture-shell` facade and a visibly illustrative
@@ -17,9 +17,19 @@
 - Corrected one semantic P2 by making the inert workspace vocabulary a named
   index rather than a navigation landmark, then passed three fresh exact-tree
   contract/API, security/privacy/boundary, and evidence/accessibility reviews.
-- Authorized bounded source implementation after content, boundary, canonical
-  `npm run check`, and `git diff --check` replay; source-exit evidence remains
-  pending.
+- Added the exact private fixture-shell subpath, frozen sanitized facade,
+  deterministic 50-row golden, and seven-region static semantic React frame.
+- Added exact presentation/package/dependency boundaries and a source-AST
+  quarantine proving the production entry has one fixed Overview composition
+  call and no browser, interaction, mutable-state, external-effect, style, or
+  candidate-workbench path.
+- Narrowed R04.1's parser import to `@defrastudio/domain/node-profile-key` after
+  distribution inspection found unrelated R03 diagnostic catalogs in the
+  transitive browser closure. Added an exact domain subpath test and permanent
+  Studio distribution sentinels for those quarantined catalog fragments.
+- Focused facade/presentation/boundary/dependency verification and the
+  382-test native aggregate pass. Three final corrected-tree reviews are CLEAN
+  with no unresolved P0/P1/P2; A-013 is PASS.
 
 ## R04.1 canonical source-only shell routing
 
