@@ -7,6 +7,15 @@
 
 ## Last automated aggregate re-run
 
+- 2026-08-08 - PASS for the final R03.5 exact-tree aggregate: 170/170 focused
+  R03.5 tests and 340/340 native tests; format, typed lint, strict TypeScript,
+  R01 source regression, 199-text-file/229-link content validation, 51 source
+  files across three workspace boundaries, production and component-workbench
+  builds/distribution checks, deterministic 15-file output across two targets,
+  and the five-manifest/138-locked-package license/runtime policy. Canonical
+  `npm run check` and `git diff --check` pass. Fresh final API/contract,
+  security, and corrected evidence/documentation audits are CLEAN with no
+  unresolved P0/P1 or correction-required P2. A-011 is PASS.
 - 2026-08-04 - PASS for the post-correction R03.4 source/build-probe aggregate:
   formatting; 181-text-file/218-link content hygiene; typed lint; strict
   TypeScript; 239/239 native tests including 49 new R03.4 tests; R01
@@ -123,12 +132,13 @@
   implemented, the exact focused/full replay passes, and both independent
   re-reviews are CLEAN with no unresolved P0/P1/P2. No result is inferred from
   an R03.3 review.
-- A-011 R03.5 is IN PROGRESS. Its contract, ADR, threat-model update,
+- A-011 R03.5 is PASS. Its contract, ADR, threat-model update,
   requirements/architecture corrections, and acceptance ledger passed clean
   independent pre-source feasibility/API, security, and contract/API audits
   with no unresolved P0/P1 or correction-required P2 after documentation
-  replay. Source is authorized; focused/full implementation evidence and fresh
-  post-source audits remain pending.
+  replay. The bounded source passes the 170/170 focused matrix, 340/340 native
+  aggregate, canonical `npm run check`, and all three fresh final review tracks
+  with no unresolved P0/P1 or correction-required P2.
 
 ## Automated and source-level regression
 
@@ -559,18 +569,18 @@
   corrected and replayed, and the independent implementation/contract and
   security/privacy re-reviews are CLEAN with no unresolved P0/P1/P2.
 - Status: PASS - source-only R03.4 is complete against the locked contract.
-  R03.4 completion does not imply
-  R03.5 command-gateway source,
-  adapters, persistence, sinks, node calls, production UI, R01 rendered
-  evidence, or R02 registry-backed certification.
+  R03.4 completion did not validate the separately implemented R03.5 command-
+  gateway source and does not imply adapters, persistence, sinks, node calls,
+  production UI, R01 rendered evidence, or R02 registry-backed certification.
 
 ### A-011 - R03.5 source-only command gateway and adapter-preparation authority
 
-- Gate state: SOURCE AUTHORIZED. The normative contract, ADR-0007, threat-model
+- Gate state: PASS. The normative contract, ADR-0007, threat-model
   update, architecture/requirements corrections, and this ledger passed fresh
   independent feasibility/API, security, and contract/API audits on 2026-08-04
   with no unresolved P0/P1 or correction-required P2 finding after correction
-  and replay. This closes only the pre-source gate.
+  and replay. The separately required exact-tree source and post-source gates
+  also pass on 2026-08-08.
 - What: validate one bounded source-only command authority per workspace/runtime
   session: fixed downgrade-resistant catalog; exact inert family validation;
   current-context, deployment-policy and whole-snapshot command-capability
@@ -716,8 +726,8 @@
   final tree.
 - A11-22 audit/commit gate: fresh independent API/contract and security audits
   after every correction and exact replay, both CLEAN with no unresolved P0/P1
-  or correction-required P2, documentation synchronized, then one focused
-  commit without push.
+  or correction-required P2; corrected evidence/documentation review also
+  CLEAN; documentation synchronized, then one focused commit without push.
 - Applicability: browser, screenshot, keyboard, screen-reader, responsive and
   visual checks do not apply to this source-only slice. R01 rendered evidence
   and R02 registry-backed install/tree/audit/CI remain separate open gates.
@@ -726,9 +736,28 @@
   183 files and 224 local links, and `git diff --check`. Three independent
   verdicts covered feasibility/API, security, and contract/API; none reported
   an unresolved P0/P1 or correction-required P2 finding.
-- Status: IN PROGRESS. Source implementation, A11-02 through A11-21 evidence,
-  and the fresh post-source audits in A11-22 remain pending. No result from
-  A-008, A-009 or A-010 is inherited.
+- Current source evidence: the implementation contains the fixed seven-row proof
+  catalog, current-context/deployment/capability authorities, shared command-
+  resource ownership, current-publication parameter preparation, exact
+  protected review, acknowledgement/cancellation, one-shot adapter-preparation
+  sealing, safe-only terminal receipt retention, and coordinator-bound request-
+  classification grants. Direct caller-selected request admission is removed.
+  No adapter, wire materializer, dispatch path, external observation, terminal
+  result reducer, node effect, or UI path is present.
+- Final automated evidence: the focused R03.5 matrix passes 170/170 and the
+  native aggregate passes 340/340. Canonical `npm run check` passes format,
+  typed lint, strict TypeScript, R01 source regression, 199-text-file/229-link
+  content validation, 51-source-file boundaries across three workspaces,
+  production and component-workbench builds/distribution checks, deterministic
+  15-file output across two targets, and the five-manifest/138-locked-package
+  license/runtime policy. `git diff --check` passes.
+- Final audit evidence: fresh API/contract CLEAN, security CLEAN, and corrected
+  evidence/documentation CLEAN, with no unresolved P0/P1 or correction-required
+  P2 after correction and exact replay.
+- Status: PASS. A-011 and the source-only R03.5 exit gate are complete. This
+  result is independent of A-008, A-009, and A-010 and does not close R01
+  rendered evidence, R02 registry-backed certification, or any adapter, wire,
+  admission/dispatch, I/O, node, UI, or CLI-parity gate.
 
 ## Visual UI and interaction - live browser required
 
@@ -876,6 +905,13 @@ maintainer decision; the open checklist records reproducible technical proof.
   raw Codex CLI review again could not initialize against its read-only home
   state; two bounded Claude CLI attempts returned no review result. Those CLI
   attempts are recorded as degraded evidence, never as approval.
+- R03.5 update: 2026-08-08 - clean independent pre-source feasibility/API,
+  security, and contract/API reviews remain recorded. After correction and
+  exact-tree replay, the fresh final API/contract, security, and corrected
+  evidence/documentation reviews are CLEAN with no unresolved P0/P1 or
+  correction-required P2. The installed Kimi CLI was also attempted, but it
+  could not refresh its token under the restricted network and produced no
+  verdict; that attempt is degraded evidence, not approval.
 - Status: PARTIAL
 
 ## Edge-case inventory revisited after implementation

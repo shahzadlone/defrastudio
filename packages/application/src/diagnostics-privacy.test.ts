@@ -45,7 +45,9 @@ import {
   type Sha256Service,
 } from "./parameter-identity.ts";
 import {
+  issueSyntheticReadClassificationGrantForTesting,
   RequestSettlementCoordinator,
+  type ReadRequestSpec,
   type RequestOwnerLease,
 } from "./request-settlement.ts";
 import {
@@ -357,7 +359,7 @@ async function requestFixture(
   const coordinator = new Coordinator({
     parameterAuthority: selectedParameterAuthority,
   });
-  const admitted = coordinator.begin({
+  const spec: ReadRequestSpec = {
     attemptId: must(parseAttemptId("attempt-r034-protected-id")),
     cancellation: { kind: "client-abort" },
     context,
@@ -368,7 +370,14 @@ async function requestFixture(
     replayPolicy: "never",
     requestClass: "read",
     requestId: must(parseRequestId("request-r034-protected-id")),
-  });
+  };
+  const grant = issueSyntheticReadClassificationGrantForTesting(
+    coordinator,
+    spec,
+  );
+  assert.notEqual(grant, null);
+  if (grant === null) assert.fail("expected a synthetic read grant");
+  const admitted = coordinator.begin(grant);
   assert.equal(admitted.ok, true);
   assert.equal(
     coordinator.dispatch(admitted.ingressLease, context).status,
@@ -1161,7 +1170,13 @@ void test("subclasses and own snapshot overrides cannot supply request or stream
   class StreamSubclass extends StreamOwnershipCoordinator {}
 
   const authority = diagnosticAuthority();
-  const subclassRequest = await requestFixture(RequestSubclass);
+  const authenticRequest = await requestFixture();
+  const subclassRequest: RequestFixture = {
+    ...authenticRequest,
+    coordinator: new RequestSubclass({
+      parameterAuthority: authenticRequest.parameterAuthority,
+    }),
+  };
   const subclassStream = await streamFixture(StreamSubclass);
   assertRejectedWithoutAuthorityMutation(
     authority,

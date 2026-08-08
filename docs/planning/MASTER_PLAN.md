@@ -467,8 +467,9 @@ outcome-unknown semantics, transaction uncertainty, bounded stream admission,
 and cleanup quarantine. All 65 focused application tests, the final 145-test
 aggregate, A-008 automated evidence, and independent clean code/integration
 audits pass after correction and replay.
-R03.3 is complete in this focused changeset under
+R03.3 is complete under
 [ADR-0005](decisions/0005-add-deterministic-parameter-and-build-identity.md)
+in commit `bb06a28`
 and owns bounded canonical parameter preparation, computed parameter identity,
 and deterministic Studio build identity. Its 111 focused tests, final 190-test
 aggregate, A-009, and independent clean audits pass after correction and
@@ -484,14 +485,22 @@ independent post-source implementation/contract and security/privacy re-reviews
 are CLEAN with no unresolved P0/P1/P2, and A-010 is PASS. R03.5's normative
 command-gateway contract, ADR-0007, threat model, and A-011 passed independent
 pre-source feasibility/API, security, and contract/API audits with no unresolved
-P0/P1 or correction-required P2; source implementation is authorized and in
-progress.
-R03.4 includes no
-crypto provider, adapter, node call, transport/network execution, storage,
-clock/timer, diagnostic sink, or production UI.
+P0/P1 or correction-required P2. The bounded source implementation is now
+present: fixed catalog and authorities, shared command-resource ownership,
+current-publication parameter binding, protected application-intent review,
+acknowledgement/cancellation, one-shot adapter-preparation sealing, safe
+receipts, and coordinator-bound request-classification grants. Its final exact-
+tree aggregate passes 340/340 native tests, including the 170/170 focused R03.5
+matrix, through canonical `npm run check`. Fresh final API/contract, security,
+and corrected evidence/documentation audits are CLEAN with no unresolved P0/P1
+or correction-required P2. A-011 is PASS. R03.4 and R03.5 include no
+production crypto provider, adapter, node call, wire materialization, request
+admission/dispatch, transport/network execution, storage, clock/timer,
+diagnostic sink, or production UI.
 
-Exit: pure and integration tests prove no unknown-to-success promotion, no
-cross-context protected cache reuse, and no command bypass.
+Exit: PASS. Pure and integration tests prove no unknown-to-success promotion,
+no cross-context protected cache reuse, and no command bypass. Contract-first
+R04 is the next product-behavior work.
 
 ### R04 - Fixture-first application shell
 
@@ -613,8 +622,10 @@ Deliverables:
 | Quality/security | tests, threat models, accessibility, performance, SCA | every stage, not a final phase |
 
 Only one product-behavior stage is current in a single working tree.
-Independent research and review may run in parallel. R03.4 is the latest
+Independent research and review may run in parallel. R03.5 is the latest
 completed product-behavior slice under
+[ADR-0007](decisions/0007-add-source-only-command-gateway.md), building on
+completed R03.4 under
 [ADR-0006](decisions/0006-add-central-redaction-and-diagnostic-events.md),
 building on completed R03.3 parameter/build identity under
 [ADR-0005](decisions/0005-add-deterministic-parameter-and-build-identity.md),
@@ -628,8 +639,11 @@ source-only implementation and automated verification are complete. Both
 independent post-source re-reviews are CLEAN after two P1 corrections and exact
 replay, with no unresolved P0/P1/P2; A-010 is PASS. R03.5's pre-source contract
 set and A-011 passed independent feasibility/API, security, and contract/API
-audits with no unresolved blocking finding. Source implementation is authorized
-and in progress; adapters, runtime effects, and UI remain prohibited.
+audits with no unresolved blocking finding. Source implementation was authorized
+and is now complete. Its 170/170 focused matrix, 340/340 native aggregate,
+canonical `npm run check`, and fresh final API/contract, security, and corrected
+evidence/documentation audits pass with no unresolved P0/P1 or correction-
+required P2; A-011 is PASS. Adapters, runtime effects, and UI remain prohibited.
 The remaining R01 rendered/release validation and R02 registry-backed
 certification are evidence workstreams; they do not authorize concurrent UI,
 adapter, command, or node behavior. Other implementation slices do not share
@@ -745,7 +759,9 @@ workbench. R02 retains its external exact-install and CI certification gates.
 ADR-0003 establishes the committed framework-independent R03 domain kernel;
 ADR-0004 establishes its completed source-only application coordination slice;
 ADR-0005 establishes the completed R03.3 parameter/build-identity boundary;
-ADR-0006 constrains the completed, clean-audited R03.4 diagnostic authority. No
-R03 slice promotes production semantic tokens, component styling,
-adapters, diagnostic sinks, transports, network/runtime execution, or node
-behavior.
+ADR-0006 constrains the completed, clean-audited R03.4 diagnostic authority; and
+ADR-0007 constrains the completed source-only R03.5 command-preparation
+authority. No R03 slice promotes production semantic
+tokens, component styling, adapters, diagnostic sinks, transports, wire
+materialization, request admission/dispatch, network/runtime execution, command
+execution, or node behavior.

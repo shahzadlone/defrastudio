@@ -2,6 +2,7 @@
 
 - Status: accepted; fresh clean pre-source audits passed and source authorized
 - Date: 2026-08-04
+- Implementation: source-only exit gate complete on 2026-08-08; A-011 PASS
 - Decision owners: DefraStudio maintainers
 - Acceptance owner: A-011
 
@@ -17,8 +18,9 @@ Two gaps now block safe mutation work:
 
 1. a live prepared identity needs an atomic one-shot transfer into the exact
    value later offered to a trusted adapter; and
-2. `RequestSettlementCoordinator` presently permits package-root callers to
-   construct and dispatch non-read request specs without a command review.
+2. at decision time, `RequestSettlementCoordinator` permitted package-root
+   callers to construct and dispatch non-read request specs without a command
+   review.
 
 The current context also contains only capability contract/profile evidence,
 not a command-level supported decision or authoritative current-context source.
@@ -164,9 +166,10 @@ security audit with no unresolved P0, P1, or correction-required P2 finding.
 That gate passed on 2026-08-04: independent feasibility/API, security, and
 contract/API verdicts were CLEAN after exact replay, with no unresolved finding
 at those severities.
-The implementation must then pass A-011 focused tests, full deterministic
-aggregate checks, package-boundary review, and fresh independent post-source
-API/contract and security audits after all corrections and exact replay.
+The bounded implementation passes its 170/170 focused matrix, 340/340 native
+aggregate, canonical `npm run check`, package-boundary review, and fresh final
+API/contract, security, and corrected evidence/documentation audits after exact
+replay. No unresolved P0/P1 or correction-required P2 remains; A-011 is PASS.
 
 This ADR does not authorize adapters, runtime effects, persistence, UI work,
 R01 promotion, or R02 registry certification.

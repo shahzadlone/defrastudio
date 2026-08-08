@@ -12,27 +12,38 @@ model collections, inspect and change documents, write and analyze queries,
 manage identities and access, understand causal and peer state, and perform
 safe operations without requiring the CLI for ordinary work.
 
-This directory is the only write target for the current planning and design
-stage. All external and historical research inputs remain read-only, internal
+This directory is the only write target for the current project effort. All
+external and historical research inputs remain read-only, internal
 to the development process, and excluded from product-facing navigation,
 onboarding, help, examples, marketing, and screenshots.
 
 ## Current status
 
-DefraStudio is currently implementing the framework- and platform-independent
+DefraStudio has completed the framework- and platform-independent source-only
 R03 truth, identity, and safety foundation while R01 rendered validation and R02
 registry-backed certification remain open evidence workstreams. R03.1 is
 complete in commit `d239667`; the R03.2 request/stream kernel is complete in
 commit `79df778` with 65 focused application tests and a final 145-test
 A-008 aggregate. Independent code and integration audits are clean after their
 findings were corrected and replayed. R03.3 deterministic parameter preparation
-and Studio build identity is complete in this focused changeset with 111 focused
-tests, a clean 190-test aggregate, and clean independent API, contract, and
-security audits. Source-only R03.4 centralized redaction and structured
+and Studio build identity is complete under ADR-0005 in commit `bb06a28`, with
+111 focused tests, a clean 190-test aggregate, and clean independent API,
+contract, and security audits. Source-only R03.4 centralized redaction and structured
 diagnostics is complete. Its 49 new tests, focused 37-test
 domain/behavior/privacy run, and clean 239-test aggregate pass. A-010 and the
 independent post-source implementation/contract and security/privacy audits are
 CLEAN after two P1 corrections and exact replay, with no unresolved P0/P1/P2.
+The bounded source-only R03.5 command-gateway implementation is now present. It
+adds a fixed seven-row proof catalog, current-context/deployment/capability
+authorities, shared resource ownership, current-publication parameter binding,
+exact application-intent review, acknowledgement/cancellation, one-shot adapter-
+preparation sealing, safe preparation receipts, and coordinator-bound request-
+classification grants. Its final exact-tree aggregate and fresh independent
+verification passes: the R03.5 focused matrix is 170/170, the native aggregate
+is 340/340, canonical `npm run check` is PASS, and fresh final API/contract,
+security, and corrected evidence/documentation audits are CLEAN with no
+unresolved P0/P1 or correction-required P2. A-011 is PASS.
+
 A runnable but intentionally unstyled
 engineering sentinel exercises the selected React, strict TypeScript, Vite, and
 npm source/build path. A separately built R01 component workbench exercises the
@@ -64,8 +75,12 @@ browser evidence. The current baseline includes:
   application-owned query-key-v2 assembler, and deterministic Studio build
   identity, plus a closed diagnostic vocabulary, authentic lifecycle
   projections, bounded authority, and deterministic immutable manifest
-  previews, with no adapter, network, storage, clock, sink, runtime, or UI
-  implementation;
+  previews, plus the bounded R03.5 command catalog, context/policy/capability and
+  resource authorities, parameter/review/acknowledgement/cancellation/seal
+  lifecycle, safe preparation receipts, and request-classification gate. The
+  package still has no adapter, wire materializer, request-dispatch path,
+  external observation, network, storage, clock, sink, node/runtime effect, or
+  UI implementation;
 - a concise R00 [visual-direction record](docs/design/DIRECTION_CANDIDATES.md),
   with the retired prototypes retained in Git history; and
 - an R01 [spectral refinement workshop](design-lab/refinement.html) with an
@@ -193,10 +208,10 @@ released artifacts without adding competing repository lockfiles.
   narrow-screen environments.
 
 These are product commitments, not claims that the current repository has
-implemented the user-facing workflows. R03.1 and the source-only R03.2
-coordination kernel are completed behavior slices; neither implements a
-user-facing DefraDB workflow. `STUDIO.md` records the status and caveats for
-each family.
+implemented the user-facing workflows. R03.1 through R03.4 are completed source-
+only behavior slices, and R03.5 is complete as the source-only command-
+preparation slice. None implements a user-facing DefraDB workflow. `STUDIO.md`
+records the status and caveats for each family.
 
 ## Review order
 
@@ -262,24 +277,27 @@ each family.
 R03.2 is complete in commit `79df778`; R03.1 is committed as `d239667`,
 and R01 rendered validation and R02 registry-backed certification remain open
 evidence workstreams. R03.3 deterministic parameter preparation and Studio
-build identity is complete in this focused changeset. R03.4 source-only
+build identity is complete under ADR-0005 in commit `bb06a28`. R03.4 source-only
 centralized redaction/diagnostics is also complete after focused and 239-test
-aggregate checks plus clean independent post-source audits. R03.5 owns the next
-source-only command-gateway slice. Its normative contract, ADR-0007,
+aggregate checks plus clean independent post-source audits. R03.5 is complete as
+a source-only command-gateway slice. Its normative contract, ADR-0007,
 threat-model update, and A-011 passed independent pre-source feasibility/API,
-security, and contract/API audits with no unresolved blocking finding. Source
-implementation is authorized and in progress; A-011 remains open until its
-focused/full checks and fresh post-source audits pass.
+security, and contract/API audits with no unresolved blocking finding. Its
+170/170 focused matrix, 340/340 native aggregate, canonical `npm run check`, and
+fresh final API/contract, security, and corrected evidence/documentation audits
+pass with no unresolved P0/P1 or correction-required P2. A-011 is PASS, and
+contract-first R04 is the next product-behavior work.
 DefraDB capability discovery, complete CLI parity, node lifecycle/control-plane
 design, workbench synthesis, upstream bump policy, R00 direction package, and
 the non-final spectral/identity review artifacts are complete. All eighteen R01
 choices and 8/8 maintainer visual acceptance are recorded. The neutral workspace
 and isolated candidate workbench build and have cheap local quality gates. The
 pure domain package implements evidence/context and build-descriptor contracts,
-and the private application package contains the completed source-only
-coordination and parameter/build-identity slices. No surface implements a
-DefraDB workflow, adapter, transport, diagnostic sink, node request, or promoted
-production styling. Saved rendered/
+and the private application package contains completed coordination, parameter/
+build-identity, and diagnostic slices plus the completed source-only R03.5
+command-preparation source. No surface implements a DefraDB workflow, adapter,
+wire request, transport, diagnostic sink, node request, command execution, or
+promoted production styling. Saved rendered/
 DOM evidence plus browser, keyboard, assistive-technology, responsive, optical,
 provenance, release, and reduced-motion validation remain before production
 promotion.

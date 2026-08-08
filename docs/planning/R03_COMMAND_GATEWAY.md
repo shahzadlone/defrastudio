@@ -1,11 +1,13 @@
 # R03.5 source-only command gateway and adapter-preparation authority
 
-> Status: normative source-authorized contract. This contract, ADR-0007, the
-> R03.5 threat-model update, and A-011 passed fresh independent feasibility/API,
-> security, and contract/API audits on 2026-08-04 with no unresolved P0, P1, or
-> correction-required P2 finding. Source implementation may proceed. This document
-> authorizes no adapter, node, network, filesystem, process, keyring, storage,
-> timer, diagnostic-schema, UI, or production-style change.
+> Status: normative frozen contract; source-only implementation complete.
+> This contract, ADR-0007, the R03.5 threat-model update, and A-011 passed fresh
+> independent feasibility/API, security, and contract/API audits on 2026-08-04
+> with no unresolved P0, P1, or correction-required P2 finding. The bounded
+> source implementation completed its exact-tree A-011 exit gate on 2026-08-08.
+> This document authorizes no
+> adapter, node, network, filesystem, process, keyring, storage, timer,
+> diagnostic-schema, UI, or production-style change.
 
 ## 1. Purpose
 
@@ -15,9 +17,9 @@ operation must pass. It closes two open safety boundaries:
 1. an admitted request hash is correlation metadata, not authority to dispatch;
    the exact retained R03.3 parameter snapshot must move through a one-shot
    command-bound lease; and
-2. the R03.2 request coordinator currently accepts side-effect request specs
-   directly, so a caller can bypass risk review unless side-effect admission is
-   restricted to an authentic gateway grant.
+2. at the pre-R03.5 baseline, the R03.2 request coordinator accepted side-effect
+   request specs directly, so a caller could bypass risk review unless side-
+   effect admission was restricted to an authentic gateway grant.
 
 The strongest claim of this source-only slice is deliberately narrow:
 
@@ -1725,6 +1727,15 @@ After source work:
 - fresh independent API/contract and security reviewers return CLEAN;
 - state/spec/testing/change records are current; and
 - the focused source changes are committed without pushing.
+
+Completion evidence, 2026-08-08: the bounded source implementation is present,
+including the fixed proof catalog, authorities, shared command-resource owner,
+current-publication parameter lifecycle, protected review, acknowledgement/
+cancellation, adapter-preparation seal, safe receipts, and coordinator-bound
+request grants. The focused matrix passes 170/170, the native aggregate passes
+340/340, and canonical `npm run check` is PASS. Fresh final API/contract,
+security, and corrected evidence/documentation audits are CLEAN with no
+unresolved P0/P1 or correction-required P2. A-011 is PASS.
 
 Neither gate closes R01 rendered evidence or R02 registry-backed install/audit/
 CI certification. Makeover's locked Polar Aurora, Spectral Aperture, Causal

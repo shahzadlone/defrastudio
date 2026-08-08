@@ -92,7 +92,7 @@ Read the relevant specialist contract before touching its area:
   [R03_HASHING_BUILD_IDENTITY.md](docs/planning/R03_HASHING_BUILD_IDENTITY.md)
 - Completed R03.4 redaction/diagnostics contract:
   [R03_REDACTION_DIAGNOSTICS.md](docs/planning/R03_REDACTION_DIAGNOSTICS.md)
-- Current R03.5 command-gateway contract:
+- Completed R03.5 command-gateway contract:
   [R03_COMMAND_GATEWAY.md](docs/planning/R03_COMMAND_GATEWAY.md)
 - Assumptions and approved descopes: [ASSUMPTIONS.md](docs/ASSUMPTIONS.md) and
   [DESCOPED.md](docs/DESCOPED.md)
@@ -100,8 +100,13 @@ Read the relevant specialist contract before touching its area:
 
 ## Current state
 
-- Latest completed product-behavior stage: R03.4 centralized redaction and
-  structured diagnostics, completed in this focused changeset under ADR-0006.
+- Latest completed product-behavior stage: the bounded source-only R03.5 command
+  gateway under ADR-0007. Its 170/170 focused matrix and 340/340 native
+  aggregate pass, canonical `npm run check` is PASS, and the fresh final API/
+  contract, security, and corrected evidence/documentation audits are CLEAN
+  with no unresolved P0/P1 or correction-required P2. A-011 is PASS.
+  R03.4 centralized redaction and structured diagnostics is complete under
+  ADR-0006.
   R03.3 deterministic parameter preparation and Studio build identity is
   complete under
   [ADR-0005](docs/planning/decisions/0005-add-deterministic-parameter-and-build-identity.md).
@@ -128,6 +133,18 @@ Read the relevant specialist contract before touching its area:
   corrections and exact replay, with no unresolved P0/P1/P2. The package
   emits immutable effects and diagnostics but has no adapter, transport,
   network, storage, timer, sink, node, or UI behavior. The
+  R03.5 source adds closed command values and DTOs, a fixed seven-row proof
+  catalog, current-context/deployment/capability authorities, shared resource
+  ownership, current-publication parameter binding, exact application-intent
+  review, acknowledgement/cancellation, one-shot adapter-preparation sealing,
+  safe preparation receipts, and coordinator-bound request-classification
+  grants. It exposes no wire materializer, request-admission wrapper, execution
+  claim, terminal observer, adapter, or external effect. Its 170/170 focused
+  matrix, 340/340 native aggregate, canonical `npm run check`, and fresh final
+  API/contract, security, and corrected evidence/documentation audits pass on
+  the exact tree. A-011 is PASS with no unresolved P0/P1 or correction-required
+  P2.
+  The
   isolated R01 component workbench is a fixture-only candidate and must stay
   outside the production application entry until its gates pass.
 - Repository license: MIT for DefraStudio-authored code/documentation.
@@ -148,12 +165,12 @@ Read the relevant specialist contract before touching its area:
   validation, and outlined lockups remain open.
 - Architecture: React, strict TypeScript, Vite static output, and npm repository
   truth are locked by ADR-0002. All feature dependencies remain gated.
-- Current priority: implement the source-only R03.5 command-gateway slice
-  against its frozen contract. The mandatory independent pre-source
-  feasibility/API, security, and contract/API audits are CLEAN with no
-  unresolved P0/P1 or correction-required P2 finding; A-008, A-009, and A-010
-  are PASS. R03.5 source work is authorized but not yet complete and must not
-  introduce adapters, transport, node calls, or UI behavior.
+- Current priority: frame and freeze the first contract-first R04 fixture-shell
+  slice before implementation. A-008 through A-011 are PASS; R03.5's exact-tree
+  aggregate and fresh final independent audits are clean. R04 must preserve the
+  source-only R03.5 boundary and cannot infer authorization for adapters,
+  transport, node calls, wire materialization, request admission/dispatch,
+  command execution, or promoted UI styling.
   Keep R01 candidate styling isolated and
   preserve the accepted eighteen-choice baseline. Separately capture the open
   browser evidence and certify the exact registry-backed R02 graph when those

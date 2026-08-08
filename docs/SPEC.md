@@ -92,7 +92,7 @@ safe without requiring the command line for ordinary work.
   application package for request settlement and stream ownership. Its 65
   focused application tests, final 145-test A-008 aggregate, and independent
   clean code/integration audits pass after correction and replay. R03.3 is
-  complete in this focused changeset with deterministic parameter preparation,
+  complete under ADR-0005 in commit `bb06a28`, with deterministic parameter preparation,
   authority-proven query-key version 2, and Studio build identity. Its 111
   focused tests, 190-test aggregate, A-009, and independent API, contract, and
   security audits pass after correction and replay.
@@ -106,12 +106,20 @@ safe without requiring the command line for ordinary work.
   with no unresolved P0/P1/P2. R03.4 is complete. R03.5's normative command-
   gateway contract, ADR-0007, threat model, and A-011 passed independent
   pre-source feasibility/API, security, and contract/API audits with no
-  unresolved blocking finding; source implementation is authorized and in
-  progress. Exact
+  unresolved blocking finding. Its bounded source implementation is now
+  present: fixed catalog and authorities, shared command-resource ownership,
+  current-publication parameter preparation, protected review,
+  acknowledgement/cancellation, one-shot adapter-preparation sealing, safe
+  receipts, and coordinator-bound request-classification grants. Its 170/170
+  focused matrix, 340/340 native aggregate, canonical `npm run check`, and fresh
+  final API/contract, security, and corrected evidence/documentation audits pass
+  with no unresolved P0/P1 or correction-required P2. A-011 and source-only
+  R03.5 are complete. Exact
   registry-backed install/security certification and the later browser,
   accessibility, promoted component-library, fixture-adapter, diagnostic-sink,
-  and command-gateway source work remain. The current candidate workbench is an R01
-  validation implementation, not the production component library.
+  and command adapter/integration work remain. The current candidate workbench
+  is an R01 validation implementation, not the production component library.
+  Contract-first R04 is the next product-behavior work.
 - Acceptance: R02 and R03 gates in
   [`planning/MASTER_PLAN.md`](planning/MASTER_PLAN.md).
 
@@ -139,9 +147,11 @@ safe without requiring the command line for ordinary work.
   workbench. [ADR-0003](planning/decisions/0003-begin-domain-kernel-before-external-validation.md)
   separately permits the pure R03 domain kernel. ADR-0004 permits the R03.2
   application coordination kernel; ADR-0005 permits the R03.3 parameter/build-
-  identity slice. None permits promoted production styling or tokens, an
-  adapter, command execution, persistence, network/runtime behavior, or a node
-  request.
+  identity slice; ADR-0006 constrains completed diagnostics; and ADR-0007
+  permits the bounded source-only command-preparation implementation. None
+  permits promoted production styling or tokens, an adapter, wire
+  materialization, request admission/dispatch, command execution, persistence,
+  network/runtime behavior, or a node request.
 - No production token, outlined wordmark, or release approval. Formal
   trademark/legal clearance is required at release, not for R01 closure.
 - No behavior copied from historical products without file-level provenance

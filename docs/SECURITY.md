@@ -9,8 +9,9 @@ proof in a public issue.
 
 ## Supported versions
 
-DefraStudio is in non-production R03 development with open R01 rendered
-validation and R02 registry-backed certification. R03.1 is complete in commit
+DefraStudio is in non-production development with source-only R03 complete and
+open R01 rendered validation and R02 registry-backed certification. R03.1 is
+complete in commit
 `d239667`; R03.2's aggregate, A-008 automated evidence, and independent clean
 audits pass after correction and replay. R03.3 parameter/build identity now
 passes A-009, its 190-test aggregate, and independent API, contract, and
@@ -18,7 +19,10 @@ security audits after correction and replay. The R03.4 source-only diagnostic
 authority passes 49 new tests, the 37-test focused
 domain/behavior/privacy run, and the 239-test aggregate. A-010 and the two
 independent post-source audits are CLEAN after two P1 corrections and exact
-replay, with no unresolved P0/P1/P2. No release is supported yet.
+replay, with no unresolved P0/P1/P2. The bounded R03.5 source-only command
+gateway is complete after its exact-tree aggregate and fresh final independent
+audits passed. A-011 is PASS with no unresolved P0/P1 or correction-required
+P2. No release is supported yet.
 Security defects in the planning and decision
 artifacts, isolated component workbench, domain/application packages, npm
 workspace, neutral sentinel, lockfile, build/quality tools, or CI definition
@@ -78,6 +82,21 @@ should still be reported and corrected before production promotion.
   build evidence, compatibility certification, artifact checksums, signatures,
   and external attestations. No production crypto provider or metadata injector
   is authorized by the source-only slice.
+- The R03.5 source-only gateway now owns a fixed seven-row proof catalog,
+  current-context/deployment/capability authorities, one session-local command-
+  resource index, current-publication parameter binding, exact protected
+  application-intent review, acknowledgement/cancellation, one-shot adapter-
+  preparation sealing, and bounded safe preparation receipts. R03.2 request
+  admission now requires an authentic coordinator-bound classification grant;
+  the gateway can seal only fixed-catalog non-read grants and exposes no
+  admission path. Terminal command records retain only their safe receipt, not
+  protected context, intent, target, or parameters. This source performs no
+  wire materialization, admission, dispatch, external observation, adapter,
+  network, process, filesystem, keyring, storage, timer, node, or UI behavior.
+  Its 170/170 focused matrix, 340/340 native aggregate, canonical
+  `npm run check`, and fresh final API/contract, security, and corrected
+  evidence/documentation audits pass with no unresolved P0/P1 or correction-
+  required P2.
 - The R01 component workbench builds separately into
   `dist/component-workbench`, is visibly candidate-only and no-indexed, uses a
   local-only CSP and illustrative fixtures, and contains no adapter, request,
@@ -101,6 +120,9 @@ Assets:
 - integrity of the npm lockfile and quality evidence;
 - confidentiality and lifecycle of captured canonical parameter snapshots;
 - integrity of parameter identities and self-reported Studio build metadata;
+- integrity and bounded lifetime of command publications, protected intent,
+  command resources, request-classification grants, preparation leases, and
+  safe preparation receipts;
 - raw endpoints, identities, credentials, transaction/schema/temporal IDs, and
   protected results at future context/cache boundaries.
 
@@ -115,19 +137,23 @@ Trust boundaries:
 - untrusted adapter/user data entering branded R03 parser boundaries;
 - context identity entering future query caches through the R03 structural key;
 - future normalized request/stream observations entering opaque R03.2 ingress
-  boundaries; and
+  boundaries;
 - future adapter cleanup receipts releasing a quarantined stream owner;
 - inert normalized values entering the bounded canonicalizer;
 - disposable protected parameter bytes entering a future asynchronous SHA-256
-  provider; and
-- compile-time/generated metadata entering the Studio build resolver.
+  provider;
+- compile-time/generated metadata entering the Studio build resolver;
+- current-context, deployment-policy, and whole-capability publications entering
+  the command gateway; and
+- exact parameter ownership moving from the R03.3 authority into one opaque
+  R03.5 adapter-preparation lease.
 
 `attestSafeMessage` is deliberately not a redactor. It validates the shape of a
-message only after a future adapter/diagnostic boundary has removed credentials
+message only after a trusted adapter/diagnostic boundary has removed credentials
 and protected values. A shape-valid message can still contain a bearer token,
 identity, endpoint, query, or other protected value. It grants no diagnostic
-issuance, retention, display, copy, or export authority. R03.4 redaction and
-diagnostic-manifest implementation remains a separately gated slice under the
+issuance, retention, display, copy, or export authority. The completed R03.4
+redaction and diagnostic-manifest implementation remains governed by the
 normative threat model below.
 
 Abuse and failure cases:
@@ -148,8 +174,13 @@ Abuse and failure cases:
 - accessors/proxies or depth/width/byte bombs abusing parameter reflection;
 - a hash provider mutating, retaining, hanging on, or failing protected bytes;
 - forged, copied, released, cross-authority, or wrong-context parameter
-  identities entering request/stream/query-key ownership; and
-- forged or incomplete self-reported build metadata appearing authoritative.
+  identities entering request/stream/query-key ownership;
+- forged or incomplete self-reported build metadata appearing authoritative;
+- forged/cross-coordinator classification grants, stale authority publications,
+  copied command leases, direct request admission, resource-claim splitting,
+  or fallible work after parameter transfer bypassing command review; and
+- active command records retaining protected intent after terminal transition
+  or reporting released bytes while protected command state remains reachable.
 
 Mitigations:
 
@@ -171,7 +202,12 @@ Mitigations:
   generation/revocation guards around parameter preparation;
 - opaque authority-bound parameter capabilities instead of caller digests;
 - exact closed build metadata with explicit dirty/unavailable/toolchain gaps and
-  a structural completeness result that never authorizes release; and
+  a structural completeness result that never authorizes release;
+- private issuer-bound request grants, permanent coordinator/parameter-authority
+  gateway registration, invalidate-before-visible authority replacement,
+  pre-transfer fallible grant preparation, one-shot snapshot transfer, shared
+  resource/byte ownership, closed public failure unions, and safe-only terminal
+  receipt retention; and
 - explicit unavailable states where the audited runtime cannot prove stream
   close/drain ownership.
 
@@ -196,12 +232,11 @@ Residual risk:
   continuation or provider.
 - R03.3 request/stream admission retains only a verified correlation hash. A
   post-admission identity release does not alter the immutable coordination
-  record, but the hash cannot authorize or reconstruct a dispatch. R03.5 must
-  accept only a current-publication-bound wrapper and atomically move its still-
-  live one-shot authority snapshot into a non-
-  dispatchable adapter-preparation lease; a later adapter gate owns wire
-  materialization, admission and dispatch. Stream reconnect is not parameter
-  re-dispatch.
+  record, but the hash cannot authorize or reconstruct a dispatch. R03.5 now
+  accepts only a current-publication-bound wrapper and atomically moves its
+  still-live one-shot authority snapshot into a non-dispatchable adapter-
+  preparation lease; a later adapter gate owns wire materialization, admission
+  and dispatch. Stream reconnect is not parameter re-dispatch.
 - A hostile JavaScript `Proxy` can run or never return from a reflection trap.
   The source-only canonicalizer, request/stream capture, and build-metadata
   parser catch completed reflection failures, but no synchronous library can
@@ -414,9 +449,9 @@ security audits must independently reach the same verdict after corrections and
 the focused plus full aggregate have been replayed on the exact final tree.
 Taxonomy, schema, message, bucket, correlation, or manifest-policy changes
 require an explicit revision bump and renewed golden/privacy review. Neither
-audit closes R01 rendered evidence, R02 registry-backed certification, R03.5
-command-gateway source, adapters, persistence, sinks, node behavior, or
-production UI.
+audit closes R01 rendered evidence, R02 registry-backed certification, adapters,
+persistence, sinks, node behavior, or production UI. It did not authorize the
+separately gated R03.5 source implementation described below.
 
 Current automated evidence: the implementation contributes 49 new tests; the
 focused domain/behavior/privacy target passes 37/37, and the canonical
@@ -430,6 +465,10 @@ exact replay passes. The aggregate also passes 35 production/import boundary
 checks across three workspaces.
 
 ## R03.5 normative command-gateway threat model
+
+Status: PASS. The clean independent pre-source gate passed on 2026-08-04, and
+the bounded source implementation completed its exact-tree exit gate on
+2026-08-08. A-011 is PASS.
 
 ### Security objective and non-claim
 
@@ -629,6 +668,17 @@ P2. After implementation, all focused/full checks must pass on the exact
 corrected tree and fresh independent API/contract and security audits must again
 be clean. Neither gate closes R01 rendered evidence or R02 registry-backed
 certification.
+
+Both gates are complete. The source implementation includes
+the coordinator/parameter-registration-bound private issuer, pre-transfer
+fallible grant activation, safe-only terminal receipt retention, final current-
+publication revalidation, closed failure unions, and package-root type/runtime
+quarantine. The focused R03.5 matrix passes 170/170, the native aggregate passes
+340/340, and canonical `npm run check` is PASS on the exact tree. Fresh final
+API/contract, security, and corrected evidence/documentation audits are CLEAN
+with no unresolved P0/P1 or correction-required P2. This security completion
+does not close R01 rendered evidence, R02 registry certification, or any future
+adapter, I/O, node, or UI gate.
 
 ## Future production requirements
 

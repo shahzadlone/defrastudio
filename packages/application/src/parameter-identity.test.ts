@@ -1049,15 +1049,29 @@ void test("root package exports quarantine retained content and the legacy bare-
   assert.deepEqual(Object.keys(applicationPackage).sort(), [
     "RequestSettlementCoordinator",
     "StreamOwnershipCoordinator",
+    "commandCatalog",
+    "commandCatalogContract",
+    "createCommandCapabilityAuthority",
+    "createCommandGateway",
+    "createCurrentContextAuthority",
     "createDefaultStreamBufferPolicy",
+    "createDeploymentPolicyAuthority",
     "createDiagnosticAuthority",
     "createPreparedParameterAuthority",
     "createStreamBufferPolicy",
+    "defaultActiveCommandCapacity",
+    "defaultCommandAttemptCapacity",
+    "defaultCommandCanonicalByteLimit",
+    "defaultCommandClaimCapacity",
+    "defaultCommandReceiptCapacity",
+    "defaultCommandRetainedCanonicalByteCapacity",
+    "defaultCurrentCommandParameterCapacity",
     "defaultDiagnosticAliasCapacity",
     "defaultDiagnosticEventCapacity",
     "defaultDiagnosticRetainedByteCapacity",
     "defaultPreparedIdentitiesPerAuthority",
     "defaultRetainedParameterBytesPerAuthority",
+    "defaultSealedCommandCapacity",
     "defaultStreamApproximateByteLimit",
     "defaultStreamEventApproximateByteLimit",
     "defaultStreamItemLimit",
@@ -1070,7 +1084,14 @@ void test("root package exports quarantine retained content and the legacy bare-
     "hashCanonicalJson",
     "initializeSha256Service",
     "makePreparedQueryKey",
+    "maximumActiveCommandCapacity",
     "maximumCanonicalParameterBytes",
+    "maximumCommandAttemptCapacity",
+    "maximumCommandCanonicalByteLimit",
+    "maximumCommandClaimCapacity",
+    "maximumCommandReceiptCapacity",
+    "maximumCommandRetainedCanonicalByteCapacity",
+    "maximumCurrentCommandParameterCapacity",
     "maximumDiagnosticAliasCapacity",
     "maximumDiagnosticEventCanonicalBytes",
     "maximumDiagnosticEventCapacity",
@@ -1086,6 +1107,7 @@ void test("root package exports quarantine retained content and the legacy bare-
     "maximumRequestAttemptsPerCoordinator",
     "maximumRetainedParameterBytesPerAuthority",
     "maximumRetainedStreamEpochsPerCoordinator",
+    "maximumSealedCommandCapacity",
     "maximumStreamApproximateBytes",
     "maximumStreamEpochs",
     "maximumStreamEventApproximateBytes",
@@ -1390,13 +1412,15 @@ void test("in-flight reservations close capacity races and context revocation pr
     releasedCanonicalBytes: 0,
     releasedIdentities: 0,
   });
-  assert.deepEqual(await created.authority.prepare(selectedContext, null), {
-    ok: false,
-    reason: "authority-capacity-exhausted",
-  });
-  const pending = deferred.pending[0];
-  assert.ok(pending);
-  resolveDeferred(pending);
+  const replacement = created.authority.prepare(selectedContext, null);
+  await Promise.resolve();
+  assert.equal(deferred.pending.length, 2);
+  const revokedPending = deferred.pending[0];
+  const replacementPending = deferred.pending[1];
+  assert.ok(revokedPending);
+  assert.ok(replacementPending);
+  resolveDeferred(revokedPending);
+  resolveDeferred(replacementPending);
   const revokedResult = await inFlight;
   assert.deepEqual(revokedResult, { ok: false, reason: "invalid-context" });
   assertRejectedDiagnostic(
@@ -1404,6 +1428,17 @@ void test("in-flight reservations close capacity races and context revocation pr
     revokedResult,
     selectedContext,
     "invalid-context",
+  );
+  const replacementResult = await replacement;
+  assert.equal(replacementResult.ok, true);
+  assert.deepEqual(created.authority.snapshot(), {
+    activeIdentities: 1,
+    disposed: false,
+    retainedCanonicalBytes: 4,
+  });
+  assert.deepEqual(
+    created.authority.release(replacementResult.identity, selectedContext),
+    { ok: true, value: true },
   );
   assert.deepEqual(created.authority.snapshot(), {
     activeIdentities: 0,

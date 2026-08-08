@@ -21,14 +21,28 @@ pass after correction and replay. It does not
 authorize an adapter, transport, network call, storage, clock/timer,
 cancellation execution, node behavior, or UI.
 
-R03.3 is complete in this focused changeset under
-[ADR-0005](decisions/0005-add-deterministic-parameter-and-build-identity.md).
+R03.3 is complete under
+[ADR-0005](decisions/0005-add-deterministic-parameter-and-build-identity.md)
+in commit `bb06a28`.
 It adds bounded canonical parameter preparation, an application-owned SHA-256
 port, opaque context-bound parameter identities, query-key version 2, and a
 deterministic Studio build descriptor. Its A-009 ledger, 111 focused tests,
 190-test aggregate, and independent clean audits pass. It adds no production
 crypto provider, adapter, cache, build-plugin injection, environment/Git
 lookup, diagnostics, redaction, persistence, node behavior, or UI.
+
+R03.4 is complete under
+[ADR-0006](decisions/0006-add-central-redaction-and-diagnostic-events.md). Its
+closed diagnostic vocabulary, authentic projections, bounded authority, and
+immutable manifest previews passed A-010 and their independent post-source
+audits. The bounded R03.5 source-only command gateway is now present under
+[ADR-0007](decisions/0007-add-source-only-command-gateway.md) after clean pre-
+source audits. Its 170/170 focused matrix, 340/340 native aggregate, canonical
+`npm run check`, and fresh final API/contract, security, and corrected evidence/
+documentation audits pass with no unresolved P0/P1 or correction-required P2;
+A-011 is PASS.
+Neither slice adds an adapter, transport, wire request, node effect, storage,
+clock, sink, command execution, or UI.
 
 ## Runtime modes
 
@@ -197,13 +211,14 @@ tools/
 Feature routes consume packages; packages never import route code. Raw
 OpenAPI/DQL/SourceHub/WASM response types remain inside their adapters.
 
-The nine `src/*.ts` entries under `domain` and `application` above are current
-source files; the family directories below them are planned ownership
-boundaries, not implemented packages. Parameter canonicalization and Studio
-build resolution live in the application layer because they call ports. The
-prepared-parameter capability and its private retained-snapshot store are also
-application-owned. Structural context meaning plus build-role and descriptor
-grammar remain domain-owned.
+The `domain` and `application` entries above describe current ownership rather
+than a brittle source-file count; family directories below them remain planned
+ownership boundaries, not implemented packages. Parameter canonicalization and
+Studio build resolution live in the application layer because they call ports.
+The prepared-parameter capability, its private retained-snapshot store, command
+authorities/catalog/resource gateway, and request-classification gate are also
+application-owned. Structural context meaning, closed command values/DTOs,
+build-role grammar, and descriptor grammar remain domain-owned.
 
 ## Domain foundations
 

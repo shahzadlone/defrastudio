@@ -4,10 +4,10 @@
 
 - Product: DefraStudio.
 - Handbook status: working specification with R03.3 parameter/build-identity
-  and source-only R03.4 redaction/diagnostics complete; the R03.5 command-
-  gateway contract set passed its clean independent pre-source audits and its
-  source-only implementation is in progress.
-- Last updated: 2026-08-04.
+  and source-only R03.4 redaction/diagnostics complete. The bounded source-only
+  R03.5 command gateway is also complete under A-011 after its exact-tree
+  aggregate and fresh final independent audits passed.
+- Last updated: 2026-08-08.
 - DefraDB evidence revision:
   `30498038191bd9c4a46e44cfd6a5f25f6ba92c51`.
 - DefraStudio implementation status: a neutral runnable R02 engineering
@@ -17,7 +17,7 @@
   kernel with 65 focused application tests, a final 145-test A-008 aggregate,
   and clean independent code/integration audits after correction and replay.
   R03.3 deterministic parameter preparation and Studio build identity is
-  complete in this focused changeset: 111 focused tests, the final 190-test
+  complete under ADR-0005 in commit `bb06a28`: 111 focused tests, the final 190-test
   aggregate, A-009, and independent API, contract, and security audits pass
   after correction and replay. R03.4 now implements the closed diagnostic
   vocabulary and catalog, authentic request/stream/parameter/build projections,
@@ -26,6 +26,15 @@
   domain/behavior/privacy run, and clean 239-test aggregate pass. A-010 and the
   two independent post-source audits are CLEAN after two P1 corrections and
   exact replay, with no unresolved P0/P1/P2.
+  R03.5 source now provides the fixed seven-row proof catalog, current-context/
+  deployment/capability authorities, shared command-resource ownership,
+  current-publication parameter binding, exact application-intent review,
+  acknowledgement/cancellation, one-shot adapter-preparation sealing, safe
+  preparation receipts, and coordinator-bound request-classification grants.
+  Its 170/170 focused matrix, 340/340 native aggregate, canonical
+  `npm run check`, and fresh final API/contract, security, and corrected
+  evidence/documentation audits pass with no unresolved P0/P1 or correction-
+  required P2. A-011 is PASS.
   No DefraDB product UI, adapter,
   transport/network behavior, node request, command execution,
   persistence, or production styling is implemented.
@@ -44,7 +53,8 @@ inventory lives in
 No feature in this handbook should be read as already implemented unless it is
 explicitly marked **Implemented**. The current repository has completed the
 R03.1 domain behavior, source-only R03.2 coordination, source-only R03.3
-parameter/build identity, and source-only R03.4 diagnostics; none implements a
+parameter/build identity, and source-only R03.4 diagnostics. R03.5 source is
+also complete as a source-only command-preparation slice. None implements a
 user-facing DefraDB workflow.
 
 ## 1. Product definition
@@ -1229,6 +1239,17 @@ declares:
 - confirmation class;
 - receipt schema.
 
+The current **Implemented, source-only** R03.5 boundary proves
+only local application-intent preparation. It provides a fixed seven-row proof
+catalog, current-context/deployment/capability authorities, one shared command-
+resource owner, current-publication parameter binding, protected review,
+acknowledgement/cancellation, one-shot sealing into an opaque adapter-
+preparation lease, and bounded safe preparation receipts. It cannot materialize
+a wire request, admit or dispatch an R03.2 request, expose executable parameters,
+accept an external observation, or produce a final command result. Final exact-
+tree checks and fresh independent audits pass under A-011, but no CLI-parity row
+is shipped by this slice.
+
 ### Activity
 
 Activity unifies client requests, subscriptions, transactions, node actions,
@@ -1532,9 +1553,11 @@ is alive, reconnects a stream silently, or replays a mutation.
 ## 31. Architecture boundaries
 
 - Domain types are framework- and transport-independent.
-- The private application kernel is framework/platform neutral and returns
-  closed immutable request/stream effects; it does not execute transport,
-  cancellation, cleanup, timers, persistence, node calls, or UI behavior.
+- The private application kernel is framework/platform neutral. It owns closed
+  immutable request/stream effects, bounded parameter/build identity, safe
+  diagnostics, and the source-only command-preparation authorities. It does not
+  execute transport, cancellation, cleanup, timers, persistence, node calls,
+  command I/O, or UI behavior.
 - One authoritative request/stream coordinator pair belongs to each active
   workspace/runtime session. Feature-local instances are forbidden; bounded
   authority rotates only after quiescent cleanup/uncertainty handling.
@@ -1623,12 +1646,17 @@ both independent post-source audits are CLEAN after correction and replay, with
 no unresolved P0/P1/P2. R03.5's normative contract, ADR-0007, threat-model
 update, and A-011 passed independent pre-source feasibility/API, security, and
 contract/API audits with no unresolved P0/P1 or correction-required P2. The
-source-only implementation is authorized and in progress; it remains
-unimplemented until the source and A-011 evidence actually pass.
-R04
-then builds profiles, adapters, capability handshake,
-shell, navigator, inspector, and fixture-first states; none of those surfaces
-is implemented yet.
+bounded source-only implementation is now present: its fixed catalog,
+authorities, resource ownership, parameter/review/acknowledgement/cancellation/
+seal lifecycle, safe preparation receipts, and coordinator-bound request grants
+stop before wire materialization or admission. The final exact-tree aggregate
+passes 340/340 native tests, including the 170/170 focused R03.5 matrix, through
+canonical `npm run check`. Fresh final API/contract, security, and corrected
+evidence/documentation audits are CLEAN with no unresolved P0/P1 or correction-
+required P2; A-011 is PASS. Contract-first R04 is now the next product-behavior
+work. R04 then builds profiles, adapters, capability handshake, shell,
+navigator, inspector, and fixture-first states; none of those surfaces is
+implemented yet.
 
 ### R05-R08 - native data workbench
 
@@ -2025,6 +2053,10 @@ The product does not invent savepoints or isolation modes.
   [R03_REQUEST_STREAM_KERNEL.md](docs/planning/R03_REQUEST_STREAM_KERNEL.md)
 - R03.3 parameter preparation and Studio build identity:
   [R03_HASHING_BUILD_IDENTITY.md](docs/planning/R03_HASHING_BUILD_IDENTITY.md)
+- R03.4 redaction and diagnostics:
+  [R03_REDACTION_DIAGNOSTICS.md](docs/planning/R03_REDACTION_DIAGNOSTICS.md)
+- R03.5 command gateway and adapter-preparation authority:
+  [R03_COMMAND_GATEWAY.md](docs/planning/R03_COMMAND_GATEWAY.md)
 - Delivery:
   [MASTER_PLAN.md](docs/planning/MASTER_PLAN.md)
 - Quality:

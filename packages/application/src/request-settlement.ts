@@ -28,6 +28,28 @@ import {
   type PreparedParameterAuthority,
   type PreparedParameterIdentity,
 } from "./parameter-identity.ts";
+import {
+  preparedParameterGatewayReservationMatches,
+  type ParameterGatewayRegistration,
+} from "./parameter-command-lifecycle.ts";
+import {
+  commandRequestGrantIssuerCanRevoke,
+  isActiveCommandRequestGrantIssuer,
+  isReservingCommandRequestGrantIssuer,
+} from "./command-gateway.ts";
+import {
+  requestLossOutcome,
+  requestNeedsOutcomeVerification,
+  requestOwnerOccupancyFailure,
+  requestRevocationOutcome,
+} from "./request-settlement-policy.ts";
+
+const objectFreezeIntrinsic = Object.freeze;
+const reflectApplyIntrinsic = Reflect.apply;
+const reflectGetOwnPropertyDescriptorIntrinsic =
+  Reflect.getOwnPropertyDescriptor;
+const reflectGetPrototypeOfIntrinsic = Reflect.getPrototypeOf;
+const reflectPreventExtensionsIntrinsic = Reflect.preventExtensions;
 
 declare const applicationValueBrand: unique symbol;
 
@@ -96,6 +118,45 @@ export type SideEffectRequestSpec =
   NonTransactionSideEffectRequestSpec | TransactionControlRequestSpec;
 
 export type RequestSpec = ReadRequestSpec | SideEffectRequestSpec;
+
+const requestClassificationGrantBrand: unique symbol = Symbol(
+  "DefraStudioRequestClassificationGrant",
+);
+const requestCoordinatorGatewayBindingPreparationBrand: unique symbol = Symbol(
+  "DefraStudioRequestCoordinatorGatewayBindingPreparation",
+);
+const requestCoordinatorGatewayBindingBrand: unique symbol = Symbol(
+  "DefraStudioRequestCoordinatorGatewayBinding",
+);
+const requestClassificationGrantActivationBrand: unique symbol = Symbol(
+  "DefraStudioRequestClassificationGrantActivation",
+);
+
+/**
+ * Opaque proof that one immutable request admission record was classified by a
+ * package-internal authority for one exact coordinator.
+ *
+ * The runtime value has no public fields. It is intentionally not constructible
+ * from the package root and is accepted at most once.
+ */
+export interface RequestClassificationGrant {
+  readonly [requestClassificationGrantBrand]: true;
+}
+
+/** Package-internal two-phase command-gateway composition capability. */
+export interface RequestCoordinatorGatewayBindingPreparation {
+  readonly [requestCoordinatorGatewayBindingPreparationBrand]: true;
+}
+
+/** Package-internal permanent command-gateway/coordinator binding. */
+export interface RequestCoordinatorGatewayBinding {
+  readonly [requestCoordinatorGatewayBindingBrand]: true;
+}
+
+/** Package-internal prepared half of the joint parameter/grant seal commit. */
+export interface RequestClassificationGrantActivation {
+  readonly [requestClassificationGrantActivationBrand]: true;
+}
 
 export type TransportLossKind =
   "connection-lost" | "protocol-closed" | "adapter-unavailable";
@@ -206,6 +267,11 @@ const requestIngressLeaseBrand: unique symbol = Symbol(
 );
 
 const authenticRequestSettlementCoordinators = new WeakSet();
+const directRequestSettlementCoordinators = new WeakSet();
+const requestCoordinatorParameterAuthorities = new WeakMap<
+  object,
+  PreparedParameterAuthority
+>();
 const requestDiagnosticLeaseSources = new WeakMap<
   object,
   Readonly<{
@@ -301,6 +367,7 @@ export type RequestAdmissionFailureReason =
   | "attempt-already-used"
   | "coordinator-capacity-exhausted"
   | "generation-exhausted"
+  | "invalid-classification-grant"
   | "invalid-parameters"
   | "invalid-policy"
   | "owner-occupied"
@@ -432,7 +499,7 @@ function readOwnDataProperty(
     return Object.freeze({ ok: false });
   }
   try {
-    const descriptor = Reflect.getOwnPropertyDescriptor(source, key);
+    const descriptor = reflectGetOwnPropertyDescriptorIntrinsic(source, key);
     return descriptor !== undefined && "value" in descriptor
       ? Object.freeze({ ok: true, value: descriptor.value as unknown })
       : Object.freeze({ ok: false });
@@ -616,10 +683,6 @@ function captureRequestSpec(source: unknown): RequestSpecCaptureResult {
   });
 }
 
-function isSideEffecting(requestClass: RequestClass): boolean {
-  return requestClass !== "read";
-}
-
 function transactionSnapshot(
   context: ContextSnapshot,
 ): RequestTransactionSnapshot {
@@ -766,7 +829,6 @@ export class RequestSettlementCoordinator {
     MutableRequestRecord
   >();
   readonly #owners = new Map<RequestOwnerId, MutableRequestRecord>();
-  readonly #parameterAuthority: PreparedParameterAuthority;
   readonly #transactions = new Map<
     TransactionFingerprint,
     Map<NodeIdentityFingerprint, TransactionRegistryEntry>
@@ -792,14 +854,22 @@ export class RequestSettlementCoordinator {
     }
     this.#generationSeed = seed;
     this.#maximumAttempts = maximumAttempts;
-    this.#parameterAuthority = options.parameterAuthority;
     authenticRequestSettlementCoordinators.add(this);
+    requestCoordinatorParameterAuthorities.set(
+      this,
+      options.parameterAuthority,
+    );
+    if (new.target === RequestSettlementCoordinator) {
+      directRequestSettlementCoordinators.add(this);
+    }
   }
 
-  begin(spec: RequestSpec): RequestAdmissionResult {
-    const capture = captureRequestSpec(spec);
-    if (!capture.ok) return failedAdmission(capture.reason);
-    const captured = capture.spec;
+  begin(grant: RequestClassificationGrant): RequestAdmissionResult {
+    const admission = consumeRequestClassificationGrant(this, grant);
+    if (admission === null) {
+      return failedAdmission("invalid-classification-grant");
+    }
+    const captured = admission.spec;
     if (this.#attempts.has(captured.attemptId)) {
       return failedAdmission("attempt-already-used");
     }
@@ -814,7 +884,7 @@ export class RequestSettlementCoordinator {
       return failedAdmission("generation-exhausted");
     }
     const generation = generationFromNumber(currentGeneration + 1);
-    const { contextIdentity, transaction, transactionScope } = capture;
+    const { contextIdentity, transaction, transactionScope } = admission;
 
     if (transaction.kind === "bound" && transactionScope === undefined) {
       return failedAdmission("transaction-scope-unproved");
@@ -837,27 +907,15 @@ export class RequestSettlementCoordinator {
 
     const occupied = this.#owners.get(captured.ownerId);
     if (occupied !== undefined) {
-      if (
-        captured.requestClass !== "read" ||
-        captured.ownerPolicy !== "replace-read" ||
-        occupied.requestClass !== "read"
-      ) {
-        return failedAdmission("owner-occupied");
-      }
-      if (
-        occupied.transaction.kind === "bound" ||
-        transaction.kind === "bound"
-      ) {
-        return failedAdmission("transactional-read-replacement-unsupported");
-      }
+      const occupancyFailure = requestOwnerOccupancyFailure(
+        captured.requestClass,
+        captured.ownerPolicy,
+        transaction.kind,
+        occupied.requestClass,
+        occupied.transaction.kind,
+      );
+      if (occupancyFailure !== null) return failedAdmission(occupancyFailure);
     }
-
-    const parameters = validatePreparedParameterIdentity(
-      this.#parameterAuthority,
-      captured.parameters,
-      captured.context,
-    );
-    if (!parameters.ok) return failedAdmission("invalid-parameters");
 
     const replacementEffects =
       occupied === undefined
@@ -890,7 +948,7 @@ export class RequestSettlementCoordinator {
       ownerId: captured.ownerId,
       ownerLease,
       ownership: Object.freeze({ kind: "active" }),
-      paramsHash: parameters.metadata.hash,
+      paramsHash: admission.paramsHash,
       phase: "prepared",
       replayPolicy: captured.replayPolicy,
       requestClass: captured.requestClass,
@@ -1174,8 +1232,10 @@ export class RequestSettlementCoordinator {
   ): void {
     if (
       record.uncertaintyEffectEmitted ||
-      (!isSideEffecting(record.requestClass) &&
-        record.transaction.kind === "none")
+      !requestNeedsOutcomeVerification(
+        record.requestClass,
+        record.transaction.kind,
+      )
     ) {
       return;
     }
@@ -1231,13 +1291,17 @@ export class RequestSettlementCoordinator {
           kind: "server-cancelled-proven",
         });
       case "deadline":
-        return isSideEffecting(record.requestClass) ||
-          record.transaction.kind === "bound"
+        return requestLossOutcome(
+          record.requestClass,
+          record.transaction.kind,
+        ) === "outcome-unknown"
           ? Object.freeze({ cause: "deadline", kind: "outcome-unknown" })
           : Object.freeze({ cause: "deadline", kind: "read-failed" });
       case "transport-loss":
-        return isSideEffecting(record.requestClass) ||
-          record.transaction.kind === "bound"
+        return requestLossOutcome(
+          record.requestClass,
+          record.transaction.kind,
+        ) === "outcome-unknown"
           ? Object.freeze({
               cause: observation.loss,
               kind: "outcome-unknown",
@@ -1361,16 +1425,19 @@ export class RequestSettlementCoordinator {
       }
     }
 
-    const uncertain =
-      isSideEffecting(record.requestClass) ||
-      record.transaction.kind === "bound";
-    record.outcome = uncertain
-      ? Object.freeze({ cause: reason, kind: "outcome-unknown" })
-      : Object.freeze({
-          kind: "detached",
-          reason,
-          remoteOutcome: "unverified",
-        });
+    const revocationOutcome = requestRevocationOutcome(
+      record.requestClass,
+      record.transaction.kind,
+      record.phase,
+    );
+    record.outcome =
+      revocationOutcome === "outcome-unknown"
+        ? Object.freeze({ cause: reason, kind: "outcome-unknown" })
+        : Object.freeze({
+            kind: "detached",
+            reason,
+            remoteOutcome: "unverified",
+          });
     this.#markTransactionUncertain(record);
     this.#appendVerificationEffect(record, reason, effects);
     return freezeEffects(effects);
@@ -1493,21 +1560,594 @@ export class RequestSettlementCoordinator {
   }
 }
 
+type CapturedRequestAdmissionRecord = Readonly<{
+  readonly contextIdentity: ContextIdentity;
+  readonly paramsHash: CanonicalParamsHash;
+  readonly spec: RequestSpec;
+  readonly transaction: RequestTransactionSnapshot;
+  readonly transactionScope: TransactionScopeIdentity | undefined;
+}>;
+
+type RequestClassificationSource = "command-gateway" | "synthetic-read-test";
+type RequestClassificationGrantState =
+  "active" | "consumed" | "inactive" | "revoked";
+
+interface RequestClassificationGrantRecord {
+  activation: RequestClassificationGrantActivation | null;
+  readonly admission: CapturedRequestAdmissionRecord;
+  readonly binding: RequestCoordinatorGatewayBinding | undefined;
+  readonly commandIdentity: object | undefined;
+  readonly coordinator: RequestSettlementCoordinator;
+  readonly issuer: object | undefined;
+  readonly source: RequestClassificationSource;
+  state: RequestClassificationGrantState;
+}
+
+interface RequestCoordinatorGatewayBindingRecord {
+  readonly binding: RequestCoordinatorGatewayBinding;
+  readonly coordinator: RequestSettlementCoordinator;
+  readonly issuer: object;
+  readonly parameterAuthority: PreparedParameterAuthority;
+  readonly parameterRegistration: ParameterGatewayRegistration;
+}
+
+interface RequestCoordinatorGatewayBindingPreparationRecord {
+  readonly binding: RequestCoordinatorGatewayBinding;
+  readonly bindingRecord: RequestCoordinatorGatewayBindingRecord;
+  readonly coordinator: RequestSettlementCoordinator;
+  readonly issuer: object;
+  readonly parameterAuthority: PreparedParameterAuthority;
+  readonly parameterRegistration: ParameterGatewayRegistration;
+  consumed: boolean;
+}
+
+interface RequestClassificationGrantActivationRecord {
+  readonly activation: RequestClassificationGrantActivation;
+  readonly binding: RequestCoordinatorGatewayBinding;
+  readonly commandIdentity: object;
+  readonly grant: RequestClassificationGrant;
+  readonly grantRecord: RequestClassificationGrantRecord;
+  readonly issuer: object;
+  phase: "committed" | "reserved" | "revoked";
+}
+
+const requestClassificationGrantRecords = new WeakMap<
+  object,
+  RequestClassificationGrantRecord
+>();
+const requestClassificationGrantActivationRecords = new WeakMap<
+  object,
+  RequestClassificationGrantActivationRecord
+>();
+const requestCoordinatorGatewayBindingRecords = new WeakMap<
+  object,
+  RequestCoordinatorGatewayBindingRecord
+>();
+const requestCoordinatorGatewayBindings = new WeakMap<
+  object,
+  RequestCoordinatorGatewayBindingRecord
+>();
+const requestCoordinatorGatewayBindingPreparations = new WeakMap<
+  object,
+  RequestCoordinatorGatewayBindingPreparationRecord
+>();
+
 const requestSettlementCoordinatorPrototype =
   RequestSettlementCoordinator.prototype;
-const requestLifecycleSnapshotDescriptor = Reflect.getOwnPropertyDescriptor(
-  requestSettlementCoordinatorPrototype,
+const requestLifecycleCriticalNames = objectFreezeIntrinsic([
+  "begin",
+  "dispatch",
+  "settle",
+  "stop",
+  "dispose",
+  "revalidate",
   "snapshot",
-);
-const requestLifecycleSnapshotCandidate: unknown =
-  requestLifecycleSnapshotDescriptor?.value;
-if (typeof requestLifecycleSnapshotCandidate !== "function") {
-  throw new TypeError("The request lifecycle snapshot intrinsic is missing.");
+  "resolveTransaction",
+] as const);
+type RequestLifecycleCriticalName =
+  (typeof requestLifecycleCriticalNames)[number];
+
+type CapturedLifecycleMethodDescriptor = Readonly<{
+  readonly configurable: boolean;
+  readonly enumerable: boolean;
+  readonly name: RequestLifecycleCriticalName;
+  readonly value: (...args: never[]) => unknown;
+  readonly writable: boolean;
+}>;
+
+function captureLifecycleMethodDescriptor(
+  name: RequestLifecycleCriticalName,
+): CapturedLifecycleMethodDescriptor {
+  const descriptor = reflectGetOwnPropertyDescriptorIntrinsic(
+    requestSettlementCoordinatorPrototype,
+    name,
+  );
+  if (
+    descriptor === undefined ||
+    !("value" in descriptor) ||
+    typeof descriptor.value !== "function"
+  ) {
+    throw new TypeError(`The request lifecycle ${name} intrinsic is missing.`);
+  }
+  return objectFreezeIntrinsic({
+    configurable: descriptor.configurable ?? false,
+    enumerable: descriptor.enumerable ?? false,
+    name,
+    value: descriptor.value,
+    writable: descriptor.writable ?? false,
+  });
 }
-const requestLifecycleSnapshotIntrinsic = requestLifecycleSnapshotCandidate as (
+
+const requestLifecycleMethodDescriptors = objectFreezeIntrinsic(
+  requestLifecycleCriticalNames.map(captureLifecycleMethodDescriptor),
+);
+
+function capturedLifecycleMethod(
+  name: RequestLifecycleCriticalName,
+): (...args: never[]) => unknown {
+  const descriptor = requestLifecycleMethodDescriptors.find(
+    (candidate) => candidate.name === name,
+  );
+  if (descriptor === undefined) {
+    throw new TypeError(`The request lifecycle ${name} intrinsic is missing.`);
+  }
+  return descriptor.value;
+}
+
+const requestLifecycleSnapshotIntrinsic = capturedLifecycleMethod(
+  "snapshot",
+) as (
   this: RequestSettlementCoordinator,
   lease: RequestOwnerLease | RequestIngressLease,
 ) => RequestLifecycleSnapshot | null;
+
+function opaqueCapability(): object {
+  return objectFreezeIntrinsic({});
+}
+
+function requestCoordinatorCompositionIsValid(
+  coordinator: unknown,
+  parameterAuthority: unknown,
+): coordinator is RequestSettlementCoordinator {
+  if (
+    typeof coordinator !== "object" ||
+    coordinator === null ||
+    !directRequestSettlementCoordinators.has(coordinator) ||
+    requestCoordinatorParameterAuthorities.get(coordinator) !==
+      parameterAuthority ||
+    requestCoordinatorGatewayBindings.has(coordinator)
+  ) {
+    return false;
+  }
+
+  try {
+    if (
+      reflectGetPrototypeOfIntrinsic(coordinator) !==
+      requestSettlementCoordinatorPrototype
+    ) {
+      return false;
+    }
+    // Avoid a shared Array iterator lookup on this privileged reflection path.
+    // eslint-disable-next-line @typescript-eslint/prefer-for-of
+    for (
+      let index = 0;
+      index < requestLifecycleMethodDescriptors.length;
+      index += 1
+    ) {
+      const captured = requestLifecycleMethodDescriptors[index];
+      if (captured === undefined) return false;
+      if (
+        reflectGetOwnPropertyDescriptorIntrinsic(coordinator, captured.name) !==
+        undefined
+      ) {
+        return false;
+      }
+      const current = reflectGetOwnPropertyDescriptorIntrinsic(
+        requestSettlementCoordinatorPrototype,
+        captured.name,
+      );
+      if (
+        current === undefined ||
+        !("value" in current) ||
+        current.value !== captured.value ||
+        (current.configurable ?? false) !== captured.configurable ||
+        (current.enumerable ?? false) !== captured.enumerable ||
+        (current.writable ?? false) !== captured.writable
+      ) {
+        return false;
+      }
+    }
+  } catch {
+    return false;
+  }
+  return true;
+}
+
+function captureClassifiedAdmission(
+  coordinator: unknown,
+  spec: unknown,
+  expectedSource: RequestClassificationSource,
+): CapturedRequestAdmissionRecord | null {
+  if (
+    typeof coordinator !== "object" ||
+    coordinator === null ||
+    !directRequestSettlementCoordinators.has(coordinator)
+  ) {
+    return null;
+  }
+  try {
+    if (
+      reflectGetPrototypeOfIntrinsic(coordinator) !==
+      requestSettlementCoordinatorPrototype
+    ) {
+      return null;
+    }
+  } catch {
+    return null;
+  }
+
+  const parameterAuthority =
+    requestCoordinatorParameterAuthorities.get(coordinator);
+  if (parameterAuthority === undefined) return null;
+  const capture = captureRequestSpec(spec);
+  if (!capture.ok) return null;
+  const isRead = capture.spec.requestClass === "read";
+  if (
+    (expectedSource === "synthetic-read-test" && !isRead) ||
+    (expectedSource === "command-gateway" && isRead)
+  ) {
+    return null;
+  }
+  const parameters = validatePreparedParameterIdentity(
+    parameterAuthority,
+    capture.spec.parameters,
+    capture.spec.context,
+  );
+  if (!parameters.ok) return null;
+  return objectFreezeIntrinsic({
+    contextIdentity: capture.contextIdentity,
+    paramsHash: parameters.metadata.hash,
+    spec: capture.spec,
+    transaction: capture.transaction,
+    transactionScope: capture.transactionScope,
+  });
+}
+
+function consumeRequestClassificationGrant(
+  coordinator: RequestSettlementCoordinator,
+  grant: unknown,
+): CapturedRequestAdmissionRecord | null {
+  if (typeof grant !== "object" || grant === null) return null;
+  const record = requestClassificationGrantRecords.get(grant);
+  if (
+    record?.coordinator !== coordinator ||
+    record.state !== "active" ||
+    (record.source === "synthetic-read-test" &&
+      record.admission.spec.requestClass !== "read") ||
+    (record.source === "command-gateway" &&
+      (record.admission.spec.requestClass === "read" ||
+        record.binding === undefined ||
+        record.issuer === undefined ||
+        !isActiveCommandRequestGrantIssuer(record.issuer, record.binding)))
+  ) {
+    return null;
+  }
+  record.state = "consumed";
+  return record.admission;
+}
+
+/**
+ * Package-internal, validation-only half of permanent command-gateway binding.
+ * It is deliberately omitted from the package root.
+ */
+export function prepareRequestCoordinatorGatewayBinding(
+  coordinator: unknown,
+  parameterAuthority: unknown,
+  parameterRegistration: unknown,
+  issuer: unknown,
+): RequestCoordinatorGatewayBindingPreparation | null {
+  if (
+    !requestCoordinatorCompositionIsValid(coordinator, parameterAuthority) ||
+    !preparedParameterGatewayReservationMatches(
+      parameterRegistration,
+      parameterAuthority,
+    ) ||
+    !isReservingCommandRequestGrantIssuer(
+      issuer,
+      coordinator,
+      parameterAuthority,
+      parameterRegistration,
+    )
+  ) {
+    return null;
+  }
+  const preparation =
+    opaqueCapability() as RequestCoordinatorGatewayBindingPreparation;
+  const binding = opaqueCapability() as RequestCoordinatorGatewayBinding;
+  const bindingRecord = objectFreezeIntrinsic({
+    binding,
+    coordinator,
+    issuer: issuer as object,
+    parameterAuthority: parameterAuthority as PreparedParameterAuthority,
+    parameterRegistration:
+      parameterRegistration as ParameterGatewayRegistration,
+  });
+  requestCoordinatorGatewayBindingPreparations.set(preparation, {
+    binding,
+    bindingRecord,
+    consumed: false,
+    coordinator,
+    issuer: issuer as object,
+    parameterAuthority: parameterAuthority as PreparedParameterAuthority,
+    parameterRegistration:
+      parameterRegistration as ParameterGatewayRegistration,
+  });
+  return preparation;
+}
+
+/**
+ * Package-internal commit half. For an immediately preceding authentic
+ * preparation in one callback-free synchronous factory section, this is a
+ * total no-throw operation and returns the permanent binding.
+ */
+export function commitRequestCoordinatorGatewayBinding(
+  preparation: RequestCoordinatorGatewayBindingPreparation,
+): RequestCoordinatorGatewayBinding | null {
+  const preparationValue: unknown = preparation;
+  if (typeof preparationValue !== "object" || preparationValue === null) {
+    return null;
+  }
+  const record =
+    requestCoordinatorGatewayBindingPreparations.get(preparationValue);
+  if (record === undefined || record.consumed) return null;
+  record.consumed = true;
+  if (
+    !requestCoordinatorCompositionIsValid(
+      record.coordinator,
+      record.parameterAuthority,
+    ) ||
+    !preparedParameterGatewayReservationMatches(
+      record.parameterRegistration,
+      record.parameterAuthority,
+    ) ||
+    !isReservingCommandRequestGrantIssuer(
+      record.issuer,
+      record.coordinator,
+      record.parameterAuthority,
+      record.parameterRegistration,
+    )
+  ) {
+    return null;
+  }
+
+  // A direct-base, non-proxy ordinary instance cannot reject this operation.
+  // Keeping it before registration prevents a partially visible binding even
+  // if the platform violates that invariant.
+  try {
+    if (!reflectPreventExtensionsIntrinsic(record.coordinator)) return null;
+  } catch {
+    return null;
+  }
+  requestCoordinatorGatewayBindings.set(
+    record.coordinator,
+    record.bindingRecord,
+  );
+  requestCoordinatorGatewayBindingRecords.set(
+    record.binding,
+    record.bindingRecord,
+  );
+  return record.binding;
+}
+
+/**
+ * Package-internal command-classifier seam. It captures a live prepared
+ * identity and immutable non-read admission record but returns an inactive
+ * grant until the parameter-transfer commit succeeds.
+ */
+export function stageCommandRequestClassificationGrant(
+  binding: RequestCoordinatorGatewayBinding,
+  issuer: object,
+  commandIdentity: object,
+  spec: RequestSpec,
+): RequestClassificationGrant | null {
+  const bindingValue: unknown = binding;
+  const issuerValue: unknown = issuer;
+  const commandIdentityValue: unknown = commandIdentity;
+  if (
+    typeof bindingValue !== "object" ||
+    bindingValue === null ||
+    typeof issuerValue !== "object" ||
+    issuerValue === null ||
+    typeof commandIdentityValue !== "object" ||
+    commandIdentityValue === null
+  ) {
+    return null;
+  }
+  const bindingRecord =
+    requestCoordinatorGatewayBindingRecords.get(bindingValue);
+  if (bindingRecord?.issuer !== issuerValue) {
+    return null;
+  }
+  if (!isActiveCommandRequestGrantIssuer(issuerValue, bindingRecord.binding)) {
+    return null;
+  }
+  const admission = captureClassifiedAdmission(
+    bindingRecord.coordinator,
+    spec,
+    "command-gateway",
+  );
+  if (admission === null) return null;
+  const grant = opaqueCapability() as RequestClassificationGrant;
+  requestClassificationGrantRecords.set(grant, {
+    activation: null,
+    admission,
+    binding: bindingRecord.binding,
+    commandIdentity: commandIdentityValue,
+    coordinator: bindingRecord.coordinator,
+    issuer: issuerValue,
+    source: "command-gateway",
+    state: "inactive",
+  });
+  return grant;
+}
+
+/**
+ * Prepare the grant half of one joint parameter-transfer/activation commit.
+ * Every fallible lookup occurs here, before parameter ownership can move.
+ */
+export function prepareCommandRequestClassificationGrantActivation(
+  binding: RequestCoordinatorGatewayBinding,
+  issuer: object,
+  commandIdentity: object,
+  grant: RequestClassificationGrant,
+): RequestClassificationGrantActivation | null {
+  const bindingValue: unknown = binding;
+  const issuerValue: unknown = issuer;
+  const commandIdentityValue: unknown = commandIdentity;
+  const grantValue: unknown = grant;
+  if (
+    typeof bindingValue !== "object" ||
+    bindingValue === null ||
+    typeof issuerValue !== "object" ||
+    issuerValue === null ||
+    typeof commandIdentityValue !== "object" ||
+    commandIdentityValue === null ||
+    typeof grantValue !== "object" ||
+    grantValue === null
+  ) {
+    return null;
+  }
+  const bindingRecord =
+    requestCoordinatorGatewayBindingRecords.get(bindingValue);
+  const grantRecord = requestClassificationGrantRecords.get(grantValue);
+  if (bindingRecord?.issuer !== issuerValue) {
+    return null;
+  }
+  if (
+    !isActiveCommandRequestGrantIssuer(issuerValue, bindingRecord.binding) ||
+    grantRecord?.binding !== bindingRecord.binding ||
+    grantRecord.coordinator !== bindingRecord.coordinator ||
+    grantRecord.issuer !== issuerValue ||
+    grantRecord.commandIdentity !== commandIdentityValue ||
+    grantRecord.source !== "command-gateway" ||
+    grantRecord.state !== "inactive" ||
+    grantRecord.activation !== null
+  ) {
+    return null;
+  }
+  const activation = opaqueCapability() as RequestClassificationGrantActivation;
+  const activationRecord: RequestClassificationGrantActivationRecord = {
+    activation,
+    binding: bindingRecord.binding,
+    commandIdentity: commandIdentityValue,
+    grant,
+    grantRecord,
+    issuer: issuerValue,
+    phase: "reserved",
+  };
+  grantRecord.activation = activation;
+  requestClassificationGrantActivationRecords.set(activation, activationRecord);
+  return activation;
+}
+
+/**
+ * Total commit for the exact reservation returned above. The gateway calls it
+ * only after the parameter transfer succeeds, with no callback or await in
+ * between; it has no failure result and performs no reflection.
+ */
+export function commitCommandRequestClassificationGrantActivation(
+  activation: RequestClassificationGrantActivation,
+): void {
+  const activationValue: unknown = activation;
+  if (typeof activationValue !== "object" || activationValue === null) return;
+  const record =
+    requestClassificationGrantActivationRecords.get(activationValue);
+  if (record?.phase !== "reserved") return;
+  record.phase = "committed";
+  record.grantRecord.activation = null;
+  record.grantRecord.state = "active";
+  requestClassificationGrantActivationRecords.delete(record.activation);
+}
+
+/** Revoke one authentic inactive or active command grant exactly once. */
+export function revokeCommandRequestClassificationGrant(
+  binding: RequestCoordinatorGatewayBinding,
+  issuer: object,
+  commandIdentity: object,
+  grant: RequestClassificationGrant,
+): boolean {
+  const bindingValue: unknown = binding;
+  const issuerValue: unknown = issuer;
+  const commandIdentityValue: unknown = commandIdentity;
+  const grantValue: unknown = grant;
+  if (
+    typeof bindingValue !== "object" ||
+    bindingValue === null ||
+    typeof issuerValue !== "object" ||
+    issuerValue === null ||
+    typeof commandIdentityValue !== "object" ||
+    commandIdentityValue === null ||
+    typeof grantValue !== "object" ||
+    grantValue === null
+  ) {
+    return false;
+  }
+  const bindingRecord =
+    requestCoordinatorGatewayBindingRecords.get(bindingValue);
+  const grantRecord = requestClassificationGrantRecords.get(grantValue);
+  if (bindingRecord?.issuer !== issuerValue) {
+    return false;
+  }
+  if (
+    !commandRequestGrantIssuerCanRevoke(issuerValue, bindingRecord.binding) ||
+    grantRecord?.binding !== bindingRecord.binding ||
+    grantRecord.coordinator !== bindingRecord.coordinator ||
+    grantRecord.issuer !== issuerValue ||
+    grantRecord.commandIdentity !== commandIdentityValue ||
+    grantRecord.source !== "command-gateway" ||
+    (grantRecord.state !== "inactive" && grantRecord.state !== "active")
+  ) {
+    return false;
+  }
+  if (grantRecord.activation !== null) {
+    const activation = requestClassificationGrantActivationRecords.get(
+      grantRecord.activation,
+    );
+    if (activation?.phase === "reserved") activation.phase = "revoked";
+    requestClassificationGrantActivationRecords.delete(grantRecord.activation);
+    grantRecord.activation = null;
+  }
+  grantRecord.state = "revoked";
+  return true;
+}
+
+/**
+ * Package-internal synthetic read classifier used only by R03.2/R03.4 tests.
+ * Production modules and the package root do not import or export this issuer.
+ */
+export function issueSyntheticReadClassificationGrantForTesting(
+  coordinator: RequestSettlementCoordinator,
+  spec: ReadRequestSpec,
+): RequestClassificationGrant | null {
+  const admission = captureClassifiedAdmission(
+    coordinator,
+    spec,
+    "synthetic-read-test",
+  );
+  if (admission === null) return null;
+  const grant = opaqueCapability() as RequestClassificationGrant;
+  requestClassificationGrantRecords.set(grant, {
+    activation: null,
+    admission,
+    binding: undefined,
+    commandIdentity: undefined,
+    coordinator,
+    issuer: undefined,
+    source: "synthetic-read-test",
+    state: "active",
+  });
+  return grant;
+}
 
 /**
  * Package-internal diagnostic provenance seam.
@@ -1531,9 +2171,10 @@ export function inspectRequestLifecycleForDiagnostics(
 
   try {
     if (
-      Reflect.getPrototypeOf(coordinator) !==
+      reflectGetPrototypeOfIntrinsic(coordinator) !==
         requestSettlementCoordinatorPrototype ||
-      Reflect.getOwnPropertyDescriptor(coordinator, "snapshot") !== undefined
+      reflectGetOwnPropertyDescriptorIntrinsic(coordinator, "snapshot") !==
+        undefined
     ) {
       return null;
     }
@@ -1548,7 +2189,7 @@ export function inspectRequestLifecycleForDiagnostics(
   }
 
   try {
-    return Reflect.apply(
+    return reflectApplyIntrinsic(
       requestLifecycleSnapshotIntrinsic,
       coordinator as RequestSettlementCoordinator,
       [lease as RequestOwnerLease],

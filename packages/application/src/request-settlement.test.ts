@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import {
@@ -53,13 +52,31 @@ import {
   type Sha256Port,
 } from "./parameter-identity.ts";
 
+import * as applicationPackage from "./index.ts";
+
+// @ts-expect-error Gateway binding preparations are package-internal types.
+import type { RequestCoordinatorGatewayBindingPreparation } from "./index.ts";
+// @ts-expect-error Gateway bindings are package-internal types.
+import type { RequestCoordinatorGatewayBinding } from "./index.ts";
+// @ts-expect-error Grant activation reservations are package-internal types.
+import type { RequestClassificationGrantActivation } from "./index.ts";
+
+const quarantinedRootTypeProof = null as unknown as readonly [
+  RequestCoordinatorGatewayBindingPreparation,
+  RequestCoordinatorGatewayBinding,
+  RequestClassificationGrantActivation,
+];
+void quarantinedRootTypeProof;
+
 import {
+  issueSyntheticReadClassificationGrantForTesting,
   inspectRequestLifecycleForDiagnostics,
   maximumRequestAttemptsPerCoordinator,
   RequestSettlementCoordinator as ApplicationRequestSettlementCoordinator,
+  type RequestAdmissionResult,
+  type RequestClassificationGrant,
   type ReadRequestSpec,
   type RequestCancellationContract,
-  type RequestClass,
   type RequestEffect,
   type RequestIngressLease,
   type RequestOwnerLease,
@@ -68,33 +85,18 @@ import {
   type RequestTerminalObservation,
   type SideEffectRequestClass,
   type SideEffectRequestSpec,
-  type TransactionResolutionReceipt,
 } from "./request-settlement.ts";
-
-interface RequestStreamGoldenContract {
-  readonly revision: string;
-  readonly request: {
-    readonly afterDispatch: Readonly<
-      Record<RequestCancellationContract["kind"], readonly string[]>
-    >;
-    readonly beforeDispatch: readonly string[];
-    readonly sideEffectUncertainty: string;
-  };
-}
-
-const goldenContract = JSON.parse(
-  readFileSync(
-    new URL(
-      "../../../fixtures/golden/r03-request-stream-contract.json",
-      import.meta.url,
-    ),
-    "utf8",
-  ),
-) as RequestStreamGoldenContract;
 
 function must<Value>(result: ParseResult<Value>): Value {
   assert.equal(result.ok, true);
   return result.value;
+}
+
+function mustPresent<Value>(value: Value | null | undefined): Value {
+  if (value === null || value === undefined) {
+    assert.fail("expected an authentic package-internal capability");
+  }
+  return value;
 }
 
 function digest(character: string): string {
@@ -202,14 +204,71 @@ async function prepareParameters(
 
 const defaultParameters = await prepareParameters(context());
 
-class RequestSettlementCoordinator extends ApplicationRequestSettlementCoordinator {
+class RequestSettlementCoordinator {
+  readonly #coordinator: ApplicationRequestSettlementCoordinator;
+
   constructor(
     options: Omit<
       RequestSettlementCoordinatorOptions,
       "parameterAuthority"
     > = {},
   ) {
-    super({ ...options, parameterAuthority });
+    this.#coordinator = new ApplicationRequestSettlementCoordinator({
+      ...options,
+      parameterAuthority,
+    });
+  }
+
+  begin(spec: RequestSpec): RequestAdmissionResult {
+    const grant = issueSyntheticReadClassificationGrantForTesting(
+      this.#coordinator,
+      spec as ReadRequestSpec,
+    );
+    return this.#coordinator.begin(
+      grant ?? (spec as unknown as RequestClassificationGrant),
+    );
+  }
+
+  dispatch(
+    ...args: Parameters<ApplicationRequestSettlementCoordinator["dispatch"]>
+  ) {
+    return this.#coordinator.dispatch(...args);
+  }
+
+  dispose(
+    ...args: Parameters<ApplicationRequestSettlementCoordinator["dispose"]>
+  ) {
+    return this.#coordinator.dispose(...args);
+  }
+
+  resolveTransaction(
+    ...args: Parameters<
+      ApplicationRequestSettlementCoordinator["resolveTransaction"]
+    >
+  ) {
+    return this.#coordinator.resolveTransaction(...args);
+  }
+
+  revalidate(
+    ...args: Parameters<ApplicationRequestSettlementCoordinator["revalidate"]>
+  ) {
+    return this.#coordinator.revalidate(...args);
+  }
+
+  settle(
+    ...args: Parameters<ApplicationRequestSettlementCoordinator["settle"]>
+  ) {
+    return this.#coordinator.settle(...args);
+  }
+
+  snapshot(
+    ...args: Parameters<ApplicationRequestSettlementCoordinator["snapshot"]>
+  ) {
+    return this.#coordinator.snapshot(...args);
+  }
+
+  stop(...args: Parameters<ApplicationRequestSettlementCoordinator["stop"]>) {
+    return this.#coordinator.stop(...args);
   }
 }
 
@@ -294,6 +353,25 @@ function admitted(
   return result;
 }
 
+function syntheticReadGrant(
+  coordinator: ApplicationRequestSettlementCoordinator,
+  spec: ReadRequestSpec,
+): RequestClassificationGrant {
+  const grant = issueSyntheticReadClassificationGrantForTesting(
+    coordinator,
+    spec,
+  );
+  assert.notEqual(grant, null);
+  return mustPresent(grant);
+}
+
+function beginSyntheticRead(
+  coordinator: ApplicationRequestSettlementCoordinator,
+  spec: ReadRequestSpec,
+): RequestAdmissionResult {
+  return coordinator.begin(syntheticReadGrant(coordinator, spec));
+}
+
 function effectKinds(effects: readonly RequestEffect[]): readonly string[] {
   return effects.map(({ kind }) => kind);
 }
@@ -376,84 +454,6 @@ void test("dispatch ingress is accepted once and settlement requires dispatch", 
   assert.equal(duplicate.reason, "duplicate-dispatch");
 });
 
-void test("context reconciliation precedes duplicate, phase, and receipt checks", () => {
-  const selected = context();
-  const changed = context({ revision: must(parseContextRevision(2)) });
-
-  const preparedCoordinator = new RequestSettlementCoordinator();
-  const prepared = admitted(
-    preparedCoordinator,
-    readSpec("stale-prepared-invalid", selected),
-  );
-  const stalePrepared = preparedCoordinator.settle(
-    prepared.ingressLease,
-    changed,
-    { kind: "malformed" } as unknown as RequestTerminalObservation,
-  );
-  assert.equal(stalePrepared.status, "accepted");
-  assert.deepEqual(effectKinds(stalePrepared.effects), [
-    "discard-protected",
-    "detach-local",
-  ]);
-  assert.equal(stalePrepared.snapshot?.phase, "terminal");
-  assert.equal(
-    stalePrepared.snapshot.outcome.kind,
-    "cancelled-before-dispatch",
-  );
-
-  const duplicateCoordinator = new RequestSettlementCoordinator();
-  const duplicateRequest = admitted(
-    duplicateCoordinator,
-    sideEffectSpec("stale-duplicate", "mutation", selected, {
-      cancellation: { kind: "server-cancel" },
-    }),
-  );
-  duplicateCoordinator.dispatch(duplicateRequest.ingressLease, selected);
-  const staleDuplicate = duplicateCoordinator.dispatch(
-    duplicateRequest.ingressLease,
-    changed,
-  );
-  assert.equal(staleDuplicate.status, "accepted");
-  assert.deepEqual(effectKinds(staleDuplicate.effects), [
-    "discard-protected",
-    "detach-local",
-    "request-server-cancel",
-    "verify-uncertain-outcome",
-  ]);
-  assert.equal(staleDuplicate.snapshot?.ownership.kind, "revoked");
-
-  const receiptCoordinator = new RequestSettlementCoordinator();
-  const receiptRequest = admitted(
-    receiptCoordinator,
-    sideEffectSpec("stale-receipt", "mutation", selected, {
-      cancellation: { kind: "server-cancel" },
-    }),
-  );
-  receiptCoordinator.dispatch(receiptRequest.ingressLease, selected);
-  const staleReceipt = receiptCoordinator.settle(
-    receiptRequest.ingressLease,
-    changed,
-    {
-      kind: "server-cancelled",
-      receipt: {
-        attemptId: must(parseAttemptId("attempt-not-the-request")),
-        evidence: receiptEvidence,
-        kind: "server-cancellation",
-        requestId: receiptRequest.snapshot.requestId,
-      },
-    },
-  );
-  assert.equal(staleReceipt.status, "rejected");
-  assert.equal(staleReceipt.reason, "receipt-mismatch");
-  assert.deepEqual(effectKinds(staleReceipt.effects), [
-    "discard-protected",
-    "detach-local",
-    "request-server-cancel",
-    "verify-uncertain-outcome",
-  ]);
-  assert.equal(staleReceipt.snapshot?.outcome.kind, "outcome-unknown");
-});
-
 void test("runtime-malformed terminal observations fail closed", () => {
   const selected = context();
   const coordinator = new RequestSettlementCoordinator();
@@ -492,7 +492,7 @@ void test("runtime-forged request identifiers and diagnostics are rejected", () 
   assert.deepEqual(invalidAttempt, {
     effects: [],
     ok: false,
-    reason: "invalid-policy",
+    reason: "invalid-classification-grant",
   });
 
   const selected = context();
@@ -535,7 +535,7 @@ void test("runtime-forged request identifiers and diagnostics are rejected", () 
   );
 });
 
-void test("opaque parameter admission rejects invalid identities without consuming lifecycle state", async () => {
+void test("synthetic classification rejects invalid parameter identities without consuming lifecycle state", async () => {
   const selected = context();
   const changed = context({ revision: must(parseContextRevision(2)) });
   const changedParameters = await prepareParameters(changed);
@@ -611,7 +611,7 @@ void test("opaque parameter admission rejects invalid identities without consumi
     assert.deepEqual(coordinator.begin(spec), {
       effects: [],
       ok: false,
-      reason: "invalid-parameters",
+      reason: "invalid-classification-grant",
     });
 
     const accepted = admitted(coordinator, {
@@ -624,7 +624,7 @@ void test("opaque parameter admission rejects invalid identities without consumi
   }
 });
 
-void test("request admission never invokes accessors and revalidates after proxy side effects", async () => {
+void test("request classification never invokes accessors and revalidates after proxy side effects", async () => {
   const selected = context();
 
   const accessorBase = readSpec("accessor-context", selected, {
@@ -648,7 +648,7 @@ void test("request admission never invokes accessors and revalidates after proxy
   const accessorCoordinator = new RequestSettlementCoordinator();
   assert.deepEqual(
     accessorCoordinator.begin(accessorSpec as unknown as RequestSpec),
-    { effects: [], ok: false, reason: "invalid-parameters" },
+    { effects: [], ok: false, reason: "invalid-classification-grant" },
   );
   assert.equal(contextGetterCalls, 0);
   const accessorRecovery = accessorCoordinator.begin(accessorBase);
@@ -674,7 +674,7 @@ void test("request admission never invokes accessors and revalidates after proxy
       ...cancellationBase,
       cancellation,
     } as RequestSpec),
-    { effects: [], ok: false, reason: "invalid-policy" },
+    { effects: [], ok: false, reason: "invalid-classification-grant" },
   );
   assert.equal(cancellationGetterCalls, 0);
   const cancellationRecovery = cancellationCoordinator.begin(cancellationBase);
@@ -729,17 +729,19 @@ void test("request admission never invokes accessors and revalidates after proxy
     maximumAttempts: 1,
     parameterAuthority: releaseCreation.authority,
   });
-  assert.deepEqual(releaseCoordinator.begin(releaseProxy), {
-    effects: [],
-    ok: false,
-    reason: "invalid-parameters",
-  });
+  assert.equal(
+    issueSyntheticReadClassificationGrantForTesting(
+      releaseCoordinator,
+      releaseProxy,
+    ),
+    null,
+  );
   const releaseReplacement = await prepareParameters(
     selected,
     { case: "replacement-after-release" },
     releaseCreation.authority,
   );
-  const releaseRecovery = releaseCoordinator.begin({
+  const releaseRecovery = beginSyntheticRead(releaseCoordinator, {
     ...releaseBase,
     parameters: releaseReplacement,
   });
@@ -772,19 +774,23 @@ void test("request admission never invokes accessors and revalidates after proxy
     maximumAttempts: 1,
     parameterAuthority: disposeCreation.authority,
   });
-  assert.deepEqual(disposeCoordinator.begin(disposeProxy), {
-    effects: [],
-    ok: false,
-    reason: "invalid-parameters",
-  });
-  assert.deepEqual(disposeCoordinator.begin(disposeBase), {
-    effects: [],
-    ok: false,
-    reason: "invalid-parameters",
-  });
+  assert.equal(
+    issueSyntheticReadClassificationGrantForTesting(
+      disposeCoordinator,
+      disposeProxy,
+    ),
+    null,
+  );
+  assert.equal(
+    issueSyntheticReadClassificationGrantForTesting(
+      disposeCoordinator,
+      disposeBase,
+    ),
+    null,
+  );
 });
 
-void test("invalid request policy retains precedence over forged parameters without consuming admission", () => {
+void test("classification rejects invalid policy before forged parameters without consuming admission", () => {
   const selected = context();
   const base = readSpec("policy-precedence", selected);
   const coordinator = new RequestSettlementCoordinator();
@@ -794,14 +800,14 @@ void test("invalid request policy retains precedence over forged parameters with
       attemptId: "bad\nattempt" as AttemptId,
       parameters: Object.freeze({}) as PreparedParameterIdentity,
     }),
-    { effects: [], ok: false, reason: "invalid-policy" },
+    { effects: [], ok: false, reason: "invalid-classification-grant" },
   );
   const accepted = coordinator.begin(base);
   assert.equal(accepted.ok, true);
   assert.equal(accepted.snapshot.generation, 1);
 });
 
-void test("invalid replacement parameters cannot revoke or advance an existing owner", () => {
+void test("invalid replacement classification cannot revoke or advance an existing owner", () => {
   const selected = context();
   const ownerId = must(parseRequestOwnerId("owner-invalid-replacement"));
   const coordinator = new RequestSettlementCoordinator({ maximumAttempts: 2 });
@@ -821,7 +827,7 @@ void test("invalid replacement parameters cannot revoke or advance an existing o
   assert.deepEqual(coordinator.begin(replacement), {
     effects: [],
     ok: false,
-    reason: "invalid-parameters",
+    reason: "invalid-classification-grant",
   });
   assert.equal(
     coordinator.snapshot(existing.ownerLease)?.ownership.kind,
@@ -919,37 +925,6 @@ void test("newer replaceable reads own publication regardless of completion orde
       "released",
     );
   }
-});
-
-void test("occupied side effects reject replacement from either direction", () => {
-  const selected = context();
-  const ownerId = must(parseRequestOwnerId("owner-side-effect-occupied"));
-  const coordinator = new RequestSettlementCoordinator();
-  admitted(
-    coordinator,
-    sideEffectSpec("occupied-mutation", "mutation", selected, { ownerId }),
-  );
-  const replacingRead = coordinator.begin(
-    readSpec("occupied-read", selected, {
-      ownerId,
-      ownerPolicy: "replace-read",
-    }),
-  );
-  assert.equal(replacingRead.ok, false);
-  assert.equal(replacingRead.reason, "owner-occupied");
-
-  const secondCoordinator = new RequestSettlementCoordinator();
-  admitted(
-    secondCoordinator,
-    readSpec("occupied-first-read", selected, { ownerId }),
-  );
-  const sideEffect = secondCoordinator.begin(
-    sideEffectSpec("occupied-second-mutation", "mutation", selected, {
-      ownerId,
-    }),
-  );
-  assert.equal(sideEffect.ok, false);
-  assert.equal(sideEffect.reason, "owner-occupied");
 });
 
 void test("owner generations advance monotonically and exhaustion fails closed", () => {
@@ -1181,77 +1156,12 @@ void test("first terminal observation wins for every pair permutation", () => {
   });
 });
 
-void test("stop effect matrix is truthful before and after dispatch", () => {
-  const contracts: readonly RequestCancellationContract[] = [
-    { kind: "detach-only" },
-    { kind: "client-abort" },
-    { kind: "server-cancel" },
-  ];
-  assert.equal(goldenContract.revision, "r03-request-stream-v1");
-
-  contracts.forEach((cancellation, index) => {
-    const selected = context();
-    const beforeCoordinator = new RequestSettlementCoordinator();
-    const before = admitted(
-      beforeCoordinator,
-      readSpec(`stop-before-${String(index)}`, selected, { cancellation }),
-    );
-    const stoppedBefore = beforeCoordinator.stop(before.ownerLease);
-    assert.deepEqual(
-      effectKinds(stoppedBefore.effects),
-      goldenContract.request.beforeDispatch,
-    );
-    assert.equal(
-      stoppedBefore.snapshot?.outcome.kind,
-      "cancelled-before-dispatch",
-    );
-
-    for (const requestClass of ["read", "mutation"] as const) {
-      const coordinator = new RequestSettlementCoordinator();
-      const spec =
-        requestClass === "read"
-          ? readSpec(`stop-${requestClass}-${String(index)}`, selected, {
-              cancellation,
-            })
-          : sideEffectSpec(
-              `stop-${requestClass}-${String(index)}`,
-              requestClass,
-              selected,
-              { cancellation },
-            );
-      const request = admitted(coordinator, spec);
-      coordinator.dispatch(request.ingressLease, selected);
-      const stopped = coordinator.stop(request.ownerLease);
-      const kinds = effectKinds(stopped.effects);
-      const expected = [
-        ...goldenContract.request.afterDispatch[cancellation.kind],
-        ...(requestClass === "mutation"
-          ? [goldenContract.request.sideEffectUncertainty]
-          : []),
-      ];
-      assert.deepEqual(kinds, expected);
-      assert.equal(
-        kinds.includes("verify-uncertain-outcome"),
-        requestClass === "mutation",
-      );
-      assert.equal(
-        stopped.snapshot?.outcome.kind,
-        requestClass === "mutation" ? "outcome-unknown" : "detached",
-      );
-
-      const repeated = coordinator.stop(request.ownerLease);
-      assert.equal(repeated.status, "ignored");
-      assert.deepEqual(repeated.effects, []);
-    }
-  });
-});
-
 void test("proved server cancellation requires a matching requested receipt", () => {
   const selected = context();
   const coordinator = new RequestSettlementCoordinator();
   const request = admitted(
     coordinator,
-    sideEffectSpec("server-cancel", "mutation", selected, {
+    readSpec("server-cancel", selected, {
       cancellation: { kind: "server-cancel" },
     }),
   );
@@ -1314,7 +1224,7 @@ void test("proved cancellation releases only its exact uncertain transaction", a
   const coordinator = new RequestSettlementCoordinator();
   const request = admitted(
     coordinator,
-    sideEffectSpec("transaction-proved-cancel", "mutation", selected, {
+    readSpec("transaction-proved-cancel", selected, {
       cancellation: { kind: "server-cancel" },
       parameters,
     }),
@@ -1343,520 +1253,6 @@ void test("proved cancellation releases only its exact uncertain transaction", a
     ).ok,
     true,
   );
-});
-
-void test("late results after local stop cannot replace the truthful remote outcome", () => {
-  const selected = context();
-  const observations: readonly RequestTerminalObservation[] = [
-    { kind: "completed" },
-    { kind: "partial" },
-    { errorCode: normalizedError, kind: "server-failure" },
-    { kind: "deadline" },
-    { kind: "transport-loss", loss: "connection-lost" },
-  ];
-
-  for (const [index, observation] of observations.entries()) {
-    const coordinator = new RequestSettlementCoordinator();
-    const request = admitted(
-      coordinator,
-      sideEffectSpec(`late-stop-${String(index)}`, "mutation", selected),
-    );
-    coordinator.dispatch(request.ingressLease, selected);
-    const stopped = coordinator.stop(request.ownerLease);
-    assert.equal(stopped.snapshot?.outcome.kind, "outcome-unknown");
-
-    const late = coordinator.settle(
-      request.ingressLease,
-      selected,
-      observation,
-    );
-    assert.equal(late.status, "accepted");
-    assert.equal(late.publication, "none");
-    assert.equal(late.snapshot?.outcome.kind, "outcome-unknown");
-  }
-});
-
-void test("context revocation blocks late side-effect publication before cleanup", () => {
-  const selected = context();
-  const changed = context({
-    actor: {
-      fingerprint: must(parseActorFingerprint(digest("3"))),
-      kind: "identified",
-    },
-  });
-  const coordinator = new RequestSettlementCoordinator();
-  const request = admitted(
-    coordinator,
-    sideEffectSpec("stale-mutation", "mutation", selected),
-  );
-  coordinator.dispatch(request.ingressLease, selected);
-
-  const revoked = coordinator.revalidate(request.ownerLease, changed);
-  assert.deepEqual(effectKinds(revoked.effects), [
-    "discard-protected",
-    "detach-local",
-    "abort-client",
-    "verify-uncertain-outcome",
-  ]);
-  assert.equal(revoked.snapshot?.ownership.kind, "revoked");
-  assert.equal(revoked.snapshot.outcome.kind, "outcome-unknown");
-
-  const late = coordinator.settle(request.ingressLease, changed, {
-    kind: "completed",
-  });
-  assert.equal(late.status, "accepted");
-  assert.equal(late.publication, "none");
-  assert.equal(late.snapshot?.outcome.kind, "outcome-unknown");
-});
-
-void test("stale-context settlement latches the first valid terminal without publication", () => {
-  const firstObservations: readonly RequestTerminalObservation[] = [
-    { kind: "completed" },
-    { kind: "partial" },
-    { errorCode: normalizedError, kind: "server-failure" },
-    { kind: "deadline" },
-    { kind: "transport-loss", loss: "connection-lost" },
-  ];
-  const selected = context();
-  const changed = context({ revision: must(parseContextRevision(2)) });
-
-  firstObservations.forEach((observation, index) => {
-    const coordinator = new RequestSettlementCoordinator();
-    const request = admitted(
-      coordinator,
-      sideEffectSpec(`stale-terminal-${String(index)}`, "mutation", selected),
-    );
-    coordinator.dispatch(request.ingressLease, selected);
-    const first = coordinator.settle(
-      request.ingressLease,
-      changed,
-      observation,
-    );
-    assert.equal(first.status, "accepted");
-    assert.equal(first.publication, "none");
-    assert.equal(first.snapshot?.phase, "terminal");
-    assert.equal(first.snapshot.outcome.kind, "outcome-unknown");
-    assert.deepEqual(effectKinds(first.effects).slice(0, 3), [
-      "discard-protected",
-      "detach-local",
-      "abort-client",
-    ]);
-
-    const second = coordinator.settle(request.ingressLease, changed, {
-      kind: observation.kind === "completed" ? "partial" : "completed",
-    });
-    assert.equal(second.status, "ignored");
-    assert.equal(second.reason, "terminal-already-accepted");
-    if (second.snapshot === null) assert.fail("expected request snapshot");
-    assert.deepEqual(second.snapshot.outcome, first.snapshot.outcome);
-  });
-});
-
-void test("deadline and transport loss make every side effect unknown without replay", () => {
-  const sideEffects: readonly SideEffectRequestClass[] = [
-    "mutation",
-    "authority-write",
-    "transaction-control",
-    "destructive",
-  ];
-  const terminalCases: readonly RequestTerminalObservation[] = [
-    { kind: "deadline" },
-    { kind: "transport-loss", loss: "connection-lost" },
-    { kind: "transport-loss", loss: "protocol-closed" },
-    { kind: "transport-loss", loss: "adapter-unavailable" },
-  ];
-
-  sideEffects.forEach((requestClass, classIndex) => {
-    terminalCases.forEach((terminal, terminalIndex) => {
-      const selected = context();
-      const coordinator = new RequestSettlementCoordinator();
-      const request = admitted(
-        coordinator,
-        sideEffectSpec(
-          `unknown-${String(classIndex)}-${String(terminalIndex)}`,
-          requestClass,
-          selected,
-        ),
-      );
-      coordinator.dispatch(request.ingressLease, selected);
-      const result = coordinator.settle(
-        request.ingressLease,
-        selected,
-        terminal,
-      );
-      assert.equal(result.snapshot?.outcome.kind, "outcome-unknown");
-      assert.deepEqual(effectKinds(result.effects), [
-        "verify-uncertain-outcome",
-      ]);
-      assert.equal(
-        result.effects.some(({ kind }) => (kind as string) === "replay"),
-        false,
-      );
-    });
-  });
-});
-
-void test("explicit transactions serialize and uncertainty needs a matching receipt", async () => {
-  const fingerprint = must(parseTransactionFingerprint(digest("7")));
-  const selected = transactionContext(fingerprint);
-  const selectedParameters = await prepareParameters(selected);
-  const coordinator = new RequestSettlementCoordinator();
-  const first = admitted(
-    coordinator,
-    sideEffectSpec("transaction-first", "mutation", selected, {
-      parameters: selectedParameters,
-    }),
-  );
-
-  const occupied = coordinator.begin(
-    readSpec("transaction-occupied", selected, {
-      parameters: selectedParameters,
-    }),
-  );
-  assert.equal(occupied.ok, false);
-  assert.equal(occupied.reason, "transaction-occupied");
-
-  coordinator.dispatch(first.ingressLease, selected);
-  const lost = coordinator.settle(first.ingressLease, selected, {
-    kind: "transport-loss",
-    loss: "connection-lost",
-  });
-  assert.equal(lost.snapshot?.outcome.kind, "outcome-unknown");
-  assert.equal(lost.effects[0]?.kind, "verify-uncertain-outcome");
-
-  const uncertain = coordinator.begin(
-    readSpec("transaction-uncertain", selected, {
-      parameters: selectedParameters,
-    }),
-  );
-  assert.equal(uncertain.ok, false);
-  assert.equal(uncertain.reason, "transaction-uncertain");
-
-  const revisedSameInstance = context({
-    instanceId: selected.instanceId,
-    revision: must(parseContextRevision(2)),
-    transaction: selected.transaction,
-  });
-  const revisedParameters = await prepareParameters(revisedSameInstance);
-  const uncertainAfterRevision = coordinator.begin(
-    readSpec("transaction-uncertain-revision", revisedSameInstance, {
-      parameters: revisedParameters,
-    }),
-  );
-  assert.equal(uncertainAfterRevision.ok, false);
-  assert.equal(uncertainAfterRevision.reason, "transaction-uncertain");
-
-  const sameServerDifferentInstance = context({
-    instanceId: must(parseContextInstanceId("context-independent")),
-    transaction: selected.transaction,
-  });
-  const crossInstanceParameters = await prepareParameters(
-    sameServerDifferentInstance,
-  );
-  const crossInstanceUncertain = coordinator.begin(
-    readSpec(
-      "transaction-same-server-new-instance",
-      sameServerDifferentInstance,
-      { parameters: crossInstanceParameters },
-    ),
-  );
-  assert.equal(crossInstanceUncertain.ok, false);
-  assert.equal(crossInstanceUncertain.reason, "transaction-uncertain");
-
-  const endpointAlias = context({
-    endpoint: evidence.known(
-      must(parseEndpointFingerprint(digest("9"))),
-      source,
-    ),
-    instanceId: must(parseContextInstanceId("context-endpoint-alias")),
-    transaction: selected.transaction,
-  });
-  const aliasParameters = await prepareParameters(endpointAlias);
-  const aliasUncertain = coordinator.begin(
-    readSpec("transaction-same-node-endpoint-alias", endpointAlias, {
-      parameters: aliasParameters,
-    }),
-  );
-  assert.equal(aliasUncertain.ok, false);
-  assert.equal(aliasUncertain.reason, "transaction-uncertain");
-
-  const independentServer = context({
-    endpoint: evidence.known(
-      must(parseEndpointFingerprint(digest("9"))),
-      source,
-    ),
-    instanceId: must(parseContextInstanceId("context-independent-server")),
-    nodeIdentity: evidence.known(
-      must(parseNodeIdentityFingerprint(digest("9"))),
-      source,
-    ),
-    transaction: selected.transaction,
-  });
-  const independentParameters = await prepareParameters(independentServer);
-  const independent = admitted(
-    coordinator,
-    readSpec("transaction-independent", independentServer, {
-      parameters: independentParameters,
-    }),
-  );
-  assert.equal(independent.snapshot.transaction.kind, "bound");
-  coordinator.stop(independent.ownerLease);
-
-  assert.deepEqual(
-    coordinator.resolveTransaction(first.ownerLease, {
-      attemptId: first.snapshot.attemptId,
-      evidence: receiptEvidence,
-      fingerprint,
-      kind: "not-a-resolution",
-      requestId: first.snapshot.requestId,
-    } as unknown as TransactionResolutionReceipt),
-    { ok: false, reason: "invalid-receipt" },
-  );
-  for (const unsafeEvidence of [
-    "Bearer raw-token-secret",
-    "https://secret.invalid/path?token=raw-secret",
-  ]) {
-    assert.deepEqual(
-      coordinator.resolveTransaction(first.ownerLease, {
-        attemptId: first.snapshot.attemptId,
-        evidence: unsafeEvidence as typeof receiptEvidence,
-        fingerprint,
-        kind: "transaction-active-proven",
-        requestId: first.snapshot.requestId,
-      }),
-      { ok: false, reason: "invalid-receipt" },
-    );
-  }
-
-  const wrongReceipt: TransactionResolutionReceipt = {
-    attemptId: must(parseAttemptId("attempt-wrong-transaction")),
-    evidence: receiptEvidence,
-    fingerprint,
-    kind: "transaction-active-proven",
-    requestId: first.snapshot.requestId,
-  };
-  assert.deepEqual(
-    coordinator.resolveTransaction(first.ownerLease, wrongReceipt),
-    {
-      ok: false,
-      reason: "receipt-mismatch",
-    },
-  );
-
-  assert.deepEqual(
-    coordinator.resolveTransaction(first.ownerLease, {
-      attemptId: first.snapshot.attemptId,
-      evidence: "unsafe\nreceipt" as typeof receiptEvidence,
-      fingerprint,
-      kind: "transaction-active-proven",
-      requestId: first.snapshot.requestId,
-    }),
-    { ok: false, reason: "invalid-receipt" },
-  );
-
-  const foreignCoordinator = new RequestSettlementCoordinator();
-  const foreign = admitted(
-    foreignCoordinator,
-    readSpec("transaction-foreign-owner"),
-  );
-
-  const activeReceipt: TransactionResolutionReceipt = {
-    attemptId: first.snapshot.attemptId,
-    evidence: receiptEvidence,
-    fingerprint,
-    kind: "transaction-active-proven",
-    requestId: first.snapshot.requestId,
-  };
-  assert.deepEqual(
-    coordinator.resolveTransaction(foreign.ownerLease, activeReceipt),
-    { ok: false, reason: "invalid-owner-lease" },
-  );
-  assert.deepEqual(
-    coordinator.resolveTransaction(first.ownerLease, activeReceipt),
-    {
-      evidence: receiptEvidence,
-      fingerprint,
-      ok: true,
-      state: "available",
-    },
-  );
-
-  const resumed = admitted(
-    coordinator,
-    readSpec("transaction-resumed", selected, {
-      parameters: selectedParameters,
-    }),
-  );
-  coordinator.dispatch(resumed.ingressLease, selected);
-  coordinator.settle(resumed.ingressLease, selected, {
-    kind: "transport-loss",
-    loss: "protocol-closed",
-  });
-  const closedReceipt: TransactionResolutionReceipt = {
-    attemptId: resumed.snapshot.attemptId,
-    disposition: "discarded",
-    evidence: receiptEvidence,
-    fingerprint,
-    kind: "transaction-closed-proven",
-    requestId: resumed.snapshot.requestId,
-  };
-  assert.equal(
-    coordinator.resolveTransaction(resumed.ownerLease, closedReceipt).ok,
-    true,
-  );
-  const closed = coordinator.begin(
-    readSpec("transaction-closed", selected, {
-      parameters: selectedParameters,
-    }),
-  );
-  assert.equal(closed.ok, false);
-  assert.equal(closed.reason, "transaction-closed");
-
-  const readOnly = transactionContext(
-    must(parseTransactionFingerprint(digest("8"))),
-    "read-only",
-  );
-  const readOnlyParameters = await prepareParameters(readOnly);
-  const blocked = new RequestSettlementCoordinator().begin(
-    sideEffectSpec("transaction-read-only", "mutation", readOnly, {
-      parameters: readOnlyParameters,
-    }),
-  );
-  assert.equal(blocked.ok, false);
-  assert.equal(blocked.reason, "read-only-transaction-side-effect");
-
-  const readOnlyCoordinator = new RequestSettlementCoordinator();
-  const control = admitted(
-    readOnlyCoordinator,
-    sideEffectSpec(
-      "transaction-read-only-control",
-      "transaction-control",
-      readOnly,
-      { parameters: readOnlyParameters },
-    ),
-  );
-  assert.equal(control.snapshot.transactionEffect, "close-bound");
-  readOnlyCoordinator.dispatch(control.ingressLease, readOnly);
-  const closedByControl = readOnlyCoordinator.settle(
-    control.ingressLease,
-    readOnly,
-    { kind: "completed" },
-  );
-  assert.equal(closedByControl.snapshot?.outcome.kind, "completed");
-  const staleClosed = readOnlyCoordinator.begin(
-    readSpec("transaction-stale-after-close", readOnly, {
-      parameters: readOnlyParameters,
-    }),
-  );
-  assert.equal(staleClosed.ok, false);
-  assert.equal(staleClosed.reason, "transaction-closed");
-
-  const invalidEffect = new RequestSettlementCoordinator().begin({
-    ...sideEffectSpec(
-      "transaction-invalid-effect",
-      "transaction-control",
-      readOnly,
-      { parameters: readOnlyParameters },
-    ),
-    transactionEffect: "none",
-  });
-  assert.equal(invalidEffect.ok, false);
-  assert.equal(invalidEffect.reason, "invalid-policy");
-
-  if (readOnly.transaction.kind !== "bound") {
-    assert.fail("expected a bound transaction context");
-  }
-  const unproved = context({
-    transaction: {
-      ...readOnly.transaction,
-      serverBinding: "unproved",
-    },
-  });
-  const unprovedParameters = await prepareParameters(unproved);
-  const unprovedAdmission = new RequestSettlementCoordinator().begin(
-    readSpec("transaction-unproved-scope", unproved, {
-      parameters: unprovedParameters,
-    }),
-  );
-  assert.equal(unprovedAdmission.ok, false);
-  assert.equal(unprovedAdmission.reason, "transaction-scope-unproved");
-
-  const inferredSource: EvidenceSource = {
-    basis: [receiptEvidence],
-    kind: "derived",
-    observedAt,
-    provenance: "inferred",
-  };
-  const inferredNode = context({
-    nodeIdentity: evidence.known(
-      must(parseNodeIdentityFingerprint(digest("a"))),
-      inferredSource,
-    ),
-    transaction: readOnly.transaction,
-  });
-  const inferredParameters = await prepareParameters(inferredNode);
-  const inferredAdmission = new RequestSettlementCoordinator().begin(
-    readSpec("transaction-inferred-node", inferredNode, {
-      parameters: inferredParameters,
-    }),
-  );
-  assert.equal(inferredAdmission.ok, false);
-  assert.equal(inferredAdmission.reason, "transaction-scope-unproved");
-});
-
-void test("partial transaction close becomes uncertain while proved failure remains reusable", async () => {
-  const fingerprint = must(parseTransactionFingerprint(digest("9")));
-  const selected = transactionContext(fingerprint);
-  const parameters = await prepareParameters(selected);
-  const partialCoordinator = new RequestSettlementCoordinator();
-  const partial = admitted(
-    partialCoordinator,
-    sideEffectSpec(
-      "transaction-close-partial",
-      "transaction-control",
-      selected,
-      { parameters },
-    ),
-  );
-  partialCoordinator.dispatch(partial.ingressLease, selected);
-  const ambiguous = partialCoordinator.settle(partial.ingressLease, selected, {
-    kind: "partial",
-  });
-  assert.equal(ambiguous.publication, "none");
-  assert.deepEqual(ambiguous.snapshot?.outcome, {
-    cause: "partial-response",
-    kind: "outcome-unknown",
-  });
-  assert.deepEqual(effectKinds(ambiguous.effects), [
-    "verify-uncertain-outcome",
-  ]);
-  const blocked = partialCoordinator.begin(
-    readSpec("transaction-after-partial", selected, { parameters }),
-  );
-  assert.equal(blocked.ok, false);
-  assert.equal(blocked.reason, "transaction-uncertain");
-
-  const failedCoordinator = new RequestSettlementCoordinator();
-  const failed = admitted(
-    failedCoordinator,
-    sideEffectSpec(
-      "transaction-close-failed",
-      "transaction-control",
-      selected,
-      {
-        parameters,
-      },
-    ),
-  );
-  failedCoordinator.dispatch(failed.ingressLease, selected);
-  failedCoordinator.settle(failed.ingressLease, selected, {
-    errorCode: normalizedError,
-    kind: "server-failure",
-  });
-  const reusable = failedCoordinator.begin(
-    readSpec("transaction-after-failure", selected, { parameters }),
-  );
-  assert.equal(reusable.ok, true);
 });
 
 void test("privacy corpus cannot enter snapshots, transitions, or effects", async () => {
@@ -1902,15 +1298,10 @@ void test("privacy corpus cannot enter snapshots, transitions, or effects", asyn
     variables: { secret: sentinels[4] },
   });
   const coordinator = new RequestSettlementCoordinator();
-  const forgedSpec = {
-    ...sideEffectSpec("privacy", "mutation", protectedContext, {
-      parameters,
-    }),
-    headers: { authorization: sentinels[4] },
-    payload: { raw: sentinels[2] },
-    variables: { secret: sentinels[1] },
-  } as unknown as RequestSpec;
-  const request = admitted(coordinator, forgedSpec);
+  const request = admitted(
+    coordinator,
+    readSpec("privacy", protectedContext, { parameters }),
+  );
   const dispatch = coordinator.dispatch(request.ingressLease, protectedContext);
   const stopped = coordinator.stop(request.ownerLease);
   const settled = coordinator.settle(request.ingressLease, protectedContext, {
@@ -1931,76 +1322,243 @@ void test("privacy corpus cannot enter snapshots, transitions, or effects", asyn
   assertDeepFrozen(stopped);
 });
 
-void test("bounded property corpus preserves publication and effect invariants", () => {
-  const classes: readonly RequestClass[] = [
-    "read",
-    "mutation",
-    "authority-write",
-    "transaction-control",
-    "destructive",
-  ];
-  const cancellations: readonly RequestCancellationContract[] = [
-    { kind: "detach-only" },
-    { kind: "client-abort" },
-    { kind: "server-cancel" },
-  ];
-  const observations: readonly RequestTerminalObservation[] = [
-    { kind: "completed" },
-    { kind: "partial" },
-    { errorCode: normalizedError, kind: "server-failure" },
-    { kind: "deadline" },
-    { kind: "transport-loss", loss: "connection-lost" },
-  ];
+void test("public begin accepts only one authentic active coordinator-bound classification grant", () => {
+  const coordinator = new ApplicationRequestSettlementCoordinator({
+    parameterAuthority,
+  });
+  const spec = readSpec("grant-authenticity");
 
-  let corpusIndex = 0;
-  for (const requestClass of classes) {
-    for (const cancellation of cancellations) {
-      for (const observation of observations) {
-        corpusIndex += 1;
-        const selected = context();
-        const coordinator = new RequestSettlementCoordinator();
-        const spec =
-          requestClass === "read"
-            ? readSpec(`property-${String(corpusIndex)}`, selected, {
-                cancellation,
-              })
-            : sideEffectSpec(
-                `property-${String(corpusIndex)}`,
-                requestClass,
-                selected,
-                { cancellation },
-              );
-        const request = admitted(coordinator, spec);
-        coordinator.dispatch(request.ingressLease, selected);
-        const terminal = coordinator.settle(
-          request.ingressLease,
-          selected,
-          observation,
-        );
-        assert.equal(terminal.status, "accepted");
-        assert.equal(
-          terminal.publication !== "none",
-          observation.kind === "completed" || observation.kind === "partial",
-        );
-        if (
-          requestClass !== "read" &&
-          (observation.kind === "deadline" ||
-            observation.kind === "transport-loss")
-        ) {
-          assert.equal(terminal.snapshot?.outcome.kind, "outcome-unknown");
-          assert.deepEqual(effectKinds(terminal.effects), [
-            "verify-uncertain-outcome",
-          ]);
-        }
-        assertDeepFrozen(terminal);
-      }
-    }
+  assert.deepEqual(
+    coordinator.begin(spec as unknown as RequestClassificationGrant),
+    {
+      effects: [],
+      ok: false,
+      reason: "invalid-classification-grant",
+    },
+  );
+  assert.deepEqual(
+    coordinator.begin(
+      sideEffectSpec(
+        "grant-old-non-read",
+      ) as unknown as RequestClassificationGrant,
+    ),
+    {
+      effects: [],
+      ok: false,
+      reason: "invalid-classification-grant",
+    },
+  );
+  assert.deepEqual(
+    coordinator.begin(Object.freeze({}) as RequestClassificationGrant),
+    {
+      effects: [],
+      ok: false,
+      reason: "invalid-classification-grant",
+    },
+  );
+
+  const grant = syntheticReadGrant(coordinator, spec);
+  assert.equal(Object.isFrozen(grant), true);
+  assert.deepEqual(Reflect.ownKeys(grant), []);
+  assert.deepEqual(coordinator.begin({ ...grant }), {
+    effects: [],
+    ok: false,
+    reason: "invalid-classification-grant",
+  });
+  let grantProxyTrapCalls = 0;
+  const grantProxy = new Proxy(grant, {
+    get() {
+      grantProxyTrapCalls += 1;
+      throw new Error("classification grant proxy trap must not run");
+    },
+    getPrototypeOf() {
+      grantProxyTrapCalls += 1;
+      throw new Error("classification grant proxy trap must not run");
+    },
+  });
+  assert.deepEqual(coordinator.begin(grantProxy), {
+    effects: [],
+    ok: false,
+    reason: "invalid-classification-grant",
+  });
+  assert.equal(grantProxyTrapCalls, 0);
+
+  const wrongCoordinator = new ApplicationRequestSettlementCoordinator({
+    parameterAuthority,
+  });
+  assert.deepEqual(wrongCoordinator.begin(grant), {
+    effects: [],
+    ok: false,
+    reason: "invalid-classification-grant",
+  });
+  const accepted = coordinator.begin(grant);
+  assert.equal(accepted.ok, true);
+  assert.deepEqual(coordinator.begin(grant), {
+    effects: [],
+    ok: false,
+    reason: "invalid-classification-grant",
+  });
+
+  assert.equal(
+    issueSyntheticReadClassificationGrantForTesting(
+      coordinator,
+      sideEffectSpec("synthetic-non-read") as unknown as ReadRequestSpec,
+    ),
+    null,
+  );
+});
+
+void test("classification grants detach immutable admission metadata from later source mutation", () => {
+  const coordinator = new ApplicationRequestSettlementCoordinator({
+    parameterAuthority,
+  });
+  const original = readSpec("grant-detached-source");
+  const mutableCancellation: { kind: "client-abort" | "detach-only" } = {
+    kind: "client-abort",
+  };
+  const source = {
+    ...original,
+    cancellation: mutableCancellation,
+  };
+  const grant = syntheticReadGrant(coordinator, source);
+  const replacement = readSpec("grant-detached-replacement");
+  Object.assign(source, {
+    attemptId: replacement.attemptId,
+    operation: replacement.operation,
+    ownerId: replacement.ownerId,
+    ownerPolicy: "replace-read",
+    replayPolicy: "safe-read-new-attempt",
+    requestId: replacement.requestId,
+  });
+  mutableCancellation.kind = "detach-only";
+
+  const admitted = coordinator.begin(grant);
+  assert.equal(admitted.ok, true);
+  assert.equal(admitted.snapshot.attemptId, original.attemptId);
+  assert.equal(admitted.snapshot.ownerId, original.ownerId);
+  assert.equal(admitted.snapshot.requestId, original.requestId);
+  assert.equal(admitted.snapshot.operation, original.operation);
+  assert.equal(admitted.snapshot.cancellation, "client-abort");
+  assert.equal(admitted.snapshot.replayPolicy, original.replayPolicy);
+});
+
+void test("synthetic read classification requires exact direct-base coordinator provenance without proxy reflection", () => {
+  class RequestSubclass extends ApplicationRequestSettlementCoordinator {}
+  class AlternateRequestCoordinator {
+    readonly alternate = true;
   }
-  assert.equal(corpusIndex, 75);
+
+  const spec = readSpec("direct-provenance");
+  const subclass = new RequestSubclass({ parameterAuthority });
+  assert.equal(
+    issueSyntheticReadClassificationGrantForTesting(subclass, spec),
+    null,
+  );
+
+  const alternate = Reflect.construct(
+    ApplicationRequestSettlementCoordinator,
+    [{ parameterAuthority }],
+    AlternateRequestCoordinator,
+  );
+  assert.equal(
+    issueSyntheticReadClassificationGrantForTesting(alternate, spec),
+    null,
+  );
+
+  const direct = new ApplicationRequestSettlementCoordinator({
+    parameterAuthority,
+  });
+  let trapCalls = 0;
+  const proxy = new Proxy(direct, {
+    getOwnPropertyDescriptor() {
+      trapCalls += 1;
+      throw new Error("synthetic hostile coordinator trap");
+    },
+    getPrototypeOf() {
+      trapCalls += 1;
+      throw new Error("synthetic hostile coordinator trap");
+    },
+  });
+  assert.equal(
+    issueSyntheticReadClassificationGrantForTesting(proxy, spec),
+    null,
+  );
+  assert.equal(trapCalls, 0);
+});
+
+void test("an authentic active grant is consumed before any admission failure", () => {
+  const coordinator = new ApplicationRequestSettlementCoordinator({
+    maximumAttempts: 1,
+    parameterAuthority,
+  });
+  assert.equal(
+    beginSyntheticRead(coordinator, readSpec("grant-capacity-first")).ok,
+    true,
+  );
+
+  const capacityGrant = syntheticReadGrant(
+    coordinator,
+    readSpec("grant-capacity-second"),
+  );
+  assert.deepEqual(coordinator.begin(capacityGrant), {
+    effects: [],
+    ok: false,
+    reason: "coordinator-capacity-exhausted",
+  });
+  assert.deepEqual(coordinator.begin(capacityGrant), {
+    effects: [],
+    ok: false,
+    reason: "invalid-classification-grant",
+  });
+
+  const ownerCoordinator = new ApplicationRequestSettlementCoordinator({
+    parameterAuthority,
+  });
+  const occupied = readSpec("grant-owner-first");
+  assert.equal(beginSyntheticRead(ownerCoordinator, occupied).ok, true);
+  const ownerGrant = syntheticReadGrant(
+    ownerCoordinator,
+    readSpec("grant-owner-second", context(), {
+      ownerId: occupied.ownerId,
+    }),
+  );
+  assert.deepEqual(ownerCoordinator.begin(ownerGrant), {
+    effects: [],
+    ok: false,
+    reason: "owner-occupied",
+  });
+  assert.deepEqual(ownerCoordinator.begin(ownerGrant), {
+    effects: [],
+    ok: false,
+    reason: "invalid-classification-grant",
+  });
+});
+
+void test("classification issuers and trusted admission stay quarantined from the package root", () => {
+  for (const name of [
+    "activateCommandRequestClassificationGrant",
+    "beginClassifiedRequest",
+    "commandRequestGrantIssuerCanRevoke",
+    "commitCommandRequestClassificationGrantActivation",
+    "commitRequestCoordinatorGatewayBinding",
+    "isActiveCommandRequestGrantIssuer",
+    "isReservingCommandRequestGrantIssuer",
+    "issueSyntheticReadClassificationGrantForTesting",
+    "prepareCommandRequestClassificationGrantActivation",
+    "prepareRequestCoordinatorGatewayBinding",
+    "preparedParameterGatewayReservationMatches",
+    "revokeCommandRequestClassificationGrant",
+    "stageCommandRequestClassificationGrant",
+  ]) {
+    assert.equal(name in applicationPackage, false);
+  }
 });
 
 void test("compile-time contracts reject forged leases, payloads, and unsafe replacement", () => {
   const ids = requestIds("compile-contract");
+  const grantOnlyCoordinator = new ApplicationRequestSettlementCoordinator({
+    parameterAuthority,
+  });
 
   const missingAuthorityFactory = () =>
     // @ts-expect-error Production coordinators require an explicit parameter authority.
@@ -2010,6 +1568,8 @@ void test("compile-time contracts reject forged leases, payloads, and unsafe rep
   const forgedOwner: RequestOwnerLease = { ...ids, generation: 1 };
   // @ts-expect-error Ingress leases require a distinct private capability brand.
   const forgedIngress: RequestIngressLease = { ...ids, generation: 1 };
+  // @ts-expect-error Classification grants require a module-private capability brand.
+  const forgedClassificationGrant: RequestClassificationGrant = {};
   const payloadObservation: RequestTerminalObservation = {
     kind: "completed",
     // @ts-expect-error Settlement observations never accept protected payloads.
@@ -2036,15 +1596,24 @@ void test("compile-time contracts reject forged leases, payloads, and unsafe rep
     ...sideEffectSpec("compile-replay"),
     replayPolicy: "safe-read-new-attempt",
   };
+  const callerReadBegin = () =>
+    // @ts-expect-error Public begin accepts only an opaque classification grant.
+    grantOnlyCoordinator.begin(readSpec("compile-old-read"));
+  const callerMutationBegin = () =>
+    // @ts-expect-error Caller-selected non-read metadata cannot enter begin.
+    grantOnlyCoordinator.begin(sideEffectSpec("compile-old-mutation"));
 
   void forgedOwner;
   void forgedIngress;
+  void forgedClassificationGrant;
   void missingAuthorityFactory;
   void payloadObservation;
   void rawErrorObservation;
   void bareHashRequest;
   void replacingMutation;
   void replayingMutation;
+  void callerReadBegin;
+  void callerMutationBegin;
   void safeReason;
 });
 
@@ -2054,7 +1623,8 @@ void test("diagnostic inspection authenticates the exact request coordinator, ow
   const coordinator = new ApplicationRequestSettlementCoordinator({
     parameterAuthority,
   });
-  const begun = coordinator.begin(
+  const begun = beginSyntheticRead(
+    coordinator,
     readSpec("diagnostic-authentic", selected, { parameters }),
   );
   assert.equal(begun.ok, true);
@@ -2118,7 +1688,8 @@ void test("diagnostic request inspection rejects proxy, subclass, alternate prot
   const coordinator = new ApplicationRequestSettlementCoordinator({
     parameterAuthority,
   });
-  const begun = coordinator.begin(
+  const begun = beginSyntheticRead(
+    coordinator,
     readSpec("diagnostic-hostile", selected, { parameters }),
   );
   assert.equal(begun.ok, true);
@@ -2196,7 +1767,8 @@ void test("diagnostic request inspection uses its captured snapshot intrinsic af
   const coordinator = new ApplicationRequestSettlementCoordinator({
     parameterAuthority,
   });
-  const begun = coordinator.begin(
+  const begun = beginSyntheticRead(
+    coordinator,
     readSpec("diagnostic-intrinsic", selected, { parameters }),
   );
   assert.equal(begun.ok, true);

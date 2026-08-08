@@ -9,11 +9,14 @@
 - Product: DefraStudio, a local-first development and operations interface for
   DefraDB.
 - Phase: pre-production evidence and coordination foundation with open R01/R02
-  external evidence; R03.4 is complete, the R03.5 command-gateway contract
-  passed its clean independent pre-source audits, and source implementation is
-  in progress.
-- Latest completed product-behavior stage: R03.4 centralized redaction and
-  structured diagnostics, completed in this focused changeset under ADR-0006.
+  external evidence. The bounded source-only R03.5 command gateway is complete;
+  contract-first R04 is the next product-behavior work.
+- Latest completed product-behavior stage: R03.5 under ADR-0007. Its 170/170
+  focused matrix, 340/340 native aggregate, canonical `npm run check`, and fresh
+  final API/contract, security, and corrected evidence/documentation audits pass
+  with no unresolved P0/P1 or correction-required P2. A-011 is PASS.
+  R03.4 centralized redaction and structured diagnostics is complete under
+  ADR-0006.
   R03.3 deterministic parameter preparation and Studio build identity is
   complete under
   [ADR-0005](planning/decisions/0005-add-deterministic-parameter-and-build-identity.md).
@@ -34,7 +37,7 @@
   source checks use this revision. The immutable brand asset payload remains
   revision `R01-SPECTRAL-03`; R06 changes selection state and documentation, not
   the asset pixels or payload manifest.
-- Last updated: 2026-08-04.
+- Last updated: 2026-08-08.
 - Maintainer visual acceptance: 8/8 selected light/dark, wide/phone, minimum-
   size, monochrome, and dual-theme conditions accepted. Saved rendered/DOM
   technical evidence: 0/8.
@@ -59,6 +62,16 @@
   previews. Its 49 new tests, 37-test focused domain/behavior/privacy run, and
   239-test aggregate pass. A-010 and both independent post-source audits are
   CLEAN after two P1 corrections and exact replay, with no unresolved P0/P1/P2.
+  The bounded R03.5 source now adds closed command meanings/DTOs, a fixed seven-
+  row proof catalog, current-context/deployment/capability authorities, shared
+  session command-resource ownership, current-publication parameter binding,
+  exact application-intent review, acknowledgement/cancellation, one-shot
+  adapter-preparation sealing, safe preparation receipts, and coordinator-bound
+  request-classification grants. Its final exact-tree verification passes:
+  170/170 focused R03.5 tests, 340/340 native aggregate tests, canonical
+  `npm run check`, and fresh final API/contract, security, and corrected
+  evidence/documentation audits are clean with no
+  unresolved P0/P1 or correction-required P2. A-011 is PASS.
   A separately built, validation-only R01 component workbench
   exercises candidate tokens, responsive fixtures, causal-trace motion, and
   mark treatments without node calls or production imports. There is no
@@ -92,17 +105,19 @@
   executing any returned effect. The normative R03.3 contract separates
   parameter/build identity from later redaction/diagnostics and command work.
   The normative R03.4 contract has a completed, clean-audited source
-  implementation and immutable golden manifest.
+  implementation and immutable golden manifest. The R03.5 source contract now
+  has its completed bounded implementation and exact-tree validation record.
 - The normative R03.5 command-gateway contract, ADR-0007, threat-model update,
   architecture/requirements corrections, and A-011 ledger passed independent
   pre-source feasibility/API, security, and contract/API audits with no
-  unresolved P0/P1 or correction-required P2 finding. They close the caller-
-  defined risk, stale-current-context, capability-fingerprint, one-shot
-  parameter and direct R03.2 side-effect-admission gaps contractually; source
-  evidence is not claimed yet.
-- Next action: implement the bounded source-only R03.5 slice, run A-011 focused
-  and canonical aggregate checks, correct every active finding, and replay
-  fresh independent post-source API/contract and security audits until CLEAN.
+  unresolved P0/P1 or correction-required P2 finding. The implemented source
+  closes the caller-defined risk, stale-current-context, capability-fingerprint,
+  one-shot parameter and direct R03.2 side-effect-admission seams locally. It
+  still exposes no wire, admission, execution, adapter, observation, node, or UI
+  path. The exact-tree aggregate and all three fresh final audit tracks are
+  clean; A-011 is PASS.
+- Next action: frame and freeze the first contract-first R04 fixture-shell slice
+  before implementation, preserving R03.5's no-adapter/no-I/O boundary.
   In a
   browser/registry-capable
   environment, separately close the still-required R01 rendered evidence and
@@ -125,7 +140,7 @@
   build-probe aggregate exist under ADR-0002's tooling-only parallel boundary.
   Exact registry-backed install/audit/CI and later browser/accessibility
   harnesses remain open.
-- [>] R03 - R03.1 implements the framework-independent evidence/provenance,
+- [x] R03 - R03.1 implements the framework-independent evidence/provenance,
   branded-value, context-snapshot, cache-quarantine, and structural-query-key
   foundation and is committed as `d239667`. R03.2 request settlement and stream
   ownership are complete in commit `79df778`: 65 focused application
@@ -139,8 +154,11 @@
   pre-source audit. A-010 and both independent post-source audits are CLEAN
   after two P1 corrections and exact replay, with no unresolved P0/P1/P2. The
   R03.5 pre-source contract set passed clean independent feasibility/API,
-  security, and contract/API audits; source implementation is in progress and
-  A-011 remains open.
+  security, and contract/API audits. The completed source-only implementation
+  passes its 170/170 focused matrix, 340/340 native aggregate, canonical
+  `npm run check`, and fresh final API/contract, security, and corrected
+  evidence/documentation audits with no unresolved P0/P1 or correction-required
+  P2. A-011 is PASS.
 - [ ] R04 - Build the fixture-first shell, routing, context bar, and inspector.
 - [ ] R05 - Restore historical data-workflow parity behind normalized adapters.
 - [ ] R06 - Integrate the DQL workbench and safe OpenAPI reference workflows.
@@ -315,10 +333,12 @@ ignoring it.
 - ADR-0002 permits the neutral R02 engineering scaffold and a separately built,
   fixture-only R01 candidate workbench. ADR-0003 permits the pure R03 domain
   kernel and ADR-0004 permits the source-only application coordination kernel
-  while ADR-0005 permits the completed parameter/build-identity slice. R01/R02
-  external evidence remains open; production UI, adapters, transports,
-  commands, persistence, network/runtime behavior, and node behavior remain
-  gated.
+  while ADR-0005 permits the completed parameter/build-identity slice, ADR-0006
+  constrains completed diagnostics, and ADR-0007 permits the implemented R03.5
+  source-only command-preparation boundary. R01/R02 external evidence remains
+  open; production UI, adapters, transports, wire materialization, request
+  admission/dispatch, command execution, persistence, network/runtime behavior,
+  and node behavior remain gated.
 - No remote push is required for local progress.
 - DefraStudio visualizes observed state, configures supported inputs, and
   dispatches reviewed requests; DefraDB remains authoritative for engine
@@ -345,6 +365,18 @@ ignoring it.
 
 ## Current verification evidence
 
+- The final R03.5 exact-tree run on 2026-08-08 passes the 170/170 focused matrix
+  and 340/340 native aggregate. Canonical `npm run check` passes format, typed
+  lint, strict TypeScript, R01 source regression, 199-text-file/229-link content
+  validation, 51-source-file boundaries across three workspaces, production and
+  component-workbench builds/distribution checks, deterministic 15-file output
+  across two targets, and the five-manifest/138-locked-package license/runtime
+  policy. `git diff --check` passes. Fresh final API/contract, security, and
+  corrected evidence/documentation audits are CLEAN with no unresolved P0/P1 or
+  correction-required P2. A-011 and source-only R03.5 are complete. This does
+  not close R01 rendered evidence, R02 registry-backed certification, or
+  authorize an adapter, wire materialization, request admission/dispatch,
+  external I/O, node behavior, production UI, or a CLI-parity row.
 - The final post-correction R03.4 aggregate re-run on 2026-08-04 passes
   formatting, 181-text-file/218-link content hygiene, typed lint, strict TypeScript, 239/239
   native tests, R01 regression, production/import boundaries, both static
@@ -356,7 +388,8 @@ ignoring it.
   post-source implementation/contract and security/privacy audits are CLEAN
   after two P1 corrections and exact replay, with no unresolved P0/P1/P2. The
   aggregate also passes 35 production/import boundary checks across three
-  workspaces. This does not authorize R03.5 source work without its own contract.
+  workspaces. This R03.4 evidence did not authorize or validate R03.5 by itself;
+  R03.5 passed its separate A-011 exit gate on 2026-08-08.
 - The final R03.3 aggregate begun at 2026-08-04T12:16:58Z passes the exact Node
   24.13.1/npm 11.17.0/locked Vite 8.0.16 source contract, formatting, 173-text-
   file/214-link content hygiene, typed lint, strict TypeScript, 190/190 native

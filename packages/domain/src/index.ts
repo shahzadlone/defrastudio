@@ -1,4 +1,6 @@
 export * from "./build-identity.ts";
+export * from "./command-dto.ts";
+export * from "./command-values.ts";
 export * from "./context.ts";
 export * from "./diagnostics.ts";
 export * from "./evidence.ts";

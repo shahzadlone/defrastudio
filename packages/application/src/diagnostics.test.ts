@@ -34,6 +34,8 @@ import {
   parseStreamEpochId,
   parseStreamId,
   parseStreamOwnerId,
+  parseTransactionFingerprint,
+  parseTransactionId,
   type ContextSnapshot,
   type ContextSnapshotInput,
   type DiagnosticEventV1,
@@ -64,10 +66,12 @@ import {
   type Sha256Service,
 } from "./parameter-identity.ts";
 import {
+  issueSyntheticReadClassificationGrantForTesting,
   RequestSettlementCoordinator,
   type RequestAdmissionResult,
   type RequestCancellationContract,
-  type RequestSpec,
+  type RequestClassificationGrant,
+  type ReadRequestSpec,
 } from "./request-settlement.ts";
 import {
   resolveStudioBuildIdentity,
@@ -127,6 +131,13 @@ const eventKeys = [
 function must<Value>(result: ParseResult<Value>): Value {
   assert.equal(result.ok, true);
   return result.value;
+}
+
+function mustPresent<Value>(value: Value | null | undefined): Value {
+  if (value === null || value === undefined) {
+    assert.fail("expected an authentic package-internal capability");
+  }
+  return value;
 }
 
 function digest(character: string): string {
@@ -252,14 +263,12 @@ async function requestFixture(
   options: Readonly<{
     readonly cancellation?: RequestCancellationContract["kind"];
     readonly context?: ContextSnapshot;
-    readonly requestClass?: "mutation" | "read";
   }> = {},
 ): Promise<RequestFixture> {
   requestOrdinal += 1;
   const selectedContext = options.context ?? context();
   const selectedAuthority = await parameterAuthority();
   const prepared = await prepare(selectedAuthority, selectedContext);
-  const requestClass = options.requestClass ?? "read";
   const common = {
     attemptId: must(
       parseAttemptId(`attempt-diagnostic-${String(requestOrdinal)}`),
@@ -277,14 +286,14 @@ async function requestFixture(
       parseRequestId(`request-diagnostic-${String(requestOrdinal)}`),
     ),
   };
-  const spec: RequestSpec =
-    requestClass === "read"
-      ? { ...common, requestClass: "read" }
-      : { ...common, requestClass: "mutation", transactionEffect: "none" };
+  const spec: ReadRequestSpec = { ...common, requestClass: "read" };
   const coordinator = new RequestSettlementCoordinator({
     parameterAuthority: selectedAuthority,
   });
-  const admission = coordinator.begin(spec);
+  const grant: RequestClassificationGrant | null =
+    issueSyntheticReadClassificationGrantForTesting(coordinator, spec);
+  assert.notEqual(grant, null);
+  const admission = coordinator.begin(mustPresent(grant));
   assert.equal(admission.ok, true);
   return {
     admission,
@@ -893,7 +902,19 @@ void test("derives every request result, priority, severity, and template from a
     const selected = authority();
     const fixture = await requestFixture({
       cancellation: index === 7 ? "server-cancel" : "client-abort",
-      requestClass: index === 6 ? "mutation" : "read",
+      ...(index === 6
+        ? {
+            context: context({
+              transaction: {
+                fingerprint: must(parseTransactionFingerprint(digest("7"))),
+                id: must(parseTransactionId("diagnostic-transaction")),
+                kind: "bound",
+                mode: "read-write",
+                serverBinding: "proved",
+              },
+            }),
+          }
+        : {}),
     });
     selectedCase.prepare(fixture);
     const event = recordRequest(selected, fixture);

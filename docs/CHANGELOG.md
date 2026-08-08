@@ -7,8 +7,9 @@ project has not produced a production release.
 
 ### Added
 
-- The source-authorized R03.5 command-gateway contract, ADR-0007, threat-model update,
-  R-CMD-007 through R-CMD-020, and A-011. The contract fixes a closed internal
+- The completed source-only R03.5 command gateway under its
+  frozen contract, ADR-0007, threat-model update, R-CMD-007 through R-CMD-020,
+  and A-011. The implementation provides a closed internal
   catalog, current-context/deployment/whole-capability authorities, current-
   publication parameter binding, exact application-intent review, one-shot
   acknowledgement/cancellation and parameter transfer, an opaque non-
@@ -18,9 +19,12 @@ project has not produced a production release.
   materialization/review, request admission/dispatch, observations and final
   command-result receipts remain a later adapter gate. Independent pre-source
   feasibility/API, security, and contract/API audits are CLEAN with no
-  unresolved P0/P1 or correction-required P2 finding. No completed R03.5
-  source, adapter, runtime effect, wire preview, UI, dependency, or parity claim
-  exists; source implementation is authorized and in progress.
+  unresolved P0/P1 or correction-required P2 finding. Its 170/170 focused
+  matrix, 340/340 native aggregate, canonical `npm run check`, and fresh final
+  API/contract, security, and corrected evidence/documentation audits pass with
+  no unresolved P0/P1 or correction-required P2. A-011 is PASS. No
+  adapter, runtime effect, wire preview, request admission/dispatch, external
+  observation, UI, dependency, or parity claim is added.
 - ADR-0006 and the completed source-only R03.4 centralized diagnostics slice: a
   closed revisioned event/message vocabulary, authentic request/stream/
   parameter/build projections, session-local opaque correlation, bounded
@@ -37,8 +41,8 @@ project has not produced a production release.
   context-bound parameter identities, query-key version 2, and deterministic
   Studio build identity. Its 111 focused tests, final 190-test aggregate,
   A-009 ledger, and independent API, contract, and security audits pass after
-  correction and replay; completed R03.4 diagnostics and the not-yet-started
-  R03.5 command gateway remain separate slices.
+  correction and replay; completed R03.4 diagnostics and the completed source-
+  only R03.5 command gateway remain separate slices.
 - Private `@defrastudio/application` R03.2 workspace whose only production
   dependency is the exact local domain workspace, with source-only request
   settlement and stream ownership, opaque owner/ingress leases, complete
@@ -100,6 +104,16 @@ project has not produced a production release.
 
 ### Changed
 
+- R03.2 request admission now requires an authentic one-shot classification
+  grant bound to the exact coordinator and immutable admission record. The
+  R03.5 gateway can seal only fixed-catalog non-read grants inside opaque
+  adapter-preparation leases and exposes no production admission path; the
+  package-root API no longer accepts caller-classified requests directly.
+- Command preparation now binds one gateway-private issuer to the exact request
+  coordinator, parameter authority, parameter registration, and gateway
+  lifecycle. Public failure unions are closed to the reasons each operation can
+  actually return, while issuer, registration, activation, and binding-
+  preparation types remain quarantined from package-root exports.
 - Recorded R03.1 as complete in commit `d239667`, then completed the separately
   gated R03.2 coordination kernel and advanced the next-action boundary to the
   R03.3 contract.
@@ -157,6 +171,14 @@ project has not produced a production release.
 
 ### Fixed
 
+- Hardened R03.5 parameter sealing so all fallible request-grant activation work
+  completes before the one-shot parameter transfer, terminal records retain only
+  their bounded safe receipt, and released protected bytes are not shadowed by a
+  retained command record.
+- Revalidated the current capability publication after hostile reflection and
+  before invalidation/commit, restored the exact secret-reveal catalog risk
+  facets, and corrected stale parameter-release coverage. Final exact-tree
+  verification and all three fresh audit tracks pass.
 - Made R03 context snapshots opaque and deeply alias-safe; query-key creation
   now resolves scope internally instead of accepting caller-forged key arrays.
 - Preserved provenance and carried partial/stale values in structural context
