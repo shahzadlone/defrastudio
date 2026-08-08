@@ -506,6 +506,16 @@ R04 is the next product-behavior work.
 
 Goal: make the complete product architecture navigable before live breadth.
 
+The first bounded slice is R04.1 canonical shell routing under the accepted
+[R04_SHELL_ROUTING.md](R04_SHELL_ROUTING.md) contract and ADR-0008.
+It freezes only pure path parse/serialize and bounded local profile-directory
+resolution for landing plus the eight primary workspaces. Three clean A-012
+pre-source reviews authorize only its bounded source implementation, which
+remains pending, and it adds no React shell,
+router/history integration, persistence, object identifier route, adapter,
+capability handshake, node call, or production styling. The remaining
+deliverables below require later independently gated R04 slices.
+
 Deliverables:
 
 - route model and deep-link resolver;

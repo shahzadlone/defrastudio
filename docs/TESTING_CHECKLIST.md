@@ -759,6 +759,143 @@
   rendered evidence, R02 registry-backed certification, or any adapter, wire,
   admission/dispatch, I/O, node, UI, or CLI-parity gate.
 
+### A-012 - R04.1 canonical source-only shell routing
+
+- Gate state: SOURCE AUTHORIZED; implementation pending. The normative R04.1
+  contract, accepted ADR-0008, architecture, requirements, security boundary,
+  state, and this ledger passed fresh independent contract/API, security/
+  privacy, and test/architecture reviews after every correction and exact
+  replay, with no unresolved P0/P1 or correction-required P2.
+- What: validate one third-party-free, no-new-dependency application-owned
+  canonical route grammar
+  for landing and the eight fixed primary node workspaces; exact runtime-safe
+  parse/serialize; a bounded detached local profile-directory snapshot; and
+  distinct resolved, profile-missing, profile-directory-unavailable, and
+  invalid-route outcomes.
+- Why: make the product architecture addressable with no dedicated endpoint,
+  actor, credential, query, protected-object, or R03-authority route field, and
+  without allowing malformed/stale paths to become a plausible overview or
+  empty workspace. Syntactic keys are not semantic privacy proof.
+- A12-01 contract gate: `R04_SHELL_ROUTING.md`, ADR-0008, architecture,
+  requirements, security, state, public summaries, and A-012 agree; content and
+  `git diff --check` pass; three fresh pre-source reviews are clean with no
+  unresolved P0/P1 or correction-required P2.
+- A12-02 revision/vocabulary gate: route and profile-directory revisions are
+  independent; the exact ordered workspace vocabulary is `overview`, `data`,
+  `query`, `history`, `network`, `access`, `operations`, `settings`; every
+  invalid, serialization, three-member v1 directory-source, four-member
+  directory-resolution, and resolution state is closed, frozen, and golden-
+  backed.
+- A12-03 grammar gate: only `/` and `/n/:nodeProfileKey/:workspace` are accepted;
+  the existing 128-code-unit local-key grammar and exact 142-code-unit path
+  ceiling apply; workspace case/order is exact; parser performs no trim,
+  decode, normalization, redirect, or fallback. `non-canonical-path` is limited
+  to wrong segment count/prefix plus empty/dot segments; invalid key and unknown
+  workspace remain reachable later reasons.
+- A12-04 URL-structure/provenance gate: v1 has no dedicated endpoint, origin,
+  actor, token, credential, transaction, query, variable, policy, document
+  value, DocID, CID, peer ID, collection/schema identifier, protected-evidence,
+  or secret-reference field. Property/generative tests prove only grammar and
+  dedicated-field exclusion. A valid-grammar protected-looking key is accepted
+  to prove syntax is not provenance; browser/history serialization remains
+  blocked until a future reviewed profile owner issues a deliberately public,
+  immutable, non-user-authored alias that encodes no protected input.
+- A12-05 invalid-path gate: empty/overlong/non-string, full and scheme-relative
+  URLs, query/fragment secret sentinels, `%2f`, `%5c`, `%00`, `%252f`, malformed
+  percent, backslash, dot, duplicate/trailing/extra segments, controls, bidi/
+  non-ASCII, Unicode separators, case drift, invalid node keys, and unknown
+  workspaces return the exact first applicable fixed reason without echo or
+  retention.
+- A12-06 serialization gate: only exact presented landing/workspace descriptor
+  snapshots serialize; primitive, boxed, array, prototype/subclass, accessor,
+  symbol, extra/missing field, mutation, `toJSON`/`toString`, throwing or
+  inconsistent trap, every primitive non-v1 revision, and invalid branded-cast
+  corpus returns the exact closed outcome. Transparent proxies may pass when
+  their one captured prototype/descriptor snapshot is exact; source is never
+  reread and reentrant reflection cannot corrupt absent global/authority state.
+  Successful parse/serialize/parse is canonical.
+- A12-07 directory gate: available and three unavailable v1 source states
+  validate as exact shallow ordinary records; available input is a dense exact
+  ordinary array of zero through 256 unique valid keys. Individual-length and
+  entry-count preflight precedes the domain parser; `256 * 128 = 32,768` is a
+  derived maximum invariant, not a separate rejection branch. Duplicates, 257
+  entries, sparse, alias/mutation, invalid key, array/accessor/symbol/extra/prototype, and
+  throwing or
+  inconsistent reflection becomes `invalid-source` without retained input.
+  Transparent exact-snapshot proxies may pass. `__proto__` rejects under the
+  first-character grammar while valid `constructor` and `prototype` keys use
+  Set/linear membership, never a plain object map. Every captured primitive
+  non-v1 directory revision becomes the fourth resolver-only reason,
+  `unsupported-revision`, before v1 state, reason, or profile keys are
+  interpreted; malformed revision is resolver-only `invalid-source`, and v1
+  input cannot claim `unsupported-revision`.
+- A12-08 resolution-order gate: invalid path does not reflect on directory;
+  landing resolves without directory reflection; workspace then validates the
+  directory; exact membership resolves; absence is `profile-missing`; valid
+  unavailable state preserves its reason; invalid directory is
+  `profile-directory-unavailable/invalid-source`.
+- A12-09 meaning gate: a local profile key/directory row is navigation intent
+  and membership only. No result says connected, live, healthy, supported,
+  authorized, or successful; missing, unavailable, invalid, empty,
+  unauthorized, and unsupported are not collapsed.
+- A12-10 immutability/resource gate: vocabularies, routes, detached directory
+  copies, and results are recursively frozen and deterministic; path is bounded
+  to 142 code units, directory to 256 keys and aggregate key input to 32,768
+  code units after live reflection returns; no truncation, eviction, ambient
+  registry, explicit callback, deliberate property-value invocation, or
+  retained caller alias exists. Proxy trap time/side effects/nontermination and
+  hostile reflection allocation remain an explicit live-object residual.
+- A12-11 authority/quarantine gate: no ContextSnapshot, capability publication,
+  parameter identity, command intent/review/lease/receipt, request/stream object,
+  diagnostic, or generic safe-message path enters or leaves the module. The
+  Studio production entry still cannot import the application package root or
+  isolated candidate workbench.
+- A12-12 inert/platform gate: no React/DOM, URL constructor, location/history,
+  local/session storage, IndexedDB, cookie, fetch/XHR/WebSocket/EventSource/
+  sendBeacon, worker, adapter, node, process, filesystem, clock, timer,
+  randomness, crypto provider, command/request, sink, copy, export, or analytics
+  behavior.
+- A12-13 golden gate: one deterministic synthetic fixture records exact
+  revisions, limits, vocabularies, landing, all eight workspace routes, outcome
+  states, and the no-node-contact/local-membership disclaimer, with no real or
+  protected value.
+- A12-14 regression gate: existing R03 focused/aggregate semantics and every
+  prior golden fixture remain unchanged; root exports expose only the intended
+  routing API and package boundaries remain strict.
+- A12-15 automated gate: focused type/lint/unit/property/golden/privacy tests,
+  content, package boundaries, production/workbench builds and distributions,
+  determinism, license/runtime policy, `git diff --check`, and canonical
+  `npm run check` pass on the exact source tree.
+- A12-16 post-source audit/commit gate: fresh independent API/contract and
+  security/privacy audits after every correction and exact replay are CLEAN;
+  corrected evidence/documentation review is CLEAN; documentation is
+  synchronized; then create one focused local commit without push.
+- Applicability: browser, screenshot, keyboard, screen-reader, touch, 360px,
+  theme, contrast, motion, focus, React StrictMode, popstate, and visual checks
+  do not apply to this pure source-only routing slice. They remain required for
+  R04.2/full R04. Raw browser/server URL normalization, owner-issued public-
+  alias provenance, and browser/history sink safety also remain R04.2 gates and
+  cannot be inferred from A-012.
+- Explicit deferrals: semantic React shell, narrow presentation import, context
+  bar, primary navigation component, command palette, inspector, tray, state/
+  error components, appearance controls, responsive compositions, browser
+  history/SPA fallback, profile storage, object routes, adapters, capability
+  handshake, node calls, command/request/result behavior, R01 promotion, full
+  R04, later delivery phases, preservation/CLI-parity claims.
+- Pre-source automated evidence: PASS. Canonical `npm run check` passes on the
+  corrected documentation tree with the unchanged 340/340 native aggregate,
+  201-text-file/238-link content validation, 51-source-file boundaries across
+  three workspaces, both build/distribution targets, deterministic 15-file
+  output across two targets, and five-manifest/138-locked-package license/
+  runtime policy. `git diff --check` passes.
+- Pre-source audit evidence: CLEAN. Fresh API/contract, security/privacy, and
+  test/architecture exact-tree reviews report no unresolved P0/P1 or correction-
+  required P2 after the proxy/provenance, revision, failure-precedence, bounds,
+  architecture, and evidence corrections were replayed.
+- Current source evidence: none. The accepted contract authorizes only the
+  bounded source implementation.
+- Status: PRE-SOURCE PASS; SOURCE PENDING.
+
 ## Visual UI and interaction - live browser required
 
 Maintainer acceptance - 8/8 complete:

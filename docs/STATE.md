@@ -116,8 +116,14 @@
   still exposes no wire, admission, execution, adapter, observation, node, or UI
   path. The exact-tree aggregate and all three fresh final audit tracks are
   clean; A-011 is PASS.
-- Next action: frame and freeze the first contract-first R04 fixture-shell slice
-  before implementation, preserving R03.5's no-adapter/no-I/O boundary.
+- Next action: implement the accepted R04.1 canonical shell-routing contract
+  after three clean independent pre-source reviews. ADR-0008 is accepted and
+  A-012 is `PRE-SOURCE PASS; SOURCE PENDING`. The slice is limited to pure
+  application-owned path parse/serialize
+  and bounded local profile-directory resolution for landing plus eight primary
+  workspaces. It preserves R03.5's no-adapter/no-I/O boundary and does not
+  authorize React presentation, router/history integration, persistence,
+  object identifiers in URLs, or R01 candidate promotion.
   In a
   browser/registry-capable
   environment, separately close the still-required R01 rendered evidence and
@@ -160,6 +166,9 @@
   evidence/documentation audits with no unresolved P0/P1 or correction-required
   P2. A-011 is PASS.
 - [ ] R04 - Build the fixture-first shell, routing, context bar, and inspector.
+  R04.1 canonical routing is accepted/source-authorized under ADR-0008 after
+  three clean A-012 pre-source reviews; implementation and post-source gates
+  remain pending.
 - [ ] R05 - Restore historical data-workflow parity behind normalized adapters.
 - [ ] R06 - Integrate the DQL workbench and safe OpenAPI reference workflows.
 - [ ] R07 - Prove embedded and hosted-direct delivery.

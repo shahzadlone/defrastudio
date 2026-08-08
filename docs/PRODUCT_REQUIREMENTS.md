@@ -306,6 +306,12 @@ authentication, supports read-only grants, and never appears automatically.
   the new context becomes active.
 - R-CONTEXT-005: Routes use opaque local profile keys. Endpoints, tokens,
   private IDs, queries, variables, and protected content never enter URLs.
+  R04.1 therefore exposes only landing and primary-workspace paths. Raw DocID,
+  CID, peer, collection, schema, and other object routes remain unavailable
+  until a later public-versus-local-reference contract is approved. The local-
+  key parser proves syntax only; before browser/history use, a separately
+  reviewed profile owner must issue the key as a deliberately public, immutable,
+  non-user-authored alias that encodes no protected input.
 - R-CONTEXT-006: Unsupported capability is distinct from unknown capability;
   anonymous is distinct from failed identity; hidden is distinct from empty.
 - R-CONTEXT-007: Multiple live contexts may be open, but mutation controls can

@@ -23,12 +23,15 @@ replay, with no unresolved P0/P1/P2. The bounded R03.5 source-only command
 gateway is complete after its exact-tree aggregate and fresh final independent
 audits passed. A-011 is PASS with no unresolved P0/P1 or correction-required
 P2. No release is supported yet.
+The accepted R04.1 canonical shell-routing contract passed three fresh
+independent pre-source reviews. ADR-0008 is accepted and A-012 authorizes only
+the bounded source implementation; source and post-source review remain pending.
 Security defects in the planning and decision
 artifacts, isolated component workbench, domain/application packages, npm
 workspace, neutral sentinel, lockfile, build/quality tools, or CI definition
 should still be reported and corrected before production promotion.
 
-## Current R01/R02/R03 posture
+## Current R01/R02/R03 and accepted R04.1 posture
 
 - The decision pages are static, local-only artifacts. They connect to no node,
   analytics service, font host, or external runtime.
@@ -97,6 +100,18 @@ should still be reported and corrected before production promotion.
   `npm run check`, and fresh final API/contract, security, and corrected
   evidence/documentation audits pass with no unresolved P0/P1 or correction-
   required P2.
+- Accepted R04.1 is a pure source-only route grammar. It accepts an application-
+  mount-relative pathname, a syntactically valid local `NodeProfileKey`, one of
+  eight fixed workspace identifiers, and a bounded local profile-directory
+  snapshot. It has no dedicated endpoint, actor, token, transaction, query,
+  variable, policy, document, DocID, CID, peer ID, protected-evidence, or R03-
+  authority field, but the local-key grammar alone cannot prove that key content
+  is non-secret or sink-safe. It performs no browser history, storage, adapter,
+  network, node, command, request, diagnostic, DOM, or presentation work.
+  Invalid input receives a fixed non-echoing reason and never redirects to a
+  plausible workspace. Browser use remains blocked on future owner-issued
+  public-alias provenance. The contract is accepted and source-authorized, but
+  no implementation or post-source evidence is present yet.
 - The R01 component workbench builds separately into
   `dist/component-workbench`, is visibly candidate-only and no-indexed, uses a
   local-only CSP and illustrative fixtures, and contains no adapter, request,
@@ -108,7 +123,7 @@ should still be reported and corrected before production promotion.
   non-server build probe; its development or preview server must never be
   started.
 
-## Current R01/R02/R03 threat model
+## Current R01/R02/R03 and accepted R04.1 threat model
 
 Assets:
 
@@ -124,7 +139,9 @@ Assets:
   command resources, request-classification grants, preparation leases, and
   safe preparation receipts;
 - raw endpoints, identities, credentials, transaction/schema/temporal IDs, and
-  protected results at future context/cache boundaries.
+  protected results at future context/cache boundaries; and
+- integrity and privacy of the proposed canonical route and bounded local
+  profile-directory resolution boundary.
 
 Trust boundaries:
 
@@ -144,9 +161,11 @@ Trust boundaries:
   provider;
 - compile-time/generated metadata entering the Studio build resolver;
 - current-context, deployment-policy, and whole-capability publications entering
-  the command gateway; and
+  the command gateway;
 - exact parameter ownership moving from the R03.3 authority into one opaque
-  R03.5 adapter-preparation lease.
+  R03.5 adapter-preparation lease; and
+- hostile path, route-object, and directory input entering the accepted R04.1
+  parser/serializer/resolver boundary.
 
 `attestSafeMessage` is deliberately not a redactor. It validates the shape of a
 message only after a trusted adapter/diagnostic boundary has removed credentials
@@ -180,7 +199,15 @@ Abuse and failure cases:
   copied command leases, direct request admission, resource-claim splitting,
   or fallible work after parameter transfer bypassing command review; and
 - active command records retaining protected intent after terminal transition
-  or reporting released bytes while protected command state remains reachable.
+  or reporting released bytes while protected command state remains reachable;
+- malformed, encoded, ambiguous, full-URL, query, or fragment input being
+  normalized into a plausible workspace;
+- invalid-route or serialization failures reflecting rejected endpoint, token,
+  actor, query, policy, document, or other protected sentinels;
+- forged/accessor/live-object directory snapshots causing profile existence to
+  be inferred or input to be retained after capture;
+- presentation code importing R03 authority-bearing application APIs through a
+  broad package-root exception before a narrow composition boundary is audited.
 
 Mitigations:
 
@@ -209,9 +236,32 @@ Mitigations:
   resource/byte ownership, closed public failure unions, and safe-only terminal
   receipt retention; and
 - explicit unavailable states where the audited runtime cannot prove stream
-  close/drain ownership.
+  close/drain ownership;
+- for accepted R04.1, an ASCII-only non-decoding canonical grammar, exact fixed
+  vocabularies, non-echoing failures, shallow descriptor validation, detached
+  frozen outputs, strict path/directory bounds, no fallback redirect, no ambient
+  state or explicit callback, one-capture/no-reread reflection, Set/linear key
+  membership, no presentation import, and a deterministic synthetic golden
+  fixture.
 
 Residual risk:
+
+- `NodeProfileKey` is a syntax brand, not content provenance. R04.1 can accept
+  and serialize a protected-looking string that matches the grammar, so its
+  output is not browser/history/log-sink-safe. R04.2 must obtain an immutable,
+  non-user-authored public alias that encodes no protected input from a
+  separately reviewed profile owner before navigation serialization.
+- JavaScript cannot reliably identify a transparent `Proxy`. Prototype and own-
+  descriptor capture may execute arbitrary traps, allocate before caps apply,
+  mutate unrelated caller state, reenter, throw, or never return. R04.1 can
+  contain thrown reflection and owns no mutable global/authority state to
+  corrupt, but trap time, side effects, allocation, and nontermination remain
+  outside its bound. Truly untrusted cross-realm input needs a bounded-byte
+  decoder or worker gate.
+- Browsers, proxies, or servers can normalize backslashes/dot segments before
+  R04.1 receives a pathname. R04.2 must prove raw URL and server fallback
+  canonicalization; source-only parser tests cannot establish end-to-end URL
+  spelling.
 
 - The managed environment cannot complete live browser, screen-reader,
   200-percent-zoom, or Windows forced-colors verification and cannot bind the

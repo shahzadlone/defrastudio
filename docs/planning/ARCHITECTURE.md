@@ -44,6 +44,16 @@ A-011 is PASS.
 Neither slice adds an adapter, transport, wire request, node effect, storage,
 clock, sink, command execution, or UI.
 
+The accepted R04.1 slice is governed by
+[R04_SHELL_ROUTING.md](R04_SHELL_ROUTING.md) and ADR-0008. It may add only pure
+application-owned canonical shell-route parsing, serialization, and bounded
+local profile-directory resolution. Three clean A-012 pre-source reviews
+authorize only that bounded source implementation, which remains pending. The
+Studio package continues to reject the
+`@defrastudio/application` package root: a later presentation slice needs a
+narrow shell-specific entry point so R03 authority constructors do not become
+presentation dependencies by accident.
+
 ## Runtime modes
 
 ### Embedded same-origin - primary
@@ -208,8 +218,11 @@ tools/
   quality/
 ```
 
-Feature routes consume packages; packages never import route code. Raw
-OpenAPI/DQL/SourceHub/WASM response types remain inside their adapters.
+Presentation feature-route modules consume packages; packages never import
+presentation route modules. The canonical route grammar itself may be
+application-owned because presentation consumes it in the forward dependency
+direction. Raw OpenAPI/DQL/SourceHub/WASM response types remain inside their
+adapters.
 
 The `domain` and `application` entries above describe current ownership rather
 than a brittle source-file count; family directories below them remain planned
@@ -524,23 +537,37 @@ corruption quarantine, export/delete semantics, and threat-model tests.
 Routes use an opaque local `nodeKey`, never a raw endpoint or credential.
 Actor context is session state and is absent from URLs.
 
-Representative routes:
+R04.1 recognizes only the canonical source-level forms below:
 
 ```text
-/n/:nodeKey/overview
+/
+/n/:nodeKey/:workspace
+```
+
+The fixed v1 workspace identifiers are `overview`, `data`, `query`, `history`,
+`network`, `access`, `operations`, and `settings`. Percent encoding, query,
+fragment, redirects, raw upstream identifiers, and browser-history integration
+are absent. A local profile key establishes syntactic navigation intent only;
+it is not an endpoint, live session, node identity, actor, credential,
+capability, authorization fact, or proof of non-secret provenance. A future
+profile owner must issue a deliberately public alias before browser/history
+use.
+
+The following remain representative future object routes, not accepted R04.1
+grammar:
+
+```text
 /n/:nodeKey/data/:collectionRef/documents/:docID
 /n/:nodeKey/data/:collectionRef/model
 /n/:nodeKey/query/:localTabID
 /n/:nodeKey/history/commit/:cid
 /n/:nodeKey/network/peers/:peerID
-/n/:nodeKey/access
-/n/:nodeKey/operations
-/n/:nodeKey/settings
 ```
 
-Routes may contain public stable identifiers needed to resolve an object.
-They never contain tokens, queries, variables, policies, document values, or
-protected evidence.
+Future routes may contain a public stable identifier only after an explicit
+visibility/local-reference contract proves it is suitable for browser history.
+Private identifiers use opaque local references. Routes never contain tokens,
+queries, variables, policies, document values, or protected evidence.
 
 ## Editors and graphs
 

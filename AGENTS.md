@@ -94,6 +94,8 @@ Read the relevant specialist contract before touching its area:
   [R03_REDACTION_DIAGNOSTICS.md](docs/planning/R03_REDACTION_DIAGNOSTICS.md)
 - Completed R03.5 command-gateway contract:
   [R03_COMMAND_GATEWAY.md](docs/planning/R03_COMMAND_GATEWAY.md)
+- Accepted R04.1 canonical shell-routing contract:
+  [R04_SHELL_ROUTING.md](docs/planning/R04_SHELL_ROUTING.md)
 - Assumptions and approved descopes: [ASSUMPTIONS.md](docs/ASSUMPTIONS.md) and
   [DESCOPED.md](docs/DESCOPED.md)
 - Internal source/license evidence: [REFERENCE_AUDIT.md](docs/planning/REFERENCE_AUDIT.md)
@@ -165,12 +167,18 @@ Read the relevant specialist contract before touching its area:
   validation, and outlined lockups remain open.
 - Architecture: React, strict TypeScript, Vite static output, and npm repository
   truth are locked by ADR-0002. All feature dependencies remain gated.
-- Current priority: frame and freeze the first contract-first R04 fixture-shell
-  slice before implementation. A-008 through A-011 are PASS; R03.5's exact-tree
-  aggregate and fresh final independent audits are clean. R04 must preserve the
-  source-only R03.5 boundary and cannot infer authorization for adapters,
-  transport, node calls, wire materialization, request admission/dispatch,
-  command execution, or promoted UI styling.
+- Current priority: implement the accepted R04.1 canonical shell-routing
+  contract after its three clean independent pre-source reviews. A-008 through
+  A-011 are PASS; R03.5's exact-tree aggregate and fresh final independent
+  audits are clean. R04.1 is limited
+  to pure application-owned parsing, serialization, and local profile-directory
+  resolution for landing plus the eight primary workspaces. It cannot infer
+  authorization for React presentation, router/history integration, adapters,
+  persistence, transport, node calls, wire materialization, request admission/
+  dispatch, command execution, object identifiers in URLs, or promoted UI
+  styling. Its normative owner is
+  [R04_SHELL_ROUTING.md](docs/planning/R04_SHELL_ROUTING.md), with accepted
+  ADR-0008 and A-012 at `PRE-SOURCE PASS; SOURCE PENDING`.
   Keep R01 candidate styling isolated and
   preserve the accepted eighteen-choice baseline. Separately capture the open
   browser evidence and certify the exact registry-backed R02 graph when those

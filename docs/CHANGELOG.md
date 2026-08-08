@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased - R04.1 canonical shell-routing contract checkpoint
+
+- Accepted the source-only R04.1 contract for canonical landing and
+  eight-workspace path parsing, exact serialization, and bounded local profile-
+  directory resolution.
+- Accepted ADR-0008 and passed the A-012 pre-source gate after three clean
+  independent exact-tree reviews, with explicit structural URL-field
+  exclusion, owner-issued-alias deferral, hostile-input, immutability, resource-
+  bound, package-boundary, and regression gates.
+- Reconciled broad R04 summaries: R04.1 now authorizes only its bounded source
+  implementation and never implies React presentation, router/history behavior,
+  profile persistence, object identifiers in URLs, adapters, node calls, R03
+  authority use, production styling, full R04 completion, or CLI parity.
+
 All notable DefraStudio resource-workspace changes are recorded here. The
 project has not produced a production release.
 

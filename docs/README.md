@@ -21,6 +21,10 @@ records for the resource-contained DefraStudio project. Start with
   the exact accepted packages and their pre-lock evidence.
 - [planning/](planning/) contains the delivery plan, specialist contracts,
   production-readiness map, compatibility policy, and decision records.
+- [planning/R04_SHELL_ROUTING.md](planning/R04_SHELL_ROUTING.md) owns the
+  accepted R04.1 canonical routing contract. Its clean pre-source gate
+  authorizes only the bounded source implementation; all post-source gates
+  remain pending.
 - [design/](design/) contains the visual direction and UI-library contracts.
 
 Tool-facing root files remain at the repository root: `README.md`, `AGENTS.md`,

@@ -119,7 +119,14 @@ safe without requiring the command line for ordinary work.
   accessibility, promoted component-library, fixture-adapter, diagnostic-sink,
   and command adapter/integration work remain. The current candidate workbench
   is an R01 validation implementation, not the production component library.
-  Contract-first R04 is the next product-behavior work.
+  Contract-first R04 is the next product-behavior work. The first accepted
+  R04.1 slice is the source-only canonical route grammar and local profile-
+  directory resolver owned by
+  [R04_SHELL_ROUTING.md](planning/R04_SHELL_ROUTING.md). Accepted ADR-0008 and
+  three clean A-012 pre-source reviews authorize only its bounded source;
+  implementation and post-source evidence remain pending;
+  React presentation, history integration, object routes, persistence,
+  adapters, live evidence, and production visual promotion remain deferred.
 - Acceptance: R02 and R03 gates in
   [`planning/MASTER_PLAN.md`](planning/MASTER_PLAN.md).
 

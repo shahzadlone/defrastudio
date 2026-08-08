@@ -1654,9 +1654,17 @@ passes 340/340 native tests, including the 170/170 focused R03.5 matrix, through
 canonical `npm run check`. Fresh final API/contract, security, and corrected
 evidence/documentation audits are CLEAN with no unresolved P0/P1 or correction-
 required P2; A-011 is PASS. Contract-first R04 is now the next product-behavior
-work. R04 then builds profiles, adapters, capability handshake, shell,
-navigator, inspector, and fixture-first states; none of those surfaces is
-implemented yet.
+work. The first accepted R04.1 slice freezes only
+[canonical source-level shell routing](docs/planning/R04_SHELL_ROUTING.md):
+landing plus the eight primary workspaces, opaque local profile keys,
+and distinct resolved/missing/directory-unavailable/invalid states. It remains
+source-pending after accepted ADR-0008 and three clean A-012 pre-source audits;
+only its bounded implementation is authorized. R04.1 adds no
+React shell, router/history integration, object route, profile persistence,
+adapter, capability handshake, node call, or promoted R01 styling. Later R04
+slices build the semantic fixture shell, context bar, navigator, inspector,
+tray, profiles, capability handshake, and adapter seams; none is implemented
+yet.
 
 ### R05-R08 - native data workbench
 
