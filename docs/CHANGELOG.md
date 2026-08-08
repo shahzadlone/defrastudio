@@ -1,6 +1,27 @@
 # Changelog
 
-## Unreleased - R04.1 canonical source-only shell routing
+## Unreleased - R04.2 semantic fixture-shell contract
+
+- Accepted the bounded R04.2 contract, ADR-0009, and A-013 pre-source gate for one exact
+  `@defrastudio/application/fixture-shell` facade and a visibly illustrative
+  semantic React frame.
+- Kept all synthetic R04.1 paths, profile keys, directories, and route results
+  module-private; the planned projection exposes only fixed fixture evidence
+  and closed presentation state.
+- Preserved the application-root authority quarantine plus browser/public-
+  alias/history, persistence, adapter/node, R03 authority, object-route, and
+  production-style deferrals.
+- Clarified A-012 applicability: static semantic checks may be independently
+  gated, while live browser/navigation-sink and accessibility evidence remains
+  required when those behaviors are introduced and at full R04.
+- Corrected one semantic P2 by making the inert workspace vocabulary a named
+  index rather than a navigation landmark, then passed three fresh exact-tree
+  contract/API, security/privacy/boundary, and evidence/accessibility reviews.
+- Authorized bounded source implementation after content, boundary, canonical
+  `npm run check`, and `git diff --check` replay; source-exit evidence remains
+  pending.
+
+## R04.1 canonical source-only shell routing
 
 - Accepted the source-only R04.1 contract for canonical landing and
   eight-workspace path parsing, exact serialization, and bounded local profile-

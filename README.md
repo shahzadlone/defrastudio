@@ -300,7 +300,12 @@ fresh final API/contract, security, and corrected evidence/documentation audits
 pass with no unresolved P0/P1 or correction-required P2. A-011 is PASS, and
 contract-first R04 continues. Its first bounded slice,
 R04.1 canonical source-only shell routing, is complete under ADR-0008 and A-012.
-Contract-first R04.2, the full fixture shell, and live behavior remain later
+The bounded R04.2 semantic fixture-shell contract is accepted under ADR-0009;
+its A-013 pre-source gate passed three clean exact-tree reviews after one
+semantic correction. It authorizes only a sanitized application subpath and
+visibly fixture-only semantic React frame. Implementation is authorized and
+next but not yet present; source-exit evidence remains pending. The full fixture
+shell, browser navigation, live behavior, and production styling remain later
 gates.
 DefraDB capability discovery, complete CLI parity, node lifecycle/control-plane
 design, workbench synthesis, upstream bump policy, R00 direction package, and

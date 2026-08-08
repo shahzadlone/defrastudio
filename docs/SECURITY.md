@@ -9,8 +9,9 @@ proof in a public issue.
 
 ## Supported versions
 
-DefraStudio is in non-production development with source-only R03 complete and
-open R01 rendered validation and R02 registry-backed certification. R03.1 is
+DefraStudio is in non-production development with source-only R03 and R04.1
+complete and open R01 rendered validation and R02 registry-backed
+certification. R03.1 is
 complete in commit
 `d239667`; R03.2's aggregate, A-008 automated evidence, and independent clean
 audits pass after correction and replay. R03.3 parameter/build identity now
@@ -250,9 +251,11 @@ Residual risk:
 
 - `NodeProfileKey` is a syntax brand, not content provenance. R04.1 can accept
   and serialize a protected-looking string that matches the grammar, so its
-  output is not browser/history/log-sink-safe. R04.2 must obtain an immutable,
-  non-user-authored public alias that encodes no protected input from a
-  separately reviewed profile owner before navigation serialization.
+  output is not browser/history/log-sink-safe. The first browser-navigation
+  slice must obtain an immutable, non-user-authored public alias that encodes
+  no protected input from a separately reviewed profile owner before
+  navigation serialization. A fixture facade that keeps paths and keys outside
+  React does not satisfy or consume that gate.
 - JavaScript cannot reliably identify a transparent `Proxy`. Prototype and own-
   descriptor capture may execute arbitrary traps, allocate before caps apply,
   mutate unrelated caller state, reenter, throw, or never return. R04.1 can
@@ -261,9 +264,65 @@ Residual risk:
   outside its bound. Truly untrusted cross-realm input needs a bounded-byte
   decoder or worker gate.
 - Browsers, proxies, or servers can normalize backslashes/dot segments before
-  R04.1 receives a pathname. R04.2 must prove raw URL and server fallback
-  canonicalization; source-only parser tests cannot establish end-to-end URL
-  spelling.
+  R04.1 receives a pathname. The first browser-navigation and server-fallback
+  slice must prove raw URL canonicalization; source-only parser or semantic
+  server-render tests cannot establish end-to-end URL spelling.
+
+### Accepted R04.2 fixture-shell boundary
+
+R04.2 is governed by
+[`R04_FIXTURE_SHELL.md`](planning/R04_FIXTURE_SHELL.md) and accepted ADR-0009.
+A-013's contract/API, security/privacy/boundary, and evidence/accessibility
+pre-source reviews are CLEAN after one corrected semantic P2. Bounded source
+implementation is authorized; source-exit and post-source reviews remain open.
+
+Protected assets at this seam are:
+
+- R04.1 paths, profile keys, directory snapshots, routes, and resolutions;
+- presentation-accessible package imports and any authority they expose;
+- DOM text, accessible names, titles, IDs, datasets, and hidden content;
+- synthetic-versus-observed truth; and
+- future browser, profile, context, adapter, and command seams.
+
+Required controls are:
+
+- one exact `@defrastudio/application/fixture-shell` subpath and continued
+  rejection of the authority-heavy package root and all other subpaths;
+- two primitive closed inputs with scenario-before-workspace validation and no
+  coercion, reflection, callback, or rejected-input echo; scenario/workspace
+  strings are capped at 30/10 code units before bounded linear membership;
+- module-private synthetic paths/keys/directories and exact R04.1 invariant
+  checks before a projection is returned; every private resolver object is
+  recursively frozen inert ordinary data with no accessor/proxy/function/
+  mutable alias;
+- a detached recursively frozen projection containing fixed fixture
+  provenance,
+  closed state/reason/workspace vocabularies, and no path, key, route,
+  directory, caller value, protected identifier, or R03 object;
+- permanent visible fixed copy that states the view is illustrative, no node is
+  connected or contacted, and no request or command is sent;
+- fixed accessible names, exact context/message copy, and one static visible
+  state body; and
+- no browser URL/history/storage, adapter, transport, node, command, diagnostic,
+  interaction/hook, production styling, or candidate-workbench path.
+
+An unexpected internal scenario/resolver mismatch is
+`fixture-contract-violation`; it never falls back to landing or Overview. A
+package-internal pure projection seam makes that branch testable without
+exporting a resolver or callback to Studio. Production is static Overview plus
+non-interactive workspace text and owns no handler, hook, or mutable state.
+
+Synthetic keys and paths are deliberately non-secret implementation literals
+and may be inspectable in bundled JavaScript. Their protection is exclusion
+from package exports, results, React values, user-visible/accessible sinks,
+logs, diagnostics, and goldens—not obfuscation or bundle confidentiality.
+
+Static semantic server-render evidence does not establish browser mounting,
+keyboard/focus behavior, screen-reader output, touch targets, 360px/zoom,
+contrast/themes, forced colors, reduced motion, popstate, refresh, or raw URL
+canonicalization. Those remain later live-evidence gates.
+
+### General residual risks
 
 - The managed environment cannot complete live browser, screen-reader,
   200-percent-zoom, or Windows forced-colors verification and cannot bind the

@@ -1665,7 +1665,11 @@ React shell, router/history integration, object route, profile persistence,
 adapter, capability handshake, node call, or promoted R01 styling. Later R04
 slices build the semantic fixture shell, context bar, navigator, inspector,
 tray, profiles, capability handshake, and adapter seams; they remain contract-
-first R04.2 and later work.
+first R04.2 and later work. Accepted R04.2 is the bounded semantic-frame slice
+under [`R04_FIXTURE_SHELL.md`](docs/planning/R04_FIXTURE_SHELL.md), ADR-0009,
+and A-013. Its clean pre-source gate permits only a sanitized fixture-shell
+facade and visibly illustrative React structure; implementation is authorized
+and next but not yet present, and source-exit evidence remains pending.
 
 ### R05-R08 - native data workbench
 

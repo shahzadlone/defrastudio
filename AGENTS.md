@@ -96,6 +96,8 @@ Read the relevant specialist contract before touching its area:
   [R03_COMMAND_GATEWAY.md](docs/planning/R03_COMMAND_GATEWAY.md)
 - Accepted R04.1 canonical shell-routing contract:
   [R04_SHELL_ROUTING.md](docs/planning/R04_SHELL_ROUTING.md)
+- Accepted R04.2 bounded semantic fixture-shell contract:
+  [R04_FIXTURE_SHELL.md](docs/planning/R04_FIXTURE_SHELL.md)
 - Assumptions and approved descopes: [ASSUMPTIONS.md](docs/ASSUMPTIONS.md) and
   [DESCOPED.md](docs/DESCOPED.md)
 - Internal source/license evidence: [REFERENCE_AUDIT.md](docs/planning/REFERENCE_AUDIT.md)
@@ -174,14 +176,19 @@ Read the relevant specialist contract before touching its area:
   validation, and outlined lockups remain open.
 - Architecture: React, strict TypeScript, Vite static output, and npm repository
   truth are locked by ADR-0002. All feature dependencies remain gated.
-- Current priority: frame, freeze, and independently audit contract-first R04.2
-  before source. R04.1 is complete under
+- Current priority: implement the accepted bounded R04.2 source contract, then
+  complete its full validation and three fresh post-source audits. Its
+  pre-source A-013 gate is PASS after one corrected semantic P2 and three clean
+  exact-tree reviews. The contract is
+  [R04_FIXTURE_SHELL.md](docs/planning/R04_FIXTURE_SHELL.md) under accepted
+  ADR-0009. R04.1 is complete under
   [R04_SHELL_ROUTING.md](docs/planning/R04_SHELL_ROUTING.md), accepted ADR-0008,
-  and A-012 PASS. R04.2 must preserve the public-alias/browser-sink deferral and
-  use a deliberately narrow presentation import; R04.1 does not authorize React
-  presentation, router/history integration, adapters, persistence, transport,
-  node calls, wire materialization, request admission/dispatch, command
-  execution, object identifiers in URLs, or promoted UI styling.
+  and A-012 PASS. R04.2 preserves the public-alias/browser-sink
+  deferral and permits only `@defrastudio/application/fixture-shell` as a
+  deliberately narrow presentation import. Neither R04.1 nor R04.2 authorizes browser
+  routing/history, adapters, persistence, transport, node calls, wire
+  materialization, request admission/dispatch, command execution, object
+  identifiers in URLs, or promoted UI styling.
   Keep R01 candidate styling isolated and
   preserve the accepted eighteen-choice baseline. Separately capture the open
   browser evidence and certify the exact registry-backed R02 graph when those

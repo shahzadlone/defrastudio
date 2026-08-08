@@ -44,10 +44,10 @@ R04.1 adds a pure application module that owns:
 The v1 schema has no dedicated raw upstream object or protected-value field.
 That structural exclusion is not content provenance: `NodeProfileKey` proves
 syntax only, and R04.1 output is not browser/history/log-sink-safe by itself.
-R04.2 requires a separately reviewed profile owner to issue immutable, non-
-user-authored public aliases that encode no protected input before browser
-serialization. Malformed paths never redirect or silently become a plausible
-workspace.
+The first browser-navigation slice requires a separately reviewed profile owner
+to issue immutable, non-user-authored public aliases that encode no protected
+input before browser serialization. Malformed paths never redirect or silently
+become a plausible workspace.
 
 R04.1 does not change the Studio entry or presentation dependency boundary. A
 later R04.2 decision must authorize a narrow shell-specific application entry
@@ -76,9 +76,10 @@ application root remains unavailable to presentation.
   JavaScript guarantees. A future untrusted byte/cross-realm boundary needs its
   own bounded decoder or worker gate.
 - Browser/server normalization before the parser sees a pathname and owner-
-  issued alias provenance remain R04.2 gates.
+  issued alias provenance remain gates for the first browser-navigation slice.
 - R04.1 cannot satisfy browser, accessibility, responsive, theme, or full-shell
-  acceptance. Those gates remain explicit for R04.2 and full R04.
+  acceptance. Static semantics may be proved separately, but live evidence
+  remains explicit for the first applicable slice and full R04.
 - R01 candidate tokens/assets remain isolated and the production sentinel stays
   unchanged.
 - R03 authority constructors and opaque objects do not enter route state.

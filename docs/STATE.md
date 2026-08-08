@@ -10,7 +10,9 @@
   DefraDB.
 - Phase: pre-production evidence and coordination foundation with open R01/R02
   external evidence. R04.1 canonical source-only routing is complete;
-  contract-first R04.2 is next.
+  the R04.2 bounded semantic fixture-shell contract is accepted and its
+  pre-source A-013 gate is PASS. Bounded source implementation is authorized
+  and next but not yet present; source-exit evidence is pending.
 - Latest completed product-behavior stage: R04.1 under ADR-0008. Its 25/25
   focused matrix, 365/365 native aggregate, canonical `npm run check`, and three
   final post-source audit tracks pass after one corrected P2. A-012 is PASS.
@@ -117,12 +119,17 @@
   still exposes no wire, admission, execution, adapter, observation, node, or UI
   path. The exact-tree aggregate and all three fresh final audit tracks are
   clean; A-011 is PASS.
-- Next action: frame, freeze, and independently audit contract-first R04.2
-  before source. R04.1 canonical source-only routing is complete under ADR-0008
+- Next action: commit the accepted R04.2 contract checkpoint, implement its
+  bounded application facade, deterministic golden, static semantic React
+  fixture, tests, and exact package edge, then complete canonical validation
+  and three fresh post-source audits. The accepted boundary is
+  [R04_FIXTURE_SHELL.md](planning/R04_FIXTURE_SHELL.md), ADR-0009, and A-013.
+  R04.1 canonical source-only routing is complete under ADR-0008
   and A-012 PASS after 25/25 focused tests, a 365/365 aggregate, canonical full
   validation, one corrected P2, and three clean final audit tracks. R04.2 must
   preserve the no-adapter/no-I/O boundary, public-alias/browser-sink deferral,
-  narrow presentation import, and lack of object routes or promoted styling.
+  exact `@defrastudio/application/fixture-shell` presentation import, and lack
+  of object routes or promoted styling.
   In a
   browser/registry-capable
   environment, separately close the still-required R01 rendered evidence and
@@ -166,7 +173,9 @@
   P2. A-011 is PASS.
 - [ ] R04 - Build the fixture-first shell, routing, context bar, and inspector.
   R04.1 canonical source-only routing is complete under ADR-0008 and A-012;
-  contract-first R04.2 and the full R04 exit remain pending.
+  the R04.2 pre-source contract is accepted under ADR-0009 and A-013 after
+  three clean reviews, while implementation, its source exit, and full R04
+  remain pending.
 - [ ] R05 - Restore historical data-workflow parity behind normalized adapters.
 - [ ] R06 - Integrate the DQL workbench and safe OpenAPI reference workflows.
 - [ ] R07 - Prove embedded and hosted-direct delivery.

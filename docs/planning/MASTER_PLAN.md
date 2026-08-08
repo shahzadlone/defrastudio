@@ -517,6 +517,16 @@ router/history integration, persistence, object identifier route, adapter,
 capability handshake, node call, or production styling. Contract-first R04.2
 and the remaining deliverables below require later independent gates.
 
+The accepted bounded R04.2 slice is governed by
+[R04_FIXTURE_SHELL.md](R04_FIXTURE_SHELL.md), ADR-0009, and A-013. It may add
+only a sanitized fixture-shell application subpath and static semantic React
+fixture with non-interactive workspace vocabulary. Interactive and browser
+navigation, public alias issuance, persistence, authentic context, adapters/
+node calls, R03 authorities, object routes, and promoted styling remain
+deferred. Its pre-source gate passed three fresh exact-tree review tracks after
+one semantic correction. Implementation is authorized and next but not yet
+present; source-exit evidence remains pending.
+
 Deliverables:
 
 - route model and deep-link resolver;

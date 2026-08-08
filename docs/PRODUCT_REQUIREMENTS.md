@@ -312,6 +312,10 @@ authentication, supports read-only grants, and never appears automatically.
   key parser proves syntax only; before browser/history use, a separately
   reviewed profile owner must issue the key as a deliberately public, immutable,
   non-user-authored alias that encodes no protected input.
+  The bounded R04.2 semantic fixture may exercise only module-private synthetic
+  routes behind `@defrastudio/application/fixture-shell`; React receives no
+  path, profile key, route, directory, or resolution object, and no fixture
+  result satisfies the later browser/public-alias gate.
 - R-CONTEXT-006: Unsupported capability is distinct from unknown capability;
   anonymous is distinct from failed identity; hidden is distinct from empty.
 - R-CONTEXT-007: Multiple live contexts may be open, but mutation controls can

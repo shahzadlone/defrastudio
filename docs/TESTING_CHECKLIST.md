@@ -882,10 +882,12 @@
   synchronized; then create one focused local commit without push.
 - Applicability: browser, screenshot, keyboard, screen-reader, touch, 360px,
   theme, contrast, motion, focus, React StrictMode, popstate, and visual checks
-  do not apply to this pure source-only routing slice. They remain required for
-  R04.2/full R04. Raw browser/server URL normalization, owner-issued public-
-  alias provenance, and browser/history sink safety also remain R04.2 gates and
-  cannot be inferred from A-012.
+  do not apply to this pure source-only routing slice. Static semantic checks
+  may apply to a later fixture-presentation slice; live evidence remains
+  required when each behavior is introduced and for full R04. Raw browser/
+  server URL normalization, owner-issued public-alias provenance, and browser/
+  history sink safety remain gates for the first browser-navigation sink and
+  cannot be inferred from A-012 or a server-rendered fixture.
 - Explicit deferrals: semantic React shell, narrow presentation import, context
   bar, primary navigation component, command palette, inspector, tray, state/
   error components, appearance controls, responsive compositions, browser
@@ -922,6 +924,112 @@
   R04.2/browser/public-alias, presentation, persistence, adapter, node, styling,
   full-R04, CLI-parity, R01 rendered-evidence, or R02 registry-certification
   gates.
+
+### A-013 - R04.2 bounded semantic fixture shell
+
+- Gate state: PRE-SOURCE PASS; SOURCE EXIT PENDING. The normative
+  [`R04_FIXTURE_SHELL.md`](planning/R04_FIXTURE_SHELL.md) contract, accepted
+  ADR-0009, architecture, requirements, security boundary, state, dependency
+  policy, public summaries, and this ledger agree. Three fresh exact-tree
+  review tracks are CLEAN after correcting one semantic P2; content, boundary,
+  canonical `npm run check`, and `git diff --check` replay pass. Bounded source
+  implementation is authorized, but A13-02 through A13-15 remain source-exit
+  requirements and A-013 is not yet complete.
+- What: add one exact `@defrastudio/application/fixture-shell` facade that
+  privately exercises R04.1 synthetic scenarios and returns only a frozen,
+  sanitized presentation projection; replace the neutral sentinel with a
+  static semantic React fixture that renders Overview and the eight workspace
+  labels without interactive navigation.
+- Why: prove the stable product frame without making sink-unsafe profile keys,
+  R03 authorities, browser navigation, live context, adapters, or unvalidated
+  R01 styling presentation-reachable.
+- A13-01 contract gate: the contract, ADR-0009, architecture, requirements,
+  security, state, dependency policy, public summaries, and A-013 agree; the
+  R04.2 browser-gate wording conflict is corrected without changing A-012's
+  historical PASS; content and `git diff --check` pass; three fresh pre-source
+  reviews are clean with no unresolved P0/P1 or correction-required P2.
+- A13-02 revision/vocabulary gate: the fixture-shell revision, eight ordered
+  scenario IDs, five ordered presentation states, three ordered composition
+  failures, eight ordered workspace ID/label/summary rows, fixed disclosure,
+  and exact projection fields are frozen and golden-backed. `history` displays
+  exactly `History & Verify`.
+- A13-03 primitive-input gate: `createFixtureShellProjection` accepts only an
+  exact primitive scenario and the scenario-appropriate primitive workspace or
+  `null`; scenario validation precedes workspace validation. Boxed values,
+  objects, arrays, functions, proxies, symbols, path-like strings, case drift,
+  and unknown values fail without coercion, reflection, callback, echo, or
+  retention. Scenario/workspace strings are capped at 30/10 code units before
+  bounded linear membership work.
+- A13-04 scenario gate: landing, ordinary workspace, profile missing, all four
+  directory-unavailable reasons, and invalid route require their exact R04.1
+  result. Every canonical workspace is exercised. Internal drift is
+  `fixture-contract-violation`, never landing or Overview, and is forced only
+  through the non-subpath package-internal pure projection seam.
+- A13-05 projection/privacy gate: every successful projection is recursively
+  frozen and contains only fixture revision/provenance, closed scenario/state/
+  reason/workspace values, ordered workspace presentation rows, and the fixed
+  disclosure. It contains no path, profile key, route, directory, endpoint,
+  actor, identity, protected ID, caller value, error, callback, or R03 object.
+- A13-06 narrow-export gate: the exact subpath exposes only six named runtime
+  values and its associated explicit types. It uses no `export *`, is absent
+  from the package root, and exposes no R04.1 function or R03 authority.
+- A13-07 workspace-boundary gate: Studio imports only
+  `@defrastudio/application/fixture-shell`; the application root, every other
+  subpath, domain, reverse source path, candidate workbench, server/Node module,
+  adapter, and tool remain rejected. Manifest, lockfile, dependency register,
+  runtime closure, and license policy record the exact private internal edge
+  without a third-party addition.
+- A13-08 semantic-markup gate: server-rendered landing, all workspaces, missing,
+  each unavailable reason, invalid route, and invariant failure have one `h1`,
+  one `main`, a fixed named workspace-index section and inspector, logical
+  headings, canonical workspace order, exact `aria-current="true"`, permanent
+  disclosure, and the exact message/context catalog. Only one state body is
+  present; the workspace vocabulary is an inert list, no `nav` landmark or
+  navigation control is rendered, and no unavailable navigation is implied.
+- A13-09 truthful-context gate: fixed context copy says synthetic fixture,
+  endpoint/actor not supplied, node/API/live state not observed, no transaction,
+  and no operation available. It never claims anonymous, connected, healthy,
+  supported, authorized, successful, or engine-observed state.
+- A13-10 static-entry gate: production invokes only
+  `("workspace", "overview")`, owns no selection state, hook, event handler, or
+  external effect, and renders no button, link, form, or input. Other scenarios
+  and workspaces are exercised only by application tests and deterministic
+  server rendering.
+- A13-11 sink quarantine gate: no URL/location/history/router/link/redirect,
+  storage, persistence, network, worker, timer, adapter, node, R03 import,
+  `dangerouslySetInnerHTML`, log, diagnostic, CSS, token, font, asset, icon,
+  motion, theme, density, button, link, form, input, hook, event handler, or
+  candidate-workbench source enters the production fixture shell.
+- A13-12 golden gate: the separate presentation-owned golden records exact
+  contract revisions, default/scenarios, workspaces, regions, states, failures,
+  50 ordered expectations, exact context/message copy, fixture provenance,
+  disclosure, and the fifteen ordered machine-readable scope exclusions. It
+  contains no synthetic key/path or real/protected value.
+- A13-13 regression gate: every R03 and R04.1 focused/aggregate test, export
+  quarantine, source boundary, and golden remains unchanged.
+- A13-14 automated gate: focused application/presentation/type/golden/privacy/
+  boundary/dependency tests, format, lint, strict TypeScript, content, both
+  builds/distributions, determinism, licenses, `git diff --check`, and canonical
+  `npm run check` pass on the exact tree.
+- A13-15 audit/commit gate: fresh post-source API/presentation, security/
+  privacy/boundary, and evidence/accessibility reviews are clean after every
+  correction and exact replay; documentation is synchronized; then one focused
+  local commit is created without push.
+- Applicability: static semantic source/server-render assertions apply.
+  Interactive navigation, browser mounting/screenshots, keyboard/focus
+  restoration, screen-reader
+  testing, touch/44px, 360px, 200-percent zoom, contrast/themes, forced colors,
+  reduced motion, popstate/history/refresh, SPA fallback, and raw browser/server
+  URL canonicalization are not implemented or passed. They remain mandatory
+  for the first applicable slice and full R04; none may be inferred from A-013.
+- Explicit deferrals: interactive workspace/profile navigation, public-alias
+  issuance and profile persistence, browser
+  routing/history, authentic context, profile selection/connection, capability
+  handshake, adapters/node I/O, command/request/result behavior, command
+  palette, typed inspector, actionable tray, complete state system, production
+  styling/responsive compositions, object routes, full R04, later stages,
+  preservation/CLI-parity claims, R01 rendered validation, R02 registry
+  certification, and release support.
 
 ## Visual UI and interaction - live browser required
 

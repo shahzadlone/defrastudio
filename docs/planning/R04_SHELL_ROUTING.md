@@ -182,8 +182,9 @@ R04.1 parsing, not a complete URL. Origin, base-path discovery,
 `window.location`, History API integration, and embedded SPA fallback are later
 composition responsibilities. Browsers, proxies, and servers can normalize a
 raw URL, backslashes, or dot segments before exposing a pathname. R04.1 can
-reject only the spelling it actually receives; R04.2 must prove raw browser and
-server canonicalization before using this parser for navigation.
+reject only the spelling it actually receives; the first browser-navigation
+slice must prove raw browser and server canonicalization before using this
+parser for navigation.
 
 The path rules are:
 
@@ -216,8 +217,8 @@ route field. That is structural exclusion, not content provenance: the existing
 ASCII string could satisfy it. R04.1 cannot attest that a syntactically valid key
 is safe for a URL, browser history, a log, or any other sink.
 
-Before R04.2 can place a workspace path in a browser, a separately reviewed
-profile owner must issue each route key as a deliberately public, immutable,
+Before any later slice can place a workspace path in a browser, a separately
+reviewed profile owner must issue each route key as a deliberately public, immutable,
 non-user-authored local alias that encodes no endpoint, label, identity,
 credential, private identifier, or other protected input. That owner, its
 persistence/migration behavior, collision policy, and sink authorization are
@@ -572,7 +573,8 @@ bounded bytes or run behind a worker/time/resource gate.
    structurally valid. Those sinks need owner-issued public-alias provenance and
    their own review.
 10. A future profile owner must issue immutable non-user-authored public aliases
-    that encode no protected input before R04.2 can serialize to a browser sink.
+    that encode no protected input before any slice can serialize to a browser
+    sink.
 11. A later context switch must synchronously remove prior protected
     presentation state before exposing a new route. R04.1 retains no state, so
     it cannot restore prior actor/token/transaction context through navigation.
@@ -659,10 +661,13 @@ Source exit requires:
 
 Browser, screenshot, keyboard, screen-reader, touch, 360px, theme, contrast,
 motion, focus, React StrictMode, popstate, and visual audits are not applicable
-to this pure source-only routing slice. They remain mandatory for R04.2 and the
-full R04 exit. Raw-browser/server URL normalization, owner-issued public-alias
-provenance, and browser-history sink safety are also R04.2 gates. No such result
-may be inferred from A-012.
+to this pure source-only routing slice. Static semantic checks may apply to a
+later fixture-presentation slice, but live evidence remains mandatory when the
+corresponding behavior is introduced and at the full R04 exit. Raw browser/
+server URL normalization, owner-issued public-alias provenance, and browser-
+history sink safety are gates for the first browser-navigation sink, not for a
+fixture facade that keeps every path and key outside React. No such result may
+be inferred from A-012 or a server-rendered fixture.
 
 ## 16. Explicit deferrals
 

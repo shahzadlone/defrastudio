@@ -49,6 +49,8 @@ safe without requiring the command line for ordinary work.
 | R03.3 parameter/build-identity contract | [`planning/R03_HASHING_BUILD_IDENTITY.md`](planning/R03_HASHING_BUILD_IDENTITY.md) |
 | R03.4 redaction/diagnostics contract | [`planning/R03_REDACTION_DIAGNOSTICS.md`](planning/R03_REDACTION_DIAGNOSTICS.md) |
 | R03.5 command-gateway contract | [`planning/R03_COMMAND_GATEWAY.md`](planning/R03_COMMAND_GATEWAY.md) |
+| R04.1 canonical routing contract | [`planning/R04_SHELL_ROUTING.md`](planning/R04_SHELL_ROUTING.md) |
+| R04.2 semantic fixture-shell contract | [`planning/R04_FIXTURE_SHELL.md`](planning/R04_FIXTURE_SHELL.md) |
 
 ## Feature stages
 
@@ -119,14 +121,6 @@ safe without requiring the command line for ordinary work.
   accessibility, promoted component-library, fixture-adapter, diagnostic-sink,
   and command adapter/integration work remain. The current candidate workbench
   is an R01 validation implementation, not the production component library.
-  Contract-first R04 continues. The completed R04.1
-  slice is the source-only canonical route grammar and local profile-
-  directory resolver owned by
-  [R04_SHELL_ROUTING.md](planning/R04_SHELL_ROUTING.md). Accepted ADR-0008,
-  25/25 focused tests, the 365/365 aggregate, and three clean final post-source
-  reviews close A-012 after one corrected P2;
-  React presentation, history integration, object routes, persistence,
-  adapters, live evidence, and production visual promotion remain deferred.
 - Acceptance: R02 and R03 gates in
   [`planning/MASTER_PLAN.md`](planning/MASTER_PLAN.md).
 
@@ -134,6 +128,16 @@ safe without requiring the command line for ordinary work.
 
 - What: shell, adapters, data/query/history/access/network/operations workflows,
   browser and companion capability tiers, and restored historical behavior.
+  Contract-first R04 is current. R04.1 completed the source-only canonical
+  route grammar and local profile-directory resolver under ADR-0008 and A-012;
+  its 25/25 focused tests, 365/365 aggregate, and three clean final post-source
+  reviews pass after one corrected P2. Accepted R04.2 is the bounded static
+  semantic fixture-shell contract under ADR-0009 and A-013. Its clean
+  pre-source gate authorizes one
+  sanitized application subpath while keeping paths/profile keys, interactive
+  or browser navigation, R03 authorities, adapters, live context, object
+  routes, and production styling excluded. Implementation is authorized and
+  next but not yet present; source-exit evidence remains pending.
 - Acceptance: R04 through R09 gates in the master plan and every applicable
   normative requirement.
 

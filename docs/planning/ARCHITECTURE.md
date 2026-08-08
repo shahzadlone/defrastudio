@@ -53,7 +53,12 @@ Studio package continues to reject the
 `@defrastudio/application` package root: a later presentation slice needs a
 narrow shell-specific entry point so R03 authority constructors do not become
 presentation dependencies by accident. That narrow composition remains an
-independently gated R04.2 concern.
+independently gated R04.2 concern. The accepted boundary is specified in
+[R04_FIXTURE_SHELL.md](R04_FIXTURE_SHELL.md) and ADR-0009: Studio may import
+only `@defrastudio/application/fixture-shell`, whose facade privately invokes
+R04.1 synthetic scenarios and emits no path, key, route, directory, or R03
+authority. A-013's pre-source gate is PASS; bounded implementation is
+authorized and next but not yet present, and source-exit evidence is pending.
 
 ## Runtime modes
 
@@ -219,10 +224,11 @@ tools/
   quality/
 ```
 
-Presentation feature-route modules consume packages; packages never import
-presentation route modules. The canonical route grammar itself may be
-application-owned because presentation consumes it in the forward dependency
-direction. Raw OpenAPI/DQL/SourceHub/WASM response types remain inside their
+Presentation feature modules consume narrowly reviewed package subpaths;
+packages never import presentation modules. The canonical route grammar is
+application-owned, but presentation must not consume its sink-unsafe values
+directly. Accepted R04.2 instead exposes only the sanitized fixture-shell
+facade. Raw OpenAPI/DQL/SourceHub/WASM response types remain inside their
 adapters.
 
 The `domain` and `application` entries above describe current ownership rather

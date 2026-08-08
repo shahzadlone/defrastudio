@@ -91,6 +91,29 @@ and dependency/platform independent. React, React DOM, Scheduler, and every
 other external lockfile package retain the existing registry, integrity,
 license, scope, and distributed-runtime closure checks.
 
+### Authorized R04.2 internal edge - not yet locked
+
+ADR-0009 and A-013 authorize this second private link for the bounded source
+implementation:
+
+| Source workspace | Exact dependency | Target workspace | Scope | Authorized import |
+|---|---|---|---|---|
+| `@defrastudio/studio` | `@defrastudio/application@0.0.0` | `packages/application/package.json` | runtime | `@defrastudio/application/fixture-shell` only |
+
+The dependency would add no third-party package, but it is not present in the
+current manifest, lockfile, or machine allowlist and must not be described as
+locked until the R04.2 source changes land together. Boundary policy must
+permit only the exact subpath and continue to reject the application root and
+all other subpaths. The application package remains private MIT source selected
+by the root npm workspaces declaration; the existing workspace-link identity,
+version, target, license, and runtime-closure checks apply unchanged.
+
+When implemented, the register revision, private-link count, machine allowlist,
+manifest, lockfile, tests, and statement about which code enters the browser
+bundle must be updated atomically. No registry-backed third-party install is
+needed for this internal link, but the ordinary exact-tree license and
+distribution gates still apply.
+
 ## Gate evidence
 
 ### Maintenance and release health
