@@ -663,11 +663,15 @@ Deliverables:
 | Delivery | embed, hosted-direct, artifact identity, rollback | static build and DefraDB integration |
 | Quality/security | tests, threat models, accessibility, performance, SCA | every stage, not a final phase |
 
-Only one product-behavior stage is current in a single working tree.
-Independent research and review may run in parallel. R04.1 is the latest
-completed product-behavior slice under ADR-0008 and A-012. Its 25/25 focused
-matrix, 365/365 native aggregate, canonical full gate, and three clean final
-post-source reviews pass after one corrected P2. It builds on R03.5 under
+Only one product-behavior source slice is current in a single working tree.
+Independent research and review may run in parallel. R04.2 is the latest
+completed product-behavior slice under ADR-0009 and A-013. Its 382/382 native
+aggregate, canonical full gate, and three clean final post-source reviews pass
+after correction and replay. Accepted R04.3 is the only authorized next source
+slice and has not started. R04.2 builds on R04.1 under ADR-0008 and A-012,
+whose 25/25 focused matrix, 365/365 native aggregate, canonical full gate, and
+three clean final post-source reviews pass after one corrected P2. R04.1 builds
+on R03.5 under
 [ADR-0007](decisions/0007-add-source-only-command-gateway.md), building on
 completed R03.4 under
 [ADR-0006](decisions/0006-add-central-redaction-and-diagnostic-events.md),
