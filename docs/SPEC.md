@@ -51,6 +51,7 @@ safe without requiring the command line for ordinary work.
 | R03.5 command-gateway contract | [`planning/R03_COMMAND_GATEWAY.md`](planning/R03_COMMAND_GATEWAY.md) |
 | R04.1 canonical routing contract | [`planning/R04_SHELL_ROUTING.md`](planning/R04_SHELL_ROUTING.md) |
 | R04.2 semantic fixture-shell contract | [`planning/R04_FIXTURE_SHELL.md`](planning/R04_FIXTURE_SHELL.md) |
+| R04.3 profile-reference authority contract | [`planning/R04_PROFILE_REFERENCE_AUTHORITY.md`](planning/R04_PROFILE_REFERENCE_AUTHORITY.md) |
 
 ## Feature stages
 
@@ -140,6 +141,12 @@ safe without requiring the command line for ordinary work.
   routes, and production styling excluded. Implementation is now present as a
   bounded static fixture; the 382/382 aggregate and three final corrected-tree
   reviews pass, and A-013 is complete.
+  Accepted R04.3 adds only a source-only local profile-reference authority
+  with potentially sensitive runtime-only aliases, alias-only bounded
+  tombstones, record-bound registration leases, and generation-bound selection
+  leases. A-014's pre-source-only gate is PASS, but source has not started;
+  persistence, browser/history behavior, React interaction, authentic context,
+  and adapters remain excluded.
 - Acceptance: R04 through R09 gates in the master plan and every applicable
   normative requirement.
 

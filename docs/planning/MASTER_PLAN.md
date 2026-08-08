@@ -501,8 +501,8 @@ diagnostic sink, or production UI.
 
 Exit: PASS. Pure and integration tests prove no unknown-to-success promotion,
 no cross-context protected cache reuse, and no command bypass. Contract-first
-R04 continues with R04.1 and R04.2 complete; the next slice is not yet
-contracted.
+R04 continues with R04.1 and R04.2 complete; R04.3's accepted pre-source
+contract is the next bounded slice.
 
 ### R04 - Fixture-first application shell
 
@@ -531,6 +531,22 @@ one semantic correction. The bounded facade, 50-row golden, seven-region static
 fixture, exact internal edge, and source/bundle quarantine are implemented;
 automated source-exit evidence is green. Three final corrected-tree reviews are
 CLEAN with no unresolved P0/P1/P2; A-013 is PASS.
+
+Accepted R04.3 is the source-only local profile-reference authority governed by
+[R04_PROFILE_REFERENCE_AUTHORITY.md](R04_PROFILE_REFERENCE_AUTHORITY.md),
+accepted ADR-0010, and A-014. It establishes the contract for bounded runtime
+issuance, private profile-key/alias bindings, permanent in-authority tombstones, and
+record-bound registration leases plus generation-bound selection leases without
+a Studio import. Retirement removes raw profile keys from authority-managed
+maps, records, and lease metadata; aliases remain potentially sensitive,
+runtime-only, and explicitly browser-forbidden. A-014's pre-source-only gate is
+PASS after three clean independent final exact-tree reviews and the canonical
+repository gate. No R04.3 source exists; A14-02 through A14-16 remain pending.
+
+The intended later order is durable mapping/migration/quarantine, protected-
+context invalidation on profile selection, raw browser/history integration,
+mounted navigation with live accessibility evidence, and finally authentic
+adapter-backed context. None is implied by the accepted R04.3 contract.
 
 Deliverables:
 

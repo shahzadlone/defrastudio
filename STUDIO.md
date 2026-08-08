@@ -1677,6 +1677,18 @@ tree contract/API/presentation, security/privacy/boundary, and evidence/
 accessibility/documentation reviews are CLEAN with no unresolved P0/P1/P2;
 A-013 is PASS.
 
+Accepted R04.3 is a source-only
+[`LocalProfileReferenceAuthority`](docs/planning/R04_PROFILE_REFERENCE_AUTHORITY.md).
+It establishes the contract for bounded runtime issuance provenance, private
+profile-key/alias bindings, alias-only tombstones, record-bound registration leases, and
+generation-bound selection leases without entering Studio presentation. Every
+alias remains potentially sensitive, runtime-only, and browser-forbidden;
+persistence, durable restore, protected-context invalidation during profile
+switching, History API behavior, mounted navigation, and authentic context
+remain separately gated. A-014's pre-source-only gate is PASS after three
+clean independent final exact-tree reviews and the canonical repository gate.
+No R04.3 source exists yet; every source-exit gate remains pending.
+
 ### R05-R08 - native data workbench
 
 Deliver collections/documents, DQL/results, staged mutation, schema/version,

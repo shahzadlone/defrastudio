@@ -310,6 +310,12 @@ aggregate pass. Three final exact-tree reviews are CLEAN with no unresolved
 P0/P1/P2, and A-013 is PASS. The full interactive fixture
 shell, browser navigation, live behavior, and production styling remain later
 gates.
+The accepted next slice, R04.3, is a source-only local profile-reference
+authority. Its A-014 pre-source gate passed three clean independent final
+exact-tree reviews and the canonical repository gate; it adds no code yet.
+Its runtime aliases remain potentially sensitive, persistence-unverified, and
+explicitly forbidden from browser serialization until later provider,
+durability, and browser gates pass.
 DefraDB capability discovery, complete CLI parity, node lifecycle/control-plane
 design, workbench synthesis, upstream bump policy, R00 direction package, and
 the non-final spectral/identity review artifacts are complete. All eighteen R01

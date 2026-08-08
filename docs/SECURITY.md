@@ -330,6 +330,132 @@ keyboard/focus behavior, screen-reader output, touch targets, 360px/zoom,
 contrast/themes, forced colors, reduced motion, popstate, refresh, or raw URL
 canonicalization. Those remain later live-evidence gates.
 
+### Accepted R04.3 local profile-reference authority (pre-source PASS)
+
+This section is the accepted threat model for the next bounded slice only.
+ADR-0010 is accepted and A-014's pre-source gate is PASS after three clean
+independent final exact-tree reviews and the canonical repository gate. It is
+not an implementation, browser-sink approval, or completion claim: R04.2
+remains the latest implemented R04 boundary and R04.3 source has not started.
+
+The accepted `LocalProfileReferenceAuthority` is a source-only,
+framework/platform-neutral application-root authority. It must own a private
+bijection between protected `NodeProfileKey` values and runtime aliases with the
+exact form `p1_` followed by 32 lowercase hexadecimal characters. Alias
+candidates come from one synchronous no-argument source and are untrusted until
+the authority validates their exact canonical form and absence from both the
+active mapping and the tombstone set. The candidate source receives no profile
+key, label, endpoint, identity, credential, state snapshot, callback argument,
+or derived value. The authority never hashes, encodes, truncates, transforms, or
+otherwise derives an alias from protected profile input.
+
+The accepted fixed resource envelope is:
+
+- at most 256 active registrations;
+- at most 4,096 successful lifetime registrations, including retired entries
+  retained as tombstones; and
+- at most eight candidate attempts for one registration.
+
+Capacity, lifetime, and candidate-attempt exhaustion fail closed.
+There is no eviction, overwrite, alias reassignment, tombstone compaction,
+fallback candidate, caller-selected alias, or automatic authority recreation.
+Every successful registration or retirement advances the authority mutation
+generation. Selection and repeated resolution do not advance it; disposal
+invalidates terminally before discarding generation state.
+Registration leases are issuing-authority and record-bound across unrelated
+mutations. Selection leases are issuing-authority and captured-generation-
+bound. Copied fields, forged objects, cross-authority objects, prior-generation
+selection leases, retired registrations, and disposed-authority leases reject.
+Key-redacted projections, failures, and inspection snapshots never expose the
+protected side of the bijection. The separately trusted `resolve` success is
+the only result allowed to contain the current active private key.
+
+Protected assets and trust boundaries for this contract are:
+
+- the protected profile key and the private key-to-alias/alias-to-key
+  correspondence;
+- active registrations, tombstones, capacity counters, mutation generation,
+  and authority lifecycle;
+- the distinction between an untrusted string, a syntactically canonical
+  candidate, and an authority-authentic runtime lease;
+- candidate-source code entering the authority synchronously with no arguments;
+  and
+- future presentation, persistence, browser, context, adapter, and diagnostic
+  consumers, none of which is authorized by this slice.
+
+Required controls and negative evidence are:
+
+| Abuse or failure | Proposed control and required negative evidence |
+|---|---|
+| Candidate source attempts to learn or encode protected input | Invoke it with zero arguments and no authority-supplied receiver carrying authority state; record its arguments in tests and prove that supplied profile key/label/endpoint/identity/credential sentinels never reach it, an alias, a key-redacted result, a failure, JSON, or the golden fixture. The trusted `resolve` success intentionally returns the active key. A source may still close over or bind ambient data and encode a 32-hex value; aliases remain potentially sensitive and sink-forbidden until provider certification. |
+| Candidate source throws, reenters, returns a malformed value, or produces collisions | Treat the source as hostile, guard synchronous reentrancy, validate an exact primitive canonical candidate before mutation, contain throws, cap work at eight attempts, and prove exact atomic rollback with fixed non-echoing failures. A source that never returns remains a residual outside source-level time bounds. |
+| Candidate source poisons global constructors or shared prototypes, then waits for a later key | Capture required constructors and intrinsic operations once at module evaluation; create Map/WeakMap instances through captured `Reflect.construct`, invoke ordinary captured methods through captured `Reflect.apply`, validate keys/tokens with captured code-unit operations, and never dispatch authority work through mutable prototypes after a source runs. Adversarial tests replace Map/WeakMap/String/Array/Object/Reflect-facing globals and prototypes, observe no later key, and prove unchanged authority-owned fields after restoring the realm. A realm compromised before module evaluation remains a platform-bootstrap residual. |
+| One alias maps to two profiles or one profile receives two active aliases | Commit both directions atomically only after every check; assert the private bijection after each successful registration or retirement and every hostile failure. Duplicate keys and active or tombstoned aliases reject without partial state. |
+| Delete/recreate produces an ABA substitution or authority-managed state retains a retired private key | Retirement removes the active correspondence and raw key from every authority-managed map, record, and lease-metadata value; records only its numeric record ID and alias permanently within the bounded authority lineage; advances the mutation generation; and invalidates old selection leases. The alias cannot be assigned to the same or another key. A caller-provided source may independently retain ambient or bound data, which remains an explicit provider residual. |
+| Caller forges, copies, reflects, or crosses authority boundaries with a lease | Keep runtime authenticity and authority/record-or-generation association in module-private identity tables. Lease metadata contains only numeric record identity and, for selection, generation; never the private key. Exact-looking structural objects, prototypes, subclasses, accessors, proxies, symbols, and leases from another authority reject without echo. |
+| Active or lifetime capacity is used for denial of service | Enforce the exact 256-active and 4,096-lifetime limits before candidate-source invocation where possible, bound collision attempts, retain no rejected caller input, and return one fixed capacity failure without eviction or destructive recovery. |
+| Caller retains every historical lease | Strongly cache at most one selection lease per active record (256 total) and reuse it within one generation. Across at most 8,192 registration/retirement generations, selection weak identity metadata is bounded by 2,097,152 caller-retained identities; at most 4,096 registration leases make the conservative total 2,101,248. Both weak tables contain only numeric record ID and optional generation. Static review proves weak-only historical retention and stale strong-cache replacement. This is a trusted-application residual because Studio and untrusted presentation cannot import the authority. |
+| Mutation races with candidate generation or disposal | Candidate generation is synchronous and guarded against reentrancy; commit is one mutation step after validation. Disposal synchronously marks the authority unusable, invalidates all leases, drops private mappings, tombstones, and counters from reachable authority state, and makes every later operation fail closed. JavaScript memory erasure is not claimed. |
+| Runtime alias is mistaken for authorization, non-secret data, or durable navigation state | Label every projection runtime-only and browser-forbidden. Treat the alias as potentially sensitive until its provider is certified. An alias proves no node, actor, endpoint, credential, capability, authorization, connection, health, persistence, secrecy, or safe-sink fact and is never accepted as an authentication capability. |
+
+All failures, projections, and inspection snapshots must be closed, bounded,
+detached, recursively frozen, and non-echoing. Capability-bearing success
+results are closed and frozen but not described as detached: creation returns
+an authority that privately owns the candidate source, while registration and
+selection return authority-bound leases. None exposes a callback field. A
+selection result never returns a raw profile key or mutable map. The trusted
+`resolve` success is closed and frozen but intentionally returns the currently
+resolved private key, so it is not a key-redacted projection and remains
+forbidden from every presentation, diagnostic, persistence, and browser sink.
+Even a valid authority-issued runtime alias remains forbidden from URL,
+pathname, History API, link, redirect, referrer, log, diagnostic, export,
+clipboard, storage, or React/presentation sinks. Source tests can prove runtime
+ownership and absence of protected derivation, but cannot prove durability,
+cross-authority uniqueness, production entropy quality, or browser safety.
+
+The accepted slice explicitly contains no real candidate provider, persistence
+codec or backend, local/session storage, IndexedDB, cookie, vault, browser URL or
+history integration, React/DOM import, presentation subpath, R03 context/request/
+stream/command/diagnostic authority, adapter, network, node, process, filesystem,
+clock, timer, worker, analytics, production styling, or external effect. Test-
+only deterministic and adversarial candidate sources do not authorize a runtime
+provider.
+
+Residual risks remain deliberately open:
+
+- a malicious or defective candidate source can correlate issuance timing,
+  choose predictable aliases, encode ambient data as 32 hexadecimal
+  characters, force collisions, exhaust the eight attempts, throw, mutate
+  unrelated state, or never return; zero-argument invocation keeps authority-
+  supplied protected inputs away from it but does not establish secrecy,
+  quality, availability, isolation, or non-retention;
+- candidate-source mutation can still damage unrelated code in the same realm.
+  The authority captures pristine intrinsics at module evaluation and remains
+  internally deterministic after later poisoning, but it cannot repair a realm
+  compromised before module load or restore unrelated application state;
+- independent authorities can issue the same alias string. Private authority-
+  bound leases stop cross-authority use in memory, but only a later durable directory
+  lineage and collision/migration contract can establish the namespace used by
+  browser navigation;
+- restart or authority recreation loses runtime mappings and tombstones. No
+  runtime alias is a stable deep link, and recreating an authority must never be
+  described as recovery or continuity; and
+- dropping references on disposal cannot prove physical erasure of JavaScript
+  strings or values retained by hostile caller/provider code.
+
+Later work must remain sequenced behind separate gates: first certify a real
+local candidate provider; then define a versioned, bounded, atomic profile-
+directory persistence and migration/quarantine contract that protects private
+mapping data and tombstones; then mint a distinct durable-public-reference
+publication only after successful commit and reload validation. Only that later
+publication may be considered by a browser-navigation contract, which must also
+prove raw browser/server canonicalization, History API failure and back/forward/
+refresh behavior, and synchronous protected-context invalidation. Mounted React
+interaction and its StrictMode, keyboard, focus, touch, responsive, and
+accessibility evidence follow separately. Authentic context publication,
+capability negotiation, adapters, and node I/O remain later gates and can never
+be inferred from profile membership or an alias.
+
 ### General residual risks
 
 - The managed environment cannot complete live browser, screen-reader,

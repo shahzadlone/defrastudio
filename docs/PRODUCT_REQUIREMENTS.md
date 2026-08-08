@@ -310,12 +310,22 @@ authentication, supports read-only grants, and never appears automatically.
   CID, peer, collection, schema, and other object routes remain unavailable
   until a later public-versus-local-reference contract is approved. The local-
   key parser proves syntax only; before browser/history use, a separately
-  reviewed profile owner must issue the key as a deliberately public, immutable,
-  non-user-authored alias that encodes no protected input.
+  reviewed durable profile-reference authority must issue and restore the key
+  as a deliberately public, immutable, non-user-authored alias that encodes no
+  protected input.
   The bounded R04.2 semantic fixture may exercise only module-private synthetic
   routes behind `@defrastudio/application/fixture-shell`; React receives no
   path, profile key, route, directory, or resolution object, and no fixture
   result satisfies the later browser/public-alias gate.
+  Accepted R04.3 may issue only runtime profile aliases from a no-profile-input
+  candidate source behind a local reference authority. Syntax or runtime
+  issuance alone is neither secrecy nor durable provenance: every R04.3 alias is
+  potentially sensitive, and every projection must forbid browser serialization
+  until a later atomic persistence/restore contract and certified candidate
+  provider establish a durable mapping and tombstones. Because that candidate
+  source is a hostile live callback, R04.3 must capture its required realm
+  intrinsics before invocation and avoid post-callback prototype dispatch for
+  profile-key, token, map, lease, freeze, and output-array operations.
 - R-CONTEXT-006: Unsupported capability is distinct from unknown capability;
   anonymous is distinct from failed identity; hidden is distinct from empty.
 - R-CONTEXT-007: Multiple live contexts may be open, but mutation controls can

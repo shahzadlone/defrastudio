@@ -98,6 +98,8 @@ Read the relevant specialist contract before touching its area:
   [R04_SHELL_ROUTING.md](docs/planning/R04_SHELL_ROUTING.md)
 - Accepted R04.2 bounded semantic fixture-shell contract:
   [R04_FIXTURE_SHELL.md](docs/planning/R04_FIXTURE_SHELL.md)
+- Accepted R04.3 local profile-reference authority pre-source contract:
+  [R04_PROFILE_REFERENCE_AUTHORITY.md](docs/planning/R04_PROFILE_REFERENCE_AUTHORITY.md)
 - Assumptions and approved descopes: [ASSUMPTIONS.md](docs/ASSUMPTIONS.md) and
   [DESCOPED.md](docs/DESCOPED.md)
 - Internal source/license evidence: [REFERENCE_AUDIT.md](docs/planning/REFERENCE_AUDIT.md)
@@ -185,10 +187,13 @@ Read the relevant specialist contract before touching its area:
   validation, and outlined lockups remain open.
 - Architecture: React, strict TypeScript, Vite static output, and npm repository
   truth are locked by ADR-0002. All feature dependencies remain gated.
-- Current priority: contract the next bounded R04 slice without broadening the
-  completed R04.2 boundary. Its
-  pre-source A-013 gate is PASS after one corrected semantic P2 and three clean
-  exact-tree reviews. The contract is
+- Current priority: implement the accepted source-only R04.3 local profile-
+  reference authority contract without broadening the completed R04.2
+  boundary. R04.3 source has not started. Accepted ADR-0010 and A-014's
+  pre-source-only PASS authorize precisely the bounded source and source-exit
+  evidence in the normative contract. R04.2's
+  A-013 gate is PASS after one corrected semantic P2 and three clean exact-tree
+  reviews. The completed R04.2 contract is
   [R04_FIXTURE_SHELL.md](docs/planning/R04_FIXTURE_SHELL.md) under accepted
   ADR-0009. R04.1 is complete under
   [R04_SHELL_ROUTING.md](docs/planning/R04_SHELL_ROUTING.md), accepted ADR-0008,
@@ -200,6 +205,10 @@ Read the relevant specialist contract before touching its area:
   browser routing/history, adapters, persistence, transport, node calls, wire
   materialization, request admission/dispatch, command execution, object
   identifiers in URLs, or promoted UI styling.
+  Accepted R04.3 may establish runtime-only issuance provenance, private
+  profile-key/alias bindings, tombstones, and opaque leases. It must continue
+  to forbid persistence, durable/browser-ready aliases, URL/history behavior,
+  React imports, authentic context, adapters, and node I/O.
   Keep R01 candidate styling isolated and
   preserve the accepted eighteen-choice baseline. Separately capture the open
   browser evidence and certify the exact registry-backed R02 graph when those

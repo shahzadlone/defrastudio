@@ -15,6 +15,11 @@ correction-required P2. ADR-0008 is accepted and A-012 is PASS.
 This is the first bounded R04 slice. It does not complete the R04 fixture shell
 and it does not revise any R01 visual decision.
 
+R04.2 subsequently completed the bounded static semantic fixture. Accepted
+R04.3 may establish runtime-only profile-reference issuance behind an
+application authority, but it does not revise this route grammar or make a key
+or runtime alias durable or browser-sink-safe.
+
 ## 1. Purpose
 
 DefraStudio needs addressable workspaces before a presentation shell or live

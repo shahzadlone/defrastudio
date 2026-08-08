@@ -1,6 +1,22 @@
 # Changelog
 
-## Unreleased - R04.2 semantic fixture shell
+## Unreleased - R04.3 profile-reference authority contract
+
+- Accepted the pre-source contract for a source-only
+  `LocalProfileReferenceAuthority` as the prerequisite
+  to durable profile aliases and browser navigation.
+- Separated protected `NodeProfileKey` values, untrusted candidate tokens,
+  authority-authentic runtime aliases, and future durably committed aliases.
+- Fixed the accepted alias form and resource bounds, classified aliases as
+  potentially sensitive until provider certification, and required retirement
+  to remove raw keys while retaining alias-only tombstones.
+- Preserved explicit persistence, browser/history, React, authentic-context,
+  adapter, and styling deferrals.
+- Accepted ADR-0010 and passed A-014's pre-source gate after three clean
+  independent final exact-tree reviews and the canonical repository gate. No
+  R04.3 source exists yet; every source-exit row remains pending.
+
+## R04.2 semantic fixture shell
 
 - Accepted the bounded R04.2 contract, ADR-0009, and A-013 pre-source gate for one exact
   `@defrastudio/application/fixture-shell` facade and a visibly illustrative

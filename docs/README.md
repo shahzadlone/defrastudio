@@ -25,6 +25,9 @@ records for the resource-contained DefraStudio project. Start with
   completed R04.1 canonical source-only routing contract and A-012 evidence.
 - [planning/R04_FIXTURE_SHELL.md](planning/R04_FIXTURE_SHELL.md) owns the
   completed bounded R04.2 semantic fixture-shell contract and A-013 evidence.
+- [planning/R04_PROFILE_REFERENCE_AUTHORITY.md](planning/R04_PROFILE_REFERENCE_AUTHORITY.md)
+  owns the accepted source-only R04.3 local profile-reference authority
+  contract and A-014 pre-source/source-exit gates.
 - [design/](design/) contains the visual direction and UI-library contracts.
 
 Tool-facing root files remain at the repository root: `README.md`, `AGENTS.md`,

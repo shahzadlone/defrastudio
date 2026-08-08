@@ -736,3 +736,7 @@ R04.2 preserves these seams for separately contracted work:
   rendered validation, R02 registry-backed certification, and release support.
 
 These are preserved product requirements, not descoped features.
+
+Accepted R04.3 addresses only the runtime issuance-provenance prerequisite for
+the second item. It continues to defer persistence/migration, browser pathname
+and History API behavior, and every mounted interaction/evidence obligation.

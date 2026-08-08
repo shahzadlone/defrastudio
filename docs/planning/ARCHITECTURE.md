@@ -563,8 +563,8 @@ fragment, redirects, raw upstream identifiers, and browser-history integration
 are absent. A local profile key establishes syntactic navigation intent only;
 it is not an endpoint, live session, node identity, actor, credential,
 capability, authorization fact, or proof of non-secret provenance. A future
-profile owner must issue a deliberately public alias before browser/history
-use.
+durable profile-reference authority must issue and successfully restore a
+separately browser-eligible alias before browser/history use.
 
 The following remain representative future object routes, not accepted R04.1
 grammar:
@@ -581,6 +581,37 @@ Future routes may contain a public stable identifier only after an explicit
 visibility/local-reference contract proves it is suitable for browser history.
 Private identifiers use opaque local references. Routes never contain tokens,
 queries, variables, policies, document values, or protected evidence.
+
+### Accepted runtime profile-reference authority contract
+
+R04.3 authorizes one source-only `LocalProfileReferenceAuthority` in the
+application package root. It is not a DefraDB identity owner, NAC owner, DAC
+owner, profile store, browser router, or presentation dependency.
+
+The authority must keep `NodeProfileKey` values inside a private runtime
+bijection and issue fixed `p1_` plus 32-lowercase-hex aliases through a captured
+no-argument candidate source. Registration never passes the key, label,
+endpoint, identity, actor, credential, or other profile data to that source.
+Required constructors/intrinsic operations are captured at module evaluation,
+and local bounded ASCII validation avoids post-callback dispatch through mutable
+realm prototypes; an exact test-only narrow import proves parser conformance.
+Active bindings, alias-only lifetime tombstones, retry work, and snapshot output
+are hard-bounded. Retirement removes the raw private key from authority-managed
+maps, records, and lease metadata. Opaque registration leases are authority-
+and-record-bound; selection leases are authority-and-global-generation-bound.
+Every successful registration or retirement invalidates earlier selections;
+selection and repeated resolution do not advance generation, and disposal
+invalidates terminally.
+
+Alias projections remain potentially sensitive, `runtime-only`,
+`issuance: authority-bound`, and `browserSerialization: forbidden`.
+The application root may resolve a current authentic lease to a private key,
+but Studio receives no authority or new subpath. A later persistence boundary
+must atomically restore the authority lineage, mapping, and tombstones and
+certify the real candidate source before a distinct durable reference can enter
+browser routing. Protected-context invalidation during profile switching,
+History API integration, mounted navigation, and authentic current context
+follow as separate gates.
 
 ## Editors and graphs
 

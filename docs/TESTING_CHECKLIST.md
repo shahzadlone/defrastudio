@@ -1036,6 +1036,248 @@
   preservation/CLI-parity claims, R01 rendered validation, R02 registry
   certification, and release support.
 
+### A-014 - R04.3 local profile reference authority
+
+- Gate state: **PASS - PRE-SOURCE ONLY.** The normative contract set is
+  synchronized, ADR-0010 is accepted, and three independent final exact-tree
+  contract/API, security/privacy/boundary, and evidence/testability reviews are
+  CLEAN with no P0/P1/P2/P3 issue. The exact pre-source tree passes canonical
+  `npm run check` (382/382 native tests, 214 content files and 255 local links,
+  58 source files across three workspaces, builds/distributions, determinism,
+  and license policy) and `git diff --check`. This authorizes only the bounded
+  source work below. No source, tests, golden fixture, exports, or boundary
+  changes are claimed yet; every source-exit row remains pending.
+- What: add one source-only, dependency-free authority that can create a
+  runtime-local private-profile-key to fixed-format local-alias binding;
+  register, select, resolve, retire, and inspect bounded references; and dispose
+  the complete authority without making any reference browser- or
+  persistence-safe.
+- Why: R04.1 proves only that a `NodeProfileKey` has path-safe syntax. It cannot
+  prove that a key is non-secret or suitable for a URL. The authority
+  establishes the smaller ownership and non-derivation boundary needed before
+  a later entropy, persistence, and browser-navigation slice can independently
+  request sink authorization.
+- A14-01 contract/pre-source gate: product requirements, architecture,
+  security, state, master plan, dependency policy, public summaries, the
+  accepted normative R04.3 contract and ADR, and A-014 agree exactly. Fresh independent
+  contract/API, security/privacy/boundary, and evidence/testability reviews are
+  CLEAN with no unresolved P0/P1 or correction-required P2 after every
+  documentation correction and exact replay. Content validation and
+  `git diff --check` pass before source begins.
+- A14-02 revision/grammar gate: the authority revision is exactly
+  `defrastudio-local-profile-reference-authority-v1`; the inspection-snapshot
+  revision is independently exactly
+  `defrastudio-local-profile-reference-snapshot-v1`. Every issued alias is
+  exactly `p1_` followed by 32 lowercase hexadecimal characters, for exactly 35
+  ASCII code units. Uppercase hex, short/long values, other prefixes, controls,
+  Unicode, percent encoding, separators, query/fragment text, surrounding
+  whitespace, and any normalized or coerced spelling reject.
+- A14-03 factory/source gate: the factory validates callability and captures one
+  no-argument candidate-source function without invoking it before publishing
+  an authority. Each registration invocation must return synchronously with an
+  exact primitive candidate; a Promise or other object is invalid. The source
+  receives no private profile key, alias directory,
+  authority state, generation, lease, endpoint, label, identity, actor,
+  credential, or protected value. It is invoked only during registration, with
+  no argument and no authority-supplied receiver carrying authority state, at
+  most eight times for that registration. Each return must be one primitive 32-
+  character lowercase-hex token; the authority, not the source, constructs
+  `p1_` plus that token.
+  Capture and validation perform no trimming, decoding, case folding, string
+  coercion, error inspection, or rejected-value echo. Factory failure and source
+  failure differ deliberately: factory failure publishes no authority, while a
+  registration-time source failure publishes no registration, projection, or
+  lease and leaves the already-published authority state unchanged.
+- A14-04 registration/capacity gate: `register` accepts only an exact valid
+  private `NodeProfileKey`, constructs an alias solely from a valid
+  candidate-source token, and commits both directions of the private bijection,
+  its public projection, the mutation generation, and an opaque registration
+  lease atomically. The exact limits are 256 simultaneously active bindings,
+  4,096 successful lifetime registrations including active aliases and
+  tombstones, and eight candidate-source attempts per registration. Capacity
+  rejection performs no unnecessary source call; invalid candidates do not
+  become issued aliases; collisions with active aliases or tombstones retry
+  only within the fixed attempt budget; exhaustion is a fixed failure, never
+  overwrite, eviction, suffixing, truncation, fallback, or reuse.
+- A14-05 private-mapping/privacy gate: the authority alone retains the active
+  mapping between an issued alias and its private profile key. The authority
+  passes none of the private key, endpoint, label, node identity, actor,
+  credential, secret reference, query, variable, policy, document value,
+  protected identifier, caller error, or R03 object to the candidate source and
+  never hashes, encodes, or derives an alias from them. This proves no
+  application dataflow through that call boundary, not that a hostile source
+  lacks ambient or bound data; every alias remains potentially sensitive until
+  its provider is certified. The private key can leave
+  the authority only through the exact reviewed `resolve` operation under a
+  current authority-issued selection lease; it never enters inspection
+  snapshots, aliases, diagnostics, logs, goldens, React values, URLs, browser
+  history, storage, clipboard, export, analytics, or the Studio distribution.
+- A14-06 selection/resolution/lease gate: `select` accepts an active issued
+  alias and returns only fixed non-authorizing state plus an opaque selection
+  lease;
+  `resolve` requires a current authentic selection lease before returning its
+  private key to trusted application code. Unknown, retired, stale-generation,
+  disposed-authority, and invalid/foreign/forged values never become a current
+  mapping. Registration leases are opaque, authority-and-record-bound, remain
+  usable across unrelated mutations, and are invalidated when their record is
+  retired or the authority is disposed. Selection leases are opaque,
+  authority-and-global-mutation-generation-bound, and not rehydratable from
+  serialized or copied fields. Every successful registration or retirement
+  advances that monotonic generation and invalidates every earlier selection
+  lease; selection and repeated resolution do not advance it, while disposal
+  invalidates terminally before discarding generation state. Reusing the exact
+  authentic current lease may resolve repeatedly. Stale-generation,
+  cross-authority, structurally forged, proxied, copied-field, or caller-mutated
+  values cannot resolve a private key. Lease metadata contains only bounded
+  numeric record identity and, for selection, the captured generation; it never
+  retains the private key.
+- A14-07 retirement/tombstone gate: `retire` removes the active private mapping,
+  active record index, current selection cache, and raw key from every
+  authority-managed map, record, and lease-metadata value. In the same atomic
+  transition it retains only alias/state in the lifetime ledger and numeric
+  record identity in registration-lease metadata. The alias remains a lifetime
+  tombstone and is never reassigned, including after collision retries or re-
+  registration of the same private key. Retirement does not reduce the 4,096
+  lifetime-issued count, silently discard tombstones, expose the retired key,
+  or turn an old alias into a different profile. Static implementation review
+  proves these private-state shapes; behavioral tests prove non-echo, stale-
+  lease, snapshot, and tombstone outcomes without a retention observer.
+- A14-08 inspection/snapshot gate: every alias projection and inspection
+  snapshot is bounded, detached, recursively frozen, non-echoing, and explicitly
+  `runtime-only`, `issuance: authority-bound`, and
+  `browserSerialization: forbidden`. Projection state is a point-in-generation
+  observation and carries its `observedGeneration`; it is never a live-state or
+  resolution grant. Every failure remains the exact frozen
+  `{ ok: false, reason, messageId }` shape and carries no rejected value or
+  projection field. The private `resolve` success remains frozen and sink-
+  forbidden but contains only its authority-resolved key. Every other result is
+  also policy-forbidden from unauthorized sinks even where it does not repeat
+  projection fields. `inspect` returns only a detached,
+  recursively frozen, alias-only runtime snapshot under the exact snapshot
+  revision and closed state vocabulary. It contains no private key or mapping,
+  candidate source, callback, authority, lease, endpoint, identity, protected
+  value, R03 object, or retained caller object. Even fixed-format runtime
+  aliases and an alias-only snapshot remain explicitly forbidden from browser,
+  history, DOM, persistence, log, diagnostic, clipboard, export, analytics, or
+  network sinks until later entropy, durable ownership, migration, and raw-URL
+  gates independently authorize those sinks.
+- A14-09 disposal/reentrancy gate: `dispose` is terminal, bounded, and
+  idempotent; it invalidates every active lease, clears every private mapping
+  and candidate-source reference, drops active records, tombstones,
+  generations, and counters from reachable authority state without claiming
+  JavaScript memory erasure, and permits no later registration, selection,
+  resolution, retirement, or source invocation. Source-driven reentrancy into
+  `register`, `select`, `resolve`, `retire`, `inspect`, or `dispose` on that same
+  authority fails closed without observing partial state, double issuance,
+  generation rollback, tombstone loss, or authority revival. A nested factory
+  call creates an independent authority under the ordinary creation contract;
+  it shares no ambient registry or outer-authority state.
+- A14-10 hostile-source/input gate: focused tests cover every primitive, boxed
+  value, array, function, symbol, accessor, extra/missing field,
+  prototype/subclass, sparse value, throwing/revoking/inconsistent proxy,
+  mutation-after-capture, overlong string, invalid branded cast, thrown source,
+  malformed candidate, active/tombstoned collision sequence, retry exhaustion,
+  reentrancy at every source call, and every enumerated controlled failure
+  before atomic commit. Catastrophic host-runtime allocation failure is outside
+  the result/rollback contract and no fault-injection seam is authorized.
+  The module captures all stateful constructors/intrinsic operations before a
+  source runs, uses a captured-intrinsic local ASCII validator conformant with
+  `NodeProfileKey`, and survives adversarial post-module-evaluation poisoning of
+  global constructors and Map/WeakMap/String/Array/Object/Reflect-facing
+  prototypes without exposing a later key or changing authority outcomes.
+  Captured Map/WeakMap constructors use captured `Reflect.construct`; ordinary
+  captured methods use captured `Reflect.apply`.
+  Pre-module realm compromise remains a platform-bootstrap residual.
+  Rejected or thrown inputs are neither echoed nor retained. Proxy trap time,
+  allocation, side effects, and nontermination remain the explicit live-object
+  residual; the authority owns no ambient authority that such a trap may
+  legitimately acquire.
+- A14-11 bounds/atomicity/determinism gate: tests cover zero through 256 active
+  bindings, the 4,096th lifetime issuance, both next-capacity failures, all
+  eight candidate attempts, retirement at capacity, duplicate private-key and
+  duplicate-alias policy, bounded generation advancement, failed-operation
+  rollback, caller mutation, frozen outputs, detached failure/projection/
+  snapshot values, deterministic source transcripts,
+  and no truncation, unbounded scan, accidental quadratic retry, clock, timer,
+  randomness, crypto, global registry, or ambient storage inside the authority.
+  At most 256 selection leases are strongly cached. The selection-only weak
+  identity envelope is bounded by `256 * 8,192 = 2,097,152`; adding at most
+  4,096 registration leases makes the conservative total 2,101,248 caller-
+  retained identities. Model tests prove identity reuse/staleness and both
+  formulas without allocating the full envelope. Static source review proves
+  both identity tables are `WeakMap`s with numeric-only values, stale cache
+  replacement removes the old strong edge, and no more than one selection lease
+  per active record is strongly retained; no GC or retention observer is used.
+- A14-12 export/boundary/bundle gate: only the exact reviewed factory,
+  revisions, limits, runtime values, and enumerated explicit types may enter
+  the `@defrastudio/application` package root; R04.3 adds no `export *`, and
+  there is no new application subpath or test-only state/retention observer.
+  File-specific rules permit only the authority source's type import and the
+  exact `packages/application/src/profile-reference-authority.test.ts` parser-
+  conformance import from
+  `@defrastudio/domain/node-profile-key`.
+  Studio continues to import only
+  `@defrastudio/application/fixture-shell`; application-root, file-specific,
+  reverse-source, candidate-workbench, adapter, Node/server, and tool imports
+  remain rejected. Among new R04.3 files, the exact authority source may type-
+  import `@defrastudio/domain/node-profile-key`, and its exact test file may
+  runtime-import that entry only for conformance. Existing R04.1 shell routing
+  retains its prior allowance, while every other new direct-domain edge and
+  every domain root or deeper subpath remain rejected. Production source and
+  distribution checks quarantine the authority and reject its revision
+  literals, failure/state vocabulary, alias fixtures, private-key fixtures,
+  leases, mappings, and R03 catalog fragments from the Studio bundle.
+- A14-13 golden/privacy gate: one deterministic application-owned golden uses a
+  fixed synthetic candidate transcript to record both revisions, exact limits,
+  alias grammar, operation/state/failure vocabularies, issuance/collision/
+  selection/resolution/retirement/disposal transitions, generation
+  invalidation, tombstone non-reuse, and the alias-only snapshot. It contains
+  no real endpoint, identity, credential, secret, protected identifier, caller
+  error, private mapping, raw lease, browser path, or claim of browser-safe
+  provenance.
+- A14-14 regression gate: all R03, R04.1, and R04.2 focused and aggregate
+  behavior, package exports, source boundaries, fixture-shell distribution,
+  deterministic artifacts, and prior golden fixtures remain unchanged except
+  for the exact reviewed application-root additions and new application-owned
+  golden. R04.1 continues to accept syntactic keys without claiming provenance;
+  R04.2 React continues to receive no route, key, alias, authority, lease,
+  directory, or resolution object.
+- A14-15 automated/canonical gate: focused type, unit, property, model,
+  privacy, reentrancy, hostile-source, capacity, collision, generation,
+  disposal, no-post-dispose-source-invocation, golden, export, boundary, and
+  distribution tests pass. Static source review must confirm that disposal
+  clears the mutable captured-source reference; no deterministic garbage-
+  collection or physical-erasure claim is made. These are followed by format,
+  typed lint, strict TypeScript, content, both builds and distributions,
+  determinism, dependency/license/runtime policy, `git diff --check`, and
+  canonical `npm run check` on the exact source tree.
+- A14-16 post-source audit/commit gate: after source exists, fresh independent
+  API/contract, security/privacy/boundary, and evidence/testability reviews are
+  CLEAN after every correction and exact focused/full replay; documentation is
+  synchronized and the canonical gate is rerun. Only then may one focused local
+  R04.3 commit be created without push.
+- Applicability: this is an accepted pure application-authority contract.
+  Browser,
+  screenshot, keyboard, focus, screen-reader, touch, responsive, contrast,
+  theme, motion, forced-colors, React StrictMode, raw URL, popstate, refresh,
+  and SPA-fallback checks do not apply unless the eventual source exceeds this
+  boundary. No static test or alias grammar may be cited as browser, URL,
+  persistence, or accessibility evidence.
+- Explicit deferrals: production entropy/Web Crypto and candidate-source
+  adapters; localStorage, IndexedDB, vault, filesystem, migration, import,
+  export, corruption, quota, rollback, and durable alias ownership; browser
+  routing/history and server fallback; React/UI/profile selection and
+  interactive workspace navigation; authentic context, endpoint, identity,
+  actor, transaction, capability, connection, and node state; every R03
+  context/capability/parameter/command/request/stream/diagnostic authority;
+  DefraDB, WASM, SourceHub, companion, transport, network, process, and file
+  adapters; object routes, production styling, full R04, CLI parity, R01
+  rendered validation, R02 registry certification, and release support.
+- Current evidence: PRE-SOURCE PASS on 2026-08-08. Three independent final
+  exact-tree reviews are CLEAN with no P0/P1/P2/P3 issue; canonical
+  `npm run check` and `git diff --check` pass with the counts recorded above.
+  No source or golden is claimed. A14-02 through A14-16 remain source-exit work.
+
 ## Visual UI and interaction - live browser required
 
 Maintainer acceptance - 8/8 complete:
@@ -1189,6 +1431,13 @@ maintainer decision; the open checklist records reproducible technical proof.
   correction-required P2. The installed Kimi CLI was also attempted, but it
   could not refresh its token under the restricted network and produced no
   verdict; that attempt is degraded evidence, not approval.
+- R04.3 update: 2026-08-08 - a Kimi review was attempted for the proposed A-014
+  pre-source tree. The default CLI could not write its log under the read-only
+  `~/.kimi` path. A policy-safe retry with `KIMI_SHARE_DIR` under `/tmp` started
+  with ephemeral non-project state, but no authenticated session was available
+  and no model response or verdict was produced. No credential or existing Kimi
+  state was copied. This is degraded evidence only, not an independent review,
+  approval, or reason to advance A-014.
 - Status: PARTIAL
 
 ## Edge-case inventory revisited after implementation

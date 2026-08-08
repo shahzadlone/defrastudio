@@ -11,7 +11,10 @@
 - Phase: pre-production evidence and coordination foundation with open R01/R02
   external evidence. R04.1 canonical source-only routing and R04.2 bounded
   semantic fixture shell are complete. R04.2's 382/382 aggregate, canonical
-  gate, and three final corrected-tree reviews pass; A-013 is PASS.
+  gate, and three final corrected-tree reviews pass; A-013 is PASS. R04.3 is an
+  accepted source-only local profile-reference authority contract; A-014's
+  pre-source-only gate is PASS after three clean independent final exact-tree
+  reviews and the canonical repository gate. No R04.3 source exists yet.
 - Latest completed product-behavior stage: R04.2 under ADR-0009 and A-013. Its
   contract/API/presentation, security/privacy/boundary, and evidence/
   accessibility/documentation audits are CLEAN with no unresolved P0/P1/P2.
@@ -130,8 +133,10 @@
   still exposes no wire, admission, execution, adapter, observation, node, or UI
   path. The exact-tree aggregate and all three fresh final audit tracks are
   clean; A-011 is PASS.
-- Next action: contract the next bounded R04 slice after the focused R04.2
-  source commit. The completed boundary is
+- Next action: implement the exact accepted R04.3 local profile-reference
+  authority source and complete A14-02 through A14-16 without expanding its
+  boundary. The contract, accepted ADR-0010, threat model, and A-014 pre-source
+  gate are complete. The completed R04.2 boundary is
   [R04_FIXTURE_SHELL.md](planning/R04_FIXTURE_SHELL.md), ADR-0009, and A-013.
   R04.1 canonical source-only routing is complete under ADR-0008
   and A-012 PASS after 25/25 focused tests, a 365/365 aggregate, canonical full
@@ -140,6 +145,11 @@
   browser-sink deferral,
   exact `@defrastudio/application/fixture-shell` presentation import, and lack
   of object routes or promoted styling.
+  Accepted R04.3 may add only runtime issuance provenance, active private key/
+  alias bindings, alias-only tombstones, record-bound registration leases, and
+  generation-bound selection leases. Its aliases remain potentially sensitive.
+  Persistence, durable/browser-ready aliases, URL/history, React, R03 authority,
+  authentic context, and adapters remain later gates.
   In a
   browser/registry-capable
   environment, separately close the still-required R01 rendered evidence and
@@ -185,7 +195,8 @@
   R04.1 canonical source-only routing is complete under ADR-0008 and A-012;
   R04.2 is complete under ADR-0009 and A-013 after its bounded source, 382/382
   aggregate, and three clean final corrected-tree reviews. Full R04 remains
-  pending.
+  pending. R04.3's contract is accepted under ADR-0010 and A-014; its pre-source
+  gate is PASS and no R04.3 source exists.
 - [ ] R05 - Restore historical data-workflow parity behind normalized adapters.
 - [ ] R06 - Integrate the DQL workbench and safe OpenAPI reference workflows.
 - [ ] R07 - Prove embedded and hosted-direct delivery.

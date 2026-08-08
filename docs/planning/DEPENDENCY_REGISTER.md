@@ -118,6 +118,22 @@ parameter, request, stream, and build-identity catalog fragments. No registry-
 backed third-party install was required; ordinary exact-tree license and
 distribution gates still apply.
 
+### Accepted R04.3 dependency posture
+
+The accepted local profile-reference authority adds no third-party package,
+workspace, manifest edge, or presentation import. It must live in the existing
+private `@defrastudio/application` root and reuse only
+`@defrastudio/domain/node-profile-key`. Source landing must extend the existing
+file-specific boundary override to the exact authority file's type-only import
+and `packages/application/src/profile-reference-authority.test.ts` parser
+conformance import while continuing to reject that narrow domain entry from
+every other application file except the already
+authorized R04.1 shell-routing module, and from all Studio source. The
+conformance test must reject the domain root and every other subpath.
+The machine allowlist remains revision
+`R04-FIXTURE-SHELL-01` until an accepted source changeset requires a reviewed
+revision update; no dependency record changes at the pre-source stage.
+
 ## Gate evidence
 
 ### Maintenance and release health
