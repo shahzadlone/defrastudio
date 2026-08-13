@@ -1,11 +1,11 @@
-# Resource-workspace assumptions
+# DefraStudio assumptions
 
 An assumption is not a decision. Production work may rely only on confirmed
 or validated entries.
 
 | ID | Assumption | Basis | Status | Impact if wrong |
 |---|---|---|---|---|
-| RA-001 | `resources/defrastudio` is the intended write root for this implementation effort. | Maintainer instruction. | confirmed | Artifacts would need relocation. |
+| RA-001 | `resources/defrastudio` is the intended write root for this implementation effort. | Superseded by the maintainer's 2026-08-13 correction and ADR-0011. | superseded | Resolved: the complete worktree and history were consolidated into the canonical repository root. |
 | RA-002 | DefraStudio should be visually related to DefraDB while remaining a distinct product. | R00/R01 maintainer selection; distinct Causal Aperture mark. | confirmed | Lockup, endorsement, and asset matrix change. |
 | RA-003 | A clean-room MIT implementation is preferred, with historical behavior retained as an acceptance contract and direct reuse limited to reviewed MIT utilities. | R00 source-strategy selection plus reference licensing and safety audit. | confirmed | A controlled mixed-license migration would require expanded notice and debt-removal work. |
 | RA-004 | Historical workbench features are required product ideas but its source is not assumed reusable. | BSL notices, trademark exclusion, and safety findings. | validated | Direct reuse remains blocked pending legal/provenance review. |

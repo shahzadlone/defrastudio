@@ -2,6 +2,9 @@
 node_modules/
 .pnpm-store/
 
+# Read-only local reference repositories and research inputs
+/resources/
+
 # Generated application and test output
 dist/
 build/

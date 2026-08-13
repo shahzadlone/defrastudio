@@ -25,9 +25,14 @@ const exactVersionPattern = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 
 /**
  * @param {string} name
+ * @param {string | undefined} repositoryRelativeParent
  * @returns {boolean}
  */
-export function shouldTraverseManifestDirectory(name) {
+export function shouldTraverseManifestDirectory(
+  name,
+  repositoryRelativeParent = undefined,
+) {
+  if (repositoryRelativeParent === "" && name === "resources") return false;
   return !excludedManifestDirectoryNames.has(name);
 }
 

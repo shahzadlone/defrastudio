@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="A visual summary of the first-principles product study for DefraDB's GUI."
+    />
+    <meta name="theme-color" content="#f4f1e8" />
+    <title>Defra Studio — Visual Product Brief</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to the brief</a>
+
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h13M14 7l5 5-5 5" />
+      </symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24">
+        <path d="M14 5h5v5M19 5l-9 9M18 13v6H5V6h6" />
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path d="M20 15.2A8.2 8.2 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z" />
+      </symbol>
+      <symbol id="icon-data" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="7" ry="3" />
+        <path d="M5 5v6c0 1.66 3.13 3 7 3s7-1.34 7-3V5M5 11v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" />
+      </symbol>
+      <symbol id="icon-history" viewBox="0 0 24 24">
+        <path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.67M4 4v4.67h4.67M12 7v5l3 2" />
+      </symbol>
+      <symbol id="icon-network" viewBox="0 0 24 24">
+        <circle cx="5" cy="12" r="2.5" />
+        <circle cx="19" cy="5" r="2.5" />
+        <circle cx="19" cy="19" r="2.5" />
+        <path d="m7.3 10.8 9.4-4.6M7.3 13.2l9.4 4.6" />
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 3 5 6v5c0 4.55 2.9 8.74 7 10 4.1-1.26 7-5.45 7-10V6l-7-3Z" />
+        <path d="m9 12 2 2 4-5" />
+      </symbol>
+      <symbol id="icon-query" viewBox="0 0 24 24">
+        <path d="M8 6 3 12l5 6M16 6l5 6-5 6M14 4l-4 16" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="11" height="11" rx="2" />
+        <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+      </symbol>
+    </svg>
+
+    <div class="reading-progress" aria-hidden="true">
+      <span id="reading-progress-bar"></span>
+    </div>
+
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Defra Studio visual brief home">
+          <span class="brand-logo-wrap">
+            <img class="brand-logo brand-logo-light" src="../docs/DefraDB_Full.svg" alt="DefraDB" />
+            <img class="brand-logo brand-logo-dark" src="../docs/DefraDB_White.svg" alt="DefraDB" />
+          </span>
+          <span class="brand-edition">GUI study</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Page sections">
+          <a href="#thesis">Thesis</a>
+          <a href="#system">System</a>
+          <a href="#studio">Studio</a>
+          <a href="#roadmap">Roadmap</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+            <svg class="theme-icon theme-icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+            <svg class="theme-icon theme-icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+            <span>Theme</span>
+          </button>
+          <a class="header-report-link" href="../DEFRA_GUI.md">
+            Full report
+            <svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid page-width">
+          <div class="hero-copy reveal" style="--reveal-index: 0">
+            <p class="eyebrow">
+              <span>Visual product brief</span>
+              <span>27 · 07 · 2026</span>
+            </p>
+            <h1 id="hero-title">
+              The GUI for a database that can
+              <em>explain itself.</em>
+            </h1>
+            <p class="hero-lede">
+              Defra Studio makes data, causality, authority, schema, and replication legible—
+              without pretending they are the same state.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#system">
+                Explore the system
+                <svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </a>
+              <a class="text-link" href="../DEFRA_GUI.md">
+                Read the 10,000-word study
+                <svg aria-hidden="true"><use href="#icon-external"></use></svg>
+              </a>
+            </div>
+            <dl class="hero-meta" aria-label="Study metadata">
+              <div>
+                <dt>Source</dt>
+                <dd>Repository-backed</dd>
+              </div>
+              <div>
+                <dt>Direction</dt>
+                <dd>Local-first control plane</dd>
+              </div>
+              <div>
+                <dt>Working name</dt>
+                <dd>Defra Studio</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-visual reveal" style="--reveal-index: 1" aria-label="Conceptual Defra Studio document inspector">
+            <div class="preview-orbit preview-orbit-one"></div>
+            <div class="preview-orbit preview-orbit-two"></div>
+            <div class="studio-window">
+              <div class="window-topbar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="node-context">
+                  <span class="status-pulse"></span>
+                  local.defra
+                  <span class="context-muted">:9181</span>
+                </div>
+                <div class="identity-context">
+                  <span>did:key</span>
+                  <strong>z6Mki…8pQ</strong>
+                </div>
+              </div>
+
+              <div class="window-body">
+                <aside class="preview-sidebar" aria-label="Conceptual Studio navigation">
+                  <div class="preview-mark">D</div>
+                  <span class="preview-nav-dot"></span>
+                  <span class="preview-nav-dot is-active"></span>
+                  <span class="preview-nav-dot"></span>
+                  <span class="preview-nav-dot"></span>
+                  <span class="preview-nav-dot"></span>
+                </aside>
+
+                <div class="document-pane">
+                  <div class="pane-kicker">Books / document</div>
+                  <div class="document-title-row">
+                    <div>
+                      <h2>The Dispossessed</h2>
+                      <p>bae-7d42…c19a</p>
+                    </div>
+                    <span class="status-chip status-chip-good">Verified</span>
+                  </div>
+
+                  <div class="document-fields">
+                    <div class="document-field">
+                      <span class="field-provenance is-cyan"></span>
+                      <span class="field-name">author</span>
+                      <strong>Ursula K. Le Guin</strong>
+                    </div>
+                    <div class="document-field">
+                      <span class="field-provenance is-cyan"></span>
+                      <span class="field-name">year</span>
+                      <strong>1974</strong>
+                    </div>
+                    <div class="document-field">
+                      <span class="field-provenance is-coral"></span>
+                      <span class="field-name">notes</span>
+                      <strong class="encrypted-value">Key unavailable</strong>
+                    </div>
+                  </div>
+
+                  <div class="document-footer">
+                    <span>2 current heads</span>
+                    <span>Version 7f0a…1c</span>
+                  </div>
+                </div>
+
+                <aside class="evidence-pane">
+                  <div class="evidence-heading">
+                    <span>Why this value?</span>
+                    <span class="live-label">LIVE</span>
+                  </div>
+                  <div class="mini-dag" aria-hidden="true">
+                    <svg viewBox="0 0 220 210" preserveAspectRatio="none">
+                      <path d="M110 22v36M110 58 55 97M110 58l55 39M55 97v42M165 97v42M55 139l55 43M165 139l-55 43" />
+                    </svg>
+                    <span class="dag-node dag-node-root">C</span>
+                    <span class="dag-node dag-node-left">Δ</span>
+                    <span class="dag-node dag-node-right">Δ</span>
+                    <span class="dag-node dag-node-left-low">H</span>
+                    <span class="dag-node dag-node-right-low">H</span>
+                    <span class="dag-node dag-node-current">✓</span>
+                  </div>
+                  <div class="resolution-note">
+                    <span class="resolution-rule">LWW register</span>
+                    <p>Height 12 won by deterministic value ordering.</p>
+                  </div>
+                </aside>
+              </div>
+            </div>
+
+            <div class="floating-proof">
+              <svg aria-hidden="true"><use href="#icon-shield"></use></svg>
+              <span>
+                <strong>Proof intact</strong>
+                16 linked blocks
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-statement" aria-label="Key distinction">
+          <div class="statement-track">
+            <span>Connected</span><b>≠</b><span>Subscribed</span><b>≠</b><span>Replicated</span><b>≠</b><span>Authorized</span><b>≠</b><span>Converged</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-thesis" id="thesis" aria-labelledby="thesis-title">
+        <div class="page-width">
+          <div class="section-heading reveal">
+            <p class="section-index">01 / The shift</p>
+            <h2 id="thesis-title">A document browser is table stakes.<br />Trust is the product.</h2>
+          </div>
+
+          <div class="thesis-comparison">
+            <article class="comparison-side comparison-ordinary reveal" style="--reveal-index: 0">
+              <p class="comparison-label">Ordinary database GUI</p>
+              <h3>What data is here?</h3>
+              <ul>
+                <li>Browse records</li>
+                <li>Edit fields</li>
+                <li>Run queries</li>
+                <li>Manage indexes</li>
+              </ul>
+              <p class="comparison-caption">Necessary. Familiar. Not distinctive.</p>
+            </article>
+
+            <div class="comparison-turn reveal" style="--reveal-index: 1" aria-hidden="true">
+              <span>+</span>
+              <svg><use href="#icon-arrow"></use></svg>
+            </div>
+
+            <article class="comparison-side comparison-defra reveal" style="--reveal-index: 2">
+              <p class="comparison-label">Defra Studio</p>
+              <h3>Why is this the state I see?</h3>
+              <ol class="question-list">
+                <li><span>01</span> How did the value become current?</li>
+                <li><span>02</span> Can its history be verified?</li>
+                <li><span>03</span> Who can act on or decrypt it?</li>
+                <li><span>04</span> Where should it replicate?</li>
+                <li><span>05</span> What changes if I act now?</li>
+              </ol>
+            </article>
+          </div>
+
+          <blockquote class="thesis-quote reveal">
+            <p>Defra Studio is a visual interface for developing, inspecting, proving, and operating verifiable local-first data systems.</p>
+            <footer>Product thesis</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="section section-system" id="system" aria-labelledby="system-title">
+        <div class="page-width">
+          <div class="section-heading heading-split reveal">
+            <div>
+              <p class="section-index">02 / The system</p>
+              <h2 id="system-title">Five truths.<br />One document.</h2>
+            </div>
+            <p>
+              Most confusing failures come from collapsing independent states into “the database.”
+              Select a layer to see the evidence the GUI must expose.
+            </p>
+          </div>
+
+          <div class="axis-explorer reveal">
+            <div class="axis-stage">
+              <div class="axis-document">
+                <div class="axis-document-id">bae-7d42…c19a</div>
+                <strong>Document</strong>
+                <span>The Dispossessed</span>
+              </div>
+
+              <div class="axis-lines" aria-hidden="true">
+                <span class="axis-line axis-line-data"></span>
+                <span class="axis-line axis-line-history"></span>
+                <span class="axis-line axis-line-schema"></span>
+                <span class="axis-line axis-line-network"></span>
+                <span class="axis-line axis-line-authority"></span>
+              </div>
+
+              <div class="axis-rings" aria-hidden="true">
+                <span class="axis-ring axis-ring-1"></span>
+                <span class="axis-ring axis-ring-2"></span>
+                <span class="axis-ring axis-ring-3"></span>
+                <span class="axis-ring axis-ring-4"></span>
+                <span class="axis-ring axis-ring-5"></span>
+              </div>
+
+              <div class="axis-labels" role="tablist" aria-label="DefraDB state layers">
+                <button class="axis-button is-active" type="button" role="tab" aria-selected="true" tabindex="0" data-axis="data">
+                  <span class="axis-number">01</span>
+                  <span>
+                    <strong>Logical data</strong>
+                    <small>Queryable value</small>
+                  </span>
+                </button>
+                <button class="axis-button" type="button" role="tab" aria-selected="false" tabindex="-1" data-axis="history">
+                  <span class="axis-number">02</span>
+                  <span>
+                    <strong>Causal history</strong>
+                    <small>CIDs + heads</small>
+                  </span>
+                </button>
+                <button class="axis-button" type="button" role="tab" aria-selected="false" tabindex="-1" data-axis="schema">
+                  <span class="axis-number">03</span>
+                  <span>
+                    <strong>Schema</strong>
+                    <small>Version + Lens</small>
+                  </span>
+                </button>
+                <button class="axis-button" type="button" role="tab" aria-selected="false" tabindex="-1" data-axis="network">
+                  <span class="axis-number">04</span>
+                  <span>
+                    <strong>Replica state</strong>
+                    <small>Peers + movement</small>
+                  </span>
+                </button>
+                <button class="axis-button" type="button" role="tab" aria-selected="false" tabindex="-1" data-axis="authority">
+                  <span class="axis-number">05</span>
+                  <span>
+                    <strong>Authority</strong>
+                    <small>Identity + keys</small>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <aside class="axis-detail" aria-live="polite">
+              <p class="axis-detail-kicker" id="axis-detail-kicker">Layer 01</p>
+              <h3 id="axis-detail-title">Logical data state</h3>
+              <p id="axis-detail-body">
+                The value this node can currently materialize and return: fields, relations, view output, and soft-deleted state.
+              </p>
+              <dl>
+                <div>
+                  <dt>Evidence</dt>
+                  <dd id="axis-detail-evidence">Document result, selected fields, deleted marker</dd>
+                </div>
+                <div>
+                  <dt>Studio surface</dt>
+                  <dd id="axis-detail-surface">Data browser + document inspector</dd>
+                </div>
+              </dl>
+              <p class="axis-detail-warning" id="axis-detail-warning">
+                A missing row does not establish that the document does not exist.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-foundation" aria-labelledby="foundation-title">
+        <div class="page-width">
+          <div class="section-heading reveal">
+            <p class="section-index">03 / Under the surface</p>
+            <h2 id="foundation-title">The current value is only one view of the truth.</h2>
+          </div>
+
+          <div class="data-flow reveal" aria-label="DefraDB conceptual data flow">
+            <div class="flow-entry">
+              <span class="flow-step">Input</span>
+              <strong>DQL mutation</strong>
+              <small>Actor + transaction</small>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"><svg><use href="#icon-arrow"></use></svg></div>
+            <div class="flow-entry flow-entry-accent">
+              <span class="flow-step">Commit</span>
+              <strong>CRDT delta</strong>
+              <small>Content-addressed block</small>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"><svg><use href="#icon-arrow"></use></svg></div>
+            <div class="flow-fork">
+              <div>
+                <span class="flow-step">History</span>
+                <strong>Blockstore</strong>
+                <small>Immutable IPLD DAG</small>
+              </div>
+              <div>
+                <span class="flow-step">State</span>
+                <strong>Datastore</strong>
+                <small>Queryable materialization</small>
+              </div>
+              <div>
+                <span class="flow-step">Frontier</span>
+                <strong>Headstore</strong>
+                <small>Current head or heads</small>
+              </div>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"><svg><use href="#icon-arrow"></use></svg></div>
+            <div class="flow-entry">
+              <span class="flow-step">Network</span>
+              <strong>Validate + merge</strong>
+              <small>Authorized P2P exchange</small>
+            </div>
+          </div>
+
+          <div class="foundation-notes">
+            <article class="foundation-note reveal" style="--reveal-index: 0">
+              <span>01</span>
+              <h3>Causal, not chronological</h3>
+              <p>Height orders ancestry. It is not a trustworthy wall-clock timestamp.</p>
+            </article>
+            <article class="foundation-note reveal" style="--reveal-index: 1">
+              <span>02</span>
+              <h3>Convergent, not manually merged</h3>
+              <p>The interface explains CRDT resolution; it does not rewrite history.</p>
+            </article>
+            <article class="foundation-note reveal" style="--reveal-index: 2">
+              <span>03</span>
+              <h3>Global meaning, local machinery</h3>
+              <p>Schema meaning can be shared while indexes and Lenses remain node-local.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-studio" id="studio" aria-labelledby="studio-title">
+        <div class="page-width">
+          <div class="section-heading heading-split reveal">
+            <div>
+              <p class="section-index">04 / Signature screens</p>
+              <h2 id="studio-title">Where Defra Studio earns its name.</h2>
+            </div>
+            <p>
+              Commodity CRUD stays excellent. Product emphasis moves to provenance, topology,
+              and authority—the places where ordinary tools stop.
+            </p>
+          </div>
+
+          <div class="screen-showcase reveal">
+            <div class="screen-tabs" role="tablist" aria-label="Defra Studio signature screens">
+              <button class="screen-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="screen-history" id="tab-history" tabindex="0" data-screen="history">
+                <span>01</span>
+                History &amp; verify
+              </button>
+              <button class="screen-tab" type="button" role="tab" aria-selected="false" aria-controls="screen-network" id="tab-network" tabindex="-1" data-screen="network">
+                <span>02</span>
+                Network cockpit
+              </button>
+              <button class="screen-tab" type="button" role="tab" aria-selected="false" aria-controls="screen-access" id="tab-access" tabindex="-1" data-screen="access">
+                <span>03</span>
+                Access Lab
+              </button>
+            </div>
+
+            <div class="screen-frame">
+              <div class="screen-frame-top">
+                <div class="screen-frame-title">
+                  <span class="status-pulse"></span>
+                  <strong>local.defra</strong>
+                  <span>/</span>
+                  <span id="active-screen-title">History &amp; Verify</span>
+                </div>
+                <div class="screen-frame-context">
+                  <span>did:key:z6Mki…8pQ</span>
+                  <span class="context-divider"></span>
+                  <span>Read-only</span>
+                </div>
+              </div>
+
+              <section class="studio-screen is-active" id="screen-history" role="tabpanel" aria-labelledby="tab-history" data-panel="history">
+                <div class="history-summary">
+                  <p class="mock-kicker">Document state</p>
+                  <h3>The Dispossessed</h3>
+                  <p class="mock-id">bae-7d42-a3f1…c19a</p>
+                  <dl class="mock-stats">
+                    <div><dt>Heads</dt><dd>2</dd></div>
+                    <div><dt>Height</dt><dd>12</dd></div>
+                    <div><dt>Blocks</dt><dd>16 / 16</dd></div>
+                  </dl>
+                  <div class="trust-stack">
+                    <span><i class="trust-dot is-good"></i>Content verified</span>
+                    <span><i class="trust-dot is-good"></i>Signature valid</span>
+                    <span><i class="trust-dot is-warn"></i>1 field key missing</span>
+                  </div>
+                  <button class="mock-action" type="button" data-toast="Proof receipt copied">
+                    <svg aria-hidden="true"><use href="#icon-copy"></use></svg>
+                    Copy proof receipt
+                  </button>
+                </div>
+
+                <div class="history-canvas">
+                  <div class="canvas-toolbar">
+                    <div>
+                      <button class="mini-control is-active" type="button">Composite</button>
+                      <button class="mini-control" type="button">Fields</button>
+                    </div>
+                    <span>Causal height ↑</span>
+                  </div>
+                  <div class="large-dag" aria-label="Conceptual causal commit graph">
+                    <svg viewBox="0 0 680 340" preserveAspectRatio="none" aria-hidden="true">
+                      <path class="dag-path" d="M90 170H205L300 95H420L515 170H610" />
+                      <path class="dag-path" d="M205 170 300 245H420L515 170" />
+                      <path class="dag-path dag-path-accent" d="M420 95 515 170M420 245l95-75" />
+                    </svg>
+                    <button class="commit-node commit-node-genesis" type="button" aria-label="Genesis commit, causal height 1">
+                      <span>01</span><strong>Genesis</strong><small>bafy…19a</small>
+                    </button>
+                    <button class="commit-node commit-node-composite" type="button" aria-label="Composite commit, causal height 5">
+                      <span>05</span><strong>Composite</strong><small>bafy…a84</small>
+                    </button>
+                    <button class="commit-node commit-node-branch-a" type="button" aria-label="Field commit on branch A, causal height 9">
+                      <span>09</span><strong>title Δ</strong><small>bafy…e22</small>
+                    </button>
+                    <button class="commit-node commit-node-branch-b" type="button" aria-label="Field commit on branch B, causal height 9">
+                      <span>09</span><strong>notes Δ</strong><small>bafy…7d1</small>
+                    </button>
+                    <button class="commit-node commit-node-merge" type="button" aria-label="Merged composite commit, causal height 12">
+                      <span>12</span><strong>Merged</strong><small>bafy…c09</small>
+                    </button>
+                    <button class="commit-node commit-node-head" type="button" aria-label="Current head commit">
+                      <span>H</span><strong>Current</strong><small>bafy…82f</small>
+                    </button>
+                  </div>
+                  <div class="resolution-strip">
+                    <span class="resolution-icon">Δ</span>
+                    <p><strong>Why this value?</strong> The two deltas share causal height 9. The LWW register selected the higher deterministic CBOR value.</p>
+                    <button type="button">Inspect rule</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="studio-screen" id="screen-network" role="tabpanel" aria-labelledby="tab-network" data-panel="network" hidden>
+                <div class="network-legend-pane">
+                  <p class="mock-kicker">Edge legend</p>
+                  <h3>Four relationships,<br />four meanings.</h3>
+                  <ul class="edge-legend">
+                    <li><i class="edge-sample edge-transport"></i><span><strong>Transport</strong>Active connectivity</span></li>
+                    <li><i class="edge-sample edge-subscription"></i><span><strong>Subscription</strong>Passive topic interest</span></li>
+                    <li><i class="edge-sample edge-replicator"></i><span><strong>Replicator</strong>Configured outbound push</span></li>
+                    <li><i class="edge-sample edge-sync"></i><span><strong>One-shot sync</strong>Bounded requested exchange</span></li>
+                  </ul>
+                  <p class="legend-warning">No edge alone proves convergence.</p>
+                </div>
+
+                <div class="network-canvas" aria-label="Conceptual DefraDB peer topology">
+                  <svg viewBox="0 0 720 430" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="network-path path-transport" d="M350 215 120 100" />
+                    <path class="network-path path-subscription" d="M350 215 610 80" />
+                    <path class="network-path path-replicator" d="M350 215 630 340" />
+                    <path class="network-path path-sync" d="M350 215 105 345" />
+                    <path class="network-arrow" d="m606 332 24 8-10-22" />
+                    <path class="network-arrow" d="m124 335-19 10 7-22" />
+                  </svg>
+                  <div class="peer-node peer-local">
+                    <span class="peer-status"></span>
+                    <strong>Local node</strong>
+                    <small>12D3…f91</small>
+                  </div>
+                  <div class="peer-node peer-one"><strong>Toronto edge</strong><small>Connected</small></div>
+                  <div class="peer-node peer-two"><strong>Research peer</strong><small>Books topic</small></div>
+                  <div class="peer-node peer-three"><strong>Archive node</strong><small>3 collections</small></div>
+                  <div class="peer-node peer-four"><strong>Mobile client</strong><small>Syncing 18 / 24</small></div>
+                  <div class="topology-note">
+                    <span class="status-chip status-chip-warn">Unknown</span>
+                    Remote key availability is not observable.
+                  </div>
+                </div>
+              </section>
+
+              <section class="studio-screen" id="screen-access" role="tabpanel" aria-labelledby="tab-access" data-panel="access" hidden>
+                <div class="access-input-pane">
+                  <p class="mock-kicker">Simulate access</p>
+                  <h3>Can this actor update the document?</h3>
+                  <div class="mock-field">
+                    <span>Actor</span>
+                    <strong>did:key:z6Mkf…21x</strong>
+                  </div>
+                  <div class="mock-field">
+                    <span>Resource</span>
+                    <strong>Books / bae-7d42…c19a</strong>
+                  </div>
+                  <div class="mock-field">
+                    <span>Operation</span>
+                    <strong>Update document</strong>
+                  </div>
+                  <button class="mock-action mock-action-primary" type="button" data-toast="Simulation refreshed">
+                    Run simulation
+                    <svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                  </button>
+                </div>
+
+                <div class="access-trace">
+                  <div class="decision-banner">
+                    <span class="decision-mark"><svg aria-hidden="true"><use href="#icon-check"></use></svg></span>
+                    <span><small>Decision</small><strong>Allowed</strong></span>
+                    <em>Authoritative trace</em>
+                  </div>
+                  <ol class="trace-list">
+                    <li class="is-passed">
+                      <span>01</span>
+                      <div><strong>Authentication</strong><small>Token subject and audience are valid</small></div>
+                      <em>Pass</em>
+                    </li>
+                    <li class="is-passed">
+                      <span>02</span>
+                      <div><strong>DAC permission</strong><small>editor → can_update evaluates true</small></div>
+                      <em>Pass</em>
+                    </li>
+                    <li class="is-passed">
+                      <span>03</span>
+                      <div><strong>NAC operation</strong><small>Node permits document mutation</small></div>
+                      <em>Pass</em>
+                    </li>
+                    <li class="is-unknown">
+                      <span>04</span>
+                      <div><strong>Encryption key</strong><small>Separate from update authorization</small></div>
+                      <em>N/A</em>
+                    </li>
+                  </ol>
+                  <p class="trace-footnote">Authorization, transport, and decryption remain separate gates.</p>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="workspace-ledger">
+            <p class="ledger-heading">The complete workspace</p>
+            <div class="ledger-row reveal">
+              <span>01</span><strong>Overview</strong><p>Node readiness, identity, capabilities, and attention states.</p><em>Orient</em>
+            </div>
+            <div class="ledger-row reveal">
+              <span>02</span><strong>Data</strong><p>Schema-aware browsing, editing, relations, and protection settings.</p><em>Explore</em>
+            </div>
+            <div class="ledger-row reveal">
+              <span>03</span><strong>Query</strong><p>DQL, subscriptions, explain plans, and the explain-to-index loop.</p><em>Ask</em>
+            </div>
+            <div class="ledger-row reveal">
+              <span>04</span><strong>History</strong><p>Causal DAGs, state comparison, signatures, and proof receipts.</p><em>Trace</em>
+            </div>
+            <div class="ledger-row reveal">
+              <span>05</span><strong>Network</strong><p>Transport, subscriptions, replicators, sync, and convergence evidence.</p><em>Synchronize</em>
+            </div>
+            <div class="ledger-row reveal">
+              <span>06</span><strong>Access</strong><p>Policies, relationships, decision simulation, and key boundaries.</p><em>Govern</em>
+            </div>
+            <div class="ledger-row reveal">
+              <span>07</span><strong>Operations</strong><p>Transactions, actions, backups, and explicit safety semantics.</p><em>Change safely</em>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-diagnostic" aria-labelledby="diagnostic-title">
+        <div class="page-width">
+          <div class="section-heading heading-split reveal">
+            <div>
+              <p class="section-index">05 / Signature workflow</p>
+              <h2 id="diagnostic-title">“The data is missing” is not a diagnosis.</h2>
+            </div>
+            <p>
+              Studio turns a vague failure into a layered investigation. Choose a check to see
+              what the interface should establish.
+            </p>
+          </div>
+
+          <div class="diagnostic-tool reveal">
+            <ol class="diagnostic-steps" role="tablist" aria-label="Missing data diagnostic checks">
+              <li>
+                <button class="diagnostic-step is-active" type="button" role="tab" aria-selected="true" tabindex="0" data-diagnostic="visibility">
+                  <span>01</span><strong>Visibility</strong><small>Deleted or filtered?</small>
+                </button>
+              </li>
+              <li>
+                <button class="diagnostic-step" type="button" role="tab" aria-selected="false" tabindex="-1" data-diagnostic="authority">
+                  <span>02</span><strong>Authority</strong><small>Can this actor read?</small>
+                </button>
+              </li>
+              <li>
+                <button class="diagnostic-step" type="button" role="tab" aria-selected="false" tabindex="-1" data-diagnostic="presence">
+                  <span>03</span><strong>Presence</strong><small>Are blocks local?</small>
+                </button>
+              </li>
+              <li>
+                <button class="diagnostic-step" type="button" role="tab" aria-selected="false" tabindex="-1" data-diagnostic="movement">
+                  <span>04</span><strong>Movement</strong><small>How should it arrive?</small>
+                </button>
+              </li>
+              <li>
+                <button class="diagnostic-step" type="button" role="tab" aria-selected="false" tabindex="-1" data-diagnostic="schema">
+                  <span>05</span><strong>Schema</strong><small>Can it be interpreted?</small>
+                </button>
+              </li>
+              <li>
+                <button class="diagnostic-step" type="button" role="tab" aria-selected="false" tabindex="-1" data-diagnostic="keys">
+                  <span>06</span><strong>Keys</strong><small>Can it be decrypted?</small>
+                </button>
+              </li>
+              <li>
+                <button class="diagnostic-step" type="button" role="tab" aria-selected="false" tabindex="-1" data-diagnostic="merge">
+                  <span>07</span><strong>Merge</strong><small>Did processing fail?</small>
+                </button>
+              </li>
+            </ol>
+
+            <div class="diagnostic-display" aria-live="polite">
+              <div class="diagnostic-display-top">
+                <span id="diagnostic-count">Check 01 of 07</span>
+                <span class="evidence-badge"><i></i> Observable now</span>
+              </div>
+              <p class="diagnostic-question" id="diagnostic-question">Is the query hiding soft-deleted state or applying a filter?</p>
+              <div class="diagnostic-outcomes">
+                <div>
+                  <span class="outcome-label">Evidence to show</span>
+                  <p id="diagnostic-evidence">Generated DQL, active filters, identity context, and the `showDeleted` state.</p>
+                </div>
+                <div>
+                  <span class="outcome-label">Next surface</span>
+                  <p id="diagnostic-next">Open the document browser with deleted-state visibility and inspect the exact request.</p>
+                </div>
+              </div>
+              <div class="diagnostic-principle">
+                <span>Studio rule</span>
+                <p id="diagnostic-principle">An empty result does not establish absence.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-guardrails" aria-labelledby="guardrails-title">
+        <div class="page-width">
+          <div class="guardrails-intro reveal">
+            <p class="section-index">06 / Truthful language</p>
+            <h2 id="guardrails-title">The interface must preserve the distinctions the database was built to preserve.</h2>
+          </div>
+
+          <div class="distinction-list">
+            <div class="distinction-row reveal">
+              <span class="distinction-left">Causal height</span>
+              <strong>≠</strong>
+              <span class="distinction-right">Wall-clock time</span>
+            </div>
+            <div class="distinction-row reveal">
+              <span class="distinction-left">Connected</span>
+              <strong>≠</strong>
+              <span class="distinction-right">Replicated</span>
+            </div>
+            <div class="distinction-row reveal">
+              <span class="distinction-left">Authorized</span>
+              <strong>≠</strong>
+              <span class="distinction-right">Decryptable</span>
+            </div>
+            <div class="distinction-row reveal">
+              <span class="distinction-left">Soft delete</span>
+              <strong>≠</strong>
+              <span class="distinction-right">Local erasure</span>
+            </div>
+            <div class="distinction-row reveal">
+              <span class="distinction-left">Unknown</span>
+              <strong>≠</strong>
+              <span class="distinction-right">Failed</span>
+            </div>
+          </div>
+
+          <div class="danger-taxonomy reveal">
+            <div class="danger-intro">
+              <span>Safety taxonomy</span>
+              <p>Every destructive action states scope, propagation, and recovery before execution.</p>
+            </div>
+            <div class="danger-level">
+              <span class="danger-code">01</span>
+              <strong>Soft delete document</strong>
+              <p>Propagated mutation. History remains.</p>
+            </div>
+            <div class="danger-level">
+              <span class="danger-code">02</span>
+              <strong>Erase local collection state</strong>
+              <p>Truncate. Local, permanent, possibly partial.</p>
+            </div>
+            <div class="danger-level danger-critical">
+              <span class="danger-code">03</span>
+              <strong>Purge development node</strong>
+              <p>Critical destruction of persisted node data.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-roadmap" id="roadmap" aria-labelledby="roadmap-title">
+        <div class="page-width">
+          <div class="section-heading heading-split reveal">
+            <div>
+              <p class="section-index">07 / Delivery</p>
+              <h2 id="roadmap-title">Ship the familiar foundation.<br />Then reveal the moat.</h2>
+            </div>
+            <p>
+              The roadmap starts with a credible development studio and then adds the trust,
+              network, and governance capabilities no generic database GUI can provide.
+            </p>
+          </div>
+
+          <div class="roadmap-explorer reveal">
+            <div class="phase-rail" role="tablist" aria-label="Delivery phases">
+              <button class="phase-button" type="button" role="tab" aria-selected="false" tabindex="-1" data-phase="0">
+                <span>00</span><strong>Contracts</strong>
+              </button>
+              <button class="phase-button is-active" type="button" role="tab" aria-selected="true" tabindex="0" data-phase="1">
+                <span>01</span><strong>Studio</strong>
+              </button>
+              <button class="phase-button" type="button" role="tab" aria-selected="false" tabindex="-1" data-phase="2">
+                <span>02</span><strong>Trust</strong>
+              </button>
+              <button class="phase-button" type="button" role="tab" aria-selected="false" tabindex="-1" data-phase="3">
+                <span>03</span><strong>Govern</strong>
+              </button>
+              <button class="phase-button" type="button" role="tab" aria-selected="false" tabindex="-1" data-phase="4">
+                <span>04</span><strong>Fleet</strong>
+              </button>
+            </div>
+
+            <div class="phase-detail" aria-live="polite">
+              <div class="phase-detail-main">
+                <p id="phase-kicker">Phase 01 / Credible development studio</p>
+                <h3 id="phase-title">Explorer becomes a serious daily tool.</h3>
+                <p id="phase-description">
+                  Ship the common workflows with DefraDB-aware language and persistent context.
+                </p>
+              </div>
+              <ul id="phase-items">
+                <li><svg aria-hidden="true"><use href="#icon-check"></use></svg>Node, identity, and capability context</li>
+                <li><svg aria-hidden="true"><use href="#icon-check"></use></svg>Collection and document browser</li>
+                <li><svg aria-hidden="true"><use href="#icon-check"></use></svg>DQL workbench, subscriptions, and explain</li>
+                <li><svg aria-hidden="true"><use href="#icon-check"></use></svg>Indexes, P2P configuration, transactions, and actions</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="priority-ledger">
+            <div class="priority-column reveal">
+              <p><span class="priority-dot priority-now"></span>Must have</p>
+              <ul>
+                <li>Typed document browser</li>
+                <li>DQL + explain workbench</li>
+                <li>Causal commit inspector</li>
+                <li>Distinct P2P controls</li>
+                <li>Identity and transaction context</li>
+              </ul>
+            </div>
+            <div class="priority-column reveal">
+              <p><span class="priority-dot priority-next"></span>Should have</p>
+              <ul>
+                <li>State comparison</li>
+                <li>Schema lineage + Lens preview</li>
+                <li>Access simulation</li>
+                <li>Missing-data diagnostic</li>
+                <li>Proof receipt export</li>
+              </ul>
+            </div>
+            <div class="priority-column reveal">
+              <p><span class="priority-dot priority-later"></span>Later</p>
+              <ul>
+                <li>Multi-node fleet view</li>
+                <li>Team workspaces</li>
+                <li>Metrics and alerts</li>
+                <li>Desktop node lifecycle</li>
+                <li>Bounded AI assistance</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-api" aria-labelledby="api-title">
+        <div class="page-width">
+          <div class="section-heading heading-split reveal">
+            <div>
+              <p class="section-index">08 / Enablement</p>
+              <h2 id="api-title">The MVP is buildable.<br />Trustworthy observability needs more.</h2>
+            </div>
+            <p>
+              Current HTTP, OpenAPI, and DQL surfaces cover a strong first release.
+              The gaps below prevent the GUI from claiming evidence it cannot establish.
+            </p>
+          </div>
+
+          <div class="api-balance reveal">
+            <div class="api-current">
+              <p class="api-label">Available now</p>
+              <h3>Enough for the foundation</h3>
+              <div class="api-tags">
+                <span>Collections</span><span>Documents</span><span>DQL</span><span>Explain</span>
+                <span>Commits</span><span>Indexes</span><span>P2P</span><span>Views</span>
+                <span>Lenses</span><span>Transactions</span><span>Actions</span><span>Verification</span>
+              </div>
+            </div>
+
+            <div class="api-gaps">
+              <details open>
+                <summary>
+                  <span><b>P0</b>Prevent misleading UX</span>
+                  <i aria-hidden="true">+</i>
+                </summary>
+                <div class="details-content">
+                  <ul>
+                    <li>Versioned capability and status document</li>
+                    <li>Authoritative “who am I” identity context</li>
+                    <li>Access inspection, simulation, and decision trace</li>
+                    <li>Stable commit decoding and CRDT-resolution explanation</li>
+                    <li>Synchronization job and result contract</li>
+                  </ul>
+                </div>
+              </details>
+              <details>
+                <summary>
+                  <span><b>P1</b>Become an operational tool</span>
+                  <i aria-hidden="true">+</i>
+                </summary>
+                <div class="details-content">
+                  <ul>
+                    <li>Authorized, filtered event stream</li>
+                    <li>Richer action history and progress</li>
+                    <li>Per-collection, per-peer sync evidence</li>
+                    <li>Permission-aware statistics</li>
+                    <li>Schema and migration dry-run</li>
+                  </ul>
+                </div>
+              </details>
+              <details>
+                <summary>
+                  <span><b>P2</b>Enable fleet and team workflows</span>
+                  <i aria-hidden="true">+</i>
+                </summary>
+                <div class="details-content">
+                  <ul>
+                    <li>Redacted metrics and log streams</li>
+                    <li>Remote proof and state comparison</li>
+                    <li>Shared workspaces and alerts</li>
+                    <li>Offline proof bundles</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-non-goals" aria-labelledby="nongoals-title">
+        <div class="page-width">
+          <div class="non-goals-layout">
+            <div class="non-goals-heading reveal">
+              <p class="section-index">09 / Restraint</p>
+              <h2 id="nongoals-title">What we deliberately do not build.</h2>
+              <p>Product focus is as much subtraction as scope.</p>
+            </div>
+            <ol class="non-goals-list">
+              <li class="reveal"><span>01</span><p>A CRUD wrapper as the final product.</p></li>
+              <li class="reveal"><span>02</span><p>A giant always-on peer graph.</p></li>
+              <li class="reveal"><span>03</span><p>A manual CRDT “conflict resolver.”</p></li>
+              <li class="reveal"><span>04</span><p>A fake chronological history.</p></li>
+              <li class="reveal"><span>05</span><p>An unqualified green “synced” badge.</p></li>
+              <li class="reveal"><span>06</span><p>A browser private-key vault.</p></li>
+              <li class="reveal"><span>07</span><p>A mandatory SaaS control plane.</p></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="closing-grid page-width">
+          <div class="closing-mark reveal" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <strong>D</strong>
+          </div>
+          <div class="closing-copy reveal">
+            <p class="section-index">The build decision</p>
+            <h2 id="closing-title">Make the invisible system legible.</h2>
+            <p>
+              Evolve Explorer into Defra Studio. Ship the familiar database workflow first,
+              then make causality, authority, and replication the reason people stay.
+            </p>
+            <div class="closing-actions">
+              <a class="button button-primary" href="../DEFRA_GUI.md">
+                Open the complete study
+                <svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </a>
+              <a class="text-link text-link-light" href="#top">Return to the top</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-inner">
+        <div>
+          <strong>Defra Studio</strong>
+          <span>Visual product brief · repository snapshot 3049803</span>
+        </div>
+        <p>Data · causality · schema · network · authority</p>
+      </div>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true">
+      <svg aria-hidden="true"><use href="#icon-check"></use></svg>
+      <span id="toast-message">Copied</span>
+    </div>
+  </body>
+</html>

@@ -16,13 +16,14 @@
   "scripts": {
     "build": "npm run build --workspace @defrastudio/studio",
     "build:workbench": "npm run build:workbench --workspace @defrastudio/studio",
-    "check": "npm run check:toolchain && npm run format:check && npm run check:content && npm run lint && npm run typecheck && npm run test && npm run check:r01 && npm run check:boundaries && npm run build && npm run check:dist && npm run build:workbench && npm run check:dist:workbench && npm run check:determinism && npm run check:licenses",
+    "check": "npm run check:toolchain && npm run check:layout && npm run format:check && npm run check:content && npm run lint && npm run typecheck && npm run test && npm run check:r01 && npm run check:boundaries && npm run build && npm run check:dist && npm run build:workbench && npm run check:dist:workbench && npm run check:determinism && npm run check:licenses",
     "check:boundaries": "node tools/quality/check-boundaries.mjs",
     "check:content": "node tools/quality/check-content.mjs",
     "check:determinism": "node tools/quality/check-determinism.mjs",
     "check:dist": "node tools/quality/check-dist.mjs",
     "check:dist:workbench": "node tools/quality/check-dist.mjs --target component-workbench",
     "check:licenses": "node tools/quality/check-licenses.mjs",
+    "check:layout": "node tools/quality/check-repository-layout.mjs",
     "check:r01": "node design-lab/refinement-checks.mjs && node --check design-lab/refinement.js && node --check design-lab/refinement-model.js && sh -n design-lab/serve.sh",
     "check:toolchain": "node tools/quality/check-toolchain.mjs",
     "check:toolchain:installed": "node tools/quality/check-toolchain.mjs --require-installed-vite",
@@ -33,7 +34,7 @@
     "lint": "eslint apps packages --max-warnings 0",
     "preview": "npm run preview --workspace @defrastudio/studio",
     "preview:workbench": "npm run preview:workbench --workspace @defrastudio/studio",
-    "test": "node --test --test-isolation=none",
+    "test": "node --test --test-isolation=none \"apps/**/*.{test,spec}.{ts,tsx}\" \"packages/**/*.{test,spec}.{ts,tsx}\" \"tools/**/*.{test,spec}.mjs\"",
     "typecheck": "tsc -b --pretty false && tsc -p tsconfig.tools.json --pretty false"
   },
   "devDependencies": {

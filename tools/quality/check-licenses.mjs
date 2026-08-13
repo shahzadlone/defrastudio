@@ -31,10 +31,16 @@ const allowedLicenses = new Set([
 async function collectManifestPaths(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const manifests = [];
+  const repositoryRelativeParent = relative(repositoryRoot, directory)
+    .split("\\")
+    .join("/");
 
   for (const entry of entries) {
     const path = join(directory, entry.name);
-    if (entry.isDirectory() && shouldTraverseManifestDirectory(entry.name)) {
+    if (
+      entry.isDirectory() &&
+      shouldTraverseManifestDirectory(entry.name, repositoryRelativeParent)
+    ) {
       manifests.push(...(await collectManifestPaths(path)));
     } else if (entry.isFile() && basename(path) === "package.json") {
       manifests.push(path);

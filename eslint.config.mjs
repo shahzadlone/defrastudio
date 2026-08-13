@@ -57,6 +57,7 @@ export default [
       "dist/**",
       "node_modules/**",
       "resources/**",
+      "research/**",
     ],
   },
   typedConfig(["apps/*/src/**/*.{ts,tsx}"], globals.browser, [

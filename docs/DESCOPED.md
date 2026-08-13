@@ -1,4 +1,4 @@
-# Resource-workspace approved descopes
+# DefraStudio approved descopes
 
 No product feature, test obligation, accessibility requirement, security
 review, audit step, or release gate has been approved for removal.

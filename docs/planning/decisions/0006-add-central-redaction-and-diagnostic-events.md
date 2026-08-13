@@ -2,7 +2,8 @@
 
 - Status: accepted for R03.4
 - Date: 2026-08-04
-- Scope: `resources/defrastudio` only
+- Scope: repository root only (located at `resources/defrastudio` when this
+  decision was accepted; consolidated into the canonical root by ADR-0011)
 - Supersedes: public arbitrary-string `SafeMessage` attestation as a diagnostic
   authority
 - Extends: ADR-0003, ADR-0004, and ADR-0005

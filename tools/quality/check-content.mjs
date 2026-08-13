@@ -1,13 +1,9 @@
 import { access, readFile, readdir } from "node:fs/promises";
-import { dirname, extname, join, resolve } from "node:path";
+import { dirname, extname, join, relative, resolve } from "node:path";
+
+import { shouldTraverseOperationalDirectory } from "./repository-boundary-policy.mjs";
 
 const repositoryRoot = resolve(import.meta.dirname, "../..");
-const excludedDirectories = new Set([
-  ".git",
-  "dist",
-  "node_modules",
-  "resources",
-]);
 const checkedExtensions = new Set([
   ".css",
   ".html",
@@ -42,9 +38,15 @@ const textPaths = [];
  */
 async function collectTextPaths(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
+  const repositoryRelativeParent = relative(repositoryRoot, directory)
+    .split("\\")
+    .join("/");
   for (const entry of entries) {
     const path = join(directory, entry.name);
-    if (entry.isDirectory() && !excludedDirectories.has(entry.name)) {
+    if (
+      entry.isDirectory() &&
+      shouldTraverseOperationalDirectory(repositoryRelativeParent, entry.name)
+    ) {
       await collectTextPaths(path);
     } else if (
       entry.isFile() &&

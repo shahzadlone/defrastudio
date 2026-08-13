@@ -1,8 +1,8 @@
-# DefraStudio resource-workspace state
+# DefraStudio repository state
 
-> This is the canonical state record for the nested DefraStudio repository. It
-> tracks only work inside `resources/defrastudio`; parent and sibling sources
-> remain read-only evidence.
+> This is the canonical state record for the DefraStudio repository rooted at
+> `/home/shahzad/~~/source/defrastudio`. Local reference clones under
+> `resources/` and sibling sources remain read-only evidence.
 
 ## Snapshot
 
@@ -45,11 +45,15 @@
   source checks use this revision. The immutable brand asset payload remains
   revision `R01-SPECTRAL-03`; R06 changes selection state and documentation, not
   the asset pixels or payload manifest.
-- Last updated: 2026-08-08.
+- Last updated: 2026-08-13.
 - Maintainer visual acceptance: 8/8 selected light/dark, wide/phone, minimum-
   size, monochrome, and dual-theme conditions accepted. Saved rendered/DOM
   technical evidence: 0/8.
-- Write boundary: this directory only.
+- Repository root: `/home/shahzad/~~/source/defrastudio`, consolidated from the
+  accidental nested `resources/defrastudio` worktree without rewriting its
+  history. See ADR-0011.
+- Write boundary: this repository only; ignored `resources/` clones and sibling
+  repositories remain read-only.
 - Production code status: the React/strict-TypeScript/Vite engineering
   scaffold, bounded static semantic fixture shell, and quality harness are
   implemented. The dependency-free,
@@ -358,7 +362,8 @@ ignoring it.
 
 ## Confirmed constraints
 
-- All writes remain inside `resources/defrastudio` for this effort.
+- All DefraStudio writes remain inside the canonical repository root. Ignored
+  `resources/` clones and sibling repositories remain read-only.
 - DefraDB and Source brand repositories remain read-only.
 - Maintainer-confirmed Source/DefraDB ownership means first-party proprietary
   status is not a project blocker; exact asset/source provenance and third-
@@ -376,7 +381,9 @@ ignoring it.
   open; production UI, adapters, transports, wire materialization, request
   admission/dispatch, command execution, persistence, network/runtime behavior,
   and node behavior remain gated.
-- No remote push is required for local progress.
+- The canonical `main` branch is published at the maintainer-authorized GitHub
+  remote. Ordinary local progress does not imply authorization for later
+  pushes.
 - DefraStudio visualizes observed state, configures supported inputs, and
   dispatches reviewed requests; DefraDB remains authoritative for engine
   behavior, applicability, and DAC/NAC authorization.
@@ -402,6 +409,17 @@ ignoring it.
 
 ## Current verification evidence
 
+- The 2026-08-13 canonical-root consolidation gate passes from
+  `/home/shahzad/~~/source/defrastudio`: toolchain/format, 219 text files and
+  275 local links, typed lint, strict TypeScript, 384/384 scoped native tests,
+  R01 source checks, 58 source files across three workspaces, both static builds
+  and distribution checks, deterministic 15-file output across two targets,
+  and five-manifest/138-package license closure. The test and manifest gates
+  explicitly exclude only the ignored root `resources/` reference boundary;
+  their nested-workspace anti-smuggling sentinels still pass, and the layout
+  gate rejects any force-tracked resource path. The build used the cached Vite
+  8.0.3 build probe, so this does not close the open exact-install, live audit,
+  preview-server, browser, or R02 certification gates.
 - The final R03.5 exact-tree run on 2026-08-08 passes the 170/170 focused matrix
   and 340/340 native aggregate. Canonical `npm run check` passes format, typed
   lint, strict TypeScript, R01 source regression, 199-text-file/229-link content

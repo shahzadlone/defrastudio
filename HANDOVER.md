@@ -4,7 +4,8 @@ DefraStudio is a DefraDB-native visual development and operations instrument.
 This handover freezes the clean checkpoint immediately before implementation of
 the bounded R04.3 runtime-only local profile-reference authority.
 
-Written 2026-08-08. Self-contained: do not depend on the prior conversation.
+Written 2026-08-08 and refreshed after repository consolidation on 2026-08-13.
+Self-contained: do not depend on the prior conversation.
 Update this file at the next pause instead of creating a parallel handoff.
 
 ---
@@ -44,20 +45,25 @@ Amendments, in order, with the current rule last:
 - "When reached a safe check point of clean audits, commit and pause and update
   the HANDOVER.md using the /handover skill as tokens will be finished for this
   model."
+- "the resource folder was only for resources we wanted to learn from, fix the
+  entire github situation and keep everything in main folder and commit and
+  push"
 
-The current rule is to pause at this committed checkpoint. When the user resumes
-the work, continue autonomously with the exact R04.3 source slice. Do not ask a
-question unless a genuinely blocking choice is absent from the accepted
-contract. At least one clean independent audit is required before advancing;
-this repository normally uses three parallel audit tracks for high-risk slices.
+The 2026-08-13 instruction supersedes the earlier nested write-root and
+no-push instructions. The repository is now consolidated at the canonical
+outer root and the maintainer authorized its initial GitHub push. After that
+repository-only checkpoint, continue autonomously with the exact R04.3 source
+slice. Do not ask a question unless a genuinely blocking choice is absent from
+the accepted contract. At least one clean independent audit is required before
+advancing; this repository normally uses three parallel audit tracks for
+high-risk slices.
 
 ## 3. HARD CONSTRAINTS - read before touching anything
 
-1. **Write only inside
-   `/home/shahzad/~~/source/defrastudio/resources/defrastudio`.** The parent
-   workspace, sibling research clones, DefraDB checkout, and Source brand
-   repositories are read-only evidence. Check with
-   `git -C /home/shahzad/~~/source/defrastudio/resources/defrastudio status --short`.
+1. **Write only inside `/home/shahzad/~~/source/defrastudio`.** Local reference
+   clones under ignored `resources/`, the sibling DefraDB checkout, and Source
+   brand repositories are read-only evidence. Check with
+   `git -C /home/shahzad/~~/source/defrastudio status --short`.
 2. **Implement only the accepted R04.3 source boundary next.** The authority is
    source-only and application-owned. It may not add React, Studio imports,
    browser/history behavior, persistence, a real candidate provider, adapters,
@@ -83,8 +89,9 @@ this repository normally uses three parallel audit tracks for high-risk slices.
 7. **Use `apply_patch` for authored file edits, `rg` for search, and ASCII for
    ordinary source/docs.** Preserve unrelated user changes. Avoid destructive
    Git and filesystem commands.
-8. **Never push automatically.** Local focused Conventional Commits are
-   authorized. There is no configured remote or upstream at this checkpoint.
+8. **Do not push without explicit authorization.** The maintainer authorized
+   the initial `main` publication as part of the 2026-08-13 consolidation.
+   Future pushes require another explicit instruction.
 9. **Do not use cached Vite 8.0.3 to serve development or preview traffic.** The
    lockfile selects 8.0.16, but exact registry-backed installation and live
    advisory evidence remain open. Build-only local evidence is not registry or
@@ -97,20 +104,20 @@ this repository normally uses three parallel audit tracks for high-risk slices.
 
 | Component / workstream | Status | Key metric | Provenance | Working on now |
 |---|---|---:|---|---|
-| Git checkpoint | Clean `main`; contract commit `a961897`; stage-correction commit `c47534e` | No upstream | VERIFIED | Paused after this handover commit |
+| Git checkpoint | Canonical outer-root `main`; existing history preserved through `cd7f9c1`; consolidation is this file's containing commit | GitHub `origin` published by authorized non-force push | VERIFIED | R04.3 still next |
 | R03 evidence/context/application foundation | Complete source-only foundation | Included in 382/382 native aggregate | VERIFIED | Idle |
 | R04.1 canonical shell routing | Complete under ADR-0008/A-012 | 25/25 focused; 365/365 historical aggregate | VERIFIED from checked source, tests, and state ledger | Idle |
 | R04.2 bounded semantic fixture shell | Latest completed behavior slice under ADR-0009/A-013 | 50-row golden; 382/382 aggregate | VERIFIED | Idle |
 | R04.3 profile-reference authority | Accepted pre-source-only contract under ADR-0010/A-014 | Three final audit tracks CLEAN P0-P3 | VERIFIED | Next source slice; not started |
 | R04.3 source/test/golden | Absent | 0 authored files | VERIFIED by explicit absence checks | Must be created next |
-| Canonical automated gate | PASS on the checkpoint tree | 382/382 tests; 58 source files/3 workspaces; 15 deterministic files/2 targets; 5 manifests/138 locked packages | VERIFIED with `npm run check` | Re-run after every change |
-| Content gate | PASS before this handover | 214 files/255 links at `a961897`; this handover adds one text file | VERIFIED | Final handover tree must report 215 files |
+| Canonical automated gate | PASS after root consolidation | 384/384 scoped tests; 58 source files/3 workspaces; 15 deterministic files/2 targets; 5 manifests/138 locked packages | VERIFIED with `npm run check` | Re-run after every change |
+| Content gate | PASS after root consolidation | 219 files/275 links; historical research intentionally quarantined | VERIFIED | Re-run after documentation changes |
 | R01 selected visual conditions | Maintainer record accepted; technical release evidence open | 8/8 selected; 0/8 saved rendered/DOM evidence | VERIFIED from checked-in ledger, not from a browser | Non-blocking for source-only R04.3 |
 | R02 registry certification | Open | Exact Vite 8.0.16 install/tree/audit/CI absent | CLAIMED by checked-in environment ledger; not re-probed against the network here | Non-blocking for source-only R04.3 |
 | Kimi | Executable exists; no usable verdict | `/home/shahzad/.local/bin/kimi` executable | VERIFIED for executable; unauthenticated attempt CLAIMED by checked-in ledger | Optional extra review only |
 
 Verified from
-`/home/shahzad/~~/source/defrastudio/resources/defrastudio` with:
+`/home/shahzad/~~/source/defrastudio` with:
 
 ```bash
 npm run check
@@ -124,11 +131,11 @@ git rev-list --count @{u}..HEAD 2>/dev/null || echo "no upstream"
 Expected clean state after the handover commit:
 
 ```text
-## main
+## main...origin/main
 ```
 
 `git status --porcelain` must print nothing. The handover commit's parent is
-`c47534e`; its own hash is intentionally not self-referential in this file.
+`cd7f9c1`; its own hash is intentionally not self-referential in this file.
 
 Not verified or still unknown:
 
@@ -143,6 +150,14 @@ Not verified or still unknown:
   browser-eligible reference design belong to later contracts.
 
 ## 5. WHAT WAS JUST ACHIEVED
+
+- **Canonical repository consolidation** - on 2026-08-13 the complete active
+  worktree and all 27 existing commits were relocated from the accidental
+  `resources/defrastudio` repository into
+  `/home/shahzad/~~/source/defrastudio` without rewriting their identities.
+  Local reference clones remain under ignored `resources/`, unique early
+  research was retained as non-normative evidence, and ADR-0011 records the
+  migration. Product behavior and the R04.3 boundary did not change.
 
 - **R04.2 source checkpoint** - commit `3edaa91` added the private fixture-shell
   facade, exact 50-row golden, seven-region static React fixture, and source/
@@ -167,8 +182,9 @@ Not verified or still unknown:
 
 ## 6. IN FLIGHT RIGHT NOW
 
-Nothing is in flight. All three audit agents completed, the repository was
-clean before this handover was authored, and the user requested a pause.
+No product implementation is in flight. The root consolidation, independent
+audits, focused migration checks, commit, and authorized initial publication
+are complete at this checkpoint. R04.3 remains the next source slice.
 
 The previous agent handles were session-scoped and must not be relied on. If
 parallel agents are unavailable, perform the same reviews serially with three
@@ -187,7 +203,7 @@ the exact current tree.
 then inspect the existing application root and boundary rules before editing:
 
 ```bash
-cd /home/shahzad/~~/source/defrastudio/resources/defrastudio
+cd /home/shahzad/~~/source/defrastudio
 sed -n '1,1040p' docs/planning/R04_PROFILE_REFERENCE_AUTHORITY.md
 sed -n '1039,1282p' docs/TESTING_CHECKLIST.md
 sed -n '1,360p' packages/application/src/index.ts
@@ -239,38 +255,38 @@ modes are proven, and the release definition of done in the master plan is met.
 
 | Thing | Absolute path |
 |---|---|
-| Project/repository root | `/home/shahzad/~~/source/defrastudio/resources/defrastudio` |
-| Agent entry point | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/AGENTS.md` |
-| Current state | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/docs/STATE.md` |
-| Concise scope/owner index | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/docs/SPEC.md` |
-| Canonical product handbook | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/STUDIO.md` |
-| Product requirements | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/docs/PRODUCT_REQUIREMENTS.md` |
-| Master roadmap | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/docs/planning/MASTER_PLAN.md` |
-| R04.3 normative contract | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/docs/planning/R04_PROFILE_REFERENCE_AUTHORITY.md` |
-| ADR-0010 | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/docs/planning/decisions/0010-add-runtime-profile-reference-authority.md` |
-| A-014 evidence/source gate | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/docs/TESTING_CHECKLIST.md` |
-| R04.3 threat model | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/docs/SECURITY.md` |
-| Architecture | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/docs/planning/ARCHITECTURE.md` |
-| Dependency policy | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/docs/planning/DEPENDENCY_REGISTER.md` |
-| Quality plan | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/docs/planning/QUALITY_PLAN.md` |
-| Changelog | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/docs/CHANGELOG.md` |
-| Existing application source directory | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/packages/application/src` |
-| Existing application package manifest | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/packages/application/package.json` |
-| Existing golden directory | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/fixtures/golden` |
-| Boundary rules | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/tools/quality/boundary-rules.mjs` |
-| Distribution policy | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/tools/quality/distribution-policy.mjs` |
-| Visual contract | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/DESIGN.md` |
-| R01 selection record | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/docs/design/R01_SELECTION_RECORD.md` |
-| Visual workbench | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/design-lab` |
-| This durable handoff | `/home/shahzad/~~/source/defrastudio/resources/defrastudio/HANDOVER.md` |
+| Project/repository root | `/home/shahzad/~~/source/defrastudio` |
+| Agent entry point | `/home/shahzad/~~/source/defrastudio/AGENTS.md` |
+| Current state | `/home/shahzad/~~/source/defrastudio/docs/STATE.md` |
+| Concise scope/owner index | `/home/shahzad/~~/source/defrastudio/docs/SPEC.md` |
+| Canonical product handbook | `/home/shahzad/~~/source/defrastudio/STUDIO.md` |
+| Product requirements | `/home/shahzad/~~/source/defrastudio/docs/PRODUCT_REQUIREMENTS.md` |
+| Master roadmap | `/home/shahzad/~~/source/defrastudio/docs/planning/MASTER_PLAN.md` |
+| R04.3 normative contract | `/home/shahzad/~~/source/defrastudio/docs/planning/R04_PROFILE_REFERENCE_AUTHORITY.md` |
+| ADR-0010 | `/home/shahzad/~~/source/defrastudio/docs/planning/decisions/0010-add-runtime-profile-reference-authority.md` |
+| A-014 evidence/source gate | `/home/shahzad/~~/source/defrastudio/docs/TESTING_CHECKLIST.md` |
+| R04.3 threat model | `/home/shahzad/~~/source/defrastudio/docs/SECURITY.md` |
+| Architecture | `/home/shahzad/~~/source/defrastudio/docs/planning/ARCHITECTURE.md` |
+| Dependency policy | `/home/shahzad/~~/source/defrastudio/docs/planning/DEPENDENCY_REGISTER.md` |
+| Quality plan | `/home/shahzad/~~/source/defrastudio/docs/planning/QUALITY_PLAN.md` |
+| Changelog | `/home/shahzad/~~/source/defrastudio/docs/CHANGELOG.md` |
+| Existing application source directory | `/home/shahzad/~~/source/defrastudio/packages/application/src` |
+| Existing application package manifest | `/home/shahzad/~~/source/defrastudio/packages/application/package.json` |
+| Existing golden directory | `/home/shahzad/~~/source/defrastudio/fixtures/golden` |
+| Boundary rules | `/home/shahzad/~~/source/defrastudio/tools/quality/boundary-rules.mjs` |
+| Distribution policy | `/home/shahzad/~~/source/defrastudio/tools/quality/distribution-policy.mjs` |
+| Visual contract | `/home/shahzad/~~/source/defrastudio/DESIGN.md` |
+| R01 selection record | `/home/shahzad/~~/source/defrastudio/docs/design/R01_SELECTION_RECORD.md` |
+| Visual workbench | `/home/shahzad/~~/source/defrastudio/design-lab` |
+| This durable handoff | `/home/shahzad/~~/source/defrastudio/HANDOVER.md` |
 
 The planned files below are intentionally absent at this checkpoint. Create
 them only as part of the accepted R04.3 slice:
 
 ```text
-/home/shahzad/~~/source/defrastudio/resources/defrastudio/packages/application/src/profile-reference-authority.ts
-/home/shahzad/~~/source/defrastudio/resources/defrastudio/packages/application/src/profile-reference-authority.test.ts
-/home/shahzad/~~/source/defrastudio/resources/defrastudio/fixtures/golden/r04-profile-reference-authority-contract-v1.json
+/home/shahzad/~~/source/defrastudio/packages/application/src/profile-reference-authority.ts
+/home/shahzad/~~/source/defrastudio/packages/application/src/profile-reference-authority.test.ts
+/home/shahzad/~~/source/defrastudio/fixtures/golden/r04-profile-reference-authority-contract-v1.json
 ```
 
 There is no persistent scratch directory or job log required for continuation.
@@ -327,8 +343,9 @@ Verification discipline:
   close the exact-install, advisory, CI, server, or browser gates.
 
 Commits and branches: work on `main`; use small Conventional Commit subjects;
-inspect staged diff and status; commit locally; do not push, rebase, rewrite,
-reset, or discard user history.
+inspect staged diff and status; commit locally; do not push without explicit
+authorization, rebase, rewrite, reset, or discard user history. The initial
+GitHub push was explicitly authorized for the 2026-08-13 consolidation only.
 
 Authoritative documents, in conflict order: `AGENTS.md`, `docs/STATE.md`,
 `docs/SPEC.md`, the relevant normative specialist contract and ADR,
@@ -356,25 +373,25 @@ Routine commands, all from the repository root:
 
 ```bash
 # Exact full local gate.
-cd /home/shahzad/~~/source/defrastudio/resources/defrastudio && npm run check
+cd /home/shahzad/~~/source/defrastudio && npm run check
 
 # Focused R04.3 test after the planned test file exists.
-cd /home/shahzad/~~/source/defrastudio/resources/defrastudio && node --test --test-isolation=none packages/application/src/profile-reference-authority.test.ts
+cd /home/shahzad/~~/source/defrastudio && node --test --test-isolation=none packages/application/src/profile-reference-authority.test.ts
 
 # Cheap documentation and architecture checks.
-cd /home/shahzad/~~/source/defrastudio/resources/defrastudio && npm run check:content
-cd /home/shahzad/~~/source/defrastudio/resources/defrastudio && npm run check:boundaries
-cd /home/shahzad/~~/source/defrastudio/resources/defrastudio && git diff --check
+cd /home/shahzad/~~/source/defrastudio && npm run check:content
+cd /home/shahzad/~~/source/defrastudio && npm run check:boundaries
+cd /home/shahzad/~~/source/defrastudio && git diff --check
 
 # Inspect state before and after staging.
-cd /home/shahzad/~~/source/defrastudio/resources/defrastudio && git status --short
-cd /home/shahzad/~~/source/defrastudio/resources/defrastudio && git diff
-cd /home/shahzad/~~/source/defrastudio/resources/defrastudio && git diff --cached
+cd /home/shahzad/~~/source/defrastudio && git status --short
+cd /home/shahzad/~~/source/defrastudio && git diff
+cd /home/shahzad/~~/source/defrastudio && git diff --cached
 
 # Registry-capable environment only; do not confuse this with current evidence.
-cd /home/shahzad/~~/source/defrastudio/resources/defrastudio && npm ci --ignore-scripts
-cd /home/shahzad/~~/source/defrastudio/resources/defrastudio && npm ls --all
-cd /home/shahzad/~~/source/defrastudio/resources/defrastudio && npm audit --audit-level=high
+cd /home/shahzad/~~/source/defrastudio && npm ci --ignore-scripts
+cd /home/shahzad/~~/source/defrastudio && npm ls --all
+cd /home/shahzad/~~/source/defrastudio && npm audit --audit-level=high
 ```
 
 Harness-specific capabilities and fallbacks:
@@ -390,27 +407,29 @@ Harness-specific capabilities and fallbacks:
   policy-safe session was available. If it becomes authenticated without
   copying credentials, it may provide an extra review. It never replaces the
   required repository audits.
-- **Browser evidence.** This environment cannot bind the preview socket and
-  Chrome 136 exits at Crashpad socket initialization. In a browser-capable
+- **Browser evidence.** Earlier managed runs could not bind the preview socket,
+  and Chrome 136 exited at Crashpad socket initialization. In a browser-capable
   environment, follow `docs/TESTING_CHECKLIST.md` and save evidence under the
   existing QA structure. Do not claim a browser PASS from source checks.
 
 ## 11. GOTCHAS THAT HAVE COST TIME
 
 - **The session cwd may be `/home/shahzad/~~/source/befradb`, not the project.**
-  Cause: the parent checkout name is unusual and not the nested DefraStudio
-  repository. Fix: always set the explicit project root on every command.
+  Fix: always set the explicit project root on every command.
+- **Do not recreate `resources/defrastudio`.** That accidental repository was
+  consolidated into the canonical root by ADR-0011. `resources/` now contains
+  only ignored, read-only reference inputs.
 - **The path contains a literal `~~` directory.** Cause: it is part of the
   filesystem name, not a home shortcut. Fix: use the exact absolute path.
 - **A canonical gate can pass while the build banner says Vite 8.0.3.** Cause:
   the lockfile/toolchain contract is 8.0.16 but the managed local cache only
   supplies 8.0.3 for build probes. Fix: never serve it and keep R02 exact-install
   certification open until a registry-capable environment installs 8.0.16.
-- **The visual workshop can appear unavailable.** Cause: this managed
-  environment cannot bind a loopback preview socket, and Chrome fails at
+- **The visual workshop appeared unavailable in earlier managed runs.** Cause:
+  those runs could not bind a loopback preview socket, and Chrome failed at
   Crashpad initialization. Fix: use a browser-capable environment and follow
-  the saved-evidence checklist; do not keep retrying here as if source were
-  broken.
+  the saved-evidence checklist; do not treat that historical limitation as a
+  source failure.
 - **Kimi is installed but returned no verdict.** Cause: its default home was
   read-only and the policy-safe `/tmp` share directory had no authenticated
   session under restricted network access. Fix: do not copy credentials or
@@ -429,11 +448,12 @@ Harness-specific capabilities and fallbacks:
   `Reflect.apply`, and avoid post-callback prototype dispatch. Pre-module realm
   compromise remains an explicit residual.
 - **The A-014 count of 214 content files belongs to contract commit `a961897`.**
-  This handover adds the 215th text file without changing that historical gate.
-  Keep the distinction explicit when reporting the final handover check.
-- **There is no remote/upstream.** A push is neither possible from current
-  configuration nor authorized. Do not add a remote merely to make status look
-  conventional.
+  The consolidated checkpoint reports 219 operational text files; historical
+  research is quarantined from that gate. Keep the historical and current
+  evidence counts distinct.
+- **Remote publication is deliberate.** `origin` is the maintainer-authorized
+  GitHub repository. The consolidation push is authorized; later pushes need a
+  fresh explicit instruction.
 
 ## 12. OPEN DECISIONS FOR THE USER
 

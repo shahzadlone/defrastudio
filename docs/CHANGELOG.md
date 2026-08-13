@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-08-13 - Canonical repository consolidation
+
+- Consolidated the complete 27-commit DefraStudio worktree from the accidental
+  `resources/defrastudio` location into `/home/shahzad/~~/source/defrastudio`
+  without rewriting existing commit identities.
+- Made the outer root the only canonical repository, preserved unique early
+  research as explicitly non-normative inputs, and ignored all local reference
+  clones under `resources/`.
+- Scoped all supported native test/spec conventions to DefraStudio's `apps/`,
+  `packages/`, and `tools/` trees; excluded only the root `resources/` boundary
+  from manifest discovery; and added a Git-backed gate that rejects any forced-
+  tracked resource path. Ignored reference repositories cannot enter project
+  test, license, or publication gates while nested workspace checks remain
+  fail-closed.
+- Removed the obsolete unrelated recovery bundle after creating verified
+  pre-consolidation backups, configured the authorized GitHub remote, and
+  published the existing `main` history through its initial non-force push.
+- Accepted ADR-0011. Product behavior and the R04.3 implementation boundary are
+  unchanged by this repository-only migration.
+
 ## Unreleased - R04.3 profile-reference authority contract
 
 - Accepted the pre-source contract for a source-only
@@ -71,7 +91,7 @@
   contract, security/privacy, and evidence/architecture reviews are CLEAN; A-012
   is PASS.
 
-All notable DefraStudio resource-workspace changes are recorded here. The
+All notable DefraStudio repository changes are recorded here. The
 project has not produced a production release.
 
 ## Unreleased

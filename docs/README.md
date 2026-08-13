@@ -1,7 +1,7 @@
 # DefraStudio project workspace
 
 This directory holds the planning, state, quality, security, and contribution
-records for the resource-contained DefraStudio project. Start with
+records for the canonical DefraStudio repository. Start with
 [STATE.md](STATE.md).
 
 - [SPEC.md](SPEC.md) maps product scope to its canonical owners. The complete
@@ -29,6 +29,20 @@ records for the resource-contained DefraStudio project. Start with
   owns the accepted source-only R04.3 local profile-reference authority
   contract and A-014 pre-source/source-exit gates.
 - [design/](design/) contains the visual direction and UI-library contracts.
+
+## Historical research inputs
+
+The following artifacts are preserved as non-normative research. Current
+implementation behavior is owned by `STATE.md`, `SPEC.md`, `STUDIO.md`, and the
+specialist contracts listed above.
+
+- [First-principles GUI study](../research/initial-plan/DEFRA_GUI.md)
+- [Original no-build visual study](../research/initial-plan/defra_gui_visual/index.html)
+- [Initial nine-part specification set](../research/initial-plan/docs/01-product-specification.md)
+- [Initial Explorer pre-import baseline](../research/initial-plan/docs/planning/explorer-baseline.md)
+
+Local reference repositories used to validate those studies live under the
+ignored `../resources/` directory and are never part of the Git repository.
 
 Tool-facing root files remain at the repository root: `README.md`, `AGENTS.md`,
 `CLAUDE.md`, `LICENSE`, and `DESIGN.md`.

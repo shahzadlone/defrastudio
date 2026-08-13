@@ -2,7 +2,8 @@
 
 - Status: accepted for R03.2
 - Date: 2026-08-04
-- Scope: `resources/defrastudio` only
+- Scope: repository root only (located at `resources/defrastudio` when this
+  decision was accepted; consolidated into the canonical root by ADR-0011)
 - Supersedes: none
 - Extends: ADR-0003
 

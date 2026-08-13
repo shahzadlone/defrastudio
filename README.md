@@ -12,10 +12,11 @@ model collections, inspect and change documents, write and analyze queries,
 manage identities and access, understand causal and peer state, and perform
 safe operations without requiring the CLI for ordinary work.
 
-This directory is the only write target for the current project effort. All
-external and historical research inputs remain read-only, internal
-to the development process, and excluded from product-facing navigation,
-onboarding, help, examples, marketing, and screenshots.
+This repository root is the only DefraStudio write target. Local reference
+clones under the ignored `resources/` directory and other external research
+inputs remain read-only, internal to the development process, and excluded
+from product-facing navigation, onboarding, help, examples, marketing, and
+screenshots.
 
 ## Current status
 
@@ -144,8 +145,12 @@ the locked Vite 8.0.16 graph. The precise open evidence is tracked in the
 [current state](docs/STATE.md) and
 [dependency register](docs/planning/DEPENDENCY_REGISTER.md).
 
-The public clone command will be added after the repository is published; this
-workspace intentionally has no configured remote yet.
+Clone the canonical repository with:
+
+```bash
+git clone git@github.com:shahzadlone/defrastudio.git
+cd defrastudio
+```
 
 Then:
 

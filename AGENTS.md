@@ -8,12 +8,19 @@ working-context entry point for coding agents and human contributors.
 The current repository root is:
 
 ```text
-/home/shahzad/~~/source/defrastudio/resources/defrastudio
+/home/shahzad/~~/source/defrastudio
 ```
 
-For the current effort, this repository is the only write target. Do not edit
-the parent workspace, sibling research clones, the DefraDB checkout, or Source
-brand repositories.
+This repository root is the only DefraStudio write target. Local reference
+clones under `resources/`, the sibling DefraDB checkout, and Source brand
+repositories are read-only evidence unless the maintainer explicitly opens a
+separate task for one of them. `resources/` is ignored and must never be added
+to this repository, including through nested Git metadata or generated output.
+
+The repository was consolidated from the accidental
+`resources/defrastudio` location into this canonical root on 2026-08-13. The
+current root and history are authoritative; do not recreate a nested
+DefraStudio repository.
 
 ## Mission
 
@@ -171,7 +178,9 @@ Read the relevant specialist contract before touching its area:
   outside the production application entry until its gates pass.
 - Repository license: MIT for DefraStudio-authored code/documentation.
 - Local Git repository: initialized on `main`.
-- Remote push: not required or authorized by the current task.
+- Remote: `git@github.com:shahzadlone/defrastudio.git`. The maintainer
+  authorized the initial `main` push during the 2026-08-13 root consolidation;
+  later pushes still require explicit authorization.
 - Design: the superseded interactive R00 prototypes are retained in Git history
   and summarized in the visual-direction record. The revision 06 guided
   refinement workshop in `design-lab` contains a

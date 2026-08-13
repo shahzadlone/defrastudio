@@ -16,6 +16,10 @@ import {
   validateLocalAssetReference,
   validateRuntimeNotice,
 } from "./distribution-policy.mjs";
+import {
+  isForbiddenTrackedRepositoryPath,
+  shouldTraverseOperationalDirectory,
+} from "./repository-boundary-policy.mjs";
 
 const allowedLicenses = new Set(["MIT"]);
 const validIntegrity = `sha512-${Buffer.alloc(64, 1).toString("base64")}`;
@@ -155,9 +159,50 @@ void test("dependency policy rejects malformed SHA-512 integrity", () => {
   );
 });
 
-void test("manifest discovery traverses nested resources directories", () => {
+void test("manifest discovery excludes only the root reference boundary", () => {
   assert.equal(shouldTraverseManifestDirectory("resources"), true);
+  assert.equal(shouldTraverseManifestDirectory("resources", ""), false);
+  assert.equal(
+    shouldTraverseManifestDirectory("resources", "apps/studio"),
+    true,
+  );
   assert.equal(shouldTraverseManifestDirectory("node_modules"), false);
+});
+
+void test("repository quarantine applies only at the root boundary", () => {
+  assert.equal(shouldTraverseOperationalDirectory("", "resources"), false);
+  assert.equal(shouldTraverseOperationalDirectory("", "research"), false);
+  assert.equal(
+    shouldTraverseOperationalDirectory("apps/studio/src", "resources"),
+    true,
+  );
+  assert.equal(
+    shouldTraverseOperationalDirectory("packages/application/src", "research"),
+    true,
+  );
+  assert.equal(
+    shouldTraverseOperationalDirectory("apps/studio", "node_modules"),
+    false,
+  );
+  assert.equal(isForbiddenTrackedRepositoryPath("resources"), true);
+  assert.equal(
+    isForbiddenTrackedRepositoryPath("resources/reference/file.ts"),
+    true,
+  );
+  assert.equal(
+    isForbiddenTrackedRepositoryPath("apps/studio/src/resources/file.ts"),
+    false,
+  );
+});
+
+void test("root test discovery covers every supported project convention", async () => {
+  const manifest = JSON.parse(
+    await readFile(resolve(import.meta.dirname, "../../package.json"), "utf8"),
+  );
+  assert.equal(
+    manifest.scripts?.test,
+    'node --test --test-isolation=none "apps/**/*.{test,spec}.{ts,tsx}" "packages/**/*.{test,spec}.{ts,tsx}" "tools/**/*.{test,spec}.mjs"',
+  );
 });
 
 void test("CSP validator requires the exact reviewed directives", () => {
